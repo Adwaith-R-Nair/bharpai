@@ -1,0 +1,208 @@
+{
+ "vendor": {
+  "id": "atlassian",
+  "name": "Atlassian",
+  "status_host": "jira-software.status.atlassian.com",
+  "sla_url": "https://www.atlassian.com/legal/sla"
+ },
+ "outcome": "PROPOSED",
+ "reason": "",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.9",
+   "quotes": [
+    "Premium 99.9%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "monthly uptime percentage"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Premium",
+   "quotes": [
+    "Premium"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "Monthly Uptime Percentage Service Credit*"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 15
+   },
+   "quotes": [
+    "within fifteen (15) days after the end of the calendar month in which the alleged failure occurred"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": true,
+   "quotes": [
+    "provide any other reasonably requested information or documentation"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Customer’s use of the Cloud Products in a manner not authorized under the Agreement;",
+    "force majeure events or other factors outside of Atlassian’s reasonable control, including internet access or related problems;",
+    "Customer equipment, software, network connections or other infrastructure;",
+    "routine scheduled maintenance or reasonable emergency maintenance as stated in the Atlassian Maintenance Policy ."
+   ],
+   "quotes": [
+    "Customer’s use of the Cloud Products in a manner not authorized under the Agreement;",
+    "force majeure events or other factors outside of Atlassian’s reasonable control, including internet access or related problems;",
+    "Customer equipment, software, network connections or other infrastructure;",
+    "routine scheduled maintenance or reasonable emergency maintenance as stated in the Atlassian Maintenance Policy ."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": [
+    {
+     "field": "exclusions",
+     "quote": "The Service Level Commitment does not apply to (i) sandbox instances or Free or Beta Products (or similar concepts in the Agreement) or (ii) features excluded from the Service Level Commitment in the applicable Documentation.",
+     "why": "This adds extra exclusions for sandbox, free, beta products, and documented feature exemptions."
+    }
+   ]
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": "99.0",
+     "hi": "99.9",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "Less than 99.9% but greater than or equal to 99.0% 10%"
+    },
+    {
+     "lo": "95.0",
+     "hi": "99.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 25,
+     "quote": "Less than 99.0% but greater than or equal to 95.0% 25%"
+    },
+    {
+     "lo": null,
+     "hi": "95.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 50,
+     "quote": "Less than 95.0% 50%"
+    }
+   ],
+   "quotes": [
+    "Less than 99.9% but greater than or equal to 99.0% 10%",
+    "Less than 99.0% but greater than or equal to 95.0% 25%",
+    "Less than 95.0% 50%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [
+  {
+   "field": "exclusions",
+   "quote": "The Service Level Commitment does not apply to (i) sandbox instances or Free or Beta Products (or similar concepts in the Agreement) or (ii) features excluded from the Service Level Commitment in the applicable Documentation.",
+   "why": "This adds extra exclusions for sandbox, free, beta products, and documented feature exemptions."
+  }
+ ],
+ "objections_dropped": 0,
+ "other_percentages": [
+  "99.95",
+  "99.86"
+ ],
+ "person_must": [
+  "component to scope mapping"
+ ],
+ "objection_pass": "run",
+ "page": {
+  "sha256": "013ca1a4889c009e1fc3cfde0d8f0035eb2b2771197aebecab9f0b352e6ced61",
+  "text_sha256": "35a55b70ce4c535110dfe97b9b6be03549c3fe94ff3d62d90205d013e74ba3c6",
+  "chars": 20329,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 3,
+  "failed_requests": 1,
+  "tokens_in": 9613,
+  "tokens_out": 680,
+  "answer_seconds": 8.3,
+  "seconds": 38.7
+ }
+}

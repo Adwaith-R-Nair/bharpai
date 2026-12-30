@@ -1,0 +1,66 @@
+name: scout
+
+# Drafts a registry entry for a new vendor. Started by hand only, because only a person may
+# add an address for the agent to read. The result is a file to download. Nothing is
+# committed and nothing the live agent uses is changed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Short name, lower-case letters and digits"
+        required: true
+        type: string
+      name:
+        description: "Vendor name"
+        required: true
+        type: string
+      sla_url:
+        description: "The public SLA page (https). The only page that is read"
+        required: true
+        type: string
+      status_host:
+        description: "Status page host. Written in the draft, not visited"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scout
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the one runtime dependency
+        run: python -m pip install --quiet -r requirements.txt
+
+      # The inputs reach the shell as variables, never as text inside the script.
+      - name: Draft the entry
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONPATH: src
+          VENDOR_ID: ${{ inputs.id }}
+          VENDOR_NAME: ${{ inputs.name }}
+          SLA_URL: ${{ inputs.sla_url }}
+          STATUS_HOST: ${{ inputs.status_host }}
+        run: |
+          python -m bharpai.scout --id="$VENDOR_ID" --name="$VENDOR_NAME" --sla-url="$SLA_URL" \
+            --status-host="$STATUS_HOST" --out drafts | tee scout.txt
+          { echo '```'; cat scout.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scout-draft
+          path: drafts

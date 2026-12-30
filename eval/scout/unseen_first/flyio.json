@@ -1,0 +1,218 @@
+{
+ "vendor": {
+  "id": "flyio",
+  "name": "Fly.io",
+  "status_host": "status.flyio.net",
+  "sla_url": "https://fly.io/legal/sla-uptime/"
+ },
+ "outcome": "INCOMPLETE",
+ "reason": "code refused credit_model after the last round",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.9",
+   "quotes": [
+    "Fly.io will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Fly.io (the “Uptime Commitment”)."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "Fly.io will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Fly.io (the “Uptime Commitment”)."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Enterprise",
+   "quotes": [
+    "The following Service Level Agreement between Fly.io, Inc. (“Fly.io”) and Customer will apply to the Services for Customers with an Enterprise plan during the applicable Subscription Term."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "formula",
+   "quotes": [
+    "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+   ],
+   "status": "rejected",
+   "round": 3,
+   "problems": [
+    {
+     "code": "QUOTE_TOO_LONG",
+     "detail": "416 characters; copy at most 300"
+    }
+   ],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 30
+   },
+   "quotes": [
+    "To request a Service Credit, Customer must send an email to Fly.io support@fly.io within thirty (30) days of the end of the month in which the Uptime Commitment was not met."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": false,
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "code cannot check that a sentence is absent"
+   ],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "scheduled maintenance disclosed with at least 24 hours’ notice by email",
+    "Customer’s or Permitted Users’ acts or omissions",
+    "force majeure events",
+    "hacking or virus attacks, or reasonable emergency maintenance"
+   ],
+   "quotes": [
+    "scheduled maintenance disclosed with at least 24 hours’ notice by email",
+    "Customer’s or Permitted Users’ acts or omissions",
+    "force majeure events",
+    "hacking or virus attacks, or reasonable emergency maintenance"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "credit_model",
+     "value": "formula",
+     "quotes": [
+      "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "416 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "asked": [
+    "credit_model",
+    "tiers"
+   ],
+   "refused": [
+    {
+     "field": "credit_model",
+     "value": "formula",
+     "quotes": [
+      "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "416 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "asked": [
+    "credit_model",
+    "tiers"
+   ],
+   "refused": [
+    {
+     "field": "credit_model",
+     "value": "formula",
+     "quotes": [
+      "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "416 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [
+  "99.0",
+  "98.0",
+  "96.0"
+ ],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "d9046017a18b5c38f65cd36219c9ff6524c2ab63920e972ffa82d1baa2eb40ad",
+  "text_sha256": "a7d339918ccd2e06ba4120b51052f8a2013cc5b229159b70bc75f193eebe7669",
+  "chars": 5476,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 4,
+  "failed_requests": 1,
+  "tokens_in": 6306,
+  "tokens_out": 1613,
+  "answer_seconds": 15.2,
+  "seconds": 49.4
+ }
+}

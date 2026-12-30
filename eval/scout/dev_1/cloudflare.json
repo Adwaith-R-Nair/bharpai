@@ -1,0 +1,32 @@
+{
+ "vendor": {
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "status_host": "www.cloudflarestatus.com",
+  "sla_url": "https://www.cloudflare.com/business-sla/"
+ },
+ "outcome": "FAILED",
+ "reason": "the model gave no usable answer after 3 tries: model call failed: HTTP 503",
+ "fields": [],
+ "rounds": [],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+  "text_sha256": "72af6ca238417001488619f36d6d237aa490726e24a5b31e57bad3e8dc6e3841",
+  "chars": 9002,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "",
+  "prompt_version": "s1",
+  "requests": 3,
+  "failed_requests": 3,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "seconds": 47.7
+ }
+}

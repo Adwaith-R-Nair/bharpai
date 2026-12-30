@@ -1,0 +1,217 @@
+{
+ "vendor": {
+  "id": "vercel",
+  "name": "Vercel",
+  "status_host": "www.vercel-status.com",
+  "sla_url": "https://vercel.com/legal/sla"
+ },
+ "outcome": "PROPOSED",
+ "reason": "",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.99",
+   "quotes": [
+    "available 99.99% of the time"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "during an applicable calendar month"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Services",
+   "quotes": [
+    "Services"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": [
+    {
+     "field": "plan",
+     "quote": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI).",
+     "why": "The plan scope incorrectly assumes all components are covered by the SLA."
+    }
+   ]
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "A Credit is the percentage of the monthly Services fees for the Services that is credited to you for an Unscheduled Downtime below the Services Level based on the applicable Uptime Percentage as set forth in the table below."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_eligibility",
+    "days": 30
+   },
+   "quotes": [
+    "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": true,
+   "quotes": [
+    "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "excluding any outages caused by the failure of any third-party vendor",
+    "the Internet in general",
+    "factors outside of our reasonable control",
+    "outages that resulted from your software or hardware or third party software or hardware, or both or any force majeure event"
+   ],
+   "quotes": [
+    "excluding any outages caused by the failure of any third-party vendor",
+    "the Internet in general",
+    "factors outside of our reasonable control",
+    "outages that resulted from your software or hardware or third party software or hardware, or both or any force majeure event"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": [
+    {
+     "field": "exclusions",
+     "quote": "excluding any Excused Downtime events, as defined below",
+     "why": "The form misses the general exclusion category of Excused Downtime events."
+    }
+   ]
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": "99.1",
+     "hi": "99.98",
+     "lo_inclusive": true,
+     "hi_inclusive": true,
+     "credit_pct": 10,
+     "quote": "99.1% to 99.98% 10%"
+    },
+    {
+     "lo": "95",
+     "hi": "99",
+     "lo_inclusive": true,
+     "hi_inclusive": true,
+     "credit_pct": 25,
+     "quote": "95% to 99% 25%"
+    },
+    {
+     "lo": null,
+     "hi": "95",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 50,
+     "quote": "< 95% 50%"
+    }
+   ],
+   "quotes": [
+    "99.1% to 99.98% 10%",
+    "95% to 99% 25%",
+    "< 95% 50%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "the table has a gap between 99% and 99.1%"
+   ],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [
+  {
+   "field": "exclusions",
+   "quote": "excluding any Excused Downtime events, as defined below",
+   "why": "The form misses the general exclusion category of Excused Downtime events."
+  },
+  {
+   "field": "plan",
+   "quote": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI).",
+   "why": "The plan scope incorrectly assumes all components are covered by the SLA."
+  }
+ ],
+ "objections_dropped": 1,
+ "other_percentages": [],
+ "person_must": [
+  "component to scope mapping"
+ ],
+ "objection_pass": "run",
+ "page": {
+  "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+  "text_sha256": "5787161cf0c0ba172e7cd9f57dfe906177bdcafc824c03171926b43eb5e21488",
+  "chars": 6125,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s1",
+  "requests": 5,
+  "failed_requests": 3,
+  "tokens_in": 4342,
+  "tokens_out": 818,
+  "seconds": 84.4
+ }
+}
