@@ -76,12 +76,9 @@ jobs:
           git push --quiet origin ledger
 
       - name: Assemble the static site
-        run: |
-          mkdir -p _site/data
-          cp -r web/. _site/
-          cp _ledger/data/site/*.json _site/data/
-          cp _ledger/data/ledger.jsonl _site/data/ledger.jsonl
-          cp keys/ledger.pub.json _site/data/keys.json
+        env:
+          PYTHONPATH: src
+        run: python -m bharpai site --data _ledger/data --out _site
 
       - uses: actions/upload-pages-artifact@v3
         with:
