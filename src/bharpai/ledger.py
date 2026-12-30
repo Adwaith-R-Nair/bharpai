@@ -41,6 +41,11 @@ def canonical(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
+def plain(obj: Any) -> Any:
+    """The same value as it reads back from a receipt: tuples become lists, and so on."""
+    return json.loads(canonical(obj))
+
+
 def _refuse_floats(obj: Any) -> None:
     if isinstance(obj, float):
         raise LedgerError("floats are not allowed in receipts; use integers or strings")
@@ -192,6 +197,21 @@ class VerifyReport:
     keys: tuple[str, ...]
 
 
+def check_receipt(receipt: Receipt, trusted: dict[str, str]) -> None:
+    """One receipt on its own: its text matches its hash, and a trusted key signed that hash."""
+    if chain_hash(receipt.prev, receipt.payload) != receipt.hash:
+        raise LedgerError(f"receipt {receipt.seq}: payload does not match its hash")
+    pub = trusted.get(receipt.key)
+    if pub is None:
+        raise LedgerError(f"receipt {receipt.seq}: signed by unknown key {receipt.key}")
+    try:
+        Ed25519PublicKey.from_public_bytes(base64.b64decode(pub)).verify(
+            base64.b64decode(receipt.sig), bytes.fromhex(receipt.hash)
+        )
+    except (InvalidSignature, ValueError) as exc:
+        raise LedgerError(f"receipt {receipt.seq}: bad signature") from exc
+
+
 def verify_receipts(receipts: list[Receipt], trusted: dict[str, str]) -> VerifyReport:
     """Raise LedgerError at the first broken link. `trusted` maps key id to public key (base64).
 
@@ -208,22 +228,23 @@ def verify_receipts(receipts: list[Receipt], trusted: dict[str, str]) -> VerifyR
             raise LedgerError(f"receipt {index}: sequence says {receipt.seq}")
         if receipt.prev != prev:
             raise LedgerError(f"receipt {index}: does not link to the receipt before it")
-        if chain_hash(receipt.prev, receipt.payload) != receipt.hash:
-            raise LedgerError(f"receipt {index}: payload does not match its hash")
-        pub = trusted.get(receipt.key)
-        if pub is None:
-            raise LedgerError(f"receipt {index}: signed by unknown key {receipt.key}")
-        try:
-            Ed25519PublicKey.from_public_bytes(base64.b64decode(pub)).verify(
-                base64.b64decode(receipt.sig), bytes.fromhex(receipt.hash)
-            )
-        except (InvalidSignature, ValueError) as exc:
-            raise LedgerError(f"receipt {index}: bad signature") from exc
+        check_receipt(receipt, trusted)
         if receipt.key not in seen_keys:
             seen_keys.append(receipt.key)
         receipt.body()  # payload must parse
         prev = receipt.hash
     return VerifyReport(len(receipts), prev, tuple(seen_keys))
+
+
+def signed_state(receipts: list[Receipt]) -> str | None:
+    """The hash of state.json in the newest RUN_FINISHED receipt. None when that run was from
+    before the hash was recorded, or when no run has finished. A run that broke off in the
+    middle never wrote its state, so the last finished one is the one that counts."""
+    for receipt in reversed(receipts):
+        payload = receipt.body()
+        if payload.get("kind") == "RUN_FINISHED":
+            return payload["body"].get("state_sha256")
+    return None
 
 
 def load_trusted(path: Path) -> dict[str, str]:

@@ -1,7 +1,8 @@
 """Default-deny network access.
 
-The agent can reach only hosts listed in the vendor registry, only over HTTPS,
-only with GET, with a time limit and a size limit. Redirects are followed by
+The agent can reach only hosts listed in the vendor registry, and the few exact
+addresses the registry names on other hosts. Only over HTTPS, only with GET, with
+a time limit and a size limit. Redirects are followed by
 hand so every hop is checked against the same policy. A refusal raises
 `Denied`, which callers record as a veto receipt.
 """
@@ -49,6 +50,7 @@ class Fetched:
 @dataclass(frozen=True)
 class Policy:
     allowed_hosts: frozenset[str]
+    allowed_urls: frozenset[str] = frozenset()   # one page each, on a host that is not allowed as a whole
 
     def check(self, url: str, method: str = "GET") -> str:
         """Return the host if the request is allowed, else raise Denied."""
@@ -68,7 +70,7 @@ class Policy:
         if port not in (None, 443):
             raise Denied("PORT_NOT_ALLOWED", str(port))
         host = (parts.hostname or "").lower()
-        if host not in self.allowed_hosts:
+        if host not in self.allowed_hosts and url not in self.allowed_urls:
             raise Denied("HOST_NOT_ALLOWED", host or "none")
         return host
 

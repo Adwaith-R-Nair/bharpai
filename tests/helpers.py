@@ -43,6 +43,18 @@ def feed_bytes(*incidents) -> bytes:
     return json.dumps({"page": {"name": "Fixture"}, "incidents": list(incidents)}).encode()
 
 
+def rewrite_ledger(path: Path, edit) -> None:
+    """Sign the whole ledger again with the key in the environment, after `edit(kind, body)` has
+    changed each receipt's body in place. Used to make a ledger an older version would have written."""
+    old = ledger.read(path)
+    path.unlink()
+    book = ledger.Ledger(path, ledger.load_private_key())
+    for receipt in old:
+        payload = receipt.body()
+        edit(payload["kind"], payload["body"])
+        book.append(payload["kind"], payload["ts"], payload["run"], payload["body"])
+
+
 def new_ledger(path: Path) -> tuple[ledger.Ledger, dict[str, str]]:
     key = ledger.load_private_key(ledger.generate_seed_b64())
     book = ledger.Ledger(path, key)

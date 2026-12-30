@@ -323,14 +323,21 @@ customer_logs_required = true
   aliases = ["Logs", "log drains"]
 
 # ------------------------------------------------------------------ GitHub
-# The SLA document address answered with a server error on every try on
-# 30 Dec 2026, so no sentence could be read and nothing is pinned. With no quotes the clause check
-# cannot pass, and every GitHub case is refused. That is the intended behaviour.
+# This page answers HTTP 500 to a request whose Accept header is only "*/*", which is what curl
+# sends, and HTTP 200 to one that names text/html, which is what this agent sends (tried on
+# 30 Dec 2026). The sentences below are word for word on the live page, which carries "Version:
+# June 2026" at its end, and on the dated archive copy named here. The copy is used only when
+# the live page does not load, and a case that rests on it can never be a claim.
+#
+# The uptime formulas are pictures on the page. Their text descriptions there read "Total
+# Triggered Executions minus Unavailable Executions" divided by "Total Triggered Executions",
+# and "Maximum Available Minutes minus Downtime" divided by "Maximum Available Minutes".
 [[vendor]]
 id = "github"
 name = "GitHub"
 status_host = "www.githubstatus.com"
 sla_url = "https://github.com/customer-terms/github-online-services-sla"
+archive_url = "https://web.archive.org/web/20261113091739/https://github.com/customer-terms/github-online-services-sla"
 plan = "Enterprise Cloud"
 period = "quarter"
 commitment = "99.9"
@@ -338,49 +345,151 @@ credit_model = "tiers"
 deadline_rule = "days_after_period_end"
 deadline_days = 30
 customer_logs_required = false
-unpinned = true
+
+  [[vendor.tier]]
+  lo = "99.5"
+  hi = "99.9"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 5
+  quote = "tier_5"
+
+  [[vendor.tier]]
+  lo = "99.0"
+  hi = "99.5"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 10
+  quote = "tier_10"
+
+  [[vendor.tier]]
+  hi = "99.0"
+  hi_inclusive = false
+  credit_pct = 25
+  quote = "tier_25"
+
+  [[vendor.quote]]
+  key = "commitment"
+  text = "GitHub commits to maintain at least 99.9% Uptime for the applicable GitHub service."
+  must_contain = ["99.9%"]
+
+  [[vendor.quote]]
+  key = "period"
+  text = "“Applicable Period” means the calendar quarter in which a Service Credit is owed."
+  must_contain = ["calendar quarter"]
+
+  [[vendor.quote]]
+  key = "deadline"
+  text = "Customer may redeem Service Credits only upon written request within thirty (30) days of the end of the Applicable Period."
+  must_contain = ["(30) days", "end of the Applicable Period"]
+
+  [[vendor.quote]]
+  key = "tier_5"
+  text = "99.5% <= Uptime < 99.9% 5%"
+  must_contain = ["99.5", "99.9", "5%"]
+
+  [[vendor.quote]]
+  key = "tier_10"
+  text = "99.0% <= Uptime < 99.5% 10%"
+  must_contain = ["99.0", "99.5", "10%"]
+
+  [[vendor.quote]]
+  key = "tier_25"
+  text = "Uptime < 99.0% 25%"
+  must_contain = ["99.0", "25%"]
+
+  [[vendor.quote]]
+  key = "cause_exclusion"
+  text = "That result from the use of services, hardware, or software not provided by us"
+  must_contain = ["not provided by us"]
+
+  [[vendor.quote]]
+  key = "scope_services"
+  text = "“Service” means the specific GitHub service listed in Section 5 (“Services Covered by SLA”)."
+  must_contain = ["listed in Section 5"]
+
+  [[vendor.quote]]
+  key = "scope_features"
+  text = "“Service Feature” is one of the following components of GitHub Enterprise Cloud: git Operations, Issues, Pages, Pull Requests, Webhooks, and API requests to these components."
+  must_contain = ["git Operations", "Issues", "Pages", "Pull Requests", "Webhooks", "API requests"]
+
+  # Actions: the SLA counts the buyer's own executions, not minutes.
+  [[vendor.quote]]
+  key = "measure_executions"
+  text = "“Unavailable Executions” is the total number of executions within Total Triggered Executions which failed to run in a calendar quarter. An execution failed to run when the Actions history log did not capture any output five (5) minutes after the trigger was successfully fired."
+  must_contain = ["failed to run", "five (5) minutes"]
+
+  [[vendor.quote]]
+  key = "measure_minutes"
+  text = "“Downtime” is a period of time where either (i) the error rate exceeds five percent (5%) in a given minute for a Service feature or (ii) the Service was unavailable as determined by a combination of GitHub’s internal and external monitoring systems."
+  must_contain = ["in a given minute"]
+
+  # Packages: storage counts failed transactions hour by hour. Transfers count as Actions does.
+  [[vendor.quote]]
+  key = "measure_transactions"
+  text = "“Error Rate” is the total number of failed storage transactions divided by the total storage transactions during a set time interval (currently set at one hour)."
+  must_contain = ["failed storage transactions"]
 
   [[vendor.scope]]
   name = "Actions"
   covered = true
   components = ["Actions"]
+  measured_in = "executions"
+  measure_quote = "measure_executions"
 
   [[vendor.scope]]
   name = "Issues"
   covered = true
+  quote = "scope_features"
   components = ["Issues"]
+  measure_quote = "measure_minutes"
 
   [[vendor.scope]]
   name = "Pull Requests"
   covered = true
+  quote = "scope_features"
   components = ["Pull Requests"]
+  measure_quote = "measure_minutes"
 
   [[vendor.scope]]
   name = "Git Operations"
   covered = true
+  quote = "scope_features"
   components = ["Git Operations"]
+  measure_quote = "measure_minutes"
 
   [[vendor.scope]]
   name = "API Requests"
   covered = true
+  quote = "scope_features"
   components = ["API Requests"]
+  measure_quote = "measure_minutes"
 
   [[vendor.scope]]
   name = "Webhooks"
   covered = true
+  quote = "scope_features"
   components = ["Webhooks"]
+  measure_quote = "measure_minutes"
 
   [[vendor.scope]]
   name = "Pages"
   covered = true
+  quote = "scope_features"
   components = ["Pages"]
+  measure_quote = "measure_minutes"
 
   [[vendor.scope]]
   name = "Packages"
   covered = true
   components = ["Packages"]
+  measured_in = "transactions"
+  measure_quote = "measure_transactions"
 
+  # Section 5 lists Actions, Enterprise Cloud with the six features above, and Packages.
+  # Codespaces is in none of them.
   [[vendor.scope]]
   name = "Codespaces"
-  covered = true
+  covered = false
+  quote = "scope_services"
   components = ["Codespaces"]

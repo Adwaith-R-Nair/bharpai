@@ -1,4 +1,4 @@
-"""Command line: run, verify, site, keygen."""
+"""Command line: run, verify, replay, actions-check, site, keygen."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from . import __version__, ledger
+from .store import Store
 
 ENV_NAMES = (ledger.SIGNING_KEY_ENV, "GEMINI_API_KEY", "BHARPAI_MODEL")
 
@@ -63,7 +64,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 1
     # The last run signed a hash of the case file the page shows. Check the file is that one.
     cases = data / "site" / "cases.json"
-    last = ledger.read(data / "ledger.jsonl")[-1].body()["body"]
+    receipts = ledger.read(data / "ledger.jsonl")
+    signed_state = ledger.signed_state(receipts)
+    try:
+        Store(data).check_state(signed_state)
+    except ledger.LedgerError as exc:
+        print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
+        return 1
+    last = receipts[-1].body()["body"]
     signed = last.get("cases_sha256")
     tied = "the case file was not signed by this run"
     if signed is not None:
@@ -71,25 +79,79 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print("LEDGER BROKEN: the case file is not the one the last run signed", file=sys.stderr)
             return 1
         tied = "the case file matches its signed hash"
+    tied += ", the state file matches its signed hash" if signed_state else ", the state file was not signed"
     print(f"ledger ok: {report.count} receipts, head {report.head[:16]}, keys {', '.join(report.keys) or 'none'}, {tied}")
     return 0
 
 
+def _reader(readings: Path, data: Path, trusted: dict[str, str]):  # type: ignore[no-untyped-def]
+    """The model reader. It reuses a stored answer only when a key we trust signed for it."""
+    from . import reader as reader_mod
+    receipts = []
+    for folder in dict.fromkeys((readings, data)):
+        found = ledger.read(folder / "ledger.jsonl")
+        if found:
+            ledger.verify_receipts(found, trusted)
+        receipts += found
+    return reader_mod.build(readings, trusted, receipts)
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     from . import run as run_mod
-    reader = None
-    if not args.no_model and os.environ.get("GEMINI_API_KEY"):
-        from . import reader as reader_mod
-        # Readings depend only on the vendor's text, so two buyers can share one cache.
-        reader = reader_mod.build(Path(args.readings_from or args.data))
     try:
         keys = Path(args.keys)
-        trusted = ledger.load_trusted(keys) if keys.exists() else None
+        trusted = ledger.load_trusted(keys) if keys.exists() else {}
+        reader = None
+        if not args.no_model and os.environ.get("GEMINI_API_KEY"):
+            own = ledger.public_b64(ledger.load_private_key())
+            # Readings depend only on the vendor's text, so two buyers can share one cache.
+            reader = _reader(Path(args.readings_from or args.data), Path(args.data),
+                             {**trusted, ledger.key_id(own): own})
         run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget,
                     trusted_keys=trusted)
     except ledger.LedgerError as exc:
         print(f"refusing to run: {exc}", file=sys.stderr)
         return 1
+    return 0
+
+
+def _logs(tenant: str) -> list[Path]:
+    """The log files of the buyer named, or of every buyer profile under tenants/. A log is used
+    only when its hash is the one a decision was signed with."""
+    from . import tenant as tenant_mod
+    profiles = [Path(tenant)] if tenant else sorted(Path("tenants").glob("*.toml"))
+    found = [s.evidence for profile in profiles for s in tenant_mod.load(profile).subscriptions if s.evidence]
+    return [path for path in found if path.exists()]
+
+
+def cmd_replay(args: argparse.Namespace) -> int:
+    from . import registry, replay
+    data = Path(args.data)
+    try:
+        run_id, results = replay.replay(data, registry.load(), ledger.load_trusted(Path(args.keys)),
+                                        Path(args.readings_from or args.data), _logs(args.tenant))
+    except ledger.LedgerError as exc:
+        print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
+        return 1
+    print(replay.report(run_id, results))
+    if any(result.status == replay.DIFFERS for result in results):
+        return 1
+    if not any(result.status == replay.EXACT for result in results):
+        # Nothing was worked out again, so this must not look like a pass.
+        print("no decision could be replayed", file=sys.stderr)
+        return 2
+    return 0
+
+
+def cmd_actions_check(args: argparse.Namespace) -> int:
+    from . import actions_check, registry
+    github = next(vendor for vendor in registry.load() if vendor.id == "github")
+    try:
+        listing = actions_check.parse(Path(args.file).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, actions_check.ActionsFileError) as exc:
+        print(f"cannot read {args.file}: {exc}", file=sys.stderr)
+        return 1
+    print(actions_check.report(listing, github))
     return 0
 
 
@@ -148,6 +210,21 @@ def main(argv: list[str] | None = None) -> int:
     verify_p.add_argument("--data", default="data")
     verify_p.add_argument("--keys", default="keys/ledger.pub.json")
     verify_p.set_defaults(func=cmd_verify)
+
+    replay_p = sub.add_parser("replay", help="work out every decision in force again from stored inputs, "
+                                             "with no network and no model, and compare")
+    replay_p.add_argument("--data", default="data", help="directory holding the ledger and snapshots")
+    replay_p.add_argument("--tenant", default="", help="the buyer's profile, for the buyer's log; "
+                                                       "by default every profile under tenants/ is searched")
+    replay_p.add_argument("--readings-from", default="", metavar="DIR",
+                          help="the data directory that holds the model readings, if it is another one")
+    replay_p.add_argument("--keys", default="keys/ledger.pub.json")
+    replay_p.set_defaults(func=cmd_replay)
+
+    actions_p = sub.add_parser("actions-check", help="screen your own GitHub Actions runs for late starts; "
+                                                     "a help for a person, never an input to a case")
+    actions_p.add_argument("file", help="the actions-runs.csv that the case's command wrote")
+    actions_p.set_defaults(func=cmd_actions_check)
 
     site_p = sub.add_parser("site", help="assemble the static dashboard with the latest run data")
     site_p.add_argument("--data", default="data")

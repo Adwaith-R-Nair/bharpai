@@ -15,12 +15,17 @@ names is kept only if the vendor's feed lists it for this incident or the text
 names it; otherwise the window is filed as "Unattributed" for a person to place.
 What survives can only widen the upper bound. It can never create a claim (see
 gate.py).
+
+Each answer is kept on disk as the exact text the model sent, together with the signed
+READING receipt that holds the hash of that text. A stored answer is used again only
+when the text, the hash and the signature still agree.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -28,12 +33,14 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable
 
-from . import llm
+from . import ledger, llm
 from .bounds import UNATTRIBUTED, Interval, merge
+from .cases import named
 from .feeds import FeedError, Incident, iso, parse_time
 from .registry import Vendor
 
 PROMPT_VERSION = "r2"
+STORED_FORMAT = 2        # 1 is the first format, which kept the parsed answer and not the text
 MAX_QUOTE = 240
 SLACK = timedelta(hours=36)
 MAX_WINDOW = timedelta(days=14)
@@ -170,16 +177,11 @@ def _in_text(quote: str, parts: list[str]) -> bool:
     return bool(_where(quote, parts))
 
 
-def _named(words: tuple[str, ...], text: str) -> bool:
-    return any(re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", text, re.IGNORECASE)
-               for word in words)
-
-
 def attribute(vendor: Vendor, incident: Incident, service: str, text: str) -> str:
     """Keep the model's service only when the feed lists it or the vendor's text names it."""
     if service in incident.components:
         return service
-    if service in vendor.service_names and _named(vendor.aliases_of(service), text):
+    if service in vendor.service_names and named(vendor.aliases_of(service), text):
         return service
     return UNATTRIBUTED
 
@@ -204,6 +206,9 @@ class Reading:
     doubt_unchecked: bool = False  # the model raised a doubt and its quote failed the check
     receipt: dict[str, Any] = field(default_factory=dict)
     fresh: bool = False
+    ref: dict[str, Any] = field(default_factory=dict)   # which stored answer this is; goes into the DECISION receipt
+    refused_copy: str = ""         # why a stored answer was not used, when there was one
+    seal: Callable[[ledger.Receipt], None] | None = None   # puts the signed receipt beside a new answer
 
 
 def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
@@ -294,6 +299,111 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
     return reading
 
 
+# ---------------------------------------------------------------- stored answers
+
+
+class StoredAnswerError(Exception):
+    """A stored answer is not the one that was signed, or not one we can check."""
+
+
+# (incident id, incident hash, model) -> (receipt hash, answer hash), from READING receipts in a ledger
+Signed = dict[tuple[str, str, str], tuple[str, str]]
+
+
+@dataclass(frozen=True)
+class Stored:
+    answer: dict[str, Any]
+    ref: dict[str, Any]
+
+
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _as_sent(answer: dict[str, Any]) -> str:
+    """The first format did not keep the model's text. The model writes JSON in the order of our
+    schema with two spaces of indent, so the text can be written out again and its hash compared."""
+    window_keys = list(SCHEMA["properties"]["windows"]["items"]["properties"])
+    ordered = {key: answer[key] for key in SCHEMA["properties"] if key in answer}
+    if isinstance(ordered.get("windows"), list):
+        ordered["windows"] = [{key: item[key] for key in window_keys if key in item} if isinstance(item, dict)
+                              else item for item in ordered["windows"]]
+    return json.dumps(ordered, indent=2, ensure_ascii=False)
+
+
+def _signed_receipt(stored: dict[str, Any], trusted: dict[str, str]) -> ledger.Receipt:
+    try:
+        receipt = ledger.parse_line(json.dumps(stored.get("receipt")), 1)
+        ledger.check_receipt(receipt, trusted)
+        payload = receipt.body()
+    except (ledger.LedgerError, ValueError) as exc:
+        raise StoredAnswerError("no good signed receipt beside the stored answer") from exc
+    body = payload.get("body", {})
+    pairs = {"vendor": "vendor", "incident": "incident", "hash": "incident_hash", "model": "model",
+             "prompt_version": "prompt_version", "answer_sha256": "answer_sha256"}
+    if payload.get("kind") != "READING" or any(body.get(a) != stored.get(b) for a, b in pairs.items()):
+        raise StoredAnswerError("the receipt beside the stored answer is for something else")
+    return receipt
+
+
+def load_stored(path: Path, incident: Incident, trusted: dict[str, str] | None = None,
+                signed: Signed | None = None) -> Stored:
+    """Read one stored answer and check it is the one that was signed. `trusted` maps key ids to
+    public keys; without it the text is checked against its hash and the signature is not.
+    `signed` is for answers in the first format, which have no receipt beside them."""
+    try:
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        answer, about = stored["answer"], (stored["vendor"], stored["incident"], stored["incident_hash"])
+        ref = {"model": stored["model"], "prompt": stored["prompt_version"], "format": stored.get("format", 1)}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise StoredAnswerError("the stored answer cannot be read") from exc
+    if about != (incident.vendor, incident.id, incident.content_hash) or not isinstance(answer, dict):
+        raise StoredAnswerError("the stored answer is for another incident")
+    if ref["format"] == 1:
+        receipt_hash, answer_hash = (signed or {}).get(
+            (incident.id, incident.content_hash, stored["model"]), (None, None))
+        if answer_hash is not None and _sha256(_as_sent(answer)) != answer_hash:
+            raise StoredAnswerError("the stored answer does not match its signed hash")
+        return Stored(answer, {**ref, "answer_sha256": answer_hash, "receipt": receipt_hash,
+                               "parsed_sha256": _sha256(json.dumps(answer, sort_keys=True, ensure_ascii=False))})
+    raw = stored.get("raw")
+    if ref["format"] != STORED_FORMAT or not isinstance(raw, str) or _sha256(raw) != stored.get("answer_sha256"):
+        raise StoredAnswerError("the stored answer does not match its hash")
+    if json.loads(raw) != answer:
+        raise StoredAnswerError("the stored answer is not what its text says")
+    receipt = _signed_receipt(stored, trusted) if trusted is not None else None
+    return Stored(answer, {**ref, "answer_sha256": stored["answer_sha256"],
+                           "receipt": receipt.hash if receipt else None})
+
+
+def stored_name(incident: Incident, ref: dict[str, Any]) -> str:
+    """The file name of the stored answer a DECISION receipt names."""
+    model = "" if ref["format"] == 1 else f".{ref['model']}"
+    return f"{incident.id}.{incident.content_hash[:16]}.{ref['prompt']}{model}.json"
+
+
+def signed_answers(receipts: list[ledger.Receipt]) -> Signed:
+    """What the READING receipts of a verified ledger say about each incident version."""
+    out = {}
+    for receipt in receipts:
+        payload = receipt.body()
+        if payload.get("kind") == "READING":
+            body = payload["body"]
+            if body.get("prompt_version") == PROMPT_VERSION:
+                out[(body["incident"], body["hash"], body["model"])] = (receipt.hash, body["answer_sha256"])
+    return out
+
+
+def _short_error(exc: Exception) -> str:
+    """An error fit for a public receipt: one short line, and never the key."""
+    text = _norm(str(exc))
+    key = os.environ.get(llm.KEY_ENV, "").strip()
+    return (text.replace(key, "[key]") if key else text)[:160]
+
+
+# ---------------------------------------------------------------- the model
+
+
 def _ask_once(prompt: str, schema: dict[str, Any]) -> llm.Reply:
     """One request and no retry, so one unit of the run's budget is one request to the model.
     An incident whose request failed is asked about again on the next run."""
@@ -301,31 +411,63 @@ def _ask_once(prompt: str, schema: dict[str, Any]) -> llm.Reply:
 
 
 class GeminiReader:
-    """Calls the model at most once per version of an incident and keeps the raw answer."""
+    """Calls the model at most once per version of an incident, prompt and model name, and
+    keeps the answer as it was sent."""
 
     def __init__(self, cache_dir: Path, generate: Callable[..., llm.Reply] = _ask_once,
-                 min_interval_s: float = 4.2, sleep: Callable[[float], None] = time.sleep) -> None:
+                 min_interval_s: float = 4.2, sleep: Callable[[float], None] = time.sleep,
+                 trusted: dict[str, str] | None = None,
+                 signed: Signed | None = None) -> None:
         self.cache_dir = cache_dir
         self._generate = generate
         self._min_interval = min_interval_s
         self._sleep = sleep
+        self._trusted = trusted
+        self._signed = signed or {}
         self._last_call = 0.0
         self.calls = 0
         self.failures = 0
         self.last_error = ""
 
+    def _new_path(self, incident: Incident) -> Path:
+        ref = {"format": STORED_FORMAT, "prompt": PROMPT_VERSION, "model": llm.model_name()}
+        return self.cache_dir / incident.vendor / stored_name(incident, ref)
+
     def _path(self, incident: Incident) -> Path:
-        return self.cache_dir / incident.vendor / f"{incident.id}.{incident.content_hash[:16]}.{PROMPT_VERSION}.json"
+        """The file that holds this incident's answer, or the one a new answer will go to."""
+        path = self._new_path(incident)
+        first = path.with_name(path.name.replace(f".{llm.model_name()}.json", ".json"))
+        if not path.exists() and first.exists():
+            # The first format left the model out of the file name. It is in the file.
+            try:
+                if json.loads(first.read_text(encoding="utf-8")).get("model") == llm.model_name():
+                    return first
+            except ValueError:
+                pass
+        return path
+
+    def _stored(self, incident: Incident) -> Stored | None:
+        path = self._path(incident)
+        return load_stored(path, incident, self._trusted, self._signed) if path.exists() else None
 
     def cached(self, incident: Incident) -> bool:
-        return self._path(incident).exists()
+        """Is there a stored answer that can be used? One that fails its check is asked for again."""
+        try:
+            return self._stored(incident) is not None
+        except StoredAnswerError:
+            return False
 
     def read(self, vendor: Vendor, incident: Incident) -> Reading | None:
-        path = self._path(incident)
-        if path.exists():
-            stored = json.loads(path.read_text(encoding="utf-8"))
-            # The cache holds the model's raw answer. The checks run again every time.
-            return check(vendor, incident, stored["answer"])
+        refused = ""
+        try:
+            stored = self._stored(incident)
+        except StoredAnswerError as exc:
+            stored, refused = None, str(exc)
+        if stored is not None:
+            # The stored file holds the model's own answer. The checks run again every time.
+            reading = check(vendor, incident, stored.answer)
+            reading.ref = stored.ref
+            return reading
         services = sorted(set(incident.components) | set(vendor.service_names))
         prompt = PROMPT.format(services=json.dumps(services, ensure_ascii=False), log=source_text(incident))
         wait = self._min_interval - (time.monotonic() - self._last_call)
@@ -337,7 +479,7 @@ class GeminiReader:
             reply = self._generate(prompt, SCHEMA)
         except llm.LlmError as exc:
             self.failures += 1
-            self.last_error = str(exc)[:160]
+            self.last_error = _short_error(exc)
             return None
         reading = check(vendor, incident, reply.data)
         if reading.unusable:
@@ -345,35 +487,53 @@ class GeminiReader:
             self.failures += 1
             self.last_error = "the answer was missing a field we asked for"
             return None
-        reading.fresh = True
+        reading.fresh, reading.refused_copy = True, refused
         reading.receipt = {
             "vendor": vendor.id, "incident": incident.id, "hash": incident.content_hash,
             "model": reply.model, "prompt_version": PROMPT_VERSION,
-            "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
-            "answer_sha256": hashlib.sha256(reply.raw.encode("utf-8")).hexdigest(),
+            "prompt_sha256": _sha256(prompt), "answer_sha256": _sha256(reply.raw),
             "proposed": len(reply.data.get("windows") or []), "accepted": len(reading.accepted),
             "vetoed": len(reading.vetoes), "cause": reading.cause, "audience": reading.audience,
             "tokens_in": reply.tokens_in, "tokens_out": reply.tokens_out, "ms": reply.ms,
         }
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({
-            "vendor": vendor.id, "incident": incident.id, "incident_hash": incident.content_hash,
-            "model": reply.model, "prompt_version": PROMPT_VERSION, "answer": reply.data,
-            "accepted": len(reading.accepted), "vetoed": len(reading.vetoes),
-        }, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        self._keep(incident, reply, reading)
         return reading
 
+    def _keep(self, incident: Incident, reply: llm.Reply, reading: Reading) -> None:
+        path = self._new_path(incident)
+        stored = {
+            "format": STORED_FORMAT, "vendor": incident.vendor, "incident": incident.id,
+            "incident_hash": incident.content_hash, "model": reply.model, "prompt_version": PROMPT_VERSION,
+            "answer": reply.data, "raw": reply.raw, "answer_sha256": _sha256(reply.raw),
+            "accepted": len(reading.accepted), "vetoed": len(reading.vetoes),
+        }
+        reading.ref = {"model": reply.model, "prompt": PROMPT_VERSION, "format": STORED_FORMAT,
+                       "answer_sha256": stored["answer_sha256"], "receipt": None}
+
+        def write(extra: dict[str, Any]) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({**stored, **extra}, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+
+        def seal(receipt: ledger.Receipt) -> None:
+            write({"receipt": json.loads(receipt.line())})
+            reading.ref["receipt"] = receipt.hash
+        write({})
+        reading.seal = seal
+
     def stats(self) -> dict[str, Any]:
-        total = accepted = vetoed = 0
+        total = accepted = vetoed = first_format = 0
         for path in self.cache_dir.glob("*/*.json"):
             stored = json.loads(path.read_text(encoding="utf-8"))
             total += 1
+            first_format += stored.get("format", 1) == 1
             accepted += int(stored.get("accepted", 0))
             vetoed += int(stored.get("vetoed", 0))
         return {"enabled": True, "name": llm.model_name(), "calls": self.calls, "failures": self.failures,
-                "last_error": self.last_error, "readings_total": total,
+                "last_error": self.last_error, "readings_total": total, "readings_first_format": first_format,
                 "windows_accepted": accepted, "windows_vetoed": vetoed}
 
 
-def build(data_dir: Path) -> GeminiReader:
-    return GeminiReader(data_dir / "readings")
+def build(data_dir: Path, trusted: dict[str, str] | None = None,
+          receipts: list[ledger.Receipt] | None = None) -> GeminiReader:
+    return GeminiReader(data_dir / "readings", trusted=trusted, signed=signed_answers(receipts or []))

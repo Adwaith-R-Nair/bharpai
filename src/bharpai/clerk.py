@@ -6,10 +6,14 @@ change an outcome and never sends anything anywhere.
 
 from __future__ import annotations
 
+from datetime import datetime
+from decimal import Decimal
+
 from . import bounds, evidence, gate, sla
 from .cases import Assessment
+from .clauses import ClauseCheck
 from .feeds import iso
-from .registry import Vendor
+from .registry import MINUTES, Vendor
 
 
 def _minutes(seconds: int) -> str:
@@ -23,6 +27,40 @@ def _windows(intervals: list[bounds.Interval], limit: int = 12) -> list[str]:
     return lines
 
 
+def counts_minutes(assessment: Assessment) -> bool:
+    return assessment.case.measured_in == MINUTES
+
+
+def _own_failures(assessment: Assessment) -> str:
+    """What an SLA that does not count minutes counts instead, in words."""
+    return {"executions": "your own executions that failed to run",
+            "transactions": "your own storage transactions that failed"}[assessment.case.measured_in]
+
+
+def reason_text(code: str, assessment: Assessment) -> str:
+    if code == "CUSTOMER_LOGS_REQUIRED" and not counts_minutes(assessment):
+        return f"The SLA counts {_own_failures(assessment)}, not minutes, so only your own records can show them."
+    return gate.REASONS[code]
+
+
+def coverage_note(assessment: Assessment, vendor: Vendor, coverage_start: datetime | None) -> str:
+    """What part of the period our copy of the vendor's feed does not hold. Empty when it holds all of it."""
+    if assessment.case.history_complete:
+        return ""
+    if coverage_start is not None and coverage_start > assessment.case.period.start:
+        return (f"Our copy of {vendor.name}'s status feed starts at {iso(coverage_start)}. This period began at "
+                f"{iso(assessment.case.period.start)}. Incidents from before our copy starts are not in this case.")
+    return f"{vendor.name}'s status feed could not be read in full on this run, so incidents may be missing here."
+
+
+def _headline_without_minutes(assessment: Assessment, vendor: Vendor) -> str:
+    count = len(assessment.case.broad)
+    seen = (f"{vendor.name} flagged a problem with {assessment.case.scope} in {count} window{'s' * (count != 1)}"
+            if count else f"{vendor.name} wrote about a problem with {assessment.case.scope}")
+    return (f"{seen}. That only says where to look: the SLA counts {_own_failures(assessment)}, not minutes. "
+            "Your own records decide.")
+
+
 def headline(assessment: Assessment, vendor: Vendor) -> str:
     decision, case = assessment.decision, assessment.case
     upper_min = _minutes(assessment.facts.upper_s)
@@ -34,7 +72,7 @@ def headline(assessment: Assessment, vendor: Vendor) -> str:
         return f"We could not confirm {vendor.name}'s SLA wording today, so we will not rely on it."
     if first == "BELOW_THRESHOLD":
         return (f"{vendor.name} admits at most {upper_min} minutes; "
-                f"the SLA allows {allowance}. No breach.")
+                f"the SLA allows {allowance}. No claim.")
     if first == "INCOMPLETE_HISTORY":
         return "We do not hold the whole period yet, so we cannot say the commitment was met or missed."
     if first == "DEADLINE_PASSED":
@@ -47,11 +85,16 @@ def headline(assessment: Assessment, vendor: Vendor) -> str:
         return f"Tell us whether you are on the {vendor.plan} plan."
     if first == "EXCLUSION_RISK":
         return f"{vendor.name}'s own account points at a cause its SLA excludes. Check before filing."
+    if first == "SLA_ARCHIVED":
+        return ("The numbers support a claim, but the SLA text we checked is an archived copy. "
+                "The live page did not load, so this waits for a person.")
+    if first == "CUSTOMER_LOGS_REQUIRED" and not counts_minutes(assessment):
+        return _headline_without_minutes(assessment, vendor)
     if first == "CUSTOMER_LOGS_REQUIRED":
         return (f"{vendor.name} admits up to {upper_min} minutes against an allowance of {allowance}. "
                 "The SLA needs your own logs to turn that into a claim.")
     if first == "BREACH_ONLY_AT_UPPER_BOUND":
-        return ("A breach exists only if the degraded minutes count as downtime. "
+        return ("The allowance is passed only if the degraded minutes count as downtime. "
                 "Your logs for the listed windows decide.")
     if first == "CUSTOMER_EVIDENCE_BELOW_THRESHOLD":
         return ("Your logs watched every window the vendor flagged and show "
@@ -64,6 +107,9 @@ def headline(assessment: Assessment, vendor: Vendor) -> str:
     if first == "AUDIENCE_RISK":
         return (f"{vendor.name}'s own account says an incident here hit free-plan customers. "
                 "Check that it reached you before filing.")
+    if first == "WRITEUP_UNREAD" and not sla.breaches(case.period, vendor.commitment, decision.defensible_s):
+        return ("What we have counted does not support a claim. A vendor write-up that could add minutes "
+                "has not been read yet, so this is not a refusal.")
     if first == "WRITEUP_UNREAD":
         return ("The numbers support a claim, but the vendor's write-up could not be read this run. "
                 "Held until it is read.")
@@ -145,7 +191,23 @@ def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool) -> lis
     return checks
 
 
-def evidence_request(assessment: Assessment, vendor: Vendor) -> list[str]:
+def _ask_for_own_records(assessment: Assessment, vendor: Vendor) -> list[str]:
+    """For an SLA that does not count minutes. The flagged windows only say where to look."""
+    case = assessment.case
+    measure = vendor.quote(case.measure_quote or "")
+    share = Decimal(100) - Decimal(vendor.commitment)
+    asks = [f"This SLA does not count minutes for {case.scope}. It counts {_own_failures(assessment)}."]
+    if measure is not None:
+        asks.append(f'In the SLA\'s words: "{measure.text}"')
+    asks.append(f"A credit needs more than {share}% of them to have failed over the whole {case.period.kind}.")
+    if case.broad:
+        asks.append(f"Look in your own records first for these windows (UTC), where {vendor.name} flagged a problem:")
+        asks.extend("  " + line for line in _windows(case.broad))
+    return asks
+
+
+def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck | None = None,
+                     coverage_start: datetime | None = None) -> list[str]:
     """Exactly what the buyer needs to bring. Empty unless the outcome is EVIDENCE_REQUEST."""
     decision = assessment.decision
     if decision.outcome != gate.EVIDENCE_REQUEST:
@@ -165,7 +227,13 @@ def evidence_request(assessment: Assessment, vendor: Vendor) -> list[str]:
     if "WRITEUP_UNREAD" in reasons:
         asks.append("Nothing is needed from you yet. The agent will read the vendor's write-up on a "
                     "later run. You can also read it yourself from the incident links below.")
-    if "CUSTOMER_LOGS_REQUIRED" in reasons or "BREACH_ONLY_AT_UPPER_BOUND" in reasons:
+    if "SLA_ARCHIVED" in reasons:
+        asks.append(f"Open {vendor.name}'s live SLA page ({vendor.sla_url}) and check that the sentences quoted in "
+                    "this case are still on it. The agent could only read an archived copy"
+                    + (f" ({clause.text_url})" if clause is not None and clause.text_url else "") + ".")
+    if "CUSTOMER_LOGS_REQUIRED" in reasons and not counts_minutes(assessment):
+        asks.extend(_ask_for_own_records(assessment, vendor))
+    elif "CUSTOMER_LOGS_REQUIRED" in reasons or "BREACH_ONLY_AT_UPPER_BOUND" in reasons:
         asks.append("Export your request or probe logs for these windows (UTC). Only failures "
                     "inside them can be counted:")
         asks.extend("  " + line for line in _windows(assessment.case.upper))
@@ -181,6 +249,9 @@ def evidence_request(assessment: Assessment, vendor: Vendor) -> list[str]:
         asks.append("Part of your downtime falls outside the vendor's status flags and inside windows "
                     "taken from its written updates. Read the quoted sentences and decide whether to "
                     "rely on them.")
+    note = coverage_note(assessment, vendor, coverage_start)
+    if note:
+        asks.append(note)
     if "PERIOD_OPEN" in reasons:
         asks.append("The period is still open. Totals can grow until it ends.")
     if assessment.deadline:

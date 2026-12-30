@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 from bharpai import bounds, cases, cli, clerk, evidence, feeds, gate, ledger, llm, reader, registry, run, sla
-from tests.helpers import at, new_ledger, raw_incident
+from tests.helpers import at, new_ledger, raw_incident, rewrite_ledger
 from tests.test_registry_clauses import GOOD
 from tests.test_review import CLAUSE, EARLY, MID_JAN, PER_INCIDENT, TWO_SCOPES, WITH_LOGS
 from tests.test_review import bare, decide_all, log, outage, parsed, sub, vendor_from
@@ -349,6 +349,8 @@ class SnapshotOnlyTest(RunHarness):
         state = json.loads(state_path.read_text())
         state["seen"] = {}
         state_path.write_text(json.dumps(state))
+        # Such a run did not sign its state file either.
+        rewrite_ledger(self.root / "data" / "ledger.jsonl", lambda _kind, body: body.pop("state_sha256", None))
         self.world.incidents = []
         self.go()
         self.assertEqual(self.case()["numbers"], before)

@@ -112,6 +112,35 @@ class OutcomeTest(unittest.TestCase):
         self.assertTrue(all(text.endswith(".") for text in gate.REASONS.values()))
 
 
+class UnreadWriteUpTest(unittest.TestCase):
+    """A refusal that rests on a total cannot stand while a write-up that could add minutes is unread."""
+
+    def first(self, **changes):
+        decision = decide(writeup_unread=True, **changes)
+        return decision.outcome, decision.reasons[0]
+
+    def test_refusals_that_rest_on_a_total_become_open_questions(self):
+        want = (gate.EVIDENCE_REQUEST, "WRITEUP_UNREAD")
+        self.assertEqual(self.first(broad_s=200, upper_s=200), want)
+        self.assertEqual(self.first(broad_s=200, upper_s=200, history_complete=False), want)
+        self.assertEqual(self.first(customer_s=100, customer_upper_s=100, customer_anywhere_s=2000), want)
+
+    def test_refusals_that_hold_whatever_the_write_up_says_stay(self):
+        low = {"broad_s": 200, "upper_s": 200}
+        for changes, code in (
+                ({"covered": False}, "NOT_COVERED_SERVICE"), ({"clause_ok": False}, "CLAUSE_UNVERIFIED"),
+                ({**low, "now": at("2027-02-01T00:00:00Z")}, "DEADLINE_PASSED"),
+                ({**low, "plan_declared": "Pro"}, "PLAN_NOT_COVERED"),
+                # The buyer's own log shows 100 s of failures in the whole month. No window helps.
+                ({"customer_s": 100, "customer_upper_s": 100, "customer_anywhere_s": 100},
+                 "CUSTOMER_EVIDENCE_BELOW_THRESHOLD"),
+                ({**low, "customer_s": 100, "customer_upper_s": 100, "customer_anywhere_s": 100},
+                 "CUSTOMER_EVIDENCE_BELOW_THRESHOLD"),
+                # The unread write-up holds no clock time, so no reading of it can add a minute.
+                ({**low, "unread_could_add": False}, "BELOW_THRESHOLD")):
+            self.assertEqual(self.first(**changes), (gate.REFUSED, code))
+
+
 class SafetyPropertyTest(unittest.TestCase):
     """Nothing that came through the model can create a claim. Checked over a grid of cases."""
 
@@ -148,6 +177,45 @@ class SafetyPropertyTest(unittest.TestCase):
         facts = replace(BASE, upper_s=9999, customer_s=10, customer_upper_s=500, exclusion_risk=True)
         clean = facts.without_model()
         self.assertEqual((clean.upper_s, clean.customer_upper_s, clean.exclusion_risk), (3600, 10, False))
+
+    def test_an_unread_write_up_turns_exactly_the_refusals_it_could_overturn(self):
+        """For every case in the grid: with a write-up unread, the answer is REFUSED if and only if
+        it would be REFUSED whatever that write-up turns out to say."""
+        seconds = (0, 200, 268, 3600)
+        turned = kept = 0
+        for covered, clause_ok, logs, plan, complete, late, strict, broad_extra, customer, elsewhere, unwatched in \
+                itertools.product((True, False, None), (True, False), (True, False), ("Enterprise", "Pro", None),
+                                  (True, False), (True, False), seconds, (0, 268), (None, 0, 200, 3600),
+                                  (0, 100, 5000), (0, 3000)):
+            broad = strict + broad_extra
+            inside = None if customer is None else min(customer, broad)
+            facts = replace(
+                BASE, covered=covered, clause_ok=clause_ok, logs_required=logs, plan_declared=plan,
+                history_complete=complete, strict_s=strict, broad_s=broad, upper_s=broad, customer_s=inside,
+                customer_upper_s=inside, customer_unwatched_s=0 if inside is None else min(unwatched, broad),
+                customer_anywhere_s=None if inside is None else inside + elsewhere,
+                now=at("2027-02-01T00:00:00Z") if late else at("2027-01-05T00:00:00Z"))
+            unread = gate.decide(replace(facts, unread_could_add=True))
+            readings = [facts] + [
+                replace(facts, upper_s=broad + widen,
+                        customer_upper_s=None if inside is None else inside + min(share, elsewhere))
+                for widen in (100, 5000, 900000) for share in (0, 100, 5000)]
+            always_refused = all(gate.decide(read).outcome == gate.REFUSED for read in readings)
+            self.assertEqual(unread.outcome == gate.REFUSED, always_refused, facts)
+            before = gate.decide(facts)
+            if before.outcome == gate.REFUSED and unread.outcome != gate.REFUSED:
+                turned += 1
+                self.assertEqual((unread.outcome, unread.reasons[0]), (gate.EVIDENCE_REQUEST, "WRITEUP_UNREAD"))
+                self.assertIn(before.reasons[0], ("BELOW_THRESHOLD", "INCOMPLETE_HISTORY",
+                                                  "CUSTOMER_EVIDENCE_BELOW_THRESHOLD"))
+            elif before.outcome == gate.REFUSED:
+                kept += 1
+            # And an unread write-up creates nothing.
+            for changed in (unread, gate.decide(replace(facts, writeup_unread=True))):
+                if changed.outcome == gate.CLAIM_READY:
+                    self.assertEqual(before.outcome, gate.CLAIM_READY, facts)
+        self.assertGreater(turned, 0)
+        self.assertGreater(kept, 0)
 
     def test_missing_data_is_never_a_yes(self):
         for change in ({"clause_ok": False}, {"covered": None}, {"plan_declared": None},
