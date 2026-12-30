@@ -2,7 +2,7 @@
 
 Updated at every phase gate. A row with no evidence says none. Scores are our own estimate out of 10, not a judge's.
 
-**Last updated: second version reviewed and fixed, not yet live, 30 Dec 2026, 22:50 IST.**
+**Last updated: second version live, 30 Dec 2026, 22:56 IST.**
 
 ## Human rubric (published criteria)
 
@@ -11,11 +11,11 @@ Updated at every phase gate. A row with no evidence says none. Scores are our ow
 | Technical Architecture & Engineering Depth | 35% | System design, multi-agent orchestration, tool-use reliability, state and memory, latency, code quality. Production-grade, not a thin wrapper | Three model roles, each checked by code: a reader, an investigator that picks its own steps inside a grant, and a scout that repairs its draft from code's refusals. Every decision in force can be worked out again with no network and no model, and is after each run. 443 tests, including 622,080 combinations at the gate. Three code reviews by other models, with every hole fixed under a test or written down as a limit (`docs/ATTACKS.md`). The first version ran unattended all day. Weak spots: the investigator is measured on 20 development incidents only, and not on unseen ones; its search for reasons against a ready claim is off | 8.5 |
 | Innovation & Originality | 25% | New approach, new agentic pattern, difference from market tools | Refusal as an outcome with a reason. Code asks the gate which unknown fact could change a case, turns it into a question, and gives the model a grant for that question alone. What a model finds can only add doubt. A decision log anyone can verify in the page and replay in a terminal. The category is not new: at least six small tools exist | 7.5 |
 | Real-World Utility & Scalability | 25% | Business or developer impact, commercial viability, guardrails, scale | Four real vendors. The scout drafts a new one from its SLA page: 70 of 77 terms right on ten unseen pages, and five of the ten have rules the registry cannot express yet. Each case tells the buyer the next step and the last day to ask. Cost and scale measured (`eval/bench.json`). Weak spots: no real buyer has used it; both buyers are made up | 7 |
-| Execution & Demo Clarity | 15% | Complete prototype, UX, docs, live deployment, walkthrough video | A new page that opens on one real outage: drag when you were down and the claim letter writes itself, or says why not. The letter is tested word for word against the agent's. README steps run from a clean clone for the first version. Weak spots: the new page is not live yet and has not been tried on a real phone; there is no video | 6.5 |
+| Execution & Demo Clarity | 15% | Complete prototype, UX, docs, live deployment, walkthrough video | A new page that opens on one real outage: drag when you were down and the claim letter writes itself, or says why not. The letter is tested word for word against the agent's. README steps run from a clean clone. Weak spots: the page has not been tried on a real phone; there is no video | 6.5 |
 
 Weighted now: 0.35 x 8.5 + 0.25 x 7.5 + 0.25 x 7 + 0.15 x 6.5 = **7.6 / 10** (first version: 7.0, after the first review: 6.5, Gate 2: 5.95, Gate 0: 1.35).
 
-Next action by rubric order: Execution and Demo Clarity still has the weakest evidence. Put the second version live, run the README from a clean clone again, look at the page as a judge would, then the owner records the video.
+Next action by rubric order: Execution and Demo Clarity still has the weakest evidence. Look at the page as a judge would, fix what that shows, then the owner records the video.
 
 ## Machine rubric (inferred)
 
@@ -24,7 +24,7 @@ No automated round is announced. Confidence that one exists: low. Cost of satisf
 | Check a script could run | Evidence now | Pass |
 |---|---|---|
 | Repository is public | https://github.com/Adwaith-R-Nair/bharpai | yes |
-| README has real setup steps that work from a clean clone | run from a fresh clone on 30 Dec, first version: tests, `verify` on the public ledger, `keygen`, `run`, `verify`, `site`. The `pip install` line runs in CI on Python 3.12 and 3.14 | yes |
+| README has real setup steps that work from a clean clone | run from a fresh clone on 30 Dec, second version: tests, `verify` on the public ledger, `keygen`, `run`, `verify`, `site`. The `pip install` line runs in CI on Python 3.12 and 3.14 | yes |
 | Licence file present | `LICENSE` (MIT) | yes |
 | Agent technology visible in the dependency file and code | model call in `src/bharpai/llm.py`; agents in `reader.py`, `investigator.py` and `scout.py`. The dependency file lists only `cryptography` because the model is called over plain HTTPS; a script that looks for an agent framework by name would find none | partly |
 | Live URL answers 200 without login | https://adwaith-r-nair.github.io/bharpai/ | yes |

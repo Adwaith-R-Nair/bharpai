@@ -59,3 +59,4 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 22:30 Codex and a hostile Claude agent reviewed the second version. Gemini could not: its free quota for the day was gone. Surprise: a gap of 300.8 seconds passed as 300, and an edit from a run that broke off could be replayed.
 - 22:41 All of it fixed, each with a test. 443 tests. My own first fix dropped a sentence from the claim letter; the test that compares the page's letter with the agent's caught it.
 - 22:47 Upgrade tried on a fresh copy of the public ledger, 17:08 UTC: five runs, four of them with the model. 31 of 31 and 12 of 12 decisions replay. Google answered 503 and 429 to some calls, and the agent held those cases and caught up on the next run.
+- 22:53 Clean-clone run of the README passed, and the second version went live. First public run: 650 receipts verify, 31 of 31 and 12 of 12 decisions replay on GitHub's machine. A fresh clone from GitHub gives the same.

@@ -138,7 +138,7 @@ This table is the only place that says what works. A row says "run" only after t
 | Unattended run, signing, ledger commit | run: GitHub Actions workflow `watch`, since 30 Dec 2026 07:36 UTC. Each run arms a 30 minute timer that starts the next. GitHub's own schedule is also set and is slow to start: its first run came at 15:33 UTC (D-25) |
 | Backstop for a lost timer | both timer scripts run against a stand-in for the GitHub CLI in 8 situations. The 90 minute backstop has not yet had to start a real run |
 | Ledger check in CI and in the browser | run: every `watch` run, and on every page load |
-| Replay | run: on a copy of the live ledger taken on 30 Dec at 17:08 UTC, 31 of 31 and 12 of 12 decisions came out as signed. It ends with an error if one differs or could not be checked |
+| Replay | run: after every `watch` run since 30 Dec 2026 17:23 UTC. In that first one, 31 of 31 and 12 of 12 decisions came out as signed. It ends with an error if one differs or could not be checked |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10), GitHub (12) |
 | Reader | run and scored on incidents it had not seen, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 model calls per run and buyer |
 | Investigator | run and measured on 20 development incidents, see below. Run on real open cases on a copy of the live data. Its search for reasons against a ready claim is built but off, because it was not measured |
