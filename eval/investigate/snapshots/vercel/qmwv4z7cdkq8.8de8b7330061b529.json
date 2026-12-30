@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-12-01T19:00:00Z",
+ "id": "qmwv4z7cdkq8",
+ "impact": "none",
+ "name": "Elevated errors purchasing .app, .dev and .com domains",
+ "resolved_at": "2026-12-01T19:00:00Z",
+ "shortlink": "https://stspg.io/0ml4wy8vyppr",
+ "updates": [
+  {
+   "at": "2026-12-01T19:00:00Z",
+   "body": "Between December 1st, 19:00 UTC and December 2nd, 05:00 UTC, customers may have experienced failed purchases of .app, .dev and .com domains. This issue has been resolved. Customers can retry any domain purchases that failed during this time.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

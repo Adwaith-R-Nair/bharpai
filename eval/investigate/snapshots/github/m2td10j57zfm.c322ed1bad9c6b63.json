@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-12-22T16:30:56Z",
+ "id": "m2td10j57zfm",
+ "impact": "critical",
+ "name": "Missing Code Scanning/Quality runs on some PRs",
+ "resolved_at": "2026-12-22T16:43:37Z",
+ "shortlink": "https://stspg.io/zcn5640kpqlf",
+ "updates": [
+  {
+   "at": "2026-12-22T16:30:56Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-22T16:31:09Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-22T16:43:28Z",
+   "body": "Some PRs were seeing Code Scanning/Quality runs missing due to internal errors. We’ve rolled back the change contributing to elevated error rates and have observed full recovery of runs.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-22T16:43:37Z",
+   "body": "This incident has been resolved. Thank you for your patience and understanding as we addressed this issue. A detailed root cause analysis will be shared as soon as it is available.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

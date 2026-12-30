@@ -1,0 +1,32 @@
+{
+ "components": [
+  "WARP"
+ ],
+ "created_at": "2026-12-09T21:06:25Z",
+ "id": "rrefzjyk20ah",
+ "impact": "minor",
+ "name": "Consumer WARP Errors",
+ "resolved_at": "2026-12-09T21:15:39Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/rrefzjyk20ah",
+ "updates": [
+  {
+   "at": "2026-12-09T21:06:25Z",
+   "body": "We are currently investigating an issue affecting consumer WARP resulting in authentication errors. New connections, device registrations, and key rotations are failing, while existing established connections remain unaffected. Zero Trust accounts are not impacted.",
+   "changes": [
+    {
+     "name": "WARP",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-09T21:15:39Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

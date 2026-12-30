@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-07-23T19:00:00Z",
+ "id": "1s8rqbswvwqc",
+ "impact": "major",
+ "name": "Telemetry data loss for Drains",
+ "resolved_at": "2026-07-23T19:00:00Z",
+ "shortlink": "https://stspg.io/b2wb9x4qkqwq",
+ "updates": [
+  {
+   "at": "2026-07-23T19:00:00Z",
+   "body": "Between 19:12 and 19:18 UTC on July 23, 2026, telemetry forwarded through Drains was not delivered. Traces and events forwarded via Drains during this window were dropped and are unrecoverable. Logs forwarded via Drains during this window were also not delivered, but remain accessible in the Logs UI dashboard, where they can also be exported.\n\nWe have deployed a fix and are adding additional monitoring to detect and prevent this failure mode from happening in the future.\n\nWe know how much you rely on this data, and we sincerely apologize for the disruption.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}
