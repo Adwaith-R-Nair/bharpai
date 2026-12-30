@@ -41,6 +41,11 @@ def canonical(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
+def plain(obj: Any) -> Any:
+    """The same value as it reads back from a receipt: tuples become lists, and so on."""
+    return json.loads(canonical(obj))
+
+
 def _refuse_floats(obj: Any) -> None:
     if isinstance(obj, float):
         raise LedgerError("floats are not allowed in receipts; use integers or strings")

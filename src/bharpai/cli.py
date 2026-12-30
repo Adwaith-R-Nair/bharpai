@@ -1,4 +1,4 @@
-"""Command line: run, verify, site, keygen."""
+"""Command line: run, verify, replay, site, keygen."""
 
 from __future__ import annotations
 
@@ -115,6 +115,34 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _logs(tenant: str) -> list[Path]:
+    """The log files of the buyer named, or of every buyer profile under tenants/. A log is used
+    only when its hash is the one a decision was signed with."""
+    from . import tenant as tenant_mod
+    profiles = [Path(tenant)] if tenant else sorted(Path("tenants").glob("*.toml"))
+    found = [s.evidence for profile in profiles for s in tenant_mod.load(profile).subscriptions if s.evidence]
+    return [path for path in found if path.exists()]
+
+
+def cmd_replay(args: argparse.Namespace) -> int:
+    from . import registry, replay
+    data = Path(args.data)
+    try:
+        run_id, results = replay.replay(data, registry.load(), ledger.load_trusted(Path(args.keys)),
+                                        Path(args.readings_from or args.data), _logs(args.tenant))
+    except ledger.LedgerError as exc:
+        print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
+        return 1
+    print(replay.report(run_id, results))
+    if any(result.status == replay.DIFFERS for result in results):
+        return 1
+    if not any(result.status == replay.EXACT for result in results):
+        # Nothing was worked out again, so this must not look like a pass.
+        print("no decision could be replayed", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _copy_buyer(data: Path, keys: Path, dest: Path) -> dict[str, str]:
     """Copy one buyer's run data into the site and say who the buyer is."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -170,6 +198,16 @@ def main(argv: list[str] | None = None) -> int:
     verify_p.add_argument("--data", default="data")
     verify_p.add_argument("--keys", default="keys/ledger.pub.json")
     verify_p.set_defaults(func=cmd_verify)
+
+    replay_p = sub.add_parser("replay", help="work out every decision in force again from stored inputs, "
+                                             "with no network and no model, and compare")
+    replay_p.add_argument("--data", default="data", help="directory holding the ledger and snapshots")
+    replay_p.add_argument("--tenant", default="", help="the buyer's profile, for the buyer's log; "
+                                                       "by default every profile under tenants/ is searched")
+    replay_p.add_argument("--readings-from", default="", metavar="DIR",
+                          help="the data directory that holds the model readings, if it is another one")
+    replay_p.add_argument("--keys", default="keys/ledger.pub.json")
+    replay_p.set_defaults(func=cmd_replay)
 
     site_p = sub.add_parser("site", help="assemble the static dashboard with the latest run data")
     site_p.add_argument("--data", default="data")
