@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for a subset of projects in the sa-east-1 region",
+  "cause": "third_party",
+  "cause_quote": "An infrastructure issue with our Cloud provider",
+  "windows": []
+ },
+ "incident": "01MB2EZDZW7588ZHAX5BG3XRW3",
+ "incident_hash": "73ad6ba75076454abf970949215aa12c8f588c2dbabf8cf492f245f8e24ca278",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

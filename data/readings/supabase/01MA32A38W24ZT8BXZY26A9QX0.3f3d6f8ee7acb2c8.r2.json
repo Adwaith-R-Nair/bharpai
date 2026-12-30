@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some customers",
+  "cause": "third_party",
+  "cause_quote": "The issue originated with an external infrastructure provider",
+  "windows": []
+ },
+ "incident": "01MA32A38W24ZT8BXZY26A9QX0",
+ "incident_hash": "3f3d6f8ee7acb2c899dbd10b8003ca11b46b6464a4bd67fe4530d8030c6c14a3",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

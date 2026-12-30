@@ -1548,7 +1548,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "projects in ap-southeast-1",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-14T16:14:34Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1572,10 +1579,32 @@
      "impact": "major",
      "link": "",
      "name": "Delayed project operations in EU regions",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-12-17T09:50:00Z",
+       "2026-12-17T12:10:00Z"
+      ]
+     ],
+     "narrative_min": "140.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for projects in our EU regions (Ireland, Frankfurt, London, Paris, Stockholm, and Zurich)",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-17T12:10:00Z",
+        "end_quote": "project operations in our EU regions have been recovering since about 12:10 UTC.",
+        "proposed_service": "Management API",
+        "service": "Unattributed",
+        "severity": "unavailable",
+        "start": "2026-12-17T09:50:00Z",
+        "start_quote": "starting at about 09:50 UTC."
+       }
+      ]
+     },
      "start": "2026-12-17T11:27:09Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1602,7 +1631,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some users",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-17T18:41:16Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1629,8 +1665,59 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some customers",
+      "cause": "third_party",
+      "cause_quote": "The issue originated with an external infrastructure provider",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-17T22:35:04Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-21T04:30:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "b74497fbbda9bc31063723f21027f42b221bdc29115dd38b34bd408fa6f80d14",
+     "id": "01MAFX82HQ07TBWW25NMMNW6B4",
+     "impact": "minor",
+     "link": "",
+     "name": "Errors while connecting to projects in eu-west-1 on 21 December",
+     "narrative": [
+      [
+       "2026-12-21T04:30:00Z",
+       "2026-12-21T14:40:00Z"
+      ]
+     ],
+     "narrative_min": "610.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "free_plan_only",
+      "audience_quote": "some Free Plan projects",
+      "cause": "vendor",
+      "cause_quote": "a transient issue in a component of our infrastructure in that region",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-21T14:40:00Z",
+        "end_quote": "From 04:30 to 14:40 UTC on 21 December",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "unavailable",
+        "start": "2026-12-21T04:30:00Z",
+        "start_quote": "From 04:30 to 14:40 UTC on 21 December"
+       }
+      ]
+     },
+     "start": "2026-12-21T04:30:00Z",
      "strict": [],
      "strict_min": "0.0"
     },
@@ -1656,8 +1743,59 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some users may experience preview branches getting stuck during setup or failing to create successfully.",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-21T23:11:36Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-27T06:59:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "7d62fa0f90fb4426909d1647a696e8892087de092a6e729569a3a818d7491ea2",
+     "id": "01MAVFEPVR4XFCJBSM1VV12RW1",
+     "impact": "none",
+     "link": "",
+     "name": "Free Projects failed to restore from idle or paused for some users",
+     "narrative": [
+      [
+       "2026-12-27T06:59:00Z",
+       "2026-12-27T07:23:00Z"
+      ]
+     ],
+     "narrative_min": "24.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some users with free projects in idle or paused state",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-27T07:23:00Z",
+        "end_quote": "to 07:23 UTC on 27 December",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "degraded",
+        "start": "2026-12-27T06:59:00Z",
+        "start_quote": "From 06:59 UTC"
+       }
+      ]
+     },
+     "start": "2026-12-27T06:59:00Z",
      "strict": [],
      "strict_min": "0.0"
     },
@@ -1717,7 +1855,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for a subset of projects in the sa-east-1 region",
+      "cause": "third_party",
+      "cause_quote": "An infrastructure issue with our Cloud provider",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-30T03:12:54Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1732,9 +1877,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "2203.7",
+    "upper_min": "2934.9",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "95.0632"
+    "uptime_at_upper_pct": "93.4253"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -1783,7 +1928,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 489,
+   "receipt": 536,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -1792,7 +1937,147 @@
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 132227
+    "upper": 176096
+   },
+   "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2027-01-31T00:00:00Z",
+   "eligible_at": null,
+   "evidence_request": [
+    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "  2026-12-22T04:35:00Z to 2026-12-22T05:35:00Z",
+    "You need more than 44.6 minutes of failures inside those windows for a claim to stand.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify Supabase: 2027-01-31T00:00:00Z."
+   ],
+   "first_receipt": 537,
+   "headline": "Supabase admits up to 60.0 minutes against an allowance of 44.6. The SLA needs your own logs to turn that into a claim.",
+   "history_complete": true,
+   "id": "supabase/postgres/2026-12",
+   "incidents": [
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Postgres"
+     ],
+     "end": "2026-12-22T04:35:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "68c48a1a0a2664cbfac79dd9eb42665a8ec30b8e0407a38a057b1b69f66f1cb3",
+     "id": "01MAE65WTDXSWXZQQA46GAQ68N",
+     "impact": "none",
+     "link": "",
+     "name": "Project restarts due to backend disk updates",
+     "narrative": [
+      [
+       "2026-12-22T04:35:00Z",
+       "2026-12-22T05:35:00Z"
+      ]
+     ],
+     "narrative_min": "60.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "This change was rolled out to 'Supabase for Platform' projects only",
+      "cause": "vendor",
+      "cause_quote": "we rolled out a routine update to the software that manages our customer databases",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-22T05:35:00Z",
+        "end_quote": "Between 04:35 and 05:35 UTC Dec 22nd 2026",
+        "proposed_service": "Postgres",
+        "service": "Postgres",
+        "severity": "unavailable",
+        "start": "2026-12-22T04:35:00Z",
+        "start_quote": "Between 04:35 and 05:35 UTC Dec 22nd 2026"
+       }
+      ]
+     },
+     "start": "2026-12-22T04:35:00Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "44.6",
+    "broad_min": "0.0",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "60.0",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.8655"
+   },
+   "outcome": "EVIDENCE_REQUEST",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "CUSTOMER_LOGS_REQUIRED",
+     "text": "The SLA says you must supply your own log files."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 537,
+   "sample": false,
+   "scope": "Postgres",
+   "seconds": {
+    "allowance": 2678,
+    "broad": 0,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 3600
    },
    "sla_url": "https://supabase.com/sla",
    "unwatched_windows": [],
@@ -2303,6 +2588,140 @@
    "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2027-01-31T00:00:00Z",
+   "eligible_at": null,
+   "evidence_request": [],
+   "first_receipt": 538,
+   "headline": "Supabase admits at most 15.0 minutes; the SLA allows 44.6. No breach.",
+   "history_complete": true,
+   "id": "supabase/pooler/2026-12",
+   "incidents": [
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Pooler"
+     ],
+     "end": "2026-12-17T18:10:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "7be28fd8a467cd64f6cfc84ce7b6c0019ea08a4c3c164a1d195f4a537e85a5f8",
+     "id": "01MA2ZK3KQ2T2N9DRQD9PF7P3T",
+     "impact": "minor",
+     "link": "",
+     "name": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+     "narrative": [
+      [
+       "2026-12-17T18:10:00Z",
+       "2026-12-17T18:25:00Z"
+      ]
+     ],
+     "narrative_min": "15.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some users may have experienced ECHECKOUTTIMEOUT errors when attempting to connect to their projects via the Shared Pooler",
+      "cause": "vendor",
+      "cause_quote": "Due to transient degradation of the Supavisor cluster in the ap-south-1 region",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-17T18:25:00Z",
+        "end_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+        "proposed_service": "Pooler",
+        "service": "Pooler",
+        "severity": "degraded",
+        "start": "2026-12-17T18:10:00Z",
+        "start_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December"
+       }
+      ]
+     },
+     "start": "2026-12-17T18:10:00Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "44.6",
+    "broad_min": "0.0",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "15.0",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9663"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "BELOW_THRESHOLD",
+     "text": "Even counting every minute the vendor admits, uptime stays within the commitment."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 538,
+   "sample": false,
+   "scope": "Pooler",
+   "seconds": {
+    "allowance": 2678,
+    "broad": 0,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 900
+   },
+   "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
   },
   {
    "before_filing": [],
@@ -4102,10 +4521,10 @@
      "broad": [
       [
        "2026-12-30T12:13:09Z",
-       "2026-12-30T15:24:25Z"
+       "2026-12-30T15:33:28Z"
       ]
      ],
-     "broad_min": "191.2",
+     "broad_min": "200.3",
      "components": [
       "Actions"
      ],
@@ -4128,16 +4547,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "962.2",
+    "broad_min": "971.2",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "216.4",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "962.2",
+    "upper_min": "971.2",
     "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.2736"
+    "uptime_at_upper_pct": "99.2668"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -4156,16 +4575,16 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 514,
+   "receipt": 535,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
-    "broad": 57733,
+    "broad": 58276,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 57733
+    "upper": 58276
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
@@ -5775,6 +6194,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T15:24:25Z",
- "run": "20261230T152425Z"
+ "generated_at": "2026-12-30T15:33:28Z",
+ "run": "20261230T153328Z"
 }

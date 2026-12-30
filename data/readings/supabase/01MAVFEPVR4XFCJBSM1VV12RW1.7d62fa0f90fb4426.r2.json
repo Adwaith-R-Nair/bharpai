@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some users with free projects in idle or paused state",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "to 07:23 UTC on 27 December",
+    "end_utc": "2026-12-27T07:23:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "From 06:59 UTC",
+    "start_utc": "2026-12-27T06:59:00Z"
+   }
+  ]
+ },
+ "incident": "01MAVFEPVR4XFCJBSM1VV12RW1",
+ "incident_hash": "7d62fa0f90fb4426909d1647a696e8892087de092a6e729569a3a818d7491ea2",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

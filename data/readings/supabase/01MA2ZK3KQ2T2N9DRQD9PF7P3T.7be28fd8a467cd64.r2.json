@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some users may have experienced ECHECKOUTTIMEOUT errors when attempting to connect to their projects via the Shared Pooler",
+  "cause": "vendor",
+  "cause_quote": "Due to transient degradation of the Supavisor cluster in the ap-south-1 region",
+  "windows": [
+   {
+    "end_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+    "end_utc": "2026-12-17T18:25:00Z",
+    "service": "Pooler",
+    "severity": "degraded",
+    "start_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+    "start_utc": "2026-12-17T18:10:00Z"
+   }
+  ]
+ },
+ "incident": "01MA2ZK3KQ2T2N9DRQD9PF7P3T",
+ "incident_hash": "7be28fd8a467cd64f6cfc84ce7b6c0019ea08a4c3c164a1d195f4a537e85a5f8",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

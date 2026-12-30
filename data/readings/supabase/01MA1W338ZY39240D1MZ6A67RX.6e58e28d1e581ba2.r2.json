@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for projects in our EU regions (Ireland, Frankfurt, London, Paris, Stockholm, and Zurich)",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "project operations in our EU regions have been recovering since about 12:10 UTC.",
+    "end_utc": "2026-12-17T12:10:00Z",
+    "service": "Management API",
+    "severity": "unavailable",
+    "start_quote": "starting at about 09:50 UTC.",
+    "start_utc": "2026-12-17T09:50:00Z"
+   }
+  ]
+ },
+ "incident": "01MA1W338ZY39240D1MZ6A67RX",
+ "incident_hash": "6e58e28d1e581ba2471e1ef4a813810e0b245971067f8c02de30c86e05b1b5a1",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}
