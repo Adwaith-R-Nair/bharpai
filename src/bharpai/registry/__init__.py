@@ -139,12 +139,14 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
         if tier_quote not in keys:
             raise RegistryError(f"{where}: tier points at missing quote {tier_quote!r}")
         tier_text = next(q.text for q in quotes if q.key == tier_quote)
-        credit_text = f"{tier['credit_pct']}%"
-        if credit_text not in tier_text:
-            raise RegistryError(f"{where}: tier credit {credit_text} is not in its quote")
-        written = {pct(number) for number in re.findall(r"\d+(?:\.\d+)?", tier_text)}
+        # A tier quote is one row of the vendor's table: the availability levels, then the
+        # credit. So the credit must be the last percentage in the row and each bound one of
+        # the percentages before it. A credit cannot pass as a bound, or a bound as a credit.
+        written = [pct(number) for number in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*%", tier_text)]
+        if not written or written[-1] != pct(tier["credit_pct"]):
+            raise RegistryError(f"{where}: tier credit {tier['credit_pct']}% is not the last percentage in its quote")
         for bound in ("lo", "hi"):
-            if bound in tier and pct(tier[bound]) not in written:
+            if bound in tier and pct(tier[bound]) not in written[:-1]:
                 raise RegistryError(f"{where}: tier bound {tier[bound]} is not in its quote")
         tier_quotes.append(tier_quote)
     scopes = tuple(
@@ -172,7 +174,8 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
             if days != 0 or "billing month" not in deadline_text:
                 raise RegistryError(f"{where}: the billing month rule needs deadline_days = 0 "
                                     "and a quote that says billing month")
-        elif not re.search(rf"(?<![\d.]){days}(?![\d.])", deadline_text):
+        elif not re.search(rf"(?<![\d.]){days}\)?\s+(?:calendar\s+|business\s+)?days?\b", deadline_text):
+            # The number has to be a number of days. "90 minutes" does not pin a 90 day deadline.
             raise RegistryError(f"{where}: deadline of {days} days is not in its quote")
     return Vendor(
         id=vendor_id, name=_need(raw, "name", str, where),
