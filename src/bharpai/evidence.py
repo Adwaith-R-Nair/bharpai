@@ -9,6 +9,10 @@ A failure interval runs from a failed check to the next check that passes. A
 gap in the log is never counted as downtime: if the next check is further away
 than `max_gap_s`, the interval stops at the failed check plus `max_gap_s`.
 
+A gap is never counted as uptime either. Time the log did not watch is reported
+as unwatched, and the gate will not refuse a claim on the strength of a log
+that was not looking.
+
 This module must never import the model client (see tests/test_boundaries.py).
 """
 
@@ -65,6 +69,35 @@ def failure_intervals(probes: tuple[Probe, ...], max_gap_s: int = 300) -> list[I
         nxt = probes[index + 1].at if index + 1 < len(probes) else probe.at + cap
         intervals.append((probe.at, min(nxt, probe.at + cap)))
     return merge(intervals)
+
+
+def watched_intervals(probes: tuple[Probe, ...], max_gap_s: int = 300) -> list[Interval]:
+    """The time the log actually watched: from each check to the next, never across a gap."""
+    intervals: list[Interval] = []
+    cap = timedelta(seconds=max_gap_s)
+    for index, probe in enumerate(probes):
+        nxt = probes[index + 1].at if index + 1 < len(probes) else probe.at + cap
+        intervals.append((probe.at, min(nxt, probe.at + cap)))
+    return merge(intervals)
+
+
+def subtract(a: list[Interval], b: list[Interval]) -> list[Interval]:
+    """The parts of a that b does not cover."""
+    out: list[Interval] = []
+    cover = merge(b)
+    for start, end in merge(a):
+        cursor = start
+        for lo, hi in cover:
+            if hi <= cursor:
+                continue
+            if lo >= end:
+                break
+            if lo > cursor:
+                out.append((cursor, lo))
+            cursor = max(cursor, hi)
+        if cursor < end:
+            out.append((cursor, end))
+    return out
 
 
 def intersect(a: list[Interval], b: list[Interval]) -> list[Interval]:

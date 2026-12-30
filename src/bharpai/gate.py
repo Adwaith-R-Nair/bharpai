@@ -40,6 +40,8 @@ REASONS = {
     "ADMITTED_BREACH": "The vendor's own major-outage flags alone exceed the allowance.",
     "CUSTOMER_EVIDENCE_CONFIRMS": "Your logs show failures inside windows the vendor admits, beyond the allowance.",
     "CUSTOMER_EVIDENCE_BELOW_THRESHOLD": "Your logs show less downtime than the allowance.",
+    "LOG_GAP": "Your logs do not cover every window the vendor flagged. "
+               "The time they missed could still add up to a breach.",
     "CUSTOMER_LOGS_REQUIRED": "The SLA says you must supply your own log files.",
     "BREACH_ONLY_AT_UPPER_BOUND": "A breach exists only if degraded minutes count; your logs decide.",
     "EXCLUSION_RISK": "The vendor's own text points at a cause the SLA excludes.",
@@ -72,6 +74,7 @@ class CaseFacts:
     deadline: datetime | None
     now: datetime
     exclusion_risk: bool = False    # (model) a verified quote blames an excluded cause
+    customer_unwatched_s: int = 0   # flagged seconds the buyer's log did not watch
 
     def without_model(self) -> "CaseFacts":
         """The same case as if the model had said nothing."""
@@ -103,7 +106,7 @@ class Decision:
 
 def decide(facts: CaseFacts) -> Decision:
     numbers = (facts.strict_s, facts.broad_s, facts.upper_s, facts.customer_s or 0,
-               facts.customer_upper_s or 0)
+               facts.customer_upper_s or 0, facts.customer_unwatched_s)
     if min(numbers) < 0:
         raise ValueError("durations cannot be negative")
     period = facts.period
@@ -162,6 +165,10 @@ def decide(facts: CaseFacts) -> Decision:
             return done(CLAIM_READY, basis, "TIER_GAP")
         return done(CLAIM_READY, basis, credit=tier.credit_pct)
     if facts.customer_s is not None:
+        # A log that was not looking is not evidence of uptime.
+        possible = min(defensible + facts.customer_unwatched_s, broad_s)
+        if sla.breaches(period, facts.commitment, possible):
+            return done(EVIDENCE_REQUEST, "LOG_GAP")
         if sla.breaches(period, facts.commitment, reach):
             return done(EVIDENCE_REQUEST, "NARRATIVE_ONLY_WINDOW")
         return done(REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")

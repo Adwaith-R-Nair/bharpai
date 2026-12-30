@@ -372,6 +372,8 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
             "broad_min": sla.fmt_minutes(bounds.total_seconds(case.broad)),
             "upper_min": sla.fmt_minutes(facts.upper_s),
             "customer_min": sla.fmt_minutes(facts.customer_s) if facts.customer_s is not None else None,
+            "unwatched_min": (sla.fmt_minutes(facts.customer_unwatched_s)
+                              if facts.customer_s is not None else None),
             "defensible_min": sla.fmt_minutes(decision.defensible_s),
             "allowance_min": sla.fmt_minutes(decision.allowance_s),
             "commitment_pct": vendor.commitment,
@@ -391,6 +393,7 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         "claim_draft": clerk.claim_draft(assessment, vendor, tenant.name, sample),
         "sample": sample,
         "customer_windows": _pairs(assessment.customer_windows),
+        "unwatched_windows": _pairs(assessment.unwatched),
         "incidents": [{
             "id": c.incident.id, "name": c.incident.name, "link": c.incident.shortlink,
             "impact": c.incident.impact, "start": iso(c.incident.created_at),

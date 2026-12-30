@@ -139,6 +139,7 @@ class Assessment:
     eligible_at: datetime | None
     deadline: datetime | None
     customer_windows: tuple[Interval, ...]
+    unwatched: tuple[Interval, ...] = ()     # flagged windows the buyer's log did not watch
 
     def receipt_body(self, clause: ClauseCheck) -> dict[str, object]:
         """What the DECISION receipt records. Everything needed to recompute the outcome."""
@@ -158,6 +159,7 @@ class Assessment:
                            "broad_s": bounds.total_seconds(list(c.broad)),
                            "narrative_s": bounds.total_seconds(list(c.narrative))}
                           for c in case.contributions],
+            **({"customer_unwatched_s": facts.customer_unwatched_s} if facts.customer_s is not None else {}),
             **self.decision.to_body(),
         }
 
@@ -177,12 +179,14 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
     customer_s: int | None = None
     customer_upper_s: int | None = None
     customer_windows: tuple[Interval, ...] = ()
+    unwatched: tuple[Interval, ...] = ()
     if probes is not None:
         in_period = bounds.clip(evidence.failure_intervals(probes), case.period.start, case.period.end)
         # Entitlement counts failures inside the vendor's status flags only.
         customer_windows = tuple(evidence.intersect(in_period, case.broad))
         customer_s = bounds.total_seconds(list(customer_windows))
         customer_upper_s = bounds.total_seconds(evidence.intersect(in_period, upper))
+        unwatched = tuple(evidence.subtract(case.broad, evidence.watched_intervals(probes)))
     facts = gate.CaseFacts(
         covered=case.covered, clause_ok=clause.ok, commitment=vendor.commitment, period=case.period,
         credit_model=vendor.credit_model, tiers=vendor.tiers,
@@ -190,5 +194,6 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         plan_declared=subscription.plan, strict_s=strict_s, broad_s=broad_s, upper_s=upper_s,
         customer_s=customer_s, customer_upper_s=customer_upper_s,
         history_complete=case.history_complete, deadline=deadline, now=now,
-        exclusion_risk=exclusion_risk)
-    return Assessment(case, facts, gate.decide(facts), eligible_at, deadline, customer_windows)
+        exclusion_risk=exclusion_risk,
+        customer_unwatched_s=bounds.total_seconds(list(unwatched)))
+    return Assessment(case, facts, gate.decide(facts), eligible_at, deadline, customer_windows, unwatched)

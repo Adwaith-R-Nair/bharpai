@@ -28,6 +28,30 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual(evidence.confirmed_seconds(evidence.parse_log(LOG), admitted), 60)
         self.assertEqual(evidence.confirmed_seconds(evidence.parse_log(LOG), []), 0)
 
+    def test_a_gap_in_the_log_is_not_uptime_either(self):
+        probes = evidence.parse_log(LOG)
+        watched = evidence.watched_intervals(probes)
+        self.assertEqual(watched, [(at("2026-12-10T10:28:00Z"), at("2026-12-10T10:36:00Z")),
+                                   (at("2026-12-10T11:00:00Z"), at("2026-12-10T11:05:00Z"))])
+        flagged = [(at("2026-12-10T10:00:00Z"), at("2026-12-10T12:00:00Z"))]
+        self.assertEqual(evidence.subtract(flagged, watched), [
+            (at("2026-12-10T10:00:00Z"), at("2026-12-10T10:28:00Z")),
+            (at("2026-12-10T10:36:00Z"), at("2026-12-10T11:00:00Z")),
+            (at("2026-12-10T11:05:00Z"), at("2026-12-10T12:00:00Z"))])
+
+    def test_subtract_edges(self):
+        a = [(at("2026-12-10T10:00:00Z"), at("2026-12-10T11:00:00Z"))]
+        self.assertEqual(evidence.subtract(a, []), a)
+        self.assertEqual(evidence.subtract(a, a), [])
+        self.assertEqual(evidence.subtract([], a), [])
+        whole = [(at("2026-12-09T00:00:00Z"), at("2026-12-11T00:00:00Z"))]
+        self.assertEqual(evidence.subtract(a, whole), [])
+        inside = [(at("2026-12-10T10:20:00Z"), at("2026-12-10T10:30:00Z"))]
+        self.assertEqual(bounds.total_seconds(evidence.subtract(a, inside)), 3000)
+        # Watched plus unwatched always adds back to the whole.
+        self.assertEqual(bounds.total_seconds(evidence.subtract(a, inside))
+                         + bounds.total_seconds(evidence.intersect(a, inside)), 3600)
+
     def test_bad_logs_are_rejected_whole(self):
         for bad in ("2026-12-10T10:00:00Z,x,maybe\n", "not a line\n", "10:00,x,ok\n",
                     "2026-12-10T10:00:00Z,x,ok\n2026-12-10T09:00:00Z,x,ok\n"):

@@ -64,6 +64,22 @@ class OutcomeTest(unittest.TestCase):
         self.check(decide(customer_s=100, customer_upper_s=100),
                    gate.REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")
 
+    def test_a_log_that_was_not_looking_cannot_refuse_a_claim(self):
+        # The vendor flagged 3600 s. The log saw 100 s of failure and missed 3000 s of the window.
+        self.check(decide(customer_s=100, customer_upper_s=100, customer_unwatched_s=3000),
+                   gate.EVIDENCE_REQUEST, "LOG_GAP")
+        # A small gap that could not reach the allowance (267 s) changes nothing.
+        self.check(decide(customer_s=100, customer_upper_s=100, customer_unwatched_s=100),
+                   gate.REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")
+
+    def test_unwatched_time_never_creates_a_claim(self):
+        for customer, unwatched in itertools.product((0, 100, 267, 268, 3600), (0, 1, 268, 3600, 10**6)):
+            with_gap = decide(customer_s=customer, customer_upper_s=customer, customer_unwatched_s=unwatched)
+            without = decide(customer_s=customer, customer_upper_s=customer)
+            if with_gap.outcome == gate.CLAIM_READY:
+                self.assertEqual(without.outcome, gate.CLAIM_READY)
+            self.assertEqual(with_gap.defensible_s, without.defensible_s)
+
     def test_minutes_resting_only_on_the_narrative_go_to_a_person(self):
         self.check(decide(broad_s=3600, upper_s=7200, customer_s=100, customer_upper_s=2000),
                    gate.EVIDENCE_REQUEST, "NARRATIVE_ONLY_WINDOW")

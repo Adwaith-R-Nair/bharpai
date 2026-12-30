@@ -54,7 +54,13 @@ def headline(assessment: Assessment, vendor: Vendor) -> str:
         return ("A breach exists only if the degraded minutes count as downtime. "
                 "Your logs for the listed windows decide.")
     if first == "CUSTOMER_EVIDENCE_BELOW_THRESHOLD":
-        return "Your logs show less downtime than the SLA allows. No claim."
+        return ("Your logs watched every window the vendor flagged and show "
+                f"{_minutes(assessment.facts.customer_s or 0)} minutes of failures, "
+                f"against an allowance of {allowance}. No claim.")
+    if first == "LOG_GAP":
+        return (f"Your logs missed {_minutes(assessment.facts.customer_unwatched_s)} of the "
+                f"{_minutes(assessment.facts.broad_s)} minutes {vendor.name} flagged. "
+                "We will not call that uptime.")
     if decision.outcome == gate.CLAIM_READY:
         credit = f"{decision.credit_pct}% of the monthly fee" if decision.credit_pct else "a credit set by formula"
         return (f"Defensible claim: {_minutes(decision.defensible_s)} minutes of downtime against "
@@ -82,6 +88,12 @@ def evidence_request(assessment: Assessment, vendor: Vendor) -> list[str]:
         asks.extend("  " + line for line in _windows(assessment.case.upper))
         asks.append(f"You need more than {sla.fmt_minutes(decision.allowance_s)} minutes of failures "
                     "inside those windows for a claim to stand.")
+    if "LOG_GAP" in reasons:
+        asks.append("Your logs have no checks in these flagged windows (UTC). Export logs that cover them:")
+        asks.extend("  " + line for line in _windows(list(assessment.unwatched)))
+        asks.append(f"You need more than {sla.fmt_minutes(decision.allowance_s)} minutes of failures "
+                    "inside flagged windows for a claim to stand. So far your logs show "
+                    f"{_minutes(assessment.facts.customer_s or 0)}.")
     if "NARRATIVE_ONLY_WINDOW" in reasons:
         asks.append("Part of your downtime falls outside the vendor's status flags and inside windows "
                     "taken from its written updates. Read the quoted sentences and decide whether to "
