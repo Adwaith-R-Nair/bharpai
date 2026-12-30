@@ -351,8 +351,9 @@ class Transcripts:
     def load(self, path: Path) -> list[dict[str, Any]]:
         try:
             turns = json.loads(path.read_text(encoding="utf-8"))["turns"]
+            json.dumps(turns, ensure_ascii=False).encode("utf-8")       # half a character cannot be hashed
             good = isinstance(turns, list) and all(
-                isinstance(t, dict) and isinstance(t["answer"], dict)
+                isinstance(t, dict) and isinstance(t["answer"], dict) and isinstance(t["model"], str)
                 and all(isinstance(t[name], int) for name in ("tokens_in", "tokens_out", "ms")) for t in turns)
             return turns if good else []
         except (OSError, ValueError, KeyError, TypeError):

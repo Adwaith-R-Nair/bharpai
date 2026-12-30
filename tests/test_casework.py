@@ -281,6 +281,22 @@ class FailureTest(CaseworkHarness):
         self.assertEqual(self.bodies("INVESTIGATION")[-1][1]["goals"][0]["played_back"], 1)
         self.assert_exact("EVIDENCE_REQUEST")
 
+    def test_a_damaged_transcript_is_asked_again_and_does_not_stop_the_run(self):
+        self.world.incidents = [NOVEMBER, quiet("u1", 12)]
+        for damage in (lambda turn: turn.pop("model"), lambda turn: turn["answer"].update(note="\ud800"),
+                       lambda turn: turn["answer"]["actions"][0].update(why="\ud800")):
+            first, second = place("u1")
+            self.script = {"u1": [first, None, None, None]}
+            self.go()
+            (path,) = (self.data / "investigations").rglob("*.json")
+            stored = json.loads(path.read_text())
+            damage(stored["turns"][0])
+            path.write_text(json.dumps(stored))
+            self.script = {"u1": [first, second]}
+            self.assertEqual(self.go(), 2)
+            self.assert_exact("EVIDENCE_REQUEST")
+            path.unlink()
+
     def test_a_case_that_always_fails_does_not_starve_the_next_one(self):
         early = raw_incident(incident_id="n2", name="Trouble n2", created="2026-11-25T10:00:00Z",
                              resolved="2026-11-25T12:00:00Z", components=(), updates=[
