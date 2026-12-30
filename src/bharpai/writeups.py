@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+import time
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from typing import Any, Callable, Protocol
 
@@ -28,18 +29,37 @@ class Reader(Protocol):
 
 @dataclass
 class Budget:
-    """Model calls one run may make, whoever makes them. A failed call spends too, and a
-    model that fails several times in a row is left alone until the next run."""
+    """Model calls one run may make, whoever makes them: one count, one gap between calls and one
+    point at which to give up. A failed call spends too, and a model that fails several times in
+    a row is left alone until the next run. The investigator uses it as it uses its own Budget."""
     limit: int
+    gap_s: float = 0.0
+    sleep: Callable[[float], None] = time.sleep
     spent: int = 0
     failed_in_a_row: int = 0
+    _last: float | None = field(default=None, repr=False)
+
+    @property
+    def unreachable(self) -> bool:
+        return self.failed_in_a_row >= GIVE_UP
 
     @property
     def open(self) -> bool:
-        return self.spent < self.limit and self.failed_in_a_row < GIVE_UP
+        return self.spent < self.limit and not self.unreachable
 
-    def spend(self, worked: bool) -> None:
+    def take(self) -> bool:
+        """Spend one call and wait until it may be made. False: no call may be made any more."""
+        if not self.open:
+            return False
+        if self._last is not None:
+            # After a failure the model gets longer to recover: 3 times the gap, then 5 times.
+            gap = self.gap_s * (1 + 2 * self.failed_in_a_row)
+            self.sleep(max(0.0, gap - (time.monotonic() - self._last)))
         self.spent += 1
+        self._last = time.monotonic()
+        return True
+
+    def answered(self, worked: bool) -> None:
         self.failed_in_a_row = 0 if worked else self.failed_in_a_row + 1
 
 
@@ -112,12 +132,12 @@ def read_all(reader: Reader, jobs: list[Inputs], budget: Budget, failures: Failu
         vendor, now = jobs[place].vendor, jobs[place].now
         if not reader.cached(incident):
             due = failures.next_try(incident)
-            if not budget.open or (due is not None and now < due):
+            if (due is not None and now < due) or not budget.take():
                 unread[place].add(incident.id)
                 continue
         reading = reader.read(vendor, incident)
         if reading is None:
-            budget.spend(worked=False)
+            budget.answered(worked=False)
             counts["reading_failures"] += 1
             count = failures.add(incident, now)
             record("READING_FAILED", {
@@ -132,7 +152,7 @@ def read_all(reader: Reader, jobs: list[Inputs], budget: Budget, failures: Failu
         if reading.fresh:
             # Only a real call that worked clears the count of failures. A stored answer says
             # nothing about whether the model can be reached now.
-            budget.spend(worked=True)
+            budget.answered(worked=True)
             failures.clear(incident)
             counts["readings"] += 1
             receipt = record("READING", reading.receipt)
