@@ -291,6 +291,12 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                 for contribution in assessment.case.counted:
                     wanted[contribution.incident.id] = contribution.incident
                     needed.add(contribution.incident.id)
+                if assessment.decision.outcome == gate.REFUSED:
+                    # Refused for want of minutes. Another incident's write-up may hold some.
+                    for incident in incidents:
+                        if cases.can_add_minutes(vendor, assessment.case, incident):
+                            wanted[incident.id] = incident
+                            needed.add(incident.id)
             for incident in incidents:
                 # No component data at all: only the written account can place this incident.
                 if not incident.components and not incident.has_timeline:
@@ -344,7 +350,10 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
             assessments = [
                 cases.assess(case, vendor, clause, subscription, now, probes,
                              exclusion_risk=touches(case, risky), audience_risk=touches(case, narrowed),
-                             writeup_unread=touches(case, unread))
+                             writeup_unread=touches(case, unread),
+                             unread_could_add=any(incident.id in unread and
+                                                  cases.can_add_minutes(vendor, case, incident)
+                                                  for incident in incidents))
                 for case in built]
 
         outcomes.append(VendorOutcome(vendor, clause, feed_ok, feed_error, incidents, skipped,
@@ -416,6 +425,15 @@ def _reading_view(reading: Any, components: tuple[str, ...]) -> dict[str, Any] |
             "vetoed": len(reading.vetoes)}
 
 
+def headline(assessment: cases.Assessment, vendor: registry_mod.Vendor) -> str:
+    decision = assessment.decision
+    if decision.reasons[0] == "WRITEUP_UNREAD" and \
+            not sla.breaches(assessment.case.period, vendor.commitment, decision.defensible_s):
+        return ("What we have counted does not support a claim. A vendor write-up that could add minutes "
+                "has not been read yet, so this is not a refusal.")
+    return clerk.headline(assessment, vendor)
+
+
 def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tenant_mod.Tenant,
               last: dict[str, Any], model_on: bool = False) -> dict[str, Any]:
     case, decision, facts, vendor = assessment.case, assessment.decision, assessment.facts, outcome.vendor
@@ -438,7 +456,7 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         "period_start": iso(case.period.start), "period_end": iso(case.period.end),
         "outcome": decision.outcome,
         "reasons": [{"code": code, "text": gate.REASONS[code]} for code in decision.reasons],
-        "headline": clerk.headline(assessment, vendor),
+        "headline": headline(assessment, vendor),
         "numbers": {
             "strict_min": sla.fmt_minutes(facts.strict_s),
             "broad_min": sla.fmt_minutes(bounds.total_seconds(case.broad)),

@@ -30,6 +30,7 @@ from typing import Any, Callable
 
 from . import llm
 from .bounds import UNATTRIBUTED, Interval, merge
+from .cases import named
 from .feeds import FeedError, Incident, iso, parse_time
 from .registry import Vendor
 
@@ -170,16 +171,11 @@ def _in_text(quote: str, parts: list[str]) -> bool:
     return bool(_where(quote, parts))
 
 
-def _named(words: tuple[str, ...], text: str) -> bool:
-    return any(re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", text, re.IGNORECASE)
-               for word in words)
-
-
 def attribute(vendor: Vendor, incident: Incident, service: str, text: str) -> str:
     """Keep the model's service only when the feed lists it or the vendor's text names it."""
     if service in incident.components:
         return service
-    if service in vendor.service_names and _named(vendor.aliases_of(service), text):
+    if service in vendor.service_names and named(vendor.aliases_of(service), text):
         return service
     return UNATTRIBUTED
 

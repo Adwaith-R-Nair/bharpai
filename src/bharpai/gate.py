@@ -44,8 +44,8 @@ REASONS = {
                "The time they missed could still add up to a breach.",
     "AUDIENCE_RISK": "The vendor's write-up says an incident in this case hit a plan or "
                      "group of customers that may not include you.",
-    "WRITEUP_UNREAD": "The vendor's write-up for an incident in this case could not be read this run, "
-                      "so its stated cause and audience are unchecked.",
+    "WRITEUP_UNREAD": "The vendor's write-up for an incident that bears on this case could not be read "
+                      "this run, so its stated cause, audience and times are unchecked.",
     "NOTICE_REQUIRED": "The SLA also sets a notice step with its own time limit. "
                        "Confirm you met it before filing.",
     "CUSTOMER_LOGS_REQUIRED": "The SLA says you must supply your own log files.",
@@ -83,6 +83,9 @@ class CaseFacts:
     customer_unwatched_s: int = 0   # flagged seconds the buyer's log did not watch
     audience_risk: bool = False     # (model) a verified quote limits the incident to another audience
     writeup_unread: bool = False    # the reader is on and failed to read an incident in this case
+    unread_could_add: bool | None = None   # an unread write-up could add minutes to this case;
+                                           # None: not worked out, so taken to be as writeup_unread
+    customer_anywhere_s: int | None = None  # buyer failures anywhere in the period; None: not worked out
     notice_required: bool = False   # the registry pins a notice sentence for this vendor
 
     def without_model(self) -> "CaseFacts":
@@ -115,7 +118,7 @@ class Decision:
 
 def decide(facts: CaseFacts) -> Decision:
     numbers = (facts.strict_s, facts.broad_s, facts.upper_s, facts.customer_s or 0,
-               facts.customer_upper_s or 0, facts.customer_unwatched_s)
+               facts.customer_upper_s or 0, facts.customer_unwatched_s, facts.customer_anywhere_s or 0)
     if min(numbers) < 0:
         raise ValueError("durations cannot be negative")
     period = facts.period
@@ -134,6 +137,12 @@ def decide(facts: CaseFacts) -> Decision:
         defensible = facts.strict_s
     up_def = sla.uptime_pct(period, defensible)
     up_upper = sla.uptime_pct(period, upper_s)
+    # A write-up nobody has read can hold minutes nobody has counted. A refusal that rests on a
+    # total is then an open question. One that rests on scope, wording, plan or date is not.
+    could_add = facts.writeup_unread if facts.unread_could_add is None else facts.unread_could_add
+    # Even then, minutes the vendor wrote about help the buyer only where the buyer's log failed.
+    log_could_reach = facts.customer_s is None or facts.customer_anywhere_s is None \
+        or sla.breaches(period, facts.commitment, max(facts.customer_anywhere_s, reach))
 
     def done(outcome: str, *reasons: str, credit: int | None = None) -> Decision:
         codes = list(reasons)
@@ -150,7 +159,8 @@ def decide(facts: CaseFacts) -> Decision:
         return done(REFUSED, "NOT_COVERED_SERVICE")
     if not facts.clause_ok:
         return done(REFUSED, "CLAUSE_UNVERIFIED")
-    if not sla.breaches(period, facts.commitment, upper_s):
+    total_open = not sla.breaches(period, facts.commitment, upper_s)
+    if total_open and not could_add:
         if not facts.history_complete:
             return done(REFUSED, "INCOMPLETE_HISTORY")
         return done(REFUSED, "BELOW_THRESHOLD")
@@ -158,6 +168,10 @@ def decide(facts: CaseFacts) -> Decision:
         return done(REFUSED, "DEADLINE_PASSED")
     if facts.plan_declared is not None and facts.plan_declared != facts.plan_required:
         return done(REFUSED, "PLAN_NOT_COVERED")
+    if total_open:
+        if facts.covered and facts.plan_declared is not None and not log_could_reach:
+            return done(REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")
+        return done(EVIDENCE_REQUEST, "WRITEUP_UNREAD")
     if facts.covered is None:
         return done(EVIDENCE_REQUEST, "COVERAGE_UNKNOWN")
     if facts.plan_declared is None:
@@ -186,6 +200,8 @@ def decide(facts: CaseFacts) -> Decision:
             return done(EVIDENCE_REQUEST, "LOG_GAP")
         if sla.breaches(period, facts.commitment, reach):
             return done(EVIDENCE_REQUEST, "NARRATIVE_ONLY_WINDOW")
+        if could_add and log_could_reach:
+            return done(EVIDENCE_REQUEST, "WRITEUP_UNREAD")
         return done(REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")
     if facts.logs_required:
         return done(EVIDENCE_REQUEST, "CUSTOMER_LOGS_REQUIRED")
