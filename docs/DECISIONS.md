@@ -24,7 +24,7 @@ Gemini `gemini-3.5-flash-lite` over plain HTTPS, free tier. Every call has a tim
 
 ## D-06 Unseen cases
 
-The held-out set is chosen by a hash of the incident id before any prompt work. Labels come from a different model family reading only the labelling spec and the raw text, with an owner spot check. The first run is the headline number.
+The held-out set is chosen by a hash of the incident id before any prompt work. Labels come from a different model family reading only the labelling spec and the raw text. The first run is the headline number.
 
 ## D-07 Hosting
 
