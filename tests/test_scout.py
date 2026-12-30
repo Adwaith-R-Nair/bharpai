@@ -282,6 +282,15 @@ class EdgesTest(unittest.TestCase):
     def test_the_checks_cannot_reach_the_model(self):
         self.assertEqual(imports_of(SRC / "scout_checks.py") & (MODEL_MODULES | {"scout"}), set())
 
+    def test_the_proposals_file_loads_as_proposals_and_never_as_live_entries(self):
+        text = (SRC / "registry" / "proposals.toml").read_text(encoding="utf-8")
+        drafts = registry.parse(text, allow_proposed=True)
+        self.assertEqual(text.count("proposed = true\nplan = "), len(drafts))
+        with self.assertRaisesRegex(registry.RegistryError, "still marked proposed"):
+            registry.parse(text)
+        live = {vendor.sla_url for vendor in registry.load()}
+        self.assertFalse(live & {vendor.sla_url for vendor in drafts})
+
     def test_the_live_registry_holds_no_proposed_entry(self):
         self.assertTrue(registry.load())
         text = (SRC / "registry" / "vendors.toml").read_text(encoding="utf-8")
