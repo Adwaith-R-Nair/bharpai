@@ -1,7 +1,9 @@
 """Measure the investigator, and the one-shot reader beside it, on the 20 picked incidents.
 
-    python eval/investigate/evaluate.py run <max calls>   work on every goal; needs a key. Run it again
-                                                          to go on after failed calls or a used-up budget
+    python eval/investigate/evaluate.py run <max calls> [part ...]
+                                                          work on every goal; needs a key. Run it again
+                                                          to go on after failed calls or a used-up budget.
+                                                          A part is READER or the start of "KIND vendor/id"
     python eval/investigate/evaluate.py score             play the stored replies back, compare with the
                                                           labels, write report.json; no key, no network
 
@@ -85,11 +87,14 @@ def reader_keys() -> list[str]:
     return [key for key, i in INCIDENTS.items() if planner.could_hold_window(i) or key in LABELS["cause"]]
 
 
-def run(limit: int) -> None:
+def run(limit: int, parts: list[str]) -> None:
+    def chosen(name: str) -> bool:
+        return not parts or any(name.startswith(part) for part in parts)
+
     budget = investigator.Budget(limit)
     counts = load("calls.json") if (HERE / "calls.json").exists() else {"investigator": {}, "reader_failed": {}}
     for key, vendor_id, goal in goals():
-        if goal.settled:
+        if goal.settled or not chosen(f"{goal.kind} {key}"):
             continue
         done = work(vendor_id, goal, budget, investigator._ask_once)
         row = counts["investigator"].setdefault(f"{goal.kind} {key}", {"calls": 0, "failed_calls": 0})
@@ -99,7 +104,7 @@ def run(limit: int) -> None:
         print(goal.kind, key, done.stop, "calls", row["calls"], "failed", row["failed_calls"], flush=True)
     receipts = load("reader_receipts.json")
     for key in reader_keys():
-        if key in receipts or not budget.take():
+        if key in receipts or not chosen("READER") or not budget.take():
             continue
         incident = INCIDENTS[key]
         one_shot = reader.GeminiReader(HERE / "reader_answers")
@@ -244,7 +249,7 @@ def score() -> None:
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["run"]:
-        run(int(sys.argv[2]))
+        run(int(sys.argv[2]), sys.argv[3:])
     elif sys.argv[1:] == ["score"]:
         score()
     else:
