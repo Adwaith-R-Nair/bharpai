@@ -198,6 +198,9 @@ def verify_receipts(receipts: list[Receipt], trusted: dict[str, str]) -> VerifyR
     This shows that every receipt present is signed by a trusted key and that none was changed,
     reordered or taken out of the middle. It cannot show that the newest receipts were not cut
     off the end: for that, compare `head` with a copy kept elsewhere (see verify_file)."""
+    if not receipts:
+        # Nothing was checked, so nothing can be called verified.
+        raise LedgerError("no receipts to verify")
     prev = GENESIS
     seen_keys: list[str] = []
     for index, receipt in enumerate(receipts, start=1):
@@ -254,6 +257,12 @@ def verify_file(path: Path, trusted: dict[str, str], expect_head: str | None = N
         raise LedgerError("the ledger stops in the middle of a run")
     if expect_count is not None and report.count < expect_count:
         raise LedgerError(f"the ledger holds {report.count} receipts; {expect_count} were recorded elsewhere")
-    if expect_head is not None and expect_count == report.count and report.head != expect_head:
-        raise LedgerError("the ledger's last receipt is not the one recorded elsewhere")
+    if expect_head is not None:
+        # The recorded head must be in this chain at the recorded place. A longer ledger is fine
+        # when it grew from that head, and not when it is a different history of the same length or more.
+        if expect_count is None:
+            if report.head != expect_head:
+                raise LedgerError("the ledger's last receipt is not the one recorded elsewhere")
+        elif expect_count < 1 or receipts[expect_count - 1].hash != expect_head:
+            raise LedgerError(f"receipt {expect_count} is not the one recorded elsewhere")
     return report
