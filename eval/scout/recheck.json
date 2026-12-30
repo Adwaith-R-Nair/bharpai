@@ -1,0 +1,34 @@
+{
+ "answers": 66,
+ "changed": 2,
+ "wrong_now_refused": 1,
+ "right_now_refused": 1,
+ "changes": [
+  {
+   "run": "dev_1",
+   "vendor": "vercel",
+   "field": "plan",
+   "value": "Services",
+   "right": false,
+   "before": "accepted",
+   "now": "rejected",
+   "why": [
+    "NOT_A_PLAN_NAME"
+   ],
+   "notes": []
+  },
+  {
+   "run": "dev_2",
+   "vendor": "cloudflare",
+   "field": "period",
+   "value": "month",
+   "right": true,
+   "before": "accepted",
+   "now": "rejected",
+   "why": [
+    "WORDS_DO_NOT_SAY_IT"
+   ],
+   "notes": []
+  }
+ ]
+}

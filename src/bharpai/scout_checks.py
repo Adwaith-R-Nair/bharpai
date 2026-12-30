@@ -36,6 +36,11 @@ _DAYS = r"(?:calendar\s+)?days?\b"
 _EVIDENCE = re.compile(r"\b(logs?|monitoring|evidence|trace\s?routes?|traces?|documentation|screenshots?|"
                        r"substantiat\w+|error messages?|request ids?|reports?|reasonable details?)\b", re.I)
 _ASKS_EVIDENCE = re.compile(r"\b(log files?|logs|evidence|trace\s?routes?|screenshots?|substantiat\w+)\b", re.I)
+_ASKS = re.compile(r"\b(requests?|requesting|claims?|submit\w*|notif\w+|contact\w*|written notice|report\w*|apply for|"
+                   r"receiv\w+ .{0,40}?from|writ(?:e|ing) to|open\w* a|redeem\w*|fil(?:e|ed|ing))\b", re.I)
+_PAYS = re.compile(r"\b(issu(?:e|es|ed|ing)|pay|pays|paid|payable|appl(?:y|ied|ies)(?! for)|process(?:ed|es)?|refund(?:ed|s)?|"
+                   r"respond\w*|credited|resolv\w+)\b", re.I)
+_FEE = re.compile(r"\b(?:monthly|quarterly)\s+(?:\w+\s+){0,2}?(?:fees?|bills?|charges?|invoices?|payments?|spend|rate|price|credits?)\b", re.I)
 _CUES = {
     "days_after_period_end": re.compile(
         r"\b(?:end|close|last day|conclusion|expiration)\s+of\b[^.;]{0,60}\b(?:month|quarter|period|cycle)|"
@@ -43,7 +48,9 @@ _CUES = {
         r"\b(?:following|after)\s+(?:the\s+|that\s+|each\s+|such\s+|any\s+)?(?:applicable\s+|relevant\s+|calendar\s+|"
         r"billing\s+|subscription\s+)*(?:month|quarter)\b", re.I),
     "days_after_eligibility": re.compile(r"\b(?:eligible|eligibility|entitled)\b", re.I),
-    "billing_month_after_incident": re.compile(r"\bbilling month\b", re.I),
+    # The month after, so the sentence has to say that it is another one.
+    "billing_month_after_incident": re.compile(r"\b(?:following|after|next|subsequent)\b[^.;]{0,40}\bbilling month\b|"
+                                               r"\bbilling month\b[^.;]{0,40}\b(?:following|after|next|subsequent)\b", re.I),
 }
 
 
@@ -176,6 +183,9 @@ def check_commitment(answer: dict[str, Any], page: str) -> Check:
     if out.value not in written:
         out.refuse("NUMBER_NOT_IN_QUOTE", f"the quote writes {', '.join(written) or 'no percentage'}, not {out.value}%")
         return out
+    if not 90 <= Fraction(out.value) <= 100:
+        out.refuse("NOT_AN_UPTIME", f"{out.value}% is not a promise of uptime. It may be an error rate or a credit")
+        return out
     _loads(out, {"commitment": out.value}, [{"key": "commitment", "text": out.quotes[0]}])
     return out
 
@@ -189,8 +199,9 @@ def check_period(answer: dict[str, Any], page: str) -> Check:
         return _unexpressible(out, "the measuring period is not a month or a quarter")
     if out.value not in ("month", "quarter"):
         out.refuse("BAD_SHAPE", "period must be month, quarter or other")
-    elif out.value not in out.quotes[0].lower():
-        out.refuse("WORDS_DO_NOT_SAY_IT", f"the quote does not contain the word {out.value}")
+    elif not re.search(rf"\b{out.value}(?:s|ly)?\b", _FEE.sub(" ", out.quotes[0]), re.I):
+        out.refuse("WORDS_DO_NOT_SAY_IT", f"the quote does not say that uptime is measured over a {out.value}. "
+                                          "A monthly fee is not a monthly measurement")
     return out
 
 
@@ -210,7 +221,7 @@ def check_plan(answer: dict[str, Any], page: str, vendor: str = "") -> Check:
     if not value and not quote:
         return Check("plan", NOT_STATED, (), UNQUOTED, notes=["the model found no plan named; a person must fill this in"])
     out = Check("plan", value, (quote,))
-    if _quoted(out, page) and (not value or value.lower() not in quote.lower()):
+    if _quoted(out, page) and (not value or on_page(value.lower(), quote.lower()) < 0):
         out.refuse("WORDS_DO_NOT_SAY_IT", f'the quote does not name "{value}"')
     if out.status != REJECTED and not _names_something(value, vendor):
         out.refuse("NOT_A_PLAN_NAME", f'"{value}" is not the name of a plan, edition or single service. Look for one '
@@ -303,6 +314,9 @@ def _ordered(out: Check, tiers: list[dict[str, Any]], commitment: str | None) ->
     rows = sorted(tiers, key=lambda t: pct(t["hi"]), reverse=True)
     if commitment:
         top = rows[0]
+        if pct(top["hi"]) < pct(commitment):
+            out.notes.append(f'the table pays nothing between {top["hi"]}% and the promised {commitment}%. '
+                             "Check that both are about the same service")
         if pct(top["hi"]) > pct(commitment) or (pct(top["hi"]) == pct(commitment) and top["hi_inclusive"]):
             out.refuse("TIER_ABOVE_COMMITMENT", f'a row pays a credit at {top["hi"]}% but the commitment is {commitment}%')
     for above, below in zip(rows, rows[1:]):
@@ -351,12 +365,40 @@ def check_deadline(answer: dict[str, Any], page: str) -> Check:
                                           "of calendar days, the rule is other: that is right for months, billing "
                                           "cycles, business days and hours")
         return out
-    if not _CUES[rule].search(out.quotes[0]):
+    if rule != "billing_month_after_incident" and not _asks_by(out, page, rule, days):
+        return out
+    if rule == "billing_month_after_incident" and not _CUES[rule].search(out.quotes[0]):
         out.refuse("WORDS_DO_NOT_SAY_IT", f"the quote does not say the clock starts as {rule} means. If it starts "
                                           "at the incident or the outage, the rule is other")
         return out
     _loads(out, {"deadline_rule": rule, "deadline_days": days}, [{"key": "deadline", "text": out.quotes[0]}])
     return out
+
+
+def _asks_by(out: Check, page: str, rule: str, days: int) -> bool:
+    """The number, what starts the clock and who has to act must belong together. "To be eligible,
+    ask within 30 days of the outage" holds the word eligible, and the clock starts at the outage."""
+    quote = out.quotes[0]
+    start = max(0, on_page(quote, page))
+    wrong = ""
+    for number in re.finditer(rf"(?<![\d.]){days}\)?\s+{_DAYS}", quote):
+        after = re.split(r"[.;]|,\s+(?:and|but|or)\b", quote[number.end():])[0]
+        if not _CUES[rule].search(after):
+            wrong = wrong or (f"after the {days} days the quote does not say the clock starts as {rule} means. If it "
+                              "starts at the incident or the outage, the rule is other")
+            continue
+        # The words before the number, from the page itself, back to the start of the sentence.
+        before = re.split(r"[.;:]\s", page[max(0, start - 300):start + number.start()])[-1]
+        acts = [(m.start(), "asks") for m in _ASKS.finditer(before)] + [(m.start(), "pays") for m in _PAYS.finditer(before)]
+        if acts and max(acts)[1] == "pays":
+            wrong = f"these {days} days are the vendor's own time to act, not the customer's time to ask"
+            continue
+        if not acts and not _ASKS.search(after):
+            wrong = f"the page does not say that the customer has to ask within these {days} days"
+            continue
+        return True
+    out.refuse("WORDS_DO_NOT_SAY_IT", wrong)
+    return False
 
 
 def check_logs(answer: dict[str, Any], page: str) -> Check:

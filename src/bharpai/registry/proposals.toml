@@ -7,7 +7,9 @@ schema = 1
 # ------------------------------------------------------------------ atlassian
 # Drafted by the scout on 2026-12-30. NOT IN USE until a person has done this:
 # 1. Read the page. 2. Read the objections below. 3. Map status page components to scopes.
-# 4. Remove `proposed = true` and move the entry to vendors.toml.
+# 4. If an exclusion quote is about causes outside the vendor's control, name its key cause_exclusion.
+#    Without that key the agent raises no doubt when the vendor blames someone else.
+# 5. Remove `proposed = true` and move the entry to vendors.toml.
 # Person must fill in or confirm: component to scope mapping.
 # Objection to exclusions: This adds extra exclusions for sandbox, free, beta products, and documented feature exemptions. Page: "The Service Level Commitment does not apply to (i) sandbox instances or Free or Beta Products (or similar concepts in the Agreement) or (ii) features excluded from the Service Level Commitment in the applicable Documentation."
 # Notes written by hand, not by the scout:
@@ -105,7 +107,9 @@ customer_logs_required = true
 # ------------------------------------------------------------------ twilio
 # Drafted by the scout on 2026-12-30. NOT IN USE until a person has done this:
 # 1. Read the page. 2. Read the objections below. 3. Map status page components to scopes.
-# 4. Remove `proposed = true` and move the entry to vendors.toml.
+# 4. If an exclusion quote is about causes outside the vendor's control, name its key cause_exclusion.
+#    Without that key the agent raises no doubt when the vendor blames someone else.
+# 5. Remove `proposed = true` and move the entry to vendors.toml.
 # Person must fill in or confirm: component to scope mapping.
 # Objection to commitment: The form misses the 99.99% commitment available for specific SendGrid email packages. Page: "SendGrid Services API (as defined below) during the calendar months in which Customer has purchased the Email Deliverability, Email Experts as a Service, Email Program Management, Email Program Management and Strategy, or Email Strategy - Gold package 99.99%"
 # Objection to plan: The form misses the SendGrid Services API and its eligible service packages. Page: "SendGrid Services API (as defined below) during the calendar months in which Customer has purchased the Email Deliverability, Email Experts as a Service, Email Program Management, Email Program Management and Strategy, or Email Strategy - Gold package"
@@ -175,7 +179,9 @@ customer_logs_required = true
 # ------------------------------------------------------------------ flyio
 # Drafted by the scout on 2026-12-30. NOT IN USE until a person has done this:
 # 1. Read the page. 2. Read the objections below. 3. Map status page components to scopes.
-# 4. Remove `proposed = true` and move the entry to vendors.toml.
+# 4. If an exclusion quote is about causes outside the vendor's control, name its key cause_exclusion.
+#    Without that key the agent raises no doubt when the vendor blames someone else.
+# 5. Remove `proposed = true` and move the entry to vendors.toml.
 # Person must fill in or confirm: customer_logs_required, component to scope mapping.
 # Objection to customer_logs_required: The form misses that the customer must have previously reported the outage dates and times. Page: "Customer must include either its organization name or registered support email address, and the previously reported dates and times that there was no Service Availability."
 # Notes written by hand, not by the scout:

@@ -8,6 +8,7 @@ vendors' text. The labels hold the hash of each page's text, and a page that dif
 Results go to eval/scout/OUT_NAME/, which must not exist yet: a score is never overwritten.
 
     python eval/scout/score.py report          (no model: adds up the stored scores in report.json)
+    python eval/scout/score.py recheck PAGES_DIR   (no model: today's checks over the stored answers)
 
 A field ends in one of these:
     right               accepted (or "cannot express") and equal to the label
@@ -19,6 +20,7 @@ A field ends in one of these:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -26,10 +28,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from bharpai import clauses, scout  # noqa: E402
-from bharpai.scout_checks import FIELDS, REJECTED, on_page  # noqa: E402
+from bharpai.scout_checks import (FIELDS, REJECTED, check_commitment, check_deadline, check_period, check_plan,  # noqa: E402
+                                  on_page)
 from bharpai.sla import pct  # noqa: E402
 
 VERDICTS = ("right", "wrong_caught", "right_refused", "wrong_not_caught", "no_answer")
+RUNS = ("dev_1", "dev_2", "unseen_first", "unseen_after_fix")
+# The checks that were made stricter after the review of 30 Dec.
+CHANGED = {"commitment": check_commitment, "period": check_period, "plan": check_plan, "deadline": check_deadline}
 
 
 def tier_key(tier: dict) -> tuple:
@@ -120,6 +126,40 @@ def run(which: str, pages: Path, out: Path, call_log: Path, limit: int, only: st
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=1))
 
 
+def recheck(pages: Path) -> dict:
+    """Today's checks over the answers stored by earlier runs. No model call, and no first score is
+    changed. Tier tables are left out, because their checks did not change what they accept."""
+    rows = []
+    for name in RUNS:
+        labels = {v["id"]: v for v in json.loads((HERE / ("labels_dev.json" if name.startswith("dev") else "labels_unseen.json"))
+                                                .read_text(encoding="utf-8"))["vendors"]}
+        for path in sorted((HERE / name).glob("*.json")):
+            if path.name == "score.json":
+                continue
+            stored = json.loads(path.read_text(encoding="utf-8"))
+            page = clauses.page_text((pages / f"{path.stem}.html").read_bytes())
+            if hashlib.sha256(page.encode("utf-8")).hexdigest() != stored["page"]["text_sha256"]:
+                raise SystemExit(f"{path.stem}: this is not the page that was read")
+            for item in stored["fields"]:
+                field, value = item["field"], item["value"]
+                if field not in CHANGED or not item["quotes"] or item["status"] == "cannot_express":
+                    continue
+                quote = item["quotes"][0]
+                asked = {"commitment": {"percent": value, "quote": quote}, "period": {"value": value, "quote": quote},
+                         "plan": {"name": value, "quote": quote},
+                         "deadline": {**(value if field == "deadline" else {}), "why_other": "", "quote": quote}}[field]
+                now = CHANGED[field]({field: asked}, page)
+                right = same(field, value, labels[path.stem]["fields"][field], page) if field in labels[path.stem]["fields"] else None
+                rows.append({"run": name, "vendor": path.stem, "field": field, "value": value, "right": right,
+                             "before": item["status"], "now": now.status,
+                             "why": [p["code"] for p in now.problems], "notes": now.notes})
+    moved = [row for row in rows if row["before"] != row["now"]]
+    return {"answers": len(rows), "changed": len(moved),
+            "wrong_now_refused": sum(r["right"] is False and r["now"] == REJECTED for r in moved),
+            "right_now_refused": sum(r["right"] is True and r["now"] == REJECTED for r in moved),
+            "changes": moved}
+
+
 def summary(name: str) -> dict:
     """One stored run, added up. Splits what code missed by whether it reached a draft."""
     stored = json.loads((HERE / name / "score.json").read_text(encoding="utf-8"))
@@ -141,7 +181,7 @@ def summary(name: str) -> dict:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["report"]:
-        runs = [summary(name) for name in ("dev_1", "dev_2", "unseen_first", "unseen_after_fix")]
+        runs = [summary(name) for name in RUNS]
         (HERE / "report.json").write_text(json.dumps({
             "first_unseen_score": "unseen_first",
             "notes": ["dev_1 has no no_answer verdict yet: its 7 wrong_caught fields are Cloudflare, where every call got HTTP 503.",
@@ -151,6 +191,11 @@ if __name__ == "__main__":
                                           encoding="utf-8")
         for item in runs:
             print(json.dumps({k: v for k, v in item.items() if k != "per_vendor"}))
+        raise SystemExit
+    if len(sys.argv) == 3 and sys.argv[1] == "recheck":
+        found = recheck(Path(sys.argv[2]))
+        (HERE / "recheck.json").write_text(json.dumps(found, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps(found, indent=1))
         raise SystemExit
     if len(sys.argv) not in (6, 7) or sys.argv[1] != "run" or sys.argv[2] not in ("dev", "unseen"):
         raise SystemExit(__doc__)

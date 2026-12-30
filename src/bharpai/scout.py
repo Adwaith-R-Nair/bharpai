@@ -248,7 +248,9 @@ def _outcome(found: dict[str, Check]) -> tuple[str, str]:
 def _comments(result: dict[str, Any]) -> list[str]:
     lines = [f"Drafted by the scout on {result['page']['read_at']}. NOT IN USE until a person has done this:",
              "1. Read the page. 2. Read the objections below. 3. Map status page components to scopes.",
-             "4. Remove `proposed = true` and move the entry to vendors.toml."]
+             "4. If an exclusion quote is about causes outside the vendor's control, name its key cause_exclusion.",
+             "   Without that key the agent raises no doubt when the vendor blames someone else.",
+             "5. Remove `proposed = true` and move the entry to vendors.toml."]
     lines += [f"Person must fill in or confirm: {', '.join(result['person_must'])}."]
     if result["objection_pass"] != "run":
         lines.append(f"The second look for objections was {result['objection_pass']}")
