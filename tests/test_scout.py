@@ -134,6 +134,11 @@ class ChecksTest(unittest.TestCase):
         found = checks.check_logs({"customer_logs_required": {"value": False, "quote": ""}}, page)
         self.assertEqual(codes(found), ["PAGE_MENTIONS_EVIDENCE"])
 
+    def test_a_word_that_names_no_plan_is_refused(self):
+        for name, quote in (("Service", "We will keep the Service available"), ("Acme", "Acme Service Level Agreement")):
+            found = checks.check_plan({"plan": {"name": name, "quote": quote}}, TEXT, "Acme")
+            self.assertEqual(codes(found), ["NOT_A_PLAN_NAME"], name)
+
     def test_formula_means_the_one_formula_the_gate_knows(self):
         found = self.look(credit_model={"value": "formula", "quote": "a percentage of the monthly fee"})
         self.assertEqual(codes(found["credit_model"]), ["WORDS_DO_NOT_SAY_IT"])
@@ -183,12 +188,12 @@ class LoopTest(unittest.TestCase):
         self.assertIn("# Objection to commitment: another plan", result["toml"])
 
     def test_a_dead_model_is_a_shown_failure(self):
-        result, fake = drafted(*[llm.LlmError("HTTP 503")] * 3)
-        self.assertEqual((result["outcome"], result["model"]["failed_requests"]), ("FAILED", 3))
+        result, fake = drafted(*[llm.LlmError("HTTP 503")] * 4)
+        self.assertEqual((result["outcome"], result["model"]["failed_requests"]), ("FAILED", 4))
         self.assertIn("HTTP 503", result["reason"])
 
     def test_a_lost_second_look_is_said_in_the_draft(self):
-        result, _ = drafted(GOOD, *[llm.LlmError("HTTP 503")] * 3)
+        result, _ = drafted(GOOD, *[llm.LlmError("HTTP 503")] * 4)
         self.assertEqual(result["outcome"], "PROPOSED")
         self.assertIn("The second look for objections was not run", result["toml"])
 

@@ -12,6 +12,7 @@ A field ends in one of these:
     wrong_caught        code refused it, so it is not in any draft
     right_refused       equal to the label but code refused it
     wrong_not_caught    accepted and not equal to the label. The number that matters.
+    no_answer           the page or the model could not be read, so nothing was said
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ from bharpai import clauses, scout  # noqa: E402
 from bharpai.scout_checks import FIELDS, REJECTED, on_page  # noqa: E402
 from bharpai.sla import pct  # noqa: E402
 
-VERDICTS = ("right", "wrong_caught", "right_refused", "wrong_not_caught")
+VERDICTS = ("right", "wrong_caught", "right_refused", "wrong_not_caught", "no_answer")
 
 
 def tier_key(tier: dict) -> tuple:
@@ -59,6 +60,8 @@ def same(name: str, value, want, page: str) -> bool:
 
 def score_one(result: dict, label: dict, page: str) -> dict[str, str]:
     got = {item["field"]: item for item in result["fields"]}
+    if not got:
+        return {name: "no_answer" for name in FIELDS if name in label}
     out = {}
     for name in FIELDS:
         if name not in label:
@@ -102,6 +105,8 @@ def run(which: str, pages: Path, out: Path, call_log: Path, limit: int) -> None:
         fields = score_one(result, label["fields"], page)
         rows.append({"id": label["id"], "outcome": result["outcome"], "expected_outcome": label["outcome"],
                      "fields": fields, "requests": result["model"]["requests"], "seconds": result["model"]["seconds"],
+                     "failed_requests": result["model"]["failed_requests"],
+                     "answer_seconds": result["model"]["answer_seconds"],
                      "refusals": sum(len(r["refused"]) for r in result["rounds"]),
                      "objections": len(result["objections"])})
         print(label["id"], result["outcome"], result["reason"][:200], fields, flush=True)

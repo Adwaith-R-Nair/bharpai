@@ -188,7 +188,17 @@ def check_period(answer: dict[str, Any], page: str) -> Check:
     return out
 
 
-def check_plan(answer: dict[str, Any], page: str) -> Check:
+# Words that name no plan by themselves. "Services" says nothing about which customers are covered.
+_EMPTY_NAMES = set("a an all any the our your this customer customers service services product products platform "
+                   "software website agreement sla level plan plans tier subscription subscriptions paid".split())
+
+
+def _names_something(value: str, vendor: str) -> bool:
+    words = set(re.findall(r"[a-z0-9+.]+", value.lower()))
+    return bool(words - _EMPTY_NAMES - set(re.findall(r"[a-z0-9+.]+", vendor.lower())))
+
+
+def check_plan(answer: dict[str, Any], page: str, vendor: str = "") -> Check:
     part = _part(answer, "plan")
     value, quote = clean(part.get("name"), 80), clean(part.get("quote"))
     if not value and not quote:
@@ -196,6 +206,9 @@ def check_plan(answer: dict[str, Any], page: str) -> Check:
     out = Check("plan", value, (quote,))
     if _quoted(out, page) and (not value or value.lower() not in quote.lower()):
         out.refuse("WORDS_DO_NOT_SAY_IT", f'the quote does not name "{value}"')
+    if out.status != REJECTED and not _names_something(value, vendor):
+        out.refuse("NOT_A_PLAN_NAME", f'"{value}" is not the name of a plan, edition or single service. Look for one '
+                                      "in the title and the first lines, or leave name and quote empty")
     return out
 
 
@@ -375,13 +388,13 @@ def _unexpressible(out: Check, reason: str) -> Check:
 
 
 def check_answer(answer: dict[str, Any], page: str, only: tuple[str, ...] = FIELDS,
-                 commitment: str | None = None) -> dict[str, Check]:
+                 commitment: str | None = None, vendor: str = "") -> dict[str, Check]:
     """Check the named fields. `commitment` is one already accepted in an earlier round."""
     done: dict[str, Check] = {}
     if "commitment" in only:
         done["commitment"] = check_commitment(answer, page)
         commitment = done["commitment"].value if done["commitment"].status == ACCEPTED else None
-    simple = {"period": check_period, "plan": check_plan, "credit_model": check_credit_model,
+    simple = {"period": check_period, "plan": lambda a, p: check_plan(a, p, vendor), "credit_model": check_credit_model,
               "deadline": check_deadline, "customer_logs_required": check_logs, "exclusions": check_exclusions}
     for name, look in simple.items():
         if name in only:

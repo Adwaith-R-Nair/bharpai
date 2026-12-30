@@ -35,13 +35,12 @@ from . import clauses, llm, netpolicy
 from . import scout_checks as checks
 from .scout_checks import ACCEPTED, FIELDS, REJECTED, UNEXPRESSIBLE, UNQUOTED, Check
 
-PROMPT_VERSION = "s1"
+PROMPT_VERSION = "s2"
 REPAIR_ROUNDS = 2
 MAX_PAGE_CHARS = 120_000
 MIN_PAGE_CHARS = 600
 MAX_OBJECTIONS = 6
-PAUSE_S = 4.2
-TRIES = 3
+WAITS_S = (4.2, 20.0, 60.0, 120.0)   # before the first try and before each new one. A 503 comes in waves.
 
 _TEXT = {"type": "STRING"}
 _BOOL = {"type": "BOOLEAN"}
@@ -80,7 +79,7 @@ If the page gives different terms for different plans or services, fill in the f
 The form:
 - "commitment": the uptime the vendor promises before any credit is owed. "percent" is the number as written, like 99.9. The quote contains it.
 - "period": the time over which uptime is measured: month, quarter, or other. The quote contains the word month or quarter.
-- "plan": the plan, edition or service these terms cover, in the page's own words, a few words at most. The quote contains the name. If the page limits the terms to no plan and no service, leave both empty.
+- "plan": which customers these terms cover: the paid plan or edition, in the page's own words, like Enterprise. If the page names no plan but the terms are for one product only, name that product. The page title and the first lines often say it. The quote contains the name. Words like "Services" or the vendor's own name are not a plan. If the page limits the terms to no plan and no product, leave both empty.
 - "credit_model": tiers if the credit is a percentage of the fee looked up in a table or list of uptime ranges. formula if it is a written formula that uses an affected-customer ratio. other for anything else, such as days added, a fixed sum, a credit per hour or per step of downtime; say which in "why_other".
   The quote is the sentence or line that shows how the credit is set.
 - "tiers": every row of the table in order, or an empty list when credit_model is not tiers. "hi" and "lo" are the higher and lower uptime of the row as numbers, "lo" is empty for the lowest row. "credit_pct" is the credit.
@@ -141,7 +140,7 @@ class Caller:
                  generate: Callable[..., llm.Reply] = llm.generate, sleep: Callable[[float], None] = time.sleep) -> None:
         self.limit, self.log, self.log_limit = limit, log, log_limit
         self.generate, self.sleep = generate, sleep
-        self.requests = self.failed = self.tokens_in = self.tokens_out = 0
+        self.requests = self.failed = self.tokens_in = self.tokens_out = self.answer_ms = 0
         self.model = ""
 
     def _count(self) -> None:
@@ -157,9 +156,9 @@ class Caller:
 
     def ask(self, prompt: str, schema: dict[str, Any]) -> dict[str, Any]:
         problem = ""
-        for attempt in range(TRIES):
+        for attempt in range(len(WAITS_S)):
             if self.requests or self.log:
-                self.sleep(PAUSE_S * (1 if attempt == 0 else 3 * attempt))
+                self.sleep(WAITS_S[attempt])
             self._count()
             try:
                 reply = self.generate(prompt, schema, retries=0, max_output_tokens=8192)
@@ -168,10 +167,11 @@ class Caller:
                 problem = str(exc)
                 continue
             self.model = reply.model
+            self.answer_ms += reply.ms
             self.tokens_in += reply.tokens_in
             self.tokens_out += reply.tokens_out
             return reply.data
-        raise ScoutError(f"the model gave no usable answer after {TRIES} tries: {problem}")
+        raise ScoutError(f"the model gave no usable answer after {len(WAITS_S)} tries: {problem}")
 
 
 def _observations(found: dict[str, Check]) -> str:
@@ -186,7 +186,7 @@ def _needed(answer: dict[str, Any]) -> tuple[str, ...]:
     return tuple(name for name in FIELDS if name != "tiers" or tiers)
 
 
-def propose(page: str, fence: str, caller: Caller) -> tuple[dict[str, Check], list[dict[str, Any]]]:
+def propose(page: str, fence: str, caller: Caller, vendor: str = "") -> tuple[dict[str, Check], list[dict[str, Any]]]:
     """The loop: ask, check, send back what code refused. A field code accepted is never asked again."""
     prompt = PROMPT.format(fence=fence, page=page)
     kept: dict[str, Any] = {}
@@ -199,7 +199,7 @@ def propose(page: str, fence: str, caller: Caller) -> tuple[dict[str, Check], li
         answer = caller.ask(prompt + extra, SCHEMA)
         for name in open_fields:
             kept[name], given[name] = answer.get(name), number
-        found = checks.check_answer(kept, page, _needed(kept))
+        found = checks.check_answer(kept, page, _needed(kept), vendor=vendor)
         for name, item in found.items():
             item.round = given[name]
         refused = [c for c in found.values() if c.status == REJECTED]
@@ -274,7 +274,7 @@ def draft(vendor: dict[str, str], body: bytes, caller: Caller, read_at: str = ""
                              f"{MIN_PAGE_CHARS} to {MAX_PAGE_CHARS}")
         # The page cannot know its own hash, so it cannot write a line that closes the fence.
         fence = result["page"]["text_sha256"][:16]
-        found, result["rounds"] = propose(page, fence, caller)
+        found, result["rounds"] = propose(page, fence, caller, vendor["name"])
         result["outcome"], result["reason"] = _outcome(found)
         result["other_percentages"] = checks.other_percentages(found, page)
         if result["outcome"] == "PROPOSED":
@@ -287,7 +287,8 @@ def draft(vendor: dict[str, str], body: bytes, caller: Caller, read_at: str = ""
                         for c in found.values()]
     result["model"] = {"name": caller.model, "prompt_version": PROMPT_VERSION, "requests": caller.requests,
                        "failed_requests": caller.failed, "tokens_in": caller.tokens_in,
-                       "tokens_out": caller.tokens_out, "seconds": round(time.monotonic() - started, 1)}
+                       "tokens_out": caller.tokens_out, "answer_seconds": round(caller.answer_ms / 1000, 1),
+                       "seconds": round(time.monotonic() - started, 1)}
     return result
 
 
@@ -321,7 +322,7 @@ def scout(vendor: dict[str, str], caller: Caller,
                 "rounds": [], "objections": [], "objections_dropped": 0, "other_percentages": [], "person_must": [],
                 "objection_pass": "not run: no draft to object to", "toml": "", "page": {"sha256": None, "text_sha256": None, "chars": 0, "read_at": read_at},
                 "model": {"name": "", "prompt_version": PROMPT_VERSION, "requests": 0, "failed_requests": 0,
-                          "tokens_in": 0, "tokens_out": 0, "seconds": 0.0}}
+                          "tokens_in": 0, "tokens_out": 0, "answer_seconds": 0.0, "seconds": 0.0}}
     return draft(vendor, page.body, caller, read_at)
 
 
