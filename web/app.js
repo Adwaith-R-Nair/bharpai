@@ -2,7 +2,7 @@
 // This file loads the data, keeps the state and wires the parts together.
 "use strict";
 
-const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "letter", "stage", "first", "desk", "investigation", "trail", "check", "receipts", "board", "stack", "below"];
+const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "letter", "stage", "first", "desk", "investigation", "trail", "check", "receipts", "board", "stack", "below", "scout"];
 const VERSION = "2.0";
 const state = { data: null, sets: {}, buyers: [], buyer: "", outcome: "", stack: null, bills: {}, billsOpen: false,
   chosen: false, twins: new Set(), tiers: null, heldout: null };
@@ -262,7 +262,7 @@ function onBack() {
     }
     useAddress(stack, bills);
     stopReplay();
-    paintAll(place || (desk.c ? desk.c.id : ""));
+    paintAll(place || (desk.c && shownCases().includes(desk.c) ? desk.c.id : ""));
     if (other) checkNow();
     if (!place) {
       const box = $("board").querySelector(".hit[tabindex='0']");

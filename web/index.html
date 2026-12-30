@@ -77,11 +77,11 @@
   <section class="how" id="how" aria-labelledby="how-title"><div class="wrap">
     <h2 id="how-title">How it works</h2>
     <ol class="how-steps">
-      <li><h3>Code sets the question</h3><p>Every half hour, plain code reads each vendor’s status page and SLA page. <span data-with="investigator">It works out which missing fact could still change a case. Only that becomes a question.</span> <span data-with="reader">What needs reading, not adding up, becomes a question.</span></p></li>
-      <li class="by-model"><h3 data-with="investigator">The model chooses the steps</h3><h3 data-with="reader">The model reads the words</h3>
-        <p data-with="investigator">For each question the model picks its own next step: read an update, look for clock times, search the SLA, mark a sentence, or stop.</p>
+      <li><h3>Code sets the question</h3><p>Every half hour, plain code reads each vendor’s status page and SLA page. <span data-with="investigator" hidden>It works out which missing fact could still change a case. Only that becomes a question.</span> <span data-with="reader">What needs reading, not adding up, becomes a question.</span></p></li>
+      <li class="by-model"><h3 data-with="investigator" hidden>The model chooses the steps</h3><h3 data-with="reader">The model reads the words</h3>
+        <p data-with="investigator" hidden>For each question the model picks its own next step: read an update, look for clock times, search the SLA, mark a sentence, or stop.</p>
         <p data-with="reader">The model reads the vendor’s write-ups. It proposes when things were down, why, and who was hit.</p></li>
-      <li><h3>Code checks each one</h3><p><span data-with="investigator">A step outside the question is refused. So is any quote that is not in the text, word for word.</span> <span data-with="reader">A quote that is not in the text, word for word, is refused. So is a time the text does not give.</span> Refusals are kept and shown.</p></li>
+      <li><h3>Code checks each one</h3><p><span data-with="investigator" hidden>A step outside the question is refused. So is any quote that is not in the text, word for word.</span> <span data-with="reader">A quote that is not in the text, word for word, is refused. So is a time the text does not give.</span> Refusals are kept and shown.</p></li>
       <li><h3>Code decides</h3><p>Ready to file, evidence needed, or refused, always with a reason. What the model finds can hold a claim back. It cannot create one.</p></li>
       <li><h3>Everything is signed</h3><p>Every decision leaves a signed receipt, linked to the one before. A person sends the claim. The agent never does.</p></li>
     </ol>
@@ -102,16 +102,17 @@
   </section>
 
   <div class="fog">
+    <section class="wrap scout" id="scout" aria-labelledby="scout-title" hidden>
+      <h2 id="scout-title">Adding a vendor</h2>
+      <div class="scout-head"><p id="scout-lead" class="scout-lead"></p><p id="scout-note" class="measure"></p></div>
+      <ul id="scout-legend" class="scout-legend" aria-label="What the marks mean"></ul>
+      <div id="scout-list"></div>
+    </section>
+
     <section class="wrap model" id="model" aria-labelledby="model-title">
       <div class="model-say"><h2 id="model-title">Would you have caught these?</h2>
         <p>A model reads the vendor’s write-ups and proposes time windows. Code keeps one only if the quoted words and the clock time are in the text. These are the real proposals code refused in our test.</p></div>
       <div id="quiz" class="quiz"></div>
-    </section>
-
-    <section class="wrap scout" id="scout" aria-labelledby="scout-title" hidden>
-      <h2 id="scout-title">Adding a vendor</h2>
-      <p id="scout-note" class="measure"></p>
-      <div id="scout-list"></div>
     </section>
 
     <section class="wrap" id="hood" aria-labelledby="hood-title"><details id="hood-box" class="hood">
@@ -169,6 +170,7 @@
 <script src="board.js?v=2.0"></script>
 <script src="stack.js?v=2.0"></script>
 <script src="below.js?v=2.0"></script>
+<script src="scout.js?v=2.0"></script>
 <script src="app.js?v=2.0"></script>
 </body>
 </html>

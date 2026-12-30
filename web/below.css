@@ -81,25 +81,40 @@ section.model { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7
 .allow-bar { display: inline-block; margin-right: 12px; vertical-align: -2px; }
 .allow-bar rect { fill: var(--vendor); }
 
-.scout-vendor { border-bottom: 1px solid var(--hair); }
-.scout-vendor:first-child { border-top: 1px solid var(--hair); margin-top: 24px; }
-.scout-vendor summary { display: grid; grid-template-columns: 20px minmax(110px, 2fr) minmax(150px, 3fr) minmax(0, 4fr) minmax(0, 2fr); gap: 16px; align-items: center; list-style: none; }
+.scout-lead { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.scout-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; align-items: start; }
+.scout-legend { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 20px; font-size: 0.9375rem; }
+.scout-legend li { display: flex; align-items: center; gap: 8px; }
+.scout-group { padding-top: 32px; }
+.scout-group h3 { padding-bottom: 10px; }
+.scout-group .count { display: inline-block; min-width: 36px; }
+.scout-vendor { border-top: 1px solid var(--hair); }
+.scout-vendor:last-child { border-bottom: 1px solid var(--hair); }
+.scout-vendor summary { display: grid; grid-template-columns: 20px minmax(130px, 3fr) 150px minmax(0, 3fr) minmax(0, 6fr); gap: 16px; align-items: center; list-style: none; }
 .scout-vendor summary::-webkit-details-marker { display: none; }
 .scout-vendor summary::before { content: "+"; font-size: 1.375rem; line-height: 1; font-weight: 500; }
 .scout-vendor[open] summary::before { content: "\2212"; }
 .scout-vendor summary strong { font-size: 1.125rem; }
 .scout-vendor summary > span { font-weight: 400; }
-.field-strip .ok { fill: var(--both); }
-.field-strip .no { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
-.scout-vendor > :not(summary) { margin-left: 36px; padding-bottom: 12px; }
-.scout-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.scout-fields li { position: relative; padding: 10px 0 10px 26px; border-top: 1px solid var(--hair); line-height: 1.4; overflow-wrap: anywhere; }
-.tickbox { position: absolute; left: 0; top: 14px; overflow: visible; }
-.ok .tickbox rect { fill: var(--both); }
-.no .tickbox rect { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
-.no .tickbox line { stroke: var(--ink); stroke-width: 2; }
-.scout-fields q { display: block; padding-top: 2px; }
-.scout-fields .small { display: block; }
+.term-strip { display: flex; gap: 4px; }
+.term-mark { overflow: visible; flex: none; }
+.term-mark rect { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.term-mark.accepted rect { fill: var(--both); stroke: var(--both); }
+.term-mark.rejected rect, .term-mark.rejected line { stroke: var(--fault); stroke-width: 2; }
+.term-mark.not_on_page rect { stroke-dasharray: 3 2; }
+.term-mark.cannot_express rect { fill: var(--yours); stroke: var(--ink); }
+.scout-open { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; padding: 8px 0 28px 36px; }
+.terms li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); line-height: 1.4; overflow-wrap: anywhere; }
+.terms li:first-child { border-top: 0; }
+.terms .term-mark { margin-top: 3px; }
+.terms q { display: block; padding-top: 2px; color: var(--ink-2); }
+.terms .small { display: block; }
+.scout-person { padding: 16px 20px; background: var(--sheet); align-self: start; }
+.scout-person h4 { padding-bottom: 4px; }
+.scout-person .rests { padding-top: 14px; }
+.scout-person .rests blockquote { margin-top: 6px; padding-left: 12px; border-left: 3px solid var(--vendor); font-size: 1rem; line-height: 1.4; font-weight: 400; color: var(--ink-2); }
+.scout-person .rests figcaption { padding-top: 0; font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.scout-person > p + p, .scout-person figure + p { padding-top: 12px; }
 
 .hood { border-block: 1px solid var(--hair); }
 .hood > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 18px 0; list-style: none; font-weight: 400; }
@@ -119,12 +134,14 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: var(
   .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section.model, .check { grid-template-columns: minmax(0, 1fr); }
   .check-note { min-height: 4em; }
-  .scout-vendor summary { grid-template-columns: 20px 1fr auto; gap: 2px 16px; padding: 12px 0; }
-  .scout-vendor summary > span { grid-column: 2 / -1; }
+  .scout-head, .scout-open { grid-template-columns: minmax(0, 1fr); }
+  .scout-open { padding-left: 0; }
+  .scout-vendor summary { grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; }
+  .scout-vendor summary > span { grid-column: 2; }
 }
 @media (max-width: 699px) {
   .how { padding-block: 48px; }
-  .how-steps, .limits, .scout-fields { grid-template-columns: minmax(0, 1fr); }
+  .how-steps, .limits { grid-template-columns: minmax(0, 1fr); }
   .receipts { padding-top: 64px; padding-bottom: 64px; }
   .fog { padding-top: 64px; }
   .fog > section + section { padding-top: 64px; }

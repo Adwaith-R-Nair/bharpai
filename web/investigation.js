@@ -7,7 +7,7 @@
 
 const shortText = (value, most = 220) => {
   const text = typeof value === "string" ? value : value === null || value === undefined ? "" : JSON.stringify(value);
-  return text.length > most ? `${text.slice(0, most).trimEnd()} ...` : text;
+  return text.length > most ? `${text.slice(0, most).replace(/\s+\S*$/, "")} ...` : text;
 };
 
 const ABOUT_WORDS = {

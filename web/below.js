@@ -1,5 +1,4 @@
-// The lower page: what the model may do, the runs, the vendors' promises, and vendors the
-// scout has read.
+// The lower page: what the model may do, the runs and the vendors' promises.
 "use strict";
 (globalThis.BHARPAI = globalThis.BHARPAI || {}).below = "2.0";
 
@@ -193,43 +192,4 @@ function renderPromises() {
         h("td", { "data-label": "SLA wording", class: tone }, `${words}. `, safeLink(v.sla_url, "SLA")),
         h("td", { "data-label": "Status page", class: v.feed_ok ? "" : "fault", text: v.feed_ok ? `${v.incidents_held} incidents held` : "Not read in the last run" }));
     })));
-}
-
-// ---------------------------------------------------------------- vendors the scout has read (web/scout.json, optional)
-
-function scoutField(f) {
-  const ok = f.accepted === true;
-  return h("li", { class: ok ? "ok" : "no" }, s("svg", { class: "tickbox", width: 14, height: 14, "aria-hidden": "true" }, s("rect", { x: 1, y: 1, width: 12, height: 12 }), ok ? null : s("line", { x1: 0, x2: 14, y1: 7, y2: 7 })),
-    h("strong", { text: upperFirst(String(f.name || "field").replace(/_/g, " ")) }), h("span", { text: ` ${shortText(f.value)}` }), f.quote ? h("q", { text: shortText(f.quote) }) : null,
-    h("span", { class: "small", text: `${ok ? "Accepted by code" : "Rejected by code"}${f.reason && !ok ? `: ${f.reason}` : ""}${f.round > 1 ? `, on try ${f.round}` : ""}.` }));
-}
-
-function scoutVendor(v) {
-  const fields = Array.isArray(v.fields) ? v.fields : [];
-  const objections = Array.isArray(v.objections) ? v.objections : [];
-  const good = fields.filter((f) => f.accepted === true).length;
-  const cannot = v.cannot ? shortText(v.cannot) : "";
-  const strip = s("svg", { class: "field-strip", width: Math.max(1, fields.length * 14), height: 16, "aria-hidden": "true" }, fields.map((f, i) => (f.accepted === true ? s("rect", { class: "ok", x: i * 14, y: 1, width: 11, height: 14 })
-    : [s("rect", { class: "no", x: i * 14 + 0.75, y: 1.75, width: 9.5, height: 12.5 }), s("line", { class: "no", x1: i * 14 - 1, x2: i * 14 + 12, y1: 8, y2: 8 })])));
-  return h("details", { class: "scout-vendor" }, h("summary", null, h("strong", { text: v.name || "Vendor" }), strip,
-    h("span", { text: cannot ? "Cannot express yet" : `${good} of ${fields.length} facts tied to a sentence` }),
-    h("span", { class: "small", text: cannot ? "Not added" : /wait/i.test(v.status || "") || !v.status ? "Waiting for a person" : String(v.status).replace(/_/g, " ") })),
-  cannot ? h("p", { text: `Cannot express yet: ${cannot}` }) : null,
-  h("ul", { class: "scout-fields" }, fields.map(scoutField)),
-  objections.length ? [h("h4", { text: "Objections a person should settle" }), objections.map((o) => h("figure", { class: "rests" }, h("blockquote", { text: `“${shortText(o.quote)}”` }), h("figcaption", { text: shortText(o.about) })))] : null,
-  h("p", null, safeLink(v.sla_url, `Open ${v.name || "the"} SLA`)));
-}
-
-async function loadScout() {
-  // The section exists only when the scout has published something.
-  const section = $("scout");
-  try {
-    const found = await getJson("scout.json");
-    if (!found || !Array.isArray(found.vendors) || !found.vendors.length) return;
-    $("scout-note").textContent = found.page_note || "An agent read these vendors' SLA pages. Code kept a fact only if its sentence is on the page. A person decides if the vendor is added.";
-    $("scout-list").replaceChildren(...found.vendors.map(scoutVendor));
-    section.hidden = false;
-  } catch (err) {
-    section.hidden = true;
-  }
 }
