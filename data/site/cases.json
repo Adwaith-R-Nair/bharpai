@@ -3303,6 +3303,8 @@
     "  2026-12-02T17:42:06Z to 2026-12-02T19:12:37Z",
     "  2026-12-10T17:19:09Z to 2026-12-10T17:28:16Z",
     "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
+    "Bring logs for these windows (UTC) too. GitHub wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
+    "  2026-11-10T15:00:00Z to 2026-11-10T16:10:52Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -3358,10 +3360,32 @@
      "impact": "critical",
      "link": "https://stspg.io/16nsnk2th3rv",
      "name": "Incident with Git Operations and Pull Requests",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-10T15:00:00Z",
+       "2026-11-10T17:55:00Z"
+      ]
+     ],
+     "narrative_min": "175.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "restricted access to commit pages for users who were not signed in.",
+      "cause": "vendor",
+      "cause_quote": "The degradation resulted from overload in the shared infrastructure that supports Git operations. Recent changes increased background processing",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-10T17:55:00Z",
+        "end_quote": "to 17:55 UTC",
+        "proposed_service": "Pull Requests",
+        "service": "Pull Requests",
+        "severity": "degraded",
+        "start": "2026-11-10T15:00:00Z",
+        "start_quote": "from approximately 15:00 UTC"
+       }
+      ]
+     },
      "start": "2026-11-10T16:10:52Z",
      "strict": [
       [
@@ -3528,9 +3552,9 @@
     "defensible_min": "76.5",
     "strict_min": "76.5",
     "unwatched_min": null,
-    "upper_min": "693.1",
+    "upper_min": "764.0",
     "uptime_at_defensible_pct": "99.9422",
-    "uptime_at_upper_pct": "99.4767"
+    "uptime_at_upper_pct": "99.4232"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
@@ -3590,7 +3614,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 640,
+   "receipt": 683,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
@@ -3599,10 +3623,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 4590,
-    "upper": 41590
+    "upper": 45842
    },
    "sla_text": {
-    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
+    "sha256": "4bade62c8d66d7fb7aeba0ea22bdbb5060d03636272acabe13ba32441891f581",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3910,7 +3934,7 @@
     "upper": 17394
    },
    "sla_text": {
-    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
+    "sha256": "4bade62c8d66d7fb7aeba0ea22bdbb5060d03636272acabe13ba32441891f581",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4108,7 +4132,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 642,
+   "receipt": 684,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
@@ -4120,7 +4144,7 @@
     "upper": 13300
    },
    "sla_text": {
-    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
+    "sha256": "4bade62c8d66d7fb7aeba0ea22bdbb5060d03636272acabe13ba32441891f581",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4417,10 +4441,41 @@
      "impact": "critical",
      "link": "https://stspg.io/16nsnk2th3rv",
      "name": "Incident with Git Operations and Pull Requests",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-10T15:00:00Z",
+       "2026-11-10T17:55:00Z"
+      ]
+     ],
+     "narrative_min": "175.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "restricted access to commit pages for users who were not signed in.",
+      "cause": "vendor",
+      "cause_quote": "The degradation resulted from overload in the shared infrastructure that supports Git operations. Recent changes increased background processing",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-10T17:55:00Z",
+        "end_quote": "to 17:55 UTC",
+        "proposed_service": "Actions",
+        "service": "Actions",
+        "severity": "degraded",
+        "start": "2026-11-10T15:00:00Z",
+        "start_quote": "from approximately 15:00 UTC"
+       },
+       {
+        "end": "2026-11-10T16:50:00Z",
+        "end_quote": "and 16:50 UTC",
+        "proposed_service": "Actions",
+        "service": "Actions",
+        "severity": "degraded",
+        "start": "2026-11-10T16:30:00Z",
+        "start_quote": "peaking at about 7% between 16:30"
+       }
+      ]
+     },
      "start": "2026-11-10T16:10:52Z",
      "strict": [],
      "strict_min": "0.0"
@@ -4695,7 +4750,7 @@
     "defensible_min": "0.0",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "1007.3",
+    "upper_min": "1120.6",
     "uptime_at_defensible_pct": null,
     "uptime_at_upper_pct": null
    },
@@ -4751,7 +4806,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 643,
+   "receipt": 685,
    "sample": false,
    "scope": "Actions",
    "seconds": {
@@ -4760,10 +4815,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 60439
+    "upper": 67239
    },
    "sla_text": {
-    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
+    "sha256": "4bade62c8d66d7fb7aeba0ea22bdbb5060d03636272acabe13ba32441891f581",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -7854,6 +7909,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T17:35:05Z",
- "run": "20261230T173505Z"
+ "generated_at": "2026-12-30T18:06:40Z",
+ "run": "20261230T180640Z"
 }
