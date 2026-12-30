@@ -5,25 +5,25 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 19
  },
- "generated_at": "2026-12-30T19:09:56Z",
+ "generated_at": "2026-12-30T19:42:03Z",
  "ledger": {
-  "head": "9c2d037899dbdec26946f54abf042908d3b2688d635c1341c60f9722fb121914",
+  "head": "57d30dc7ae3faeb9f370b5dc1498be97aad467b12bc9e4e68815da9d467ca26e",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 730
+  "receipts": 747
  },
  "model": {
-  "calls": 8,
+  "calls": 6,
   "enabled": true,
-  "failures": 3,
+  "failures": 5,
   "last_error": "model call failed: HTTP 429",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
-  "readings_total": 67,
-  "windows_accepted": 43,
+  "readings_total": 68,
+  "windows_accepted": 45,
   "windows_vetoed": 11
  },
- "run": "20261230T190956Z",
+ "run": "20261230T194203Z",
  "runs": [
   {
    "cases": 24,
@@ -519,9 +519,24 @@
    "trigger": "timer",
    "ts": "2026-12-30T19:09:56Z",
    "vetoes": 5
+  },
+  {
+   "cases": 31,
+   "decisions": 0,
+   "duration_ms": 74267,
+   "investigator_calls": 0,
+   "reading_failures": 5,
+   "readings": 1,
+   "receipts": 17,
+   "run": "20261230T194203Z",
+   "seq": 747,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-30T19:42:03Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 33,
+ "runs_total": 34,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -614,7 +629,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "763f773a02c4c67591fdf4b789ec2f404ca2b85fd4302f1e451e15eaf86d8e51",
+    "page_sha256": "f74d069a5e79d5c659f7f1cd82ea9c4f037189d7f64c65eabd08d48c5f51ec4d",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",

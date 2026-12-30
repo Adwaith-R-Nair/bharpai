@@ -1,0 +1,44 @@
+{
+ "accepted": 2,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "anonymous users",
+  "cause": "vendor",
+  "cause_quote": "Errors occurred during elevated traffic to our web infrastructure that handles unauthenticated requests.",
+  "windows": [
+   {
+    "end_quote": "experienced intermittent timeouts between approximately 05:10 and 08:15 UTC.",
+    "end_utc": "2026-11-09T08:15:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "experienced intermittent timeouts between approximately 05:10 and 08:15 UTC.",
+    "start_utc": "2026-11-09T05:10:00Z"
+   },
+   {
+    "end_quote": "with a five-minute peak of 13.9% between 07:40 and 07:45 UTC.",
+    "end_utc": "2026-11-09T07:45:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "with a five-minute peak of 13.9% between 07:40 and 07:45 UTC.",
+    "start_utc": "2026-11-09T07:40:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "62e156e3baaaea0f753da1596c676e951aa0c0700553c9ea13b8206116920a53",
+ "format": 2,
+ "incident": "c9px7cw2ghrs",
+ "incident_hash": "23bd3818230557ed6a28b018497a72a21acfac82e3c85104907b80362d8147d0",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-11-09T05:10:00Z\",\n      \"end_utc\": \"2026-11-09T08:15:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"experienced intermittent timeouts between approximately 05:10 and 08:15 UTC.\",\n      \"end_quote\": \"experienced intermittent timeouts between approximately 05:10 and 08:15 UTC.\"\n    },\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-11-09T07:40:00Z\",\n      \"end_utc\": \"2026-11-09T07:45:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"with a five-minute peak of 13.9% between 07:40 and 07:45 UTC.\",\n      \"end_quote\": \"with a five-minute peak of 13.9% between 07:40 and 07:45 UTC.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"Errors occurred during elevated traffic to our web infrastructure that handles unauthenticated requests.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"anonymous users\"\n}",
+ "receipt": {
+  "hash": "2308960e8338b2a03d68e9a6c240d1416d5fc6aeff39dba5696fef9687cd9f21",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":2,\"answer_sha256\":\"62e156e3baaaea0f753da1596c676e951aa0c0700553c9ea13b8206116920a53\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"23bd3818230557ed6a28b018497a72a21acfac82e3c85104907b80362d8147d0\",\"incident\":\"c9px7cw2ghrs\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1178,\"prompt_sha256\":\"1c052bd2fa8fc0fac5a3ac4a156929fa6d09dd5f47cd8eb47b06cc7c70900407\",\"prompt_version\":\"r2\",\"proposed\":2,\"tokens_in\":1230,\"tokens_out\":353,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T194203Z\",\"ts\":\"2026-12-30T19:42:03Z\"}",
+  "prev": "3c1169b42bcf08e1140621a2bd5737c60b1cdd73444476f2b758d87012f4bf96",
+  "seq": 742,
+  "sig": "9Z0m5hZ4JID079Ah7iTiZJJyGirT+87VvfQOfK27b0tIaD4qlMy+QF/3nGgNGWDKL59+iEB2GUBDLNMYFA7lBg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
