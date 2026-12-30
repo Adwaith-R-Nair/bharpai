@@ -19,7 +19,7 @@ from typing import Any, Callable
 from . import __version__, bounds, cases, clauses, clerk, derive, evidence, feeds, gate, ledger, netpolicy, sla
 from . import registry as registry_mod
 from . import tenant as tenant_mod
-from . import writeups
+from . import evidence_help, writeups
 from .feeds import Incident, iso
 from .store import State, Store, file_sha256, json_text, write_json, write_text
 from .writeups import Budget, Reader
@@ -80,20 +80,29 @@ def _coverage(state: State, vendor_id: str, result: feeds.FeedResult,
     return result.covers_from
 
 
+def _fetch_text(url: str, policy: netpolicy.Policy, fetch: Callable[..., netpolicy.Fetched],
+                notes: Notes) -> tuple[netpolicy.Fetched | None, str]:
+    """The page at this address, or why there is none."""
+    try:
+        return fetch(policy, url), ""
+    except netpolicy.Denied as denied:
+        notes.veto("fetch", denied.code, denied.detail, url=url)
+        return None, str(denied)
+    except netpolicy.FetchFailed as failed:
+        return None, str(failed)
+
+
 def _check_clause(vendor: registry_mod.Vendor, policy: netpolicy.Policy, fetch: Callable[..., netpolicy.Fetched],
                   notes: Notes) -> clauses.ClauseCheck:
-    """Are the SLA sentences we rely on still on the vendor's live page?"""
-    if vendor.unpinned:
-        clause = clauses.check(vendor, None, None)
-    else:
-        try:
-            page = fetch(policy, vendor.sla_url)
-            clause = clauses.check(vendor, page.body, page.sha256)
-        except netpolicy.Denied as denied:
-            notes.veto("fetch", denied.code, denied.detail, url=vendor.sla_url)
-            clause = clauses.check(vendor, None, None, str(denied))
-        except netpolicy.FetchFailed as failed:
-            clause = clauses.check(vendor, None, None, str(failed))
+    """Are the SLA sentences we rely on still on the vendor's live page? Only when that page does
+    not load is the archived copy looked at, and a live page that lost a sentence did load."""
+    page, error, source = None, "", clauses.LIVE
+    if not vendor.unpinned:
+        page, error = _fetch_text(vendor.sla_url, policy, fetch, notes)
+        if page is None and vendor.archive_url:
+            page, second = _fetch_text(vendor.archive_url, policy, fetch, notes)
+            source, error = clauses.ARCHIVE, f"{error}; archived copy: {second}" if second else error
+    clause = clauses.check(vendor, page.body if page else None, page.sha256 if page else None, error, source)
     notes.record("CLAUSE_CHECK", {**clause.to_body(), "url": vendor.sla_url})
     return clause
 
@@ -241,7 +250,8 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     for subscription in tenant.subscriptions:
         if subscription.vendor not in vendors:
             raise tenant_mod.TenantError(f"vendor {subscription.vendor!r} is not in the registry")
-    policy = netpolicy.Policy(registry_mod.allowed_hosts(tuple(vendors.values())))
+    known = tuple(vendors.values())
+    policy = netpolicy.Policy(registry_mod.allowed_hosts(known), registry_mod.allowed_urls(known))
     store = Store(data_dir)
     book = ledger.Ledger(store.ledger_path, ledger.load_private_key(), trusted_keys)
     state = store.load_state(ledger.signed_state(ledger.read(store.ledger_path)))
@@ -323,21 +333,14 @@ def _reading_view(reading: Any, components: tuple[str, ...]) -> dict[str, Any] |
             "vetoed": len(reading.vetoes)}
 
 
-def headline(assessment: cases.Assessment, vendor: registry_mod.Vendor) -> str:
-    decision = assessment.decision
-    if decision.reasons[0] == "WRITEUP_UNREAD" and \
-            not sla.breaches(assessment.case.period, vendor.commitment, decision.defensible_s):
-        return ("What we have counted does not support a claim. A vendor write-up that could add minutes "
-                "has not been read yet, so this is not a refusal.")
-    return clerk.headline(assessment, vendor)
-
-
 def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tenant_mod.Tenant,
               last: dict[str, Any], model_on: bool = False) -> dict[str, Any]:
     case, decision, facts, vendor = assessment.case, assessment.decision, assessment.facts, outcome.vendor
     relied = ["commitment", "period", "deadline"]
     if case.scope_quote:
         relied.append(case.scope_quote)
+    if case.measure_quote:
+        relied.append(case.measure_quote)
     if vendor.customer_logs_required:
         relied.append("evidence")
     relied += [key for key in ("formula", "notice", "cause_exclusion") if vendor.quote(key)]
@@ -345,7 +348,10 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         tier = sla.tier_for(vendor.tiers, decision.uptime_at_defensible)
         if tier is not None:
             relied.append(vendor.tier_quotes[vendor.tiers.index(tier)])
-    quotes = [{"key": quote.key, "text": quote.text, "on_live_page": quote.key in outcome.inputs.clause.found}
+    clause, coverage_start = outcome.inputs.clause, outcome.inputs.coverage_start
+    quotes = [{"key": quote.key, "text": quote.text,
+               "on_live_page": not clause.archived and quote.key in clause.found,
+               "on_archived_copy": clause.archived and quote.key in clause.found}
               for quote in vendor.quotes if quote.key in relied]
     sample = tenant.sample_evidence and facts.customer_s is not None
     return {
@@ -353,8 +359,9 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         "covered": case.covered, "period": case.period.label, "period_kind": case.period.kind,
         "period_start": iso(case.period.start), "period_end": iso(case.period.end),
         "outcome": decision.outcome,
-        "reasons": [{"code": code, "text": gate.REASONS[code]} for code in decision.reasons],
-        "headline": headline(assessment, vendor),
+        "reasons": [{"code": code, "text": clerk.reason_text(code, assessment)} for code in decision.reasons],
+        "headline": clerk.headline(assessment, vendor),
+        "measured_in": case.measured_in,
         "numbers": {
             "strict_min": sla.fmt_minutes(facts.strict_s),
             "broad_min": sla.fmt_minutes(bounds.total_seconds(case.broad)),
@@ -376,8 +383,12 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         "deadline": iso(assessment.deadline) if assessment.deadline else None,
         "eligible_at": iso(assessment.eligible_at) if assessment.eligible_at else None,
         "history_complete": case.history_complete, "period_open": decision.period_open,
+        "coverage_start": iso(coverage_start) if coverage_start else None,
+        "coverage_note": clerk.coverage_note(assessment, vendor, coverage_start),
         "sla_url": vendor.sla_url, "quotes": quotes,
-        "evidence_request": clerk.evidence_request(assessment, vendor),
+        "sla_text": {"source": clause.source, "url": clause.text_url, "sha256": clause.page_sha256},
+        "evidence_request": clerk.evidence_request(assessment, vendor, clause, coverage_start),
+        "evidence_help": evidence_help.build(assessment, vendor),
         "claim_draft": clerk.claim_draft(assessment, vendor, tenant.name, sample),
         "before_filing": clerk.before_filing(assessment, vendor, model_on),
         "sample": sample,
