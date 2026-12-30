@@ -90,7 +90,12 @@ def read_all(reader: Reader, jobs: list[Inputs], budget: Budget, counts: dict[st
             # nothing about whether the model can be reached now.
             budget.spend(worked=True)
             counts["readings"] += 1
-            record("READING", reading.receipt)
+            receipt = record("READING", reading.receipt)
+            if reading.seal is not None:
+                reading.seal(receipt)
+            if reading.refused_copy:
+                veto("stored_answer", "STORED_ANSWER_REFUSED", reading.refused_copy,
+                     vendor=vendor.id, incident=incident.id)
             for item in reading.vetoes:
                 veto("reading", item.get("code", "REJECTED"), item.get("detail", ""),
                      vendor=vendor.id, incident=incident.id)

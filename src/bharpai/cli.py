@@ -75,16 +75,29 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _reader(readings: Path, data: Path, trusted: dict[str, str]):  # type: ignore[no-untyped-def]
+    """The model reader. It reuses a stored answer only when a key we trust signed for it."""
+    from . import reader as reader_mod
+    receipts = []
+    for folder in dict.fromkeys((readings, data)):
+        found = ledger.read(folder / "ledger.jsonl")
+        if found:
+            ledger.verify_receipts(found, trusted)
+        receipts += found
+    return reader_mod.build(readings, trusted, receipts)
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     from . import run as run_mod
-    reader = None
-    if not args.no_model and os.environ.get("GEMINI_API_KEY"):
-        from . import reader as reader_mod
-        # Readings depend only on the vendor's text, so two buyers can share one cache.
-        reader = reader_mod.build(Path(args.readings_from or args.data))
     try:
         keys = Path(args.keys)
-        trusted = ledger.load_trusted(keys) if keys.exists() else None
+        trusted = ledger.load_trusted(keys) if keys.exists() else {}
+        reader = None
+        if not args.no_model and os.environ.get("GEMINI_API_KEY"):
+            own = ledger.public_b64(ledger.load_private_key())
+            # Readings depend only on the vendor's text, so two buyers can share one cache.
+            reader = _reader(Path(args.readings_from or args.data), Path(args.data),
+                             {**trusted, ledger.key_id(own): own})
         run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget,
                     trusted_keys=trusted)
     except ledger.LedgerError as exc:
