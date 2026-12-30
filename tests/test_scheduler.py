@@ -45,8 +45,24 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("gh workflow run tick.yml", arm)
 
     def test_the_timer_waits_without_a_runner_and_there_is_only_one(self):
-        self.assertIn("environment: half-hour-timer", TICK)
-        self.assertRegex(TICK, r"concurrency:\n  group: tick\n  cancel-in-progress: true")
+        nxt = TICK.split("\n  next:", 1)[1].split("\n  backstop:", 1)[0]
+        self.assertIn("environment: half-hour-timer", nxt)
+        self.assertRegex(nxt, r"concurrency:\n      group: tick-next\n      cancel-in-progress: true")
+
+    def test_a_lost_timer_cannot_stop_the_agent_for_good(self):
+        back = TICK.split("\n  backstop:", 1)[1]
+        self.assertIn("environment: ninety-minute-timer", back)
+        # It must not share the half-hour timer's group, or the next timer would cancel it.
+        self.assertNotIn("concurrency", back)
+        # It looks at runs that succeeded, and stays quiet while the chain is alive.
+        self.assertIn("--status success", back)
+        guard, start = back.index("-lt 2700"), back.index("gh workflow run watch.yml")
+        self.assertLess(guard, start)
+        self.assertIn("exit 0", back[guard:start])
+        self.assertIn("-f by=timer", back)
+        # While runs keep failing the chain is alive, so it also looks at runs that merely began.
+        # Without this every failed run would add one more run 90 minutes later.
+        self.assertLess(back.index("-lt 1500"), back.index("--status success"))
 
     def test_the_timer_cannot_chase_its_own_tail(self):
         # With the wait timer missing, the tick job would start at once. It must then start nothing.
