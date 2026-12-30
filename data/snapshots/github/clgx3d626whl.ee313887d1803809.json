@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-12-18T20:30:00Z",
+ "id": "clgx3d626whl",
+ "impact": "none",
+ "name": "Incident with GitHub services",
+ "resolved_at": "2026-12-18T20:30:00Z",
+ "shortlink": "https://stspg.io/jt93n27lr5hb",
+ "updates": [
+  {
+   "at": "2026-12-18T20:30:00Z",
+   "body": "On December 18, starting around 19:55 UTC, some users may have encountered errors when pushing commits or using Git Large File Storage (LFS). The errors followed a network infrastructure change we made to curb abusive traffic. Error rates fell as we rolled back the change, and the rollback was complete at approximately 20:13 UTC.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

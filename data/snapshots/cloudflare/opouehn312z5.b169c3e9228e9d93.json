@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Workers"
+ ],
+ "created_at": "2026-12-15T18:34:23Z",
+ "id": "opouehn312z5",
+ "impact": "minor",
+ "name": "Cloudflare Workers API Error",
+ "resolved_at": "2026-12-15T18:47:31Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/opouehn312z5",
+ "updates": [
+  {
+   "at": "2026-12-15T18:34:23Z",
+   "body": "Cloudflare identified an increased errors when interacting with Workers API and Workers configuration in the dashboard. Customers might experience longer wait times on Workers endpoints, particularly when deploying a script. Workers that are already running in production are not affected. More updates to follow shortly.",
+   "changes": [
+    {
+     "name": "Workers",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-15T18:42:00Z",
+   "body": "API is recovering",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-15T18:47:31Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

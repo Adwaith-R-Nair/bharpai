@@ -1,0 +1,48 @@
+{
+ "components": [],
+ "created_at": "2026-10-30T20:59:14Z",
+ "id": "lyyfm7j4pkgl",
+ "impact": "minor",
+ "name": "Incident with Dependabot",
+ "resolved_at": "2026-10-30T23:29:06Z",
+ "shortlink": "https://stspg.io/5bh6qnzn76tk",
+ "updates": [
+  {
+   "at": "2026-10-30T20:59:14Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T21:00:18Z",
+   "body": "We are investigating elevated errors when viewing some Dependabot alerts.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T21:44:52Z",
+   "body": "We are continuing to investigate elevated errors when viewing some Dependabot alerts. We’ll provide more updates as we learn more.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T22:32:08Z",
+   "body": "We have mitigated impact and are seeing recovery. We are monitoring for full recovery.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T22:32:14Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-10-30T23:29:06Z",
+   "body": "On October 30, 2026, between 20:15 and 21:56 UTC, an advisory-publication-driven fan-out caused an unexpected saturation of network connections to the Dependabot alerts datastore. During this period we observed a high rate of write failures on this datastore; users saw elevated failure rates when dismissing or resolving Dependabot alerts, as well as failures when linking Dependabot update pull requests to Dependabot security alerts.  We also observed delays in creating and updating security alerts that extended through November 2, 2026.<br /><br />The unexpected fan-out was caused by a missing job queue throttle after the queues for the fan-out work were migrated as part of system maintenance. We have restored the fan-out throttle and further isolated and throttled these processes to guard against further disruptions.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

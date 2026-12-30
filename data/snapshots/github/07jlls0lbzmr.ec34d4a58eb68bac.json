@@ -1,0 +1,161 @@
+{
+ "components": [
+  "Issues",
+  "Pull Requests",
+  "Actions"
+ ],
+ "created_at": "2026-12-10T17:16:56Z",
+ "id": "07jlls0lbzmr",
+ "impact": "critical",
+ "name": "Disruption with some GitHub services",
+ "resolved_at": "2026-12-10T17:32:26Z",
+ "shortlink": "https://stspg.io/63dlnl09zxzw",
+ "updates": [
+  {
+   "at": "2026-12-10T17:16:56Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T17:19:09Z",
+   "body": "Pull Requests is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T17:20:05Z",
+   "body": "Issues is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T17:23:41Z",
+   "body": "Actions is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T17:26:34Z",
+   "body": "Issues is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "major_outage"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T17:28:16Z",
+   "body": "The degradation affecting Actions, Issues and Pull Requests has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "major_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-10T17:31:41Z",
+   "body": "A database failover resolved the issue, the issue is resolved. The RCA will contain more details.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-10T17:32:26Z",
+   "body": "On December 10, 2026, between 17:04 and 17:17 UTC, some requests to GitHub.com and the GitHub API failed. During this time, nearly all attempts to submit pull request reviews and comments on GitHub.com failed, and about half of Git LFS API requests and OAuth token requests failed. 5.8% of pull request API requests, 4.3% of GitHub Actions API requests and 0.2% of Issues requests returned errors. Overall, 1.7% of requests to GitHub.com returned errors. Git operations were not affected.<br /><br />An update to tools on our database servers was redeployed several times in a short period. Because of a specific difference in how our database servers in one cloud region are configured, each redeploy of a tools package briefly slowed their operating system disks. On one database cluster in this region, each slowdown caused the proxy that manages its database connections to back up. At the same time, that proxy was handling many more new connections than usual. An internal service that provides Copilot settings had lost access to its cache and slowed down, so requests to GitHub.com that call it hit our request timeout, which restarts the worker process handling the request. As those processes came back, they reconnected to our databases, and a routine deployment rolling out at the same time added more connections. The proxy backed up three times within five minutes. It recovered the first two times but not the third. We mitigated the incident by failing over that database cluster at 17:17 UTC.<br /><br />We are fixing how tools are deployed to our database servers so that repeated deployments no longer slow their disks, and we are investigating why the Copilot settings service lost access to its cache. We are also reviewing how deployments and autoscaling add new database connections while our systems are recovering from an incident like this one.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

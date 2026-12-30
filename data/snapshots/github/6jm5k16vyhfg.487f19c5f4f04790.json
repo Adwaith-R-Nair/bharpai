@@ -1,0 +1,124 @@
+{
+ "components": [
+  "Copilot",
+  "Copilot AI Model Providers"
+ ],
+ "created_at": "2026-11-09T23:16:32Z",
+ "id": "6jm5k16vyhfg",
+ "impact": "major",
+ "name": "Degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot",
+ "resolved_at": "2026-11-10T00:05:52Z",
+ "shortlink": "https://stspg.io/t5gqmprtrdf2",
+ "updates": [
+  {
+   "at": "2026-11-09T23:16:32Z",
+   "body": "We are investigating reports of degraded availability for Copilot",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T23:16:47Z",
+   "body": "We are experiencing degraded availability for GPT-5.3 Codex, GPT-5.6 Luna, and GPT-5.6 Sol in Copilot products and IDE surfaces due to an issue with an upstream model provider. We recommend choosing another model or selecting Auto to continue using Copilot until the issue is resolved.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T23:22:05Z",
+   "body": "Copilot AI Model Providers is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T23:22:46Z",
+   "body": "Copilot is operating normally.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T23:46:35Z",
+   "body": "The degradation affecting Copilot AI Model Providers has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-09T23:59:44Z",
+   "body": "The issue affecting GPT-5.3 Codex, GPT-5.6 Luna, and GPT-5.6 Sol in Copilot products and IDE surfaces has been mitigated. We are monitoring the service to ensure stability.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-10T00:05:52Z",
+   "body": "On November 9, 2026, between 22:47 UTC and 23:46 UTC, the Copilot service was degraded, and users experienced elevated error rates when using several GPT models. GPT-5.3 Codex, GPT-5.6 Luna, and GPT-5.6 Sol were the most affected models. On average, the error rate was 12.89% and peaked at 55.24% of requests to these models. Other GPT models, including GPT-6.1 Sol and GPT-6 Luna, also had elevated errors at lower rates. Models from other providers were not affected. This was due to an outage at one of our upstream model providers.<br /><br />The incident was mitigated when the upstream provider recovered.<br /><br />We are working to improve how Copilot routes around a failing model endpoint. This includes retrying more effectively during partial outages, moving traffic (including long-lived sessions) to healthy endpoints faster, making Fusion avoid degraded models, and adding redundant serving paths for models that rely on a single endpoint. These changes will reduce the impact of issues like this one in the future.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

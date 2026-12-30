@@ -1,0 +1,48 @@
+{
+ "components": [],
+ "created_at": "2026-11-04T08:45:00Z",
+ "id": "tc28c0wzrnpz",
+ "impact": "minor",
+ "name": "Increased task-related errors for Copilot Mission Control",
+ "resolved_at": "2026-11-04T10:01:44Z",
+ "shortlink": "https://stspg.io/hj74883wgn0t",
+ "updates": [
+  {
+   "at": "2026-11-04T08:45:00Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T08:47:14Z",
+   "body": "Copilot Mission Control is experiencing increased error rates (approx 2.5%) in listing and creating tasks due to upstream database throttling. We are investigating two potential mitigations.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T09:11:08Z",
+   "body": "We've identified the issue with a specific client version and are deploying a mitigation. We are already seeing partial recovery.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T09:50:33Z",
+   "body": "We're continuing to see recovery as rollout continues",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T10:01:39Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-04T10:01:44Z",
+   "body": "On November 4, 2026, between approximately 03:40 UTC and 10:01 UTC, some Copilot agent users experienced errors listing and creating agent tasks. On average, 1.22% of requests were failed, with a peak of 2.68% over a ten-minute interval.<br /><br />The issue occurred when increased task-list traffic and expensive queries exhausted shared database capacity. We mitigated the broader impact by disabling a client experiment and temporarily restricting task-list requests from the affected client. Task-list requests remained restricted after the wider service recovered; we removed the blanket restriction on November 6 and continued a gradual rollout.<br /><br />We’ve since improved task-list queries, moved rate limiting to separate infrastructure and added capacity monitoring. We’re continuing to reduce unnecessary client requests and validate capacity before expanding the rollout to reduce the chance of recurrence.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

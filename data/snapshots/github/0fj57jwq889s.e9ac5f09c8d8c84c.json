@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Actions"
+ ],
+ "created_at": "2026-11-29T03:22:08Z",
+ "id": "0fj57jwq889s",
+ "impact": "minor",
+ "name": "Incident with Actions",
+ "resolved_at": "2026-11-29T03:48:17Z",
+ "shortlink": "https://stspg.io/16fzv2z31r0q",
+ "updates": [
+  {
+   "at": "2026-11-29T03:22:08Z",
+   "body": "We are investigating reports of degraded performance for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-29T03:24:36Z",
+   "body": "We are currently investigating issues with Actions. Users may see delayed jobs or job failures. We will provide further updates as we investigate.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-29T03:42:13Z",
+   "body": "The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-29T03:48:17Z",
+   "body": "On November 29, 2026, between 03:01 UTC and 03:32 UTC, GitHub Actions was degraded. During this time, 5% of workflow runs failed to start within 5 minutes and 2% of workflow runs failed with an infrastructure error. <br /><br />A node within one of our Redis clusters responsible for orchestrating workflow runs became unresponsive, causing failures to in-flight workflow runs. Recovery began after failing over the node, which allowed workflow runs to resume around 3:32 UTC. We are working with our service provider to investigate what caused this node to become unresponsive and identify how to prevent this failure scenario from reoccurring.  <br /><br />We are working on long term improvements to move data required for in-flight workflow runs to more durable storage to improve our resiliency and speed to failover when a cache node becomes unavailable.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

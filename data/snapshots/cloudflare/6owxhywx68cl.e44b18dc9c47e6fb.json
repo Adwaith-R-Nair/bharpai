@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Chicago, United States - (ORD)",
+  "R2"
+ ],
+ "created_at": "2026-12-16T08:09:20Z",
+ "id": "6owxhywx68cl",
+ "impact": "minor",
+ "name": "R2 performance issues in Chicago, Illinois",
+ "resolved_at": "2026-12-16T09:29:30Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/6owxhywx68cl",
+ "updates": [
+  {
+   "at": "2026-12-16T08:09:20Z",
+   "body": "Cloudflare is investigating R2 performance issues in Chicago. Users may experience elevated error rates. More updates to follow shortly.",
+   "changes": [
+    {
+     "name": "Chicago, United States - (ORD)",
+     "new": "operational",
+     "old": "under_maintenance"
+    },
+    {
+     "name": "R2",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-16T09:29:30Z",
+   "body": "This incident is cancelled as there is no customer impact. ",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

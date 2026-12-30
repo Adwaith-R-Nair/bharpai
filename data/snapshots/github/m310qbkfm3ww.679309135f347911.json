@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-11-19T17:06:26Z",
+ "id": "m310qbkfm3ww",
+ "impact": "minor",
+ "name": "Disruption with some GitHub services",
+ "resolved_at": "2026-11-19T18:17:42Z",
+ "shortlink": "https://stspg.io/pvjz2g01trc7",
+ "updates": [
+  {
+   "at": "2026-11-19T17:06:27Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-19T17:43:44Z",
+   "body": "Starting around 18:02 UTC on November 5, GitHub web sessions stopped being renewed based on recent activity, so users were signed out when their sessions expired due to inactivity. These sign-outs were caused by a bug in session renewal, not due to a security incident.<br /><br />We believe we fixed the bug at 05:23 UTC on November 19, and sessions created since then should renew as usual. We’re continuing to monitor the situation.<br /><br />If you had an inactive session from that period, you may still find that you’re signed out when you return to GitHub. If that happens, all you need to do is sign back in.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-19T18:05:21Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-19T18:17:42Z",
+   "body": "Between November 5, 2026, at 18:02 UTC and November 19, 2026, at 18:05 UTC, GitHub users experienced unexpected expiration of their web browser sessions despite continued activity, requiring them to login. An authentication change introduced an issue that caused web requests to bypass the session activity updates and cookie renewal that normally extend session lifetime. Affected sessions consequently expired when they reached their initial expiration time.<br /><br />We mitigated the incident by deploying a fix to ensure that continued web activity renews session expiration and browser cookies.<br /><br />We are adding monitoring to detect unexpected drops in session renewal activity, helping us catch similar issues sooner and reduce their impact on users.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

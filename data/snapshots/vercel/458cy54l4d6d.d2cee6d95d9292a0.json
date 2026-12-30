@@ -1,0 +1,100 @@
+{
+ "components": [
+  "Dashboard",
+  "Builds"
+ ],
+ "created_at": "2026-07-10T19:15:53Z",
+ "id": "458cy54l4d6d",
+ "impact": "minor",
+ "name": "Erroneous budget notifications",
+ "resolved_at": "2026-07-10T22:36:10Z",
+ "shortlink": "https://stspg.io/274dc78rzc6q",
+ "updates": [
+  {
+   "at": "2026-07-10T19:15:53Z",
+   "body": "We've identified an issue where some customers may receive erroneous spend management budget notifications due to a spend management budget miscalculation. Affected teams with spend management budgets configured to pause projects may also experience paused deployments. We are currently investigating this issue. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-10T19:53:44Z",
+   "body": "We've identified and fixed the underlying issue. Our team is now unpausing deployments that were inadvertently paused as a result.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-10T20:50:35Z",
+   "body": "We've compiled a list of deployments that were paused due to this incident and are now unpausing them in batches. If your deployment was paused, you can also navigate to the Vercel dashboard and click the unpause button in the banner.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-10T21:32:58Z",
+   "body": "We are still working to unpause affected teams that were erroneously paused due to the spend management budget miscalculation.\n\nWe will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-10T22:36:10Z",
+   "body": "We have unpaused all impacted deployments. We will continue to monitor the situation.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

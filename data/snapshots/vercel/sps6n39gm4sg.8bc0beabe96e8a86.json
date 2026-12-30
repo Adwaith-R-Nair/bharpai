@@ -1,0 +1,134 @@
+{
+ "components": [
+  "Builds",
+  "Git Integrations"
+ ],
+ "created_at": "2026-10-12T13:35:07Z",
+ "id": "sps6n39gm4sg",
+ "impact": "major",
+ "name": "Increased build and deployment failures",
+ "resolved_at": "2026-10-12T20:11:12Z",
+ "shortlink": "https://stspg.io/cfrfjg8fqxfr",
+ "updates": [
+  {
+   "at": "2026-10-12T13:35:07Z",
+   "body": "We've identified an issue where some customers may experience build failures or deployments that fail to start. We are investigating this issue. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-12T14:08:54Z",
+   "body": "We have identified the issue and are working on a fix. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-12T14:57:41Z",
+   "body": "Build and deployment failure rates have decreased, but some builds remain queued and are taking longer to start. We are continuing to work on a fix. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-12T16:10:48Z",
+   "body": "We are continuing to work on a fix. Due to an upstream incident at GitHub (https://www.githubstatus.com/incidents/93njd414rpbx), some builds and deployments for GitHub-connected projects are still failing. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-12T18:33:36Z",
+   "body": "Deployment events, such as updating the deployment status on pull requests, are delayed and the backlog is being processed. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-12T19:56:56Z",
+   "body": "The backlog of deployment events has been processed. We will continue to monitor and provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-10-12T20:11:12Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

@@ -1,0 +1,94 @@
+{
+ "components": [
+  "Dashboard",
+  "Builds",
+  "Git Integrations"
+ ],
+ "created_at": "2026-07-16T23:09:29Z",
+ "id": "vqndbxzgzhx9",
+ "impact": "minor",
+ "name": "GitHub-linked deployments and authentication affected",
+ "resolved_at": "2026-07-17T00:42:10Z",
+ "shortlink": "https://stspg.io/yht3lc3nr2g8",
+ "updates": [
+  {
+   "at": "2026-07-16T23:09:29Z",
+   "body": "We are investigating elevated error rates for users logging in to Vercel using their GitHub account and connecting their GitHub accounts to Vercel. Login with email or other sign-in methods is unaffected.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-16T23:39:29Z",
+   "body": "We've identified an issue affecting deployments for projects linked to GitHub repositories, as well as GitHub login, signup, and account connections. CLI deployments and other sign-in methods are unaffected. We will share updates as they become available.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-17T00:07:15Z",
+   "body": "Deployments for projects linked to GitHub repositories are recovering. Some customers may continue to experience delayed build starts or builds stuck in an initializing state while recovery continues. We will provide additional updates as they become available. GitHub login, signup, and account connections are recovered.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-17T00:42:10Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Git Integrations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

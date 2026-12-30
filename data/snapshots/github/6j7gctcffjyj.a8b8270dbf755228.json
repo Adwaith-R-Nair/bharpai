@@ -1,0 +1,42 @@
+{
+ "components": [],
+ "created_at": "2026-12-01T18:47:17Z",
+ "id": "6j7gctcffjyj",
+ "impact": "minor",
+ "name": "Intermittent Issues with Release Downloads",
+ "resolved_at": "2026-12-01T20:27:42Z",
+ "shortlink": "https://stspg.io/f3bpwqxlk6tb",
+ "updates": [
+  {
+   "at": "2026-12-01T18:47:18Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T18:47:59Z",
+   "body": "Customers may experience intermittent 618 response codes when fetching release assets. We’re investigating root cause and potential mitigations.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T19:19:41Z",
+   "body": "We have a mitigation in place and are monitoring for full recovery for release download success rate.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T19:38:29Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-01T20:27:42Z",
+   "body": "On November 30, 2026, between 20:15 UTC and December 1, 2026 at 18:40 UTC, some downloads of release assets from github.com failed intermittently. Affected requests were redirected to a download link that had already expired, and the client received an error instead of the file. The issue appeared to affect unauthenticated downloads, including automated tools and CI workflows that fetch release assets. Because the failures were intermittent, some retries succeeded.<br /><br />We believe the failures are linked to a configuration change in our caching layer that extended how long cached responses could be reused. This change appears to have allowed some cached redirects to outlive the short-lived download links they contained. We reverted the change at 18:29 UTC on December 1, and error levels returned to normal by 18:40 UTC.<br /><br />To prevent a recurrence, we are working to make sure cached redirects cannot outlive the download links they contain, to add monitoring for expired download links, and to improve how customer reports of download failures reach our engineering teams.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

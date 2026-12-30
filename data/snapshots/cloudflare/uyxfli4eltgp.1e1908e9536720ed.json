@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Access"
+ ],
+ "created_at": "2026-12-08T17:20:54Z",
+ "id": "uyxfli4eltgp",
+ "impact": "minor",
+ "name": "Access Configuration Update Delays",
+ "resolved_at": "2026-12-08T17:57:24Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/uyxfli4eltgp",
+ "updates": [
+  {
+   "at": "2026-12-08T17:20:54Z",
+   "body": "Cloudflare engineering is investigating and issue causing application and policy updates to be delayed. Application authentication and policy enforcement is not impacted.",
+   "changes": [
+    {
+     "name": "Access",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-08T17:47:49Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-08T17:57:24Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

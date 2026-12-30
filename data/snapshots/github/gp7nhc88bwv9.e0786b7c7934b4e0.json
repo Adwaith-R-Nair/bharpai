@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Copilot AI Model Providers"
+ ],
+ "created_at": "2026-11-19T15:56:02Z",
+ "id": "gp7nhc88bwv9",
+ "impact": "minor",
+ "name": "Degraded availability for GPT-6 Luna in Copilot",
+ "resolved_at": "2026-11-19T16:37:00Z",
+ "shortlink": "https://stspg.io/vv0kzmyd9wqs",
+ "updates": [
+  {
+   "at": "2026-11-19T15:56:02Z",
+   "body": "We are investigating reports of degraded performance for Copilot AI Model Providers",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-19T15:57:24Z",
+   "body": "We are experiencing degraded availability for the GPT-6 Luna model in Copilot products and IDE surfaces. This is due to an issue with an upstream model provider. While we work with them to resolve the issue, we recommend choosing another model or selecting 'Fusion' to continue using Copilot.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-19T16:28:40Z",
+   "body": "The degradation affecting Copilot AI Model Providers has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-19T16:37:00Z",
+   "body": "On November 19, 2026, between 15:38 and 16:18 UTC, GitHub Copilot requests using the GPT-6 Luna model experienced degraded availability. During this time, an average of 45% of GPT-6 Luna requests failed, peaking at 63%. Copilot Fusion Max was also temporarily unavailable during this incident. Users could continue using Copilot by selecting a different model.<br /><br />The degradation was caused by an issue with an upstream model provider. GitHub engineers detected the issue through automated monitoring, worked with the provider to resolve it, and restored full service. Error rates returned to normal by 16:18 UTC, and Copilot Fusion Max was available again by 16:25 UTC. We are working to improve the availability of Copilot Fusion against such model provider outages in the future.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

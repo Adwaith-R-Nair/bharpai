@@ -1,0 +1,48 @@
+{
+ "components": [],
+ "created_at": "2026-11-25T23:06:54Z",
+ "id": "m0wvf9pt3l0l",
+ "impact": "minor",
+ "name": "LFS degradation for some customers",
+ "resolved_at": "2026-11-26T00:43:01Z",
+ "shortlink": "https://stspg.io/ywpzwl4yl621",
+ "updates": [
+  {
+   "at": "2026-11-25T23:06:54Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T23:10:38Z",
+   "body": "We have identified an issue that impacts Large File Storage (LFS) for a small number of customers. We are working on mitigation.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T23:45:35Z",
+   "body": "We're continuing to investigate elevated error rates affecting a small number of customers using Git LFS. We are still assessing mitigation options and will share updates as we learn more.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-26T00:28:37Z",
+   "body": "We've applied a mitigation to fix the issues in Git LFS. We are seeing improvements in telemetry and are monitoring for full recovery.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-26T00:41:11Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-26T00:43:01Z",
+   "body": "On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded. During this time, an average of 2% of Git LFS requests failed, peaking at 4%. Many more requests initially failed but succeeded when Git LFS clients automatically retried them, which caused slower uploads and downloads for affected users. Other Git operations were not affected. This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions, leaving them unable to respond to requests in time.<br /><br />We mitigated the incident by moving most Git LFS traffic from the affected region to other regions with more capacity. Error rates returned to normal by 00:28 UTC.<br /><br />We are working to limit the impact of high-volume unauthenticated traffic on Git LFS, and to add capacity in the affected region, to prevent similar disruptions in the future.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

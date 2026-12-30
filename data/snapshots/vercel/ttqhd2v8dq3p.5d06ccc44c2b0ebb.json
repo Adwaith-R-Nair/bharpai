@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-09-17T05:11:00Z",
+ "id": "ttqhd2v8dq3p",
+ "impact": "none",
+ "name": "Failures delivering Logs to Drains",
+ "resolved_at": "2026-09-17T07:11:00Z",
+ "shortlink": "https://stspg.io/167k97c1j9d8",
+ "updates": [
+  {
+   "at": "2026-09-17T07:11:00Z",
+   "body": "Between September 16, 2026 11:06 UTC and September 17, 2026 07:11 UTC, some customers experienced failed drain deliveries.\n\nAn update caused larger payloads to exceed a 5 MB delivery-size limit at some Drain destinations. We have implemented a fix that splits larger payloads into smaller payloads before delivery. Affected Drains data could not be redelivered.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

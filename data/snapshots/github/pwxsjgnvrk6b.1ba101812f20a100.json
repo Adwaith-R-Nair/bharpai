@@ -1,0 +1,143 @@
+{
+ "components": [
+  "Webhooks",
+  "Actions",
+  "Pages"
+ ],
+ "created_at": "2026-10-30T17:50:54Z",
+ "id": "pwxsjgnvrk6b",
+ "impact": "major",
+ "name": "Incident with Actions, Pages, and Webhooks",
+ "resolved_at": "2026-10-30T19:23:40Z",
+ "shortlink": "https://stspg.io/5cd2m4n59spv",
+ "updates": [
+  {
+   "at": "2026-10-30T17:50:54Z",
+   "body": "We are investigating reports of degraded performance for Actions and Webhooks",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T18:00:58Z",
+   "body": "Pages is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T18:06:21Z",
+   "body": "We continue to investigate delays affecting Actions workflows, Pages deployments, and webhook events, along with errors affecting code search and live updates. We have taken mitigation steps. Actions processing and Pages deployments are showing signs of recovery, but impact has not fully resolved. We are monitoring recovery and investigating the underlying cause.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T18:32:23Z",
+   "body": "All affected services have recovered following mitigation. We continue to investigate root cause.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-30T18:32:39Z",
+   "body": "The degradation affecting Actions, Pages and Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-10-30T19:23:40Z",
+   "body": "On October 30, 2026, from 17:50 to 18:32 UTC, Actions, Pages, and Webhooks experienced degraded performance. Actions workflow processing, Pages deployments, and webhook deliveries were delayed, and code search and live updates returned errors. Some Actions queues took additional time to drain after mitigation, and the incident was resolved at 19:23 UTC. <br /><br />The impact was triggered by maintenance on a cloud network gateway connecting an Actions service in the GitHub data center to Redis clusters in the Central US Azure region. The service's Redis client retried aggressively and redialed those connections. That produced a connection storm that saturated the gateway, with about 90% of connection attempts failing. Other services sharing the same network path were degraded as well. <br /><br />We mitigated the incident by removing the affected resources from rotation, which ended the connection storm and allowed the gateway to recover. We have already reduced the number of connection retries in the impacted service and are further improving retry behavior with jittered backoff, shorter connect timeouts, and retry budgets. We are also working with our infrastructure team to make GitHub more resilient to gateway maintenance.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

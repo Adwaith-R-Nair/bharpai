@@ -1,0 +1,86 @@
+{
+ "components": [
+  "Git Operations"
+ ],
+ "created_at": "2026-11-03T20:57:14Z",
+ "id": "13b6lyl8d7bz",
+ "impact": "minor",
+ "name": "Incident with Git Operations",
+ "resolved_at": "2026-11-03T22:41:03Z",
+ "shortlink": "https://stspg.io/n478rfsspcmr",
+ "updates": [
+  {
+   "at": "2026-11-03T20:57:14Z",
+   "body": "We are investigating reports of degraded performance for Git Operations",
+   "changes": [
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-03T21:37:34Z",
+   "body": "We have identified the issue impacting Git Operations and are beginning to roll out a mitigation. We will follow up with another update when we begin to see recovery.",
+   "changes": [
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-03T22:05:09Z",
+   "body": "Our mitigation is rolled out and customers should start seeing improvements to Git Operations. We will continue to provide updates on mitigation status.",
+   "changes": [
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-03T22:37:27Z",
+   "body": "We are seeing significant improvement, though some Git Operations may be slow for a small set of customers. We are marking this as mitigated and will continue to monitor.",
+   "changes": [
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-03T22:37:36Z",
+   "body": "The degradation affecting Git Operations has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-03T22:41:03Z",
+   "body": "On November 3, 2026, between 15:00 UTC and 22:37 UTC, Git operations over HTTPS on GitHub.com were degraded. Clones, fetches, and pushes over HTTPS were slow, and some failed. For about half of Git HTTPS traffic, median response time rose from under 100 milliseconds to as high as 5 seconds. On average, the error rate was 0.65% and peaked at 1.29% of requests to the service. Git operations over SSH were not affected. <br /><br />This was due to a buildup of excess connections on the hosts that serve Git HTTPS traffic, which saturated their network capacity and caused slow and failed responses for all clients served by those hosts. <br /><br />We mitigated the incident by blocking a client traffic pattern at our load balancers and reloading them, which released the excess connections. The block also prevented some users of one third-party integration from performing Git operations over HTTPS until we removed it on November 4 at 13:26 UTC. <br /><br />We are working to alert on sustained Git HTTPS latency sooner and make load balancer mitigations take effect on existing connections immediately.",
+   "changes": [
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

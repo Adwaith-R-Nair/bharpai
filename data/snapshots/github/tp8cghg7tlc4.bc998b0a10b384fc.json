@@ -1,0 +1,140 @@
+{
+ "components": [
+  "Webhooks",
+  "Actions",
+  "Pages"
+ ],
+ "created_at": "2026-11-09T18:12:37Z",
+ "id": "tp8cghg7tlc4",
+ "impact": "critical",
+ "name": "Incident with Actions and Checks API",
+ "resolved_at": "2026-11-09T18:59:32Z",
+ "shortlink": "https://stspg.io/7yw63xl9ztrv",
+ "updates": [
+  {
+   "at": "2026-11-09T18:12:37Z",
+   "body": "We are investigating reports of degraded availability for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T18:14:58Z",
+   "body": "Actions is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T18:23:13Z",
+   "body": "Webhooks is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T18:24:13Z",
+   "body": "We're investigating elevated errors affecting GitHub Actions and the Checks API. We'll share another update as we learn more.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T18:30:17Z",
+   "body": "Pages is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T18:43:24Z",
+   "body": "The degradation affecting Actions, Pages and Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "major_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-09T18:59:32Z",
+   "body": "On November 9, 2026, between 18:07 and 18:59 UTC, GitHub Actions experienced degraded performance. During this time, some customers saw workflow runs fail to start, update or report status correctly. An average of 28% of workflow runs were affected, peaking at 65% during the worst period of the incident. Once Actions services recovered, some jobs were left in a state that limited available concurrency until the runs were released. <br /><br />The incident occurred during a planned migration of a core Actions database from GitHub’s datacenter to a new cloud region. After the migration completed, we shifted Actions service traffic to the new region. The volume of requests exceeded the capacity and rate limits configured there, so a portion of requests were rejected and workflow updates failed. Dependent services, including Webhooks, Pages and Copilot code review, saw secondary impact. <br /><br />We mitigated impact by shifting some of the traffic back to the original region, allowing service traffic to remain within the configured limits. We then increased capacity and rate limits in the new region before gradually shifting traffic back. While this was a one-time migration event for this cluster that is now complete, we are improving how we validate capacity and limits before shifting traffic during remaining migrations, including shifting traffic in smaller steps. To address the stuck runs left after the incident, we are improving our ability to detect and mitigate these runs for future cases as well as readying an API to enable customers to address this themselves.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

@@ -1,0 +1,151 @@
+{
+ "components": [
+  "Webhooks",
+  "Actions"
+ ],
+ "created_at": "2026-11-09T10:00:35Z",
+ "id": "xxb3l2bm76dr",
+ "impact": "major",
+ "name": "Incident with Webhooks and Actions",
+ "resolved_at": "2026-11-09T11:50:35Z",
+ "shortlink": "https://stspg.io/4vdghm7tycm4",
+ "updates": [
+  {
+   "at": "2026-11-09T10:00:35Z",
+   "body": "We are investigating reports of degraded performance for Actions and Webhooks",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T10:28:19Z",
+   "body": "We're investigating delays in Actions runs start times and webhook deliveries.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T10:47:25Z",
+   "body": "We've applied a mitigation and are monitoring for recovery.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T11:06:35Z",
+   "body": "The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T11:17:28Z",
+   "body": "Webhooks is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T11:42:04Z",
+   "body": "Webhooks is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-09T11:45:07Z",
+   "body": "The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-09T11:50:35Z",
+   "body": "On November 9, 2026, from 09:23 to 11:40 UTC, one of our job queue clusters was degraded, delaying webhook deliveries, Actions workflow runs, and Dependabot and dependency graph updates. Until mitigation at 10:37 UTC, an average of 26% of webhook deliveries were delayed, peaking at 30%, and the backlog cleared by 11:40 UTC. Some deliveries were delayed by up to 3.5 hours, and delays for a small share began as early as 01:00 UTC. Actions skips events older than 30 minutes, so some workflow runs did not start. <br /><br />The incident was caused by a degraded host that had slowed one of the cluster's Kafka brokers since November 7. The broker stopped reporting the metrics our alerts rely on, so we did not identify it until it stalled the cluster on November 9. <br /><br />We mitigated the incident by removing the broker from service. We have since added an alert that pages us within 30 minutes when a host slows a broker this way, so we can remove the broker before it affects customers.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

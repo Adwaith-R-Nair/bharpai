@@ -1,0 +1,83 @@
+{
+ "components": [
+  "Dashboard",
+  "API"
+ ],
+ "created_at": "2026-12-15T17:20:04Z",
+ "id": "k7gbhq72cbbr",
+ "impact": "major",
+ "name": "Errors sending notifications",
+ "resolved_at": "2026-12-15T19:30:15Z",
+ "shortlink": "https://stspg.io/zmk08z76blrl",
+ "updates": [
+  {
+   "at": "2026-12-15T17:20:04Z",
+   "body": "We have identified an issue causing notifications to fail to send. This began at approximately 16:28 UTC and affects all notifications. Some customers may also see errors when they set up multi-factor authentication (MFA), generate new MFA recovery codes, or request account deletion.\n\nWe are working on a fix and will share updates as they become available.",
+   "changes": [
+    {
+     "name": "API",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-15T18:01:00Z",
+   "body": "A fix has been implemented and new notifications are being sent out. We are investigating the status of notifications that were attempted during the impacted period, and we will share more details when they are available.",
+   "changes": [
+    {
+     "name": "API",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Dashboard",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-15T18:24:46Z",
+   "body": "Notifications have recovered and new notifications are continuing to be sent out. We are continuing to investigate the status of notifications that were attempted during the impact period and will provide another update shortly.",
+   "changes": [
+    {
+     "name": "API",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Dashboard",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-15T19:30:15Z",
+   "body": "Notifications, setup for multi-factor authentication (MFA), MFA recovery codes, and account deletions remain recovered.\n\nWe are working to notify a subset of affected customers and resend missing notifications.",
+   "changes": [
+    {
+     "name": "API",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

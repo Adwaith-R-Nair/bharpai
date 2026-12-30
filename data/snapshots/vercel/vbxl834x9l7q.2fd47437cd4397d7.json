@@ -1,0 +1,86 @@
+{
+ "components": [
+  "Drains"
+ ],
+ "created_at": "2026-08-06T16:37:10Z",
+ "id": "vbxl834x9l7q",
+ "impact": "minor",
+ "name": "Delays delivering log drains",
+ "resolved_at": "2026-08-06T18:29:45Z",
+ "shortlink": "https://stspg.io/jygyd62lmmdx",
+ "updates": [
+  {
+   "at": "2026-08-06T16:37:10Z",
+   "body": "We've identified an issue causing delays in log drain delivery. We are investigating and will provide updates as they become available.",
+   "changes": [
+    {
+     "name": "Drains",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-08-06T16:58:35Z",
+   "body": "We continue to investigate this issue and will provide updates as they become available.",
+   "changes": [
+    {
+     "name": "Drains",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-08-06T17:06:01Z",
+   "body": "We've identified the issue and are working on a fix. We will provide updates as they become available.",
+   "changes": [
+    {
+     "name": "Drains",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-08-06T17:48:17Z",
+   "body": "We are beginning to see recovery and continue to work on the issue. We will provide updates as they become available.",
+   "changes": [
+    {
+     "name": "Drains",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-08-06T18:19:33Z",
+   "body": "Log drain delivery has recovered. We are monitoring while remaining delayed deliveries are processed.",
+   "changes": [
+    {
+     "name": "Drains",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-08-06T18:29:45Z",
+   "body": "This incident has been resolved. Log drain delivery has recovered and remaining delayed deliveries have been processed.",
+   "changes": [
+    {
+     "name": "Drains",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

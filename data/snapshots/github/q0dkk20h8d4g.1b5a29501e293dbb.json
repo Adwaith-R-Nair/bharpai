@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-12-01T16:18:02Z",
+ "id": "q0dkk20h8d4g",
+ "impact": "minor",
+ "name": "Temporary degradation of Copilot Connectors (Preview)",
+ "resolved_at": "2026-12-01T16:59:04Z",
+ "shortlink": "https://stspg.io/g5s9k33j80fq",
+ "updates": [
+  {
+   "at": "2026-12-01T16:18:02Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T16:32:51Z",
+   "body": "Users may experience errors when using Copilot Connectors (in public preview). We are investigating issues with an upstream provider and exploring paths to mitigation.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T16:55:36Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-01T16:59:04Z",
+   "body": "On December 1, 2026, between approximately 14:00 UTC and 16:50 UTC, some users intermittently experienced errors when accessing or using Copilot Connectors (public preview). A failure in GitHub’s request-routing infrastructure prevented some requests from reaching Copilot Connectors. Service recovered as the underlying infrastructure degradation was mitigated. We are working to improve our end-to-end monitoring to detect similar routing failures sooner.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

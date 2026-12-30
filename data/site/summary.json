@@ -1,0 +1,126 @@
+{
+ "cases": 24,
+ "counts": {
+  "CLAIM_READY": 0,
+  "EVIDENCE_REQUEST": 4,
+  "REFUSED": 20
+ },
+ "generated_at": "2026-12-30T07:36:41Z",
+ "ledger": {
+  "head": "eb37d8ab8512204f504079285ac0619754e5dfe99ea138c88d925cab372819b7",
+  "key_id": "4834632c4caa0ef3",
+  "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
+  "receipts": 182
+ },
+ "model": {
+  "enabled": false
+ },
+ "run": "20261230T073641Z",
+ "runs": [
+  {
+   "cases": 24,
+   "decisions": 24,
+   "duration_ms": 1345,
+   "receipts": 182,
+   "run": "20261230T073641Z",
+   "seq": 182,
+   "trigger": "push",
+   "ts": "2026-12-30T07:36:41Z"
+  }
+ ],
+ "runs_total": 1,
+ "tenant": {
+  "name": "Example buyer",
+  "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
+  "sample_evidence": false
+ },
+ "vendors": [
+  {
+   "clause": {
+    "detail": "",
+    "found": [
+     "commitment",
+     "period",
+     "deadline",
+     "evidence",
+     "scope_exclusion",
+     "cause_exclusion",
+     "tier_10",
+     "tier_25",
+     "tier_50"
+    ],
+    "missing": [],
+    "ok": true,
+    "page_sha256": "85480685d7d8c04c35774cf682e48cf03d39b6acb4cf219577ba80cb705c0c51",
+    "reason": "OK",
+    "vendor": "vercel"
+   },
+   "commitment_pct": "99.99",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "feed_error": "",
+   "feed_ok": true,
+   "id": "vercel",
+   "incidents_held": 50,
+   "name": "Vercel",
+   "period": "month",
+   "plan": "Enterprise",
+   "skipped": 0,
+   "sla_url": "https://vercel.com/legal/sla",
+   "status_host": "www.vercel-status.com"
+  },
+  {
+   "clause": {
+    "detail": "",
+    "found": [
+     "commitment",
+     "period",
+     "notice",
+     "deadline",
+     "evidence",
+     "formula"
+    ],
+    "missing": [],
+    "ok": true,
+    "page_sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "reason": "OK",
+    "vendor": "cloudflare"
+   },
+   "commitment_pct": "100",
+   "coverage_start": "2026-12-05T14:08:13Z",
+   "feed_error": "",
+   "feed_ok": true,
+   "id": "cloudflare",
+   "incidents_held": 50,
+   "name": "Cloudflare",
+   "period": "month",
+   "plan": "Business",
+   "skipped": 0,
+   "sla_url": "https://www.cloudflare.com/business-sla/",
+   "status_host": "www.cloudflarestatus.com"
+  },
+  {
+   "clause": {
+    "detail": "no sentence from the SLA has been read and pinned",
+    "found": [],
+    "missing": [],
+    "ok": false,
+    "page_sha256": null,
+    "reason": "UNPINNED",
+    "vendor": "github"
+   },
+   "commitment_pct": "99.9",
+   "coverage_start": "2026-10-30T17:50:54Z",
+   "feed_error": "",
+   "feed_ok": true,
+   "id": "github",
+   "incidents_held": 50,
+   "name": "GitHub",
+   "period": "quarter",
+   "plan": "Enterprise Cloud",
+   "skipped": 0,
+   "sla_url": "https://github.com/customer-terms/github-online-services-sla",
+   "status_host": "www.githubstatus.com"
+  }
+ ],
+ "version": "0.1.0"
+}

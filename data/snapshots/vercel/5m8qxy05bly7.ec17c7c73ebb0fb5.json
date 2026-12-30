@@ -1,0 +1,32 @@
+{
+ "components": [
+  "Blob",
+  "Sandbox"
+ ],
+ "created_at": "2026-11-10T21:04:28Z",
+ "id": "5m8qxy05bly7",
+ "impact": "minor",
+ "name": "Elevated Sandbox and Blob request latency and errors",
+ "resolved_at": "2026-11-10T21:04:28Z",
+ "shortlink": "https://stspg.io/16064cy91gh1",
+ "updates": [
+  {
+   "at": "2026-11-10T21:04:28Z",
+   "body": "On November 10, 2026, between 19:16 and 19:34 UTC, some Sandbox and Blob API requests in iad1 region experienced elevated latency and errors.\n\nA fix was applied, restoring service at 19:34 UTC and preventing this issue from recurring.\n\nThis incident lasted 18 minutes and is being reported retroactively. We apologize for the disruption.",
+   "changes": [
+    {
+     "name": "Blob",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Sandbox",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

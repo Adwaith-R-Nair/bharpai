@@ -1,0 +1,86 @@
+{
+ "components": [
+  "API Requests"
+ ],
+ "created_at": "2026-11-08T10:36:05Z",
+ "id": "pyynvrm1vskw",
+ "impact": "minor",
+ "name": "Increase in timeouts for some unauthenticated users",
+ "resolved_at": "2026-11-08T12:32:35Z",
+ "shortlink": "https://stspg.io/5yt31mfmyc6p",
+ "updates": [
+  {
+   "at": "2026-11-08T10:36:05Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-08T11:16:19Z",
+   "body": "We are continuing to investigate degraded performance primarily for unauthenticated users.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-08T11:20:57Z",
+   "body": "API Requests is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-08T11:50:49Z",
+   "body": "We've identified a problematic component and are working to redeploy it.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-08T11:56:20Z",
+   "body": "The degradation affecting API Requests has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-08T12:29:30Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-08T12:32:35Z",
+   "body": "On November 8, 2026, between 08:43 and 12:29 UTC, unauthenticated requests to github.com and the GitHub REST API experienced elevated error rates. During this period, 11.3% of unauthenticated requests and 46.1% of release asset download requests failed. Authenticated requests were largely unaffected.<br /><br />Initial errors occurred in a backend service handling unauthenticated web traffic. A subsequent traffic spike caused high CPU utilization on servers in our caching layer. Some servers remained unhealthy after the spike ended, prolonging the disruption. We restored service by restarting caching software and rebooting affected servers.<br /><br />We are improving monitoring to detect these failures sooner, investigating why affected servers did not recover automatically, and reviewing caching behavior to better protect backend services during failures.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

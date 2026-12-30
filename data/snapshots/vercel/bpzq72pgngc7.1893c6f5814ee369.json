@@ -1,0 +1,146 @@
+{
+ "components": [
+  "Drains",
+  "Logs",
+  "Observability",
+  "Queues",
+  "Workflow"
+ ],
+ "created_at": "2026-10-10T00:15:49Z",
+ "id": "bpzq72pgngc7",
+ "impact": "major",
+ "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
+ "resolved_at": "2026-10-10T01:37:00Z",
+ "shortlink": "https://stspg.io/mz4bqspyxvy7",
+ "updates": [
+  {
+   "at": "2026-10-10T00:15:50Z",
+   "body": "We've identified an issue where some customers may experience delayed drain delivery, delayed logs, metrics, and traces, and Workflow runs that remain pending in Washington (iad1).\n\nWe are investigating this issue. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Queues",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Drains",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Logs",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-10-10T00:35:51Z",
+   "body": "A fix has been implemented and delivery has resumed. Delayed Drains deliveries and Observability data are being processed. We are continuing to monitor.",
+   "changes": [
+    {
+     "name": "Queues",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Drains",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Logs",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-10T01:12:26Z",
+   "body": "Delayed Drains deliveries, Observability data, and Build logs have been processed now. We are continuing to monitor and we will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Queues",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Drains",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Logs",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-10-10T01:37:00Z",
+   "body": "All services have recovered.",
+   "changes": [
+    {
+     "name": "Queues",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Drains",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Logs",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

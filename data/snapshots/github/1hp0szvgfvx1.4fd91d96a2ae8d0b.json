@@ -1,0 +1,98 @@
+{
+ "components": [
+  "Copilot AI Model Providers"
+ ],
+ "created_at": "2026-12-03T11:29:40Z",
+ "id": "1hp0szvgfvx1",
+ "impact": "critical",
+ "name": "Disruption with some GitHub services",
+ "resolved_at": "2026-12-03T11:57:58Z",
+ "shortlink": "https://stspg.io/44r0zc0cdyxh",
+ "updates": [
+  {
+   "at": "2026-12-03T11:29:40Z",
+   "body": "We are investigating reports of degraded availability for Copilot AI Model Providers",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "major_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-03T11:39:20Z",
+   "body": "We are investigating elevated error rates affecting GitHub Copilot requests using the MAI Code 2 model. Initial findings suggest that high volumes of uncached input tokens are contributing to capacity constraints and request failures. Our engineering team is actively working on mitigations to reduce the impact and restore service reliability. We will provide further updates as our investigation progresses.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-03T11:43:11Z",
+   "body": "Copilot AI Model Providers is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "partial_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-03T11:49:50Z",
+   "body": "Copilot AI Model Providers is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-03T11:53:53Z",
+   "body": "Error rates affecting MAI Code 2 have declined significantly and are now near normal. We’re continuing to monitor for sustained recovery.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-03T11:56:03Z",
+   "body": "The degradation affecting Copilot AI Model Providers has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-03T11:57:58Z",
+   "body": "On December 3, 2026, from 11:13 to 11:56 UTC, an infrastructure issue caused elevated errors for the MAI Code 2 model in GitHub Copilot. About 32.4% of requests to the model failed during this period, with a peak of 59.0%. No other models were impacted and users could use alternate models or Fusion. We are improving how Copilot handles overload to reduce the impact of similar incidents.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

@@ -1,0 +1,44 @@
+{
+ "components": [
+  "Cloud Network Interconnect (CNI)"
+ ],
+ "created_at": "2026-12-08T18:14:10Z",
+ "id": "nmqedpx9x5rc",
+ "impact": "minor",
+ "name": "Unable to Change CNI Configuration",
+ "resolved_at": "2026-12-09T00:07:10Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/nmqedpx9x5rc",
+ "updates": [
+  {
+   "at": "2026-12-08T18:14:10Z",
+   "body": "Cloudflare is aware of, and investigating an issue with CNI configurations. Existing CNIs are unaffected but modifications are failing.",
+   "changes": [
+    {
+     "name": "Cloud Network Interconnect (CNI)",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-08T18:16:28Z",
+   "body": "The issue has been identified and a fix is being implemented.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-08T19:54:43Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-09T00:07:10Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

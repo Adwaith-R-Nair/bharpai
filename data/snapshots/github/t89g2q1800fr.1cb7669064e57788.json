@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Actions"
+ ],
+ "created_at": "2026-11-05T16:50:11Z",
+ "id": "t89g2q1800fr",
+ "impact": "minor",
+ "name": "Incident with Actions",
+ "resolved_at": "2026-11-05T17:42:35Z",
+ "shortlink": "https://stspg.io/lv4q3xm9r0rk",
+ "updates": [
+  {
+   "at": "2026-11-05T16:50:11Z",
+   "body": "We are investigating reports of degraded performance for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-05T16:52:52Z",
+   "body": "Some GitHub Actions workflow runs may experience delays or errors when starting. We’re investigating and preparing a mitigation.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-05T17:04:46Z",
+   "body": "The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-05T17:42:35Z",
+   "body": "Between 16:39 and 16:57 UTC on November 5, 2026, some customers experienced failures starting workflow runs in GitHub Actions and Checks, and some in-progress runs failed. At peak, about 3% of workflow runs failed to queue, and roughly 0.21% of in-progress runs failed.<br /><br />The cause was resource exhaustion in a database service that stores Actions Checks data. Bursts of highly concurrent, large read requests put the service under memory pressure, which caused it to stall and reject requests.<br /><br />We mitigated the incident by failing over the affected database host. To prevent a recurrence, we have increased memory capacity across the affected database fleet. We will also be limiting concurrency of large queries to prevent heavy read traffic from causing a broad failure of critical workflows.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

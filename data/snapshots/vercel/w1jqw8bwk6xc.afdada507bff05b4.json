@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-09-16T14:00:00Z",
+ "id": "w1jqw8bwk6xc",
+ "impact": "minor",
+ "name": "Missing Web Analytics and Speed Insights data",
+ "resolved_at": "2026-09-16T14:00:00Z",
+ "shortlink": "https://stspg.io/rm6qtt65w0x2",
+ "updates": [
+  {
+   "at": "2026-09-16T14:00:00Z",
+   "body": "Between 14:00 UTC and 15:40 UTC, Web Analytics and Speed Insights were degraded, resulting in some missing data in the dashboard during the affected time period.\n\nWe identified the issue and landed a fix, and Web Analytics and Speed Insights have recovered. No additional actions are required.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

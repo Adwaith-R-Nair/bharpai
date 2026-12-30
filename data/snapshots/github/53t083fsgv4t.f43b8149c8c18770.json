@@ -1,0 +1,124 @@
+{
+ "components": [
+  "Actions",
+  "Pages"
+ ],
+ "created_at": "2026-12-07T19:29:21Z",
+ "id": "53t083fsgv4t",
+ "impact": "critical",
+ "name": "Disruption with GitHub Actions",
+ "resolved_at": "2026-12-07T20:09:21Z",
+ "shortlink": "https://stspg.io/cnznxb68y8n8",
+ "updates": [
+  {
+   "at": "2026-12-07T19:29:21Z",
+   "body": "We are investigating reports of degraded availability for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-07T19:32:19Z",
+   "body": "We are investigating an issue affecting GitHub Actions on GitHub.com. Users may experience failures or delays when queueing and running workflows. We are actively working to resolve the issue and will provide an update as soon as more information is available.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-07T19:33:27Z",
+   "body": "Pages is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-07T19:42:18Z",
+   "body": "We have applied mitigations for the GitHub Actions and GitHub Pages disruption on GitHub.com and are observing recovery. Users may still see delays while we work through the remaining backlog. We will share another update as recovery progresses.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-07T19:56:00Z",
+   "body": "The degradation affecting Actions and Pages has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "major_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-07T19:58:12Z",
+   "body": "The issue affecting GitHub Actions and GitHub Pages on GitHub.com has been mitigated, and services have returned to normal operation. We are continuing to monitor to confirm stability before resolving the incident.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-07T20:09:21Z",
+   "body": "On December 7, 2026, from 19:11 to 19:59 UTC, GitHub Actions and GitHub Pages experienced degraded performance on github.com. Most new Actions workflow runs could not be queued until 19:33 UTC. Between 19:11 and 19:55 UTC, 13.82% of recorded workflow runs were delayed and 0.06% failed with infrastructure errors. GitHub Pages deployment volume fell by about 96% between 19:12 and 19:33 UTC, but existing sites remained available. <br /><br />A database routing component that Actions uses to create workflow runs stalled and left database transactions open. Each new workflow run writes to more than one database partition. As a result, a brief lock on one partition caused database connections across all partitions to fill up. Automatic retries kept those connections in use after the original problem cleared. We restored service by temporarily slowing the processing of incoming workflow events, then gradually increasing the rate as the backlog cleared. We’ve since shortened database transaction timeouts and changed how Actions handles failed writes to reduce load during similar disruptions.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

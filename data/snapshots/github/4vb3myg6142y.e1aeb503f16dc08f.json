@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Copilot AI Model Providers"
+ ],
+ "created_at": "2026-12-02T12:37:44Z",
+ "id": "4vb3myg6142y",
+ "impact": "minor",
+ "name": "Disruption with some GitHub services",
+ "resolved_at": "2026-12-02T12:53:24Z",
+ "shortlink": "https://stspg.io/pf9wn8kj0jh1",
+ "updates": [
+  {
+   "at": "2026-12-02T12:37:44Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T12:40:36Z",
+   "body": "<br />We are investigating elevated error rates affecting requests to the MAI-Code-2 model. Some users may experience failed requests or temporary service unavailability.<br />Our engineering team is actively investigating the issue and working to restore normal service. We will provide updates as more information becomes available.<br />",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-02T12:46:58Z",
+   "body": "Copilot AI Model Providers is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T12:53:13Z",
+   "body": "Copilot AI Model Providers is operating normally.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-02T12:53:24Z",
+   "body": "On December 2, 2026, between approximately 12:18 and 12:36 UTC, the Copilot service was degraded for the MAI Code 2 model because of an upstream provider failure. During this period, an average of 47% of MAI Code 2 requests failed, with a peak of about 67%. No other models were affected.\n\nThe issue resolved without intervention as the provider infrastructure recovered. We are working with the provider to identify the cause and to make the service more resilient to similar incidents.",
+   "changes": [
+    {
+     "name": "Copilot AI Model Providers",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

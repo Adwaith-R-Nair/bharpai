@@ -1,0 +1,236 @@
+{
+ "components": [
+  "ARN1 - Stockholm, Sweden",
+  "BOM1 - Mumbai, India",
+  "CDG1 - Paris, France, Europe",
+  "CLE1 - Cleveland, East US",
+  "CPT1 - Cape Town, South Africa",
+  "DUB1 - Dublin, Ireland",
+  "FRA1 - Frankfurt, Germany, Europe",
+  "GRU1 - São Paulo, Brazil",
+  "HKG1 - Hong Kong",
+  "HND1 - Tokyo, Japan",
+  "IAD1 - Washington DC, USA",
+  "ICN1 - Seoul, South Korea",
+  "KIX1 - Osaka, Japan",
+  "LHR1 - London, UK",
+  "PDX1 - Portland, West US",
+  "SFO1 - San Francisco, CA, USA",
+  "SIN1 - Singapore",
+  "SYD1 - Sydney, Australia",
+  "YUL1 - Montréal, Canada"
+ ],
+ "created_at": "2026-12-20T20:19:12Z",
+ "id": "lvsvjh9pl9wm",
+ "impact": "major",
+ "name": "Elevated CDN request and function errors",
+ "resolved_at": "2026-12-20T23:29:23Z",
+ "shortlink": "https://stspg.io/hpyv3rdptmv5",
+ "updates": [
+  {
+   "at": "2026-12-20T20:19:12Z",
+   "body": "CDN and function requests were experiencing elevated error rates on Dec 19 and Dec 20 for multiple windows throughout the day.. Some users may have seen intermittent errors during this period including Vercel security challenge responses. The error rates have recovered now, and we are monitoring the situation. We will share more updates as they become available.",
+   "changes": [
+    {
+     "name": "ARN1 - Stockholm, Sweden",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "BOM1 - Mumbai, India",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "CDG1 - Paris, France, Europe",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "CLE1 - Cleveland, East US",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "CPT1 - Cape Town, South Africa",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "DUB1 - Dublin, Ireland",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "FRA1 - Frankfurt, Germany, Europe",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "GRU1 - São Paulo, Brazil",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "HKG1 - Hong Kong",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "HND1 - Tokyo, Japan",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "IAD1 - Washington DC, USA",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "ICN1 - Seoul, South Korea",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "KIX1 - Osaka, Japan",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "LHR1 - London, UK",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "PDX1 - Portland, West US",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "SFO1 - San Francisco, CA, USA",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "SIN1 - Singapore",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "SYD1 - Sydney, Australia",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "YUL1 - Montréal, Canada",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-20T23:29:23Z",
+   "body": "Error rates for all affected regions are back to normal, and we have put in place mitigations for the issue. This incident is resolved now.",
+   "changes": [
+    {
+     "name": "ARN1 - Stockholm, Sweden",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "BOM1 - Mumbai, India",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "CDG1 - Paris, France, Europe",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "CLE1 - Cleveland, East US",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "CPT1 - Cape Town, South Africa",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "DUB1 - Dublin, Ireland",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "FRA1 - Frankfurt, Germany, Europe",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "GRU1 - São Paulo, Brazil",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "HKG1 - Hong Kong",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "HND1 - Tokyo, Japan",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "IAD1 - Washington DC, USA",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "ICN1 - Seoul, South Korea",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "KIX1 - Osaka, Japan",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "LHR1 - London, UK",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "PDX1 - Portland, West US",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "SFO1 - San Francisco, CA, USA",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "SIN1 - Singapore",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "SYD1 - Sydney, Australia",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "YUL1 - Montréal, Canada",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

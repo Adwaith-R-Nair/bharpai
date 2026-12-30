@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Actions"
+ ],
+ "created_at": "2026-11-04T17:40:33Z",
+ "id": "h02n9572mx9y",
+ "impact": "major",
+ "name": "Incident with Actions",
+ "resolved_at": "2026-11-04T18:16:08Z",
+ "shortlink": "https://stspg.io/7pwv28hvkmz8",
+ "updates": [
+  {
+   "at": "2026-11-04T17:40:33Z",
+   "body": "We are investigating reports of degraded availability for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T17:53:11Z",
+   "body": "We have identified an issue with events that might trigger Actions. We have applied mitigations and are monitoring for recovery at this point. Customers may observe delayed status updates for their jobs.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T18:07:51Z",
+   "body": "The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-04T18:16:08Z",
+   "body": "Please refer to the combined summary in this related incident: https://www.githubstatus.com/incidents/xr3myzj7ms51",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

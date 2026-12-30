@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Webhooks"
+ ],
+ "created_at": "2026-12-13T19:13:26Z",
+ "id": "3frb6d8ttxj6",
+ "impact": "minor",
+ "name": "Incident with Webhooks",
+ "resolved_at": "2026-12-13T21:00:32Z",
+ "shortlink": "https://stspg.io/33nzwkgs8tkx",
+ "updates": [
+  {
+   "at": "2026-12-13T19:13:26Z",
+   "body": "We are investigating reports of degraded performance for Webhooks",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-13T19:30:35Z",
+   "body": "The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-13T19:47:00Z",
+   "body": "We have performed a system failover which has mitigated the degradation affecting Webhooks, and are monitoring for any residual impact or regressions.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-13T21:00:32Z",
+   "body": "On December 13, 2026, from 17:25 through 19:23 UTC, some requests to the webhooks REST API were slow or failed. About 0.54% of requests to the webhooks REST API failed during this period, with a peak one-minute failure rate of 1.65%. Webhook delivery itself was not affected. The requests were slowed by degraded read performance in one region of our cloud database provider. We mitigated the impact by moving reads to a healthy region. We are working to improve our regional failure detection and failover process to reduce time to mitigation.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

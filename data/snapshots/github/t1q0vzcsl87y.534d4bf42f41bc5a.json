@@ -1,0 +1,86 @@
+{
+ "components": [
+  "Copilot"
+ ],
+ "created_at": "2026-12-10T18:01:50Z",
+ "id": "t1q0vzcsl87y",
+ "impact": "minor",
+ "name": "Incident with Copilot",
+ "resolved_at": "2026-12-10T19:00:35Z",
+ "shortlink": "https://stspg.io/1c77lncpsvrs",
+ "updates": [
+  {
+   "at": "2026-12-10T18:01:50Z",
+   "body": "We are investigating reports of degraded performance for Copilot",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T18:08:02Z",
+   "body": "Copilot is experiencing issues with models not appearing. Customers restarting their client may help or wait 30 minutes.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T18:35:42Z",
+   "body": "Server-side changes for GitHub Copilot are complete, and service metrics are showing signs of recovery. If you’re still seeing issues, fully restart your editor, CLI or Copilot app and try again.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T19:00:17Z",
+   "body": "This issue is resolved. If you’re still seeing issues, fully restart your editor, CLI or Copilot app and try again.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-10T19:00:32Z",
+   "body": "Copilot is operating normally.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-10T19:00:35Z",
+   "body": "On December 10, 2026, beginning at 16:50 UTC, some GitHub Copilot users could not see or select models normally available in their editors, Copilot CLI, and Copilot apps. A problem loading the settings that determine model availability caused Copilot to show incomplete model lists. Between 16:50 and 18:04 UTC, the Copilot API error rate averaged 0.62% and peaked at 1.75%. Copilot editors and apps depend on successful Copilot API calls to get their model list and failure to do so will result in retrieving an incomplete model list. <br /><br />We redirected affected traffic and changed how Copilot retrieves these settings, restoring the settings service by 18:04 UTC. Some editors and apps continued showing saved, incomplete model lists for up to 30 minutes afterward at 18:34 UTC because the Copilot API cached incomplete model lists. Restarting the affected editor or app helped models reappear sooner. <br /><br />We are changing how Copilot apps and editors refresh available models so missing models reappear sooner after service is restored. We are also exploring ways to keep the last successfully loaded model list available for longer, reducing disruption when settings are temporarily unavailable. We continue to investigate the underlying cause and identify changes to prevent similar disruptions.",
+   "changes": [
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

@@ -1,0 +1,66 @@
+{
+ "components": [
+  "Dashboard",
+  "Builds"
+ ],
+ "created_at": "2026-11-05T18:25:10Z",
+ "id": "w661l7k3kf4p",
+ "impact": "minor",
+ "name": "Build delays and degraded Vercel Dashboard performance",
+ "resolved_at": "2026-11-05T18:50:23Z",
+ "shortlink": "https://stspg.io/y6fmg7s9m5t2",
+ "updates": [
+  {
+   "at": "2026-11-05T18:25:10Z",
+   "body": "We've identified an issue where some customers may experience delayed builds, slow page loads, and failed actions in the Vercel Dashboard.\n\nWe are investigating the cause. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-05T18:35:45Z",
+   "body": "We are seeing recovery after taking corrective action to address latency. We are continuing to process delayed builds. Vercel CI has also been affected. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-05T18:50:23Z",
+   "body": "This incident has been resolved. The build backlog has been cleared.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}
