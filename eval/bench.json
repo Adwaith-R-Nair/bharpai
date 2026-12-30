@@ -1,0 +1,59 @@
+{
+ "what": "code path only, made-up incidents in the real feed shape, one vendor's rules, no network, no model",
+ "disk": "the ledger is written beside this file with one fsync per receipt",
+ "note": "peak_rss_mib is the process high-water mark so far, so it only grows down the list",
+ "python": "3.14.4",
+ "machine": "x86_64",
+ "system": "Linux",
+ "processor": "not reported",
+ "rows": [
+  {
+   "incidents": 175,
+   "cases": 12,
+   "outcomes": {
+    "EVIDENCE_REQUEST": 1,
+    "REFUSED": 11
+   },
+   "receipts": 188,
+   "ledger_bytes": 124254,
+   "validate_s": 0.006,
+   "decide_s": 0.003,
+   "sign_and_write_s": 0.239,
+   "verify_s": 0.02,
+   "total_s": 0.268,
+   "peak_rss_mib": 30.3
+  },
+  {
+   "incidents": 1750,
+   "cases": 12,
+   "outcomes": {
+    "EVIDENCE_REQUEST": 1,
+    "REFUSED": 11
+   },
+   "receipts": 1763,
+   "ledger_bytes": 1113956,
+   "validate_s": 0.064,
+   "decide_s": 0.026,
+   "sign_and_write_s": 2.266,
+   "verify_s": 0.182,
+   "total_s": 2.538,
+   "peak_rss_mib": 38.8
+  },
+  {
+   "incidents": 17500,
+   "cases": 12,
+   "outcomes": {
+    "EVIDENCE_REQUEST": 1,
+    "REFUSED": 11
+   },
+   "receipts": 17513,
+   "ledger_bytes": 11050278,
+   "validate_s": 0.693,
+   "decide_s": 0.259,
+   "sign_and_write_s": 22.534,
+   "verify_s": 1.768,
+   "total_s": 25.255,
+   "peak_rss_mib": 124.5
+  }
+ ]
+}

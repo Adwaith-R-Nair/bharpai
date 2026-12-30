@@ -159,6 +159,20 @@ This is a small test: one run, 32 labelled windows, a model as labeller. The met
 PYTHONPATH=src python3 eval/run_eval.py score eval mine.json
 ```
 
+## Cost and scale
+
+Measured on one laptop with `PYTHONPATH=src python3 eval/bench.py`, which feeds made-up incidents in the real feed shape through the same code a run uses after the fetch. No network and no model are involved. Results are in `eval/bench.json`.
+
+| Incidents | Receipts signed | Validate and decide | Sign and write, one fsync each | Verify the ledger | Peak memory |
+|---|---|---|---|---|---|
+| 175 (what the four live feeds returned on 30 Dec) | 188 | 0.01 s | 0.24 s | 0.02 s | 30 MiB |
+| 1,750 | 1,763 | 0.09 s | 2.27 s | 0.18 s | 39 MiB |
+| 17,500 | 17,513 | 0.95 s | 22.5 s | 1.77 s | 125 MiB |
+
+Almost all of the time at the largest size is the disk sync after every receipt, which is the price of never losing a signed decision. That cost is paid once per incident: a later run signs only what changed.
+
+For the real scheduled run, the live page works out the median run time and the size of the ledger from the ledger itself, so those figures are always current. Hosting is GitHub Actions and GitHub Pages on a public repository. The model is called once per new or edited write-up, at most 12 times a run, and each call's token count is in its signed receipt.
+
 ## What this does not do
 
 - It does not prove a breach. A status page is the vendor's own admission. It is a floor, not a measurement of your service.
