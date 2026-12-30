@@ -3644,7 +3644,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 726,
+   "receipt": 764,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
@@ -3656,7 +3656,7 @@
     "upper": 46672
    },
    "sla_text": {
-    "sha256": "f74d069a5e79d5c659f7f1cd82ea9c4f037189d7f64c65eabd08d48c5f51ec4d",
+    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3996,7 +3996,7 @@
     "upper": 18496
    },
    "sla_text": {
-    "sha256": "f74d069a5e79d5c659f7f1cd82ea9c4f037189d7f64c65eabd08d48c5f51ec4d",
+    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4276,7 +4276,7 @@
     "upper": 25929
    },
    "sla_text": {
-    "sha256": "f74d069a5e79d5c659f7f1cd82ea9c4f037189d7f64c65eabd08d48c5f51ec4d",
+    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4295,7 +4295,7 @@
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": null,
    "evidence_help": {
-    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
+    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z \\\n    2026-12-30T20:00:28Z..2026-12-30T20:14:14Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
     "paste_format": "run,OWNER/REPO,1234567890,push,2026-12-10T10:00:00Z,2026-12-10T10:07:30Z,success,.github/workflows/ci.yml",
     "steps": [
      "Sign in to GitHub's command line tool with an account that can read your repositories: gh auth login.",
@@ -4323,13 +4323,13 @@
     "  2026-11-11T20:48:25Z to 2026-11-11T21:07:24Z",
     "  2026-11-16T15:33:14Z to 2026-11-16T16:07:32Z",
     "  2026-11-25T15:55:19Z to 2026-11-25T16:36:44Z",
-    "  and 6 more windows listed in the case data",
+    "  and 7 more windows listed in the case data",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 181,
-   "headline": "GitHub flagged a problem with Actions in 18 windows. That only says where to look: the SLA counts your own executions that failed to run, not minutes. Your own records decide.",
+   "headline": "GitHub flagged a problem with Actions in 19 windows. That only says where to look: the SLA counts your own executions that failed to run, not minutes. Your own records decide.",
    "history_complete": false,
    "id": "github/actions/2026-Q4",
    "incidents": [
@@ -4942,20 +4942,47 @@
      "start": "2026-12-30T12:13:09Z",
      "strict": [],
      "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-30T20:05:28Z",
+       "2026-12-30T20:14:14Z"
+      ]
+     ],
+     "broad_min": "8.7",
+     "components": [
+      "Actions"
+     ],
+     "end": null,
+     "expired": false,
+     "has_timeline": true,
+     "hash": "9d6c32b065c5eeec7828ba7fbf64c824291516f3afc5cd2e44cd3b94440486b5",
+     "id": "7tc25rmr251l",
+     "impact": "minor",
+     "link": "https://stspg.io/8nth7qgx66br",
+     "name": "Run start delays for self-hosted and larger runners",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-12-30T20:05:27Z",
+     "strict": [],
+     "strict_min": "0.0"
     }
    ],
    "investigation": null,
    "measured_in": "executions",
    "numbers": {
     "allowance_min": null,
-    "broad_min": "1007.3",
+    "broad_min": "1016.0",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "1198.9",
+    "upper_min": "1207.7",
     "uptime_at_defensible_pct": null,
     "uptime_at_upper_pct": null
    },
@@ -5011,19 +5038,19 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 729,
+   "receipt": 765,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": null,
-    "broad": 60439,
+    "broad": 60965,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 71938
+    "upper": 72464
    },
    "sla_text": {
-    "sha256": "f74d069a5e79d5c659f7f1cd82ea9c4f037189d7f64c65eabd08d48c5f51ec4d",
+    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -8114,6 +8141,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T19:42:03Z",
- "run": "20261230T194203Z"
+ "generated_at": "2026-12-30T20:14:14Z",
+ "run": "20261230T201414Z"
 }

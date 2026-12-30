@@ -5,25 +5,25 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 19
  },
- "generated_at": "2026-12-30T19:42:03Z",
+ "generated_at": "2026-12-30T20:14:14Z",
  "ledger": {
-  "head": "57d30dc7ae3faeb9f370b5dc1498be97aad467b12bc9e4e68815da9d467ca26e",
+  "head": "836c1083b9ad1d3182c1a035096462fa44e4476ddeb3b08dfeaa55d4f720cc4e",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 747
+  "receipts": 766
  },
  "model": {
-  "calls": 6,
+  "calls": 5,
   "enabled": true,
-  "failures": 5,
+  "failures": 4,
   "last_error": "model call failed: HTTP 429",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
-  "readings_total": 68,
-  "windows_accepted": 45,
+  "readings_total": 69,
+  "windows_accepted": 46,
   "windows_vetoed": 11
  },
- "run": "20261230T194203Z",
+ "run": "20261230T201414Z",
  "runs": [
   {
    "cases": 24,
@@ -534,9 +534,24 @@
    "trigger": "timer",
    "ts": "2026-12-30T19:42:03Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 2,
+   "duration_ms": 52515,
+   "investigator_calls": 0,
+   "reading_failures": 4,
+   "readings": 1,
+   "receipts": 19,
+   "run": "20261230T201414Z",
+   "seq": 766,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2026-12-30T20:14:14Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 34,
+ "runs_total": 35,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -629,7 +644,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "f74d069a5e79d5c659f7f1cd82ea9c4f037189d7f64c65eabd08d48c5f51ec4d",
+    "page_sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
@@ -640,7 +655,7 @@
    "feed_error": "",
    "feed_ok": true,
    "id": "github",
-   "incidents_held": 51,
+   "incidents_held": 52,
    "name": "GitHub",
    "period": "quarter",
    "plan": "Enterprise Cloud",

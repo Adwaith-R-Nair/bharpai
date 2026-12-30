@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "users saw elevated failure rates when dismissing or resolving Dependabot alerts, as well as failures when linking Dependabot update pull requests to Dependabot security alerts",
+  "cause": "vendor",
+  "cause_quote": "The unexpected fan-out was caused by a missing job queue throttle after the queues for the fan-out work were migrated as part of system maintenance.",
+  "windows": [
+   {
+    "end_quote": "between 20:15 and 21:56 UTC",
+    "end_utc": "2026-10-30T21:56:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "between 20:15 and 21:56 UTC",
+    "start_utc": "2026-10-30T20:15:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "a321f9449bf2680f5e70f5551a2ceda5651ee4f1c59f34a5de420bda2ec883ec",
+ "format": 2,
+ "incident": "lyyfm7j4pkgl",
+ "incident_hash": "4406cdc4ddcf860cf72757d04b9145bf6d6190040b66743a0a80e2b55196e832",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-10-30T20:15:00Z\",\n      \"end_utc\": \"2026-10-30T21:56:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 20:15 and 21:56 UTC\",\n      \"end_quote\": \"between 20:15 and 21:56 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"The unexpected fan-out was caused by a missing job queue throttle after the queues for the fan-out work were migrated as part of system maintenance.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"users saw elevated failure rates when dismissing or resolving Dependabot alerts, as well as failures when linking Dependabot update pull requests to Dependabot security alerts\"\n}",
+ "receipt": {
+  "hash": "7a3876ec3ec48cdcc16c481b9f33b913b8eea27eab4faced4da60a9d00847b61",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"a321f9449bf2680f5e70f5551a2ceda5651ee4f1c59f34a5de420bda2ec883ec\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"4406cdc4ddcf860cf72757d04b9145bf6d6190040b66743a0a80e2b55196e832\",\"incident\":\"lyyfm7j4pkgl\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":837,\"prompt_sha256\":\"544e96f1041dc69c66e7e25859dd1d0d8ef7b16ff71c1da025e24e5003ab47e1\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":892,\"tokens_out\":232,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T201414Z\",\"ts\":\"2026-12-30T20:14:14Z\"}",
+  "prev": "94a50c1cfb3e6e1c4530d2fea904cea18ae779a01e0c4e5e47e752f1254d3a52",
+  "seq": 759,
+  "sig": "c4dhfEEDfJvKbkNEMpi13APqTefRHsVnoRi+uQnEBDi0C8rDD4PQyCs0zVDQcZ6gOMd4oVuLvC1NErqJNgEtBg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
