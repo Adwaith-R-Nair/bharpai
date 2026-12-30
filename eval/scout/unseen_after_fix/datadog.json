@@ -1,0 +1,173 @@
+{
+ "vendor": {
+  "id": "datadog",
+  "name": "Datadog",
+  "status_host": "status.datadoghq.com",
+  "sla_url": "https://www.datadoghq.com/legal/msa/"
+ },
+ "outcome": "CANNOT_EXPRESS",
+ "reason": "cannot express yet: credit_model: The credit model provides for termination of order commitments and a Pro-Rated Refund rather than percentage tiers or a formula.; deadline: calendar month following such two-month period",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.8",
+   "quotes": [
+    "Datadog commits to make the Services Available at least 99.8% of the time, exclusive of any time the Services are not Available as a result of one or more Exceptions (the “Availability Standard”)."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Core Service",
+   "quotes": [
+    "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "other",
+   "quotes": [
+    "In the event of such termination, Datadog will issue a Pro-Rated Refund (as defined in Section 11.4) for such Core Service."
+   ],
+   "status": "cannot_express",
+   "round": 2,
+   "problems": [],
+   "notes": [],
+   "reason": "The credit model provides for termination of order commitments and a Pro-Rated Refund rather than percentage tiers or a formula.",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "other",
+    "days": 0
+   },
+   "quotes": [
+    "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog."
+   ],
+   "status": "cannot_express",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "calendar month following such two-month period",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": false,
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "code cannot check that a sentence is absent"
+   ],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Customer’s breach of this Agreement, an Order or the AUP",
+    "Customer’s failure to configure and use the Services in accordance with the Documentation",
+    "failures of, or issues with, Customer’s Environment",
+    "Force Majeure Events"
+   ],
+   "quotes": [
+    "Customer’s breach of this Agreement, an Order or the AUP",
+    "Customer’s failure to configure and use the Services in accordance with the Documentation",
+    "failures of, or issues with, Customer’s Environment",
+    "Force Majeure Events"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "credit_model",
+     "value": "other",
+     "quotes": [
+      "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog. In the event of such termination, Datadog will issue a Pro-Rated Refund (as defined in Section 11.4) for such Core Service."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "415 characters; copy at most 300. Copy only the piece of it that says this, and leave out the rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "asked": [
+    "credit_model",
+    "tiers"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "793df03b28706683cb7fb2a6ed5a215ece64619d0e8817b6a16495b82a09269d",
+  "text_sha256": "96fbb79b32d1ca35511d1728ff450ea7275c6517cce2541d759654ea420e597c",
+  "chars": 71511,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s3",
+  "requests": 3,
+  "failed_requests": 1,
+  "tokens_in": 30875,
+  "tokens_out": 1071,
+  "answer_seconds": 9.5,
+  "seconds": 39.5
+ }
+}

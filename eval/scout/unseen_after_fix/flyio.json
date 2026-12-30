@@ -1,0 +1,279 @@
+{
+ "vendor": {
+  "id": "flyio",
+  "name": "Fly.io",
+  "status_host": "status.flyio.net",
+  "sla_url": "https://fly.io/legal/sla-uptime/"
+ },
+ "outcome": "PROPOSED",
+ "reason": "",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.9",
+   "quotes": [
+    "Fly.io will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Fly.io (the “Uptime Commitment”)."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "Fly.io will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Fly.io (the “Uptime Commitment”)."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Enterprise",
+   "quotes": [
+    "The following Service Level Agreement between Fly.io, Inc. (“Fly.io”) and Customer will apply to the Services for Customers with an Enterprise plan during the applicable Subscription Term."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+   ],
+   "status": "accepted",
+   "round": 3,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 30
+   },
+   "quotes": [
+    "To request a Service Credit, Customer must send an email to Fly.io support@fly.io within thirty (30) days of the end of the month in which the Uptime Commitment was not met."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": false,
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "code cannot check that a sentence is absent"
+   ],
+   "reason": "",
+   "objections": [
+    {
+     "field": "customer_logs_required",
+     "quote": "Customer must include either its organization name or registered support email address, and the previously reported dates and times that there was no Service Availability.",
+     "why": "The form misses that the customer must have previously reported the outage dates and times."
+    }
+   ]
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Customer’s or Permitted Users’ acts or omissions",
+    "force majeure events",
+    "scheduled maintenance disclosed with at least 24 hours’ notice by email",
+    "hacking or virus attacks"
+   ],
+   "quotes": [
+    "Customer’s or Permitted Users’ acts or omissions",
+    "force majeure events",
+    "scheduled maintenance disclosed with at least 24 hours’ notice by email",
+    "hacking or virus attacks"
+   ],
+   "status": "accepted",
+   "round": 2,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": "99.0",
+     "hi": "99.9",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "Less than 99.9% but greater than or equal to 99.0% 10%"
+    },
+    {
+     "lo": "98.0",
+     "hi": "99.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 15,
+     "quote": "Less than 99.0% but greater than or equal to 98.0% 15%"
+    },
+    {
+     "lo": "96.0",
+     "hi": "98.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 20,
+     "quote": "Less than 98.0% but greater than or equal to 96.0% 20%"
+    },
+    {
+     "lo": null,
+     "hi": "96.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 30,
+     "quote": "Less than 96.0% 30%"
+    }
+   ],
+   "quotes": [
+    "Less than 99.9% but greater than or equal to 99.0% 10%",
+    "Less than 99.0% but greater than or equal to 98.0% 15%",
+    "Less than 98.0% but greater than or equal to 96.0% 20%",
+    "Less than 96.0% 30%"
+   ],
+   "status": "accepted",
+   "round": 3,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "credit_model",
+     "value": "formula",
+     "quotes": [
+      "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "416 characters; copy at most 300. Copy only the piece of it that says this, and leave out the rest"
+      },
+      {
+       "code": "WORDS_DO_NOT_SAY_IT",
+       "detail": "formula means a written formula with an affected-customer ratio in it. If the credit is a percentage read from a table, use tiers. For anything else use other"
+      }
+     ]
+    },
+    {
+     "field": "exclusions",
+     "value": [
+      "“Unscheduled Downtime” means the time, in minutes, that the applicable Services are not generally accessible and available to Customer’s Permitted Users, excluding inaccessibility or unavailability due to Customer’s or Permitted Users’ acts or omissions, force majeure events, scheduled maintenance disclosed with at least 24 hours’ notice by email, hacking or virus attacks, or reasonable emergency maintenance."
+     ],
+     "quotes": [
+      "“Unscheduled Downtime” means the time, in minutes, that the applicable Services are not generally accessible and available to Customer’s Permitted Users, excluding inaccessibility or unavailability due to Customer’s or Permitted Users’ acts or omissions, force majeure events, scheduled maintenance disclosed with at least 24 hours’ notice by email, hacking or virus attacks, or reasonable emergency maintenance."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "412 characters; copy at most 300. Copy only the piece of it that says this, and leave out the rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "asked": [
+    "credit_model",
+    "tiers",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "credit_model",
+     "value": "tiers",
+     "quotes": [
+      "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "416 characters; copy at most 300. Copy only the piece of it that says this, and leave out the rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "asked": [
+    "credit_model",
+    "tiers"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [
+  {
+   "field": "customer_logs_required",
+   "quote": "Customer must include either its organization name or registered support email address, and the previously reported dates and times that there was no Service Availability.",
+   "why": "The form misses that the customer must have previously reported the outage dates and times."
+  }
+ ],
+ "objections_dropped": 1,
+ "other_percentages": [],
+ "person_must": [
+  "customer_logs_required",
+  "component to scope mapping"
+ ],
+ "objection_pass": "run",
+ "page": {
+  "sha256": "d9046017a18b5c38f65cd36219c9ff6524c2ab63920e972ffa82d1baa2eb40ad",
+  "text_sha256": "a7d339918ccd2e06ba4120b51052f8a2013cc5b229159b70bc75f193eebe7669",
+  "chars": 5476,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s3",
+  "requests": 8,
+  "failed_requests": 4,
+  "tokens_in": 8933,
+  "tokens_out": 2463,
+  "answer_seconds": 12.2,
+  "seconds": 155.5
+ }
+}

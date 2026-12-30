@@ -1,0 +1,91 @@
+{
+ "set": "unseen",
+ "prompt_version": "s3",
+ "model": "gemini-3.5-flash-lite",
+ "vendors": 3,
+ "fields": 23,
+ "totals": {
+  "right": 22,
+  "wrong_caught": 0,
+  "right_refused": 0,
+  "wrong_not_caught": 1,
+  "no_answer": 0
+ },
+ "outcomes": {
+  "flyio": "PROPOSED",
+  "cockroach": "CANNOT_EXPRESS",
+  "datadog": "CANNOT_EXPRESS"
+ },
+ "outcome_expected": {
+  "flyio": "PROPOSED",
+  "cockroach": "CANNOT_EXPRESS",
+  "datadog": "CANNOT_EXPRESS"
+ },
+ "requests": 15,
+ "seconds": 248.3,
+ "refusals_in_all_rounds": 9,
+ "rows": [
+  {
+   "id": "flyio",
+   "outcome": "PROPOSED",
+   "expected_outcome": "PROPOSED",
+   "fields": {
+    "commitment": "right",
+    "period": "right",
+    "plan": "right",
+    "credit_model": "right",
+    "tiers": "right",
+    "deadline": "right",
+    "customer_logs_required": "right",
+    "exclusions": "right"
+   },
+   "requests": 8,
+   "seconds": 155.5,
+   "failed_requests": 4,
+   "answer_seconds": 12.2,
+   "refusals": 3,
+   "objections": 1
+  },
+  {
+   "id": "cockroach",
+   "outcome": "CANNOT_EXPRESS",
+   "expected_outcome": "CANNOT_EXPRESS",
+   "fields": {
+    "commitment": "right",
+    "period": "right",
+    "plan": "right",
+    "credit_model": "right",
+    "tiers": "right",
+    "deadline": "right",
+    "customer_logs_required": "right",
+    "exclusions": "wrong_not_caught"
+   },
+   "requests": 4,
+   "seconds": 53.3,
+   "failed_requests": 1,
+   "answer_seconds": 19.3,
+   "refusals": 5,
+   "objections": 0
+  },
+  {
+   "id": "datadog",
+   "outcome": "CANNOT_EXPRESS",
+   "expected_outcome": "CANNOT_EXPRESS",
+   "fields": {
+    "commitment": "right",
+    "period": "right",
+    "plan": "right",
+    "credit_model": "right",
+    "deadline": "right",
+    "customer_logs_required": "right",
+    "exclusions": "right"
+   },
+   "requests": 3,
+   "seconds": 39.5,
+   "failed_requests": 1,
+   "answer_seconds": 9.5,
+   "refusals": 1,
+   "objections": 0
+  }
+ ]
+}
