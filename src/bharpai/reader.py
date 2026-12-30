@@ -103,12 +103,23 @@ def vendor_parts(incident: Incident) -> list[str]:
     return [_norm(incident.name)] + [_norm(update.body) for update in incident.updates]
 
 
+# Clock times are taken as UTC. A time the vendor wrote in one of these zones is not used at all.
+OTHER_ZONES = ("PST", "PDT", "PT", "MST", "MDT", "MT", "CST", "CDT", "CT", "EST", "EDT", "ET",
+               "BST", "CET", "CEST", "EET", "EEST", "IST", "JST", "KST", "SGT", "HKT", "AEST", "AEDT")
+_ZONE = "(?:" + "|".join(OTHER_ZONES) + ")"
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+_MONTH = "(" + "|".join(_MONTHS) + ")[a-z]*"
+
+
 def _anchored(moment: datetime, quote: str) -> bool:
     """Is this clock time written inside the quote? A bare "4:05" is 04:05 and nothing else;
-    a twelve-hour time counts only when the quote says am or pm."""
+    a twelve-hour time counts only when the quote says am or pm, and a time written in a
+    zone other than UTC does not count."""
     for match in re.finditer(r"(?<![\d:.])(\d{1,2}):(\d{2})(?![\d:])(?:\s*([ap])\.?m\b)?", quote, re.IGNORECASE):
         hour, minute, half = int(match.group(1)), int(match.group(2)), (match.group(3) or "").lower()
         if minute != moment.minute:
+            continue
+        if re.match(r"\s*\(?" + _ZONE + r"\b", quote[match.end():]):
             continue
         if not half:
             if hour == moment.hour:
@@ -118,17 +129,45 @@ def _anchored(moment: datetime, quote: str) -> bool:
     return False
 
 
-def _in_text(quote: str, parts: list[str]) -> bool:
-    """Is the quote inside one part of the vendor's text, as whole words? "5:10" cut out of
-    "15:10" is not, and neither is a quote that runs from one update into the next."""
+def _dated(moment: datetime, quote: str, is_end: bool) -> bool:
+    """If the quote names a day, the time must fall on it. An end may fall on the day after,
+    for a window that runs past midnight. A quote that names no day passes."""
+    low = quote.lower()
+    days: set[tuple[int, int]] = set()
+    for match in re.finditer(r"(?<!\d)\d{4}-(\d{2})-(\d{2})(?!\d)", low):
+        days.add((int(match.group(1)), int(match.group(2))))
+    for match in re.finditer(r"(?<![a-z])" + _MONTH + r"\.?,?\s+(\d{1,2})(?:st|nd|rd|th)?(?![\d:])", low):
+        days.add((_MONTHS.index(match.group(1)) + 1, int(match.group(2))))
+    for match in re.finditer(r"(?<![\d:])(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?" + _MONTH + r"(?![a-z])", low):
+        days.add((_MONTHS.index(match.group(2)) + 1, int(match.group(1))))
+    if not days:
+        return True
+    allowed = {(moment.month, moment.day)}
+    if is_end:
+        before = moment - timedelta(days=1)
+        allowed.add((before.month, before.day))
+    return bool(days & allowed)
+
+
+def _where(quote: str, parts: list[str]) -> list[int]:
+    """Which parts of the vendor's text hold the quote, as whole words. "5:10" cut out of
+    "15:10" is in none, and neither is a quote that runs from one update into the next.
+    A quote that stops at a clock time is not whole when the text goes on with am, pm or
+    a time zone other than UTC."""
     if not quote:
-        return False
+        return []
     # The edge rule applies where the quote itself starts or ends in a letter or digit.
     # A quote that opens on punctuation, like "-07:43 UTC" in "07:16-07:43 UTC", is whole as it is.
     head = r"(?<![\w:.])" if re.match(r"\w", quote[0]) else ""
     tail = r"(?![\w:])" if re.match(r"\w", quote[-1]) else ""
+    if quote[-1].isdigit():
+        tail += r"(?!\s*(?:[aApP]\.?[mM]\b|\(?" + _ZONE + r"\b))"
     pattern = re.compile(head + re.escape(quote) + tail)
-    return any(pattern.search(part) for part in parts)
+    return [index for index, part in enumerate(parts) if pattern.search(part)]
+
+
+def _in_text(quote: str, parts: list[str]) -> bool:
+    return bool(_where(quote, parts))
 
 
 def _named(words: tuple[str, ...], text: str) -> bool:
@@ -161,6 +200,8 @@ class Reading:
     audience_quote: str = ""
     exclusion_risk: bool = False
     audience_risk: bool = False
+    unusable: bool = False         # the answer is missing a field we asked for, so it says nothing
+    doubt_unchecked: bool = False  # the model raised a doubt and its quote failed the check
     receipt: dict[str, Any] = field(default_factory=dict)
     fresh: bool = False
 
@@ -182,6 +223,11 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
     if not isinstance(proposals, list):
         veto("BAD_SHAPE", "windows is not a list")
         proposals = []
+        reading.unusable = True
+    if data.get("cause") not in CAUSES or data.get("audience") not in AUDIENCES:
+        # An answer that does not say who was affected or why cannot clear a doubt.
+        veto("BAD_SHAPE", "cause or audience is missing")
+        reading.unusable = True
     seen: set[tuple[str, str, str]] = set()
     for item in proposals[:40]:
         if not isinstance(item, dict):
@@ -196,18 +242,22 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
         except FeedError:
             veto("BAD_TIME", label)
             continue
+        start_in = _where(start_quote, parts) if len(start_quote) <= MAX_QUOTE else []
+        end_in = _where(end_quote, parts) if len(end_quote) <= MAX_QUOTE else []
+        fraction = any(re.search(r"\.\d*[1-9]", str(item.get(name))) for name in ("start_utc", "end_utc"))
         if end <= start or end - start > MAX_WINDOW:
             veto("BAD_TIME", label)
         elif not (low <= start and end <= high):
             veto("OUT_OF_RANGE", label)
-        elif not start_quote or not end_quote or len(start_quote) > MAX_QUOTE or len(end_quote) > MAX_QUOTE \
-                or not _in_text(start_quote, parts) or not _in_text(end_quote, parts):
+        elif not start_in or not end_in:
             veto("QUOTE_NOT_IN_SOURCE", label)
-        elif start.second or end.second:
+        elif start.second or end.second or fraction:
             # Vendors write clock times to the minute. Seconds mean the time came from somewhere else.
             veto("TIME_NOT_IN_QUOTE", label)
         elif not _anchored(start, start_quote) or not _anchored(end, end_quote):
             veto("TIME_NOT_IN_QUOTE", label)
+        elif not _dated(start, start_quote, False) or not _dated(end, end_quote, True):
+            veto("DATE_NOT_IN_QUOTE", label)
         else:
             service = attribute(vendor, incident, proposed, text)
             key = (service, iso(start), iso(end))
@@ -228,12 +278,15 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
             reading.cause, reading.cause_quote = cause, cause_quote
         else:
             veto("QUOTE_NOT_IN_SOURCE", f"cause {cause}")
+            # The model saw a reason for doubt and could not show where. A person has to look.
+            reading.doubt_unchecked |= cause == "third_party" and vendor.quote("cause_exclusion") is not None
     audience, audience_quote = data.get("audience"), _clean_quote(data.get("audience_quote"))
     if audience in AUDIENCES and audience != "all":
         if len(audience_quote) <= MAX_QUOTE and _in_text(audience_quote, parts):
             reading.audience, reading.audience_quote = audience, audience_quote
         else:
             veto("QUOTE_NOT_IN_SOURCE", f"audience {audience}")
+            reading.doubt_unchecked |= audience == "free_plan_only"
     # Doubt only: a quoted third-party cause matters when the SLA excludes third-party failures.
     reading.exclusion_risk = reading.cause == "third_party" and vendor.quote("cause_exclusion") is not None
     # Doubt only: the vendor says the incident hit free-plan customers, and the SLA covers a paid plan.
@@ -241,10 +294,16 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
     return reading
 
 
+def _ask_once(prompt: str, schema: dict[str, Any]) -> llm.Reply:
+    """One request and no retry, so one unit of the run's budget is one request to the model.
+    An incident whose request failed is asked about again on the next run."""
+    return llm.generate(prompt, schema, retries=0)
+
+
 class GeminiReader:
     """Calls the model at most once per version of an incident and keeps the raw answer."""
 
-    def __init__(self, cache_dir: Path, generate: Callable[..., llm.Reply] = llm.generate,
+    def __init__(self, cache_dir: Path, generate: Callable[..., llm.Reply] = _ask_once,
                  min_interval_s: float = 4.2, sleep: Callable[[float], None] = time.sleep) -> None:
         self.cache_dir = cache_dir
         self._generate = generate
@@ -281,6 +340,11 @@ class GeminiReader:
             self.last_error = str(exc)[:160]
             return None
         reading = check(vendor, incident, reply.data)
+        if reading.unusable:
+            # Not kept, so the next run asks again.
+            self.failures += 1
+            self.last_error = "the answer was missing a field we asked for"
+            return None
         reading.fresh = True
         reading.receipt = {
             "vendor": vendor.id, "incident": incident.id, "hash": incident.content_hash,
