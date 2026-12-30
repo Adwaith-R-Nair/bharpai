@@ -1,0 +1,30 @@
+{
+ "components": [],
+ "created_at": "2026-12-30T03:12:54Z",
+ "id": "01MB2EZDZW7588ZHAX5BG3XRW3",
+ "impact": "none",
+ "name": "Project availability issues in sa-east-1",
+ "resolved_at": "2026-12-30T05:32:33Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-30T03:12:54Z",
+   "body": "An infrastructure issue with our Cloud provider for a subset of projects in the sa-east-1 region needing to be restarted. Projects are being restarted and we are observing that the projects are coming up healthy after the restart. No action is needed on the user end as we process these requests.\n\nWe expect to provide another update in ~30min",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T03:47:42Z",
+   "body": "Automated restarts of the affected projects in the sa-east-1 region are on-going, with project recovery after the restart completes. Our team will continue to monitor the situation.\n\nThe next update will be in 2 hours.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-30T05:32:33Z",
+   "body": "The restarts has been fully completed and this incident is now resolved.\n\nIf you’re still noticing any issues with your project, please open a Support ticket.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

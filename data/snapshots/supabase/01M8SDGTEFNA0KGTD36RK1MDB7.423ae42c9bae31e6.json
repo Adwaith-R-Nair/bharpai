@@ -1,0 +1,60 @@
+{
+ "components": [],
+ "created_at": "2026-12-01T18:22:53Z",
+ "id": "01M8SDGTEFNA0KGTD36RK1MDB7",
+ "impact": "minor",
+ "name": "Auth Service Not Starting Correctly after Restore Operations",
+ "resolved_at": "2026-12-02T02:45:13Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-01T18:22:53Z",
+   "body": "We have identified an issue where the auth service is not starting correctly after pause or other restore actions. A restart after the project restore will fix the problem. We are investigating.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T18:50:24Z",
+   "body": "We have identified the changes that are preventing the Auth service from restarting correctly and are investigating a fix. Restarting a project after a restore will fix impacted projects.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T19:18:36Z",
+   "body": "We are working on a fix for the Auth restart problem. A project restart after restore will fix an impacted project.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T19:47:13Z",
+   "body": "We are testing a fix in staging and will roll to production once validated. We will also work on proactively fixing currently affected projects next.\n\nIn the meantime, a project restart from the dashboard will resolve this for affected users immediately.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-01T20:29:23Z",
+   "body": "The fix is going through testing in staging. It will be rolled out to production when that testing is complete. We will work on proactively fixing currently affected projects following the roll-out.\n\nA project restart from the dashboard will resolve this for affected users immediately.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-01T21:18:53Z",
+   "body": "The fix validation is proceeding. We will update the statuspage when the fix is applied in production, and we confirm it is working.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-01T22:51:51Z",
+   "body": "The fix has been rolled out into production. We will monitor for stability. The team will now begin fixing affected projects.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-02T02:45:13Z",
+   "body": "The impacted projects have been fixed and our service has returned to normal operations.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

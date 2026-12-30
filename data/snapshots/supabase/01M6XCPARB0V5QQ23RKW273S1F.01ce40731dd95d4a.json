@@ -1,0 +1,24 @@
+{
+ "components": [],
+ "created_at": "2026-11-08T10:53:59Z",
+ "id": "01M6XCPARB0V5QQ23RKW273S1F",
+ "impact": "none",
+ "name": "Interruption in connections to Supavisor in eu-west-2",
+ "resolved_at": "2026-11-08T12:35:48Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-08T10:53:59Z",
+   "body": "We detected an interruption in connections to Supavisor in eu-west-2 between 09:42 and 09:52 GMT which may have affected connections for some users. This has since been resolved and we are monitoring to ensure all systems have fully recovered.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-08T12:35:48Z",
+   "body": "The interruption to Supavisor connections in eu-west-2 has been resolved. \n\nMonitoring has confirmed that systems have recovered and connections are operating normally.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

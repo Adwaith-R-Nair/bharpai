@@ -1,0 +1,42 @@
+{
+ "components": [],
+ "created_at": "2026-11-17T20:36:21Z",
+ "id": "01M7NKK4DEZ9Q8WBV1XBGD92NN",
+ "impact": "minor",
+ "name": "Edge Function Issues in ap-northeast-1",
+ "resolved_at": "2026-11-17T23:43:21Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-17T20:36:21Z",
+   "body": "We experienced an issue with edge functions in ap-northeast-1 between 20:00 and 20:10 UTC, we are investigating.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-17T21:03:28Z",
+   "body": "We have identified an increase in edge function errors in ap-northeast-1, we continue to investigate.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-17T21:25:37Z",
+   "body": "We have implemented a mitigation to stabilize the functions service.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-17T22:12:36Z",
+   "body": "The mitigations have returned functions response to normal. We will continue to monitor for stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-17T23:43:21Z",
+   "body": "The mitigation has successfully restored Edge Functions to normal operation in ap-northeast-1. This issue is resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

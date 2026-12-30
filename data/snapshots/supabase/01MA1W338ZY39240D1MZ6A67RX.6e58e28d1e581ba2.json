@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-12-17T11:27:09Z",
+ "id": "01MA1W338ZY39240D1MZ6A67RX",
+ "impact": "major",
+ "name": "Delayed project operations in EU regions",
+ "resolved_at": "2026-12-17T20:24:19Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-17T11:38:54Z",
+   "body": "We are investigating delays and failures in some project operations for projects in our EU regions (Ireland, Frankfurt, London, Paris, Stockholm, and Zurich), starting at about 09:50 UTC. \n\nRestoring paused projects is currently failing. Other operations may also be delayed or fail, including restoring to a new project, Postgres version upgrades, backups, changes to database and connection pooler settings, and setting up branches and read replicas. \n\nRunning projects, their databases, and APIs are not affected. Projects in other regions are not affected.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-17T12:32:37Z",
+   "body": "We have applied a mitigation, and project operations in our EU regions have been recovering since about 12:10 UTC. If an operation failed during this incident, such as restoring a paused project, please retry it. \n\nWe are monitoring and continuing to work on the underlying cause. Running projects, their databases, and APIs were not affected.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-17T16:29:26Z",
+   "body": "Project operations in our EU regions continue to work normally since our mitigation at about 12:10 UTC. Some operations may take a little longer than usual while we finish recovering the underlying system. \n\nIf an operation failed earlier during this incident, such as restoring a paused project, please retry it. Running projects, their databases, and APIs were not affected. \n\nWe will post another update once recovery is complete.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-17T20:24:19Z",
+   "body": "The issue has been fully addressed.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-12-17T22:35:04Z",
+ "id": "01MA32A38W24ZT8BXZY26A9QX0",
+ "impact": "major",
+ "name": "Some users experiencing issues accessing the dashboard",
+ "resolved_at": "2026-12-18T00:07:33Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-17T22:35:04Z",
+   "body": "We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard. We are investigating.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-17T22:39:45Z",
+   "body": "We’ve identified the deployment that led to the dashboard outage and rolled back the change. Users should no longer be experiencing any dashboard problems. We are monitoring for any continued issues.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-17T23:04:07Z",
+   "body": "Upon further investigation, we’ve determined that the deployment we initially suspected was not related to this incident. The issue originated with an external infrastructure provider and was not caused by a Supabase deployment. Dashboard access has recovered, and we are continuing to monitor for any further issues.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-18T00:07:33Z",
+   "body": "Our investigation confirmed that the issue originated with an external infrastructure provider and was unrelated to a Supabase deployment. The issue has been resolved, and dashboard access has returned to normal.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

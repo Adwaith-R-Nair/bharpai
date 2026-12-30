@@ -1,21 +1,21 @@
 {
- "cases": 24,
+ "cases": 27,
  "counts": {
   "CLAIM_READY": 0,
-  "EVIDENCE_REQUEST": 4,
+  "EVIDENCE_REQUEST": 7,
   "REFUSED": 20
  },
- "generated_at": "2026-12-30T07:41:50Z",
+ "generated_at": "2026-12-30T07:57:13Z",
  "ledger": {
-  "head": "dd65f53ce40e5bb462d75bf710b673023f8d5196a84cf4e040667a1c01dfc681",
+  "head": "600f1eb52cf3d25e63e393880d8b1273a61e5f9d92879665b9dbe726b918b839",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 190
+  "receipts": 228
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T074150Z",
+ "run": "20261230T075713Z",
  "runs": [
   {
    "cases": 24,
@@ -36,9 +36,19 @@
    "seq": 190,
    "trigger": "push",
    "ts": "2026-12-30T07:41:50Z"
+  },
+  {
+   "cases": 27,
+   "decisions": 3,
+   "duration_ms": 1507,
+   "receipts": 38,
+   "run": "20261230T075713Z",
+   "seq": 228,
+   "trigger": "push",
+   "ts": "2026-12-30T07:57:13Z"
   }
  ],
- "runs_total": 2,
+ "runs_total": 3,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -130,6 +140,40 @@
    "skipped": 0,
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "status_host": "www.githubstatus.com"
+  },
+  {
+   "clause": {
+    "detail": "",
+    "found": [
+     "commitment",
+     "period",
+     "plan",
+     "deadline",
+     "evidence",
+     "cause_exclusion",
+     "tier_10",
+     "tier_15",
+     "tier_20",
+     "tier_30"
+    ],
+    "missing": [],
+    "ok": true,
+    "page_sha256": "fbf1a385cd02eef1672e575f809754abe6dcdd50eca6745611ef1774b493a546",
+    "reason": "OK",
+    "vendor": "supabase"
+   },
+   "commitment_pct": "99.9",
+   "coverage_start": "2026-11-08T10:53:59Z",
+   "feed_error": "",
+   "feed_ok": true,
+   "id": "supabase",
+   "incidents_held": 25,
+   "name": "Supabase",
+   "period": "month",
+   "plan": "Enterprise",
+   "skipped": 0,
+   "sla_url": "https://supabase.com/sla",
+   "status_host": "status.supabase.com"
   }
  ],
  "version": "0.1.0"

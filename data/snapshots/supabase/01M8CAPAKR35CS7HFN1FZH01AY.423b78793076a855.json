@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-11-26T16:23:20Z",
+ "id": "01M8CAPAKR35CS7HFN1FZH01AY",
+ "impact": "none",
+ "name": "Delays and Errors in Project Creation, Upgrades and Management API",
+ "resolved_at": "2026-11-26T18:49:08Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-26T16:23:20Z",
+   "body": "We’re investigating higher latencies and errors when creating new projects, caused by delays in DNS record creation. Project upgrades and Management API requests that depend on DNS changes may also be slower or fail. Existing projects are not impacted. We’ll share an update as soon as we have more information.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-26T16:43:20Z",
+   "body": "We have identified the cause of the latency in DNS updates that has been leading to some failures. While we’re seeing error rates dropping, some customers may still see delays or errors.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-11-26T17:07:43Z",
+   "body": "DNS job processing and average latency have since returned to normal. Most customers should no longer see delays or errors when creating, upgrading, or managing projects.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-26T18:49:08Z",
+   "body": "This incident has been resolved. DNS updates are processing normally, and project creation, upgrades, and Management API requests are working as expected.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

@@ -1,0 +1,30 @@
+{
+ "components": [],
+ "created_at": "2026-11-12T22:13:36Z",
+ "id": "01M78X5M8A8EY7FHDQC0EMKR59",
+ "impact": "minor",
+ "name": "Elevated Error rates for All Supabase project APIs",
+ "resolved_at": "2026-11-12T23:31:07Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-12T22:13:36Z",
+   "body": "We are currently seeing slightly increased error rates for API requests to the Data APIs, Auth, Storage, and other HTTP API routes across all regions\n\nThe team is currently investigating.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T22:52:33Z",
+   "body": "We have isolated the error rates to an individual project with a very unusually high request rate, and we have determined there is no widespread issue as we originally suspected.\n\nWe will continue to monitor to ensure things remain stable, but all API routes are nominal.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-12T23:31:07Z",
+   "body": "This issue has been resolved. All API routes are operating normally, and we are no longer observing elevated error rates.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

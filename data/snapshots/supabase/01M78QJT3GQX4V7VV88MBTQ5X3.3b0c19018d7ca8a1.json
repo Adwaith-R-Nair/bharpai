@@ -1,0 +1,48 @@
+{
+ "components": [],
+ "created_at": "2026-11-12T20:35:57Z",
+ "id": "01M78QJT3GQX4V7VV88MBTQ5X3",
+ "impact": "minor",
+ "name": "Database Connection Errors",
+ "resolved_at": "2026-11-12T23:40:00Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-12T20:35:57Z",
+   "body": "We have observed increased connection errors, some databases may be unavailable with all services unhealthy.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T21:13:19Z",
+   "body": "We continue to investigate the root cause of this issue and will provide updates as more information becomes available.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T21:42:08Z",
+   "body": "The impact is not limited to the regions initially identified. Only a subset of projects are affected. Affected projects may continue to experience increased connection errors or database unavailability. We are continuing to investigate and will provide further updates as more information becomes available.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T22:38:18Z",
+   "body": "We have identified the issue and are implementing a fix. We are seeing improvements across affected regions. We will continue to provide further updates as they become available.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-11-12T23:03:26Z",
+   "body": "We are seeing continued improvements across affected regions, and services are recovering. We are moving this incident to monitoring while we continue to verify stability.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-12T23:40:00Z",
+   "body": "The issue has been resolved, and services across all affected regions have recovered. We are no longer observing elevated connection errors and will close this incident.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

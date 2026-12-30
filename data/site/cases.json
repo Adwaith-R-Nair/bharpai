@@ -56,6 +56,7 @@
      "name": "Elevated CDN request and function errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-20T20:19:12Z",
      "strict": [],
      "strict_min": "0.0"
@@ -171,6 +172,7 @@
      "name": "Increased errors with Cloudflare Workers and Pages Uploads",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-09T21:13:19Z",
      "strict": [],
      "strict_min": "0.0"
@@ -195,6 +197,7 @@
      "name": "Cloudflare Workers API Error",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-15T18:34:23Z",
      "strict": [],
      "strict_min": "0.0"
@@ -219,6 +222,7 @@
      "name": "Elevated errors when creating Workers with static assets",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-24T02:15:52Z",
      "strict": [],
      "strict_min": "0.0"
@@ -308,6 +312,202 @@
    "covered": null,
    "customer_windows": [],
    "deadline": "2027-02-01T00:00:00Z",
+   "eligible_at": "2026-12-16T16:20:39Z",
+   "evidence_request": [
+    "Confirm with Cloudflare, or from your order form, whether Unattributed is inside the SLA.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify Cloudflare: 2027-02-01T00:00:00Z."
+   ],
+   "first_receipt": 225,
+   "headline": "We cannot tell from the SLA text whether Unattributed is covered. A person must confirm.",
+   "history_complete": false,
+   "id": "cloudflare/unattributed/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-16T16:20:39Z",
+       "2026-12-16T18:12:19Z"
+      ]
+     ],
+     "broad_min": "111.6",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-16T18:12:19Z",
+     "has_timeline": false,
+     "hash": "fd4a743a932b45d0c3fcec538465c0291364bf00977f77034e4ced52042c199c",
+     "id": "228mnyxy3xlo",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/228mnyxy3xlo",
+     "name": "Magic Transit packet loss in São Paulo",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-16T16:20:39Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-19T00:34:00Z",
+       "2026-12-19T19:01:00Z"
+      ]
+     ],
+     "broad_min": "1107.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-19T19:01:00Z",
+     "has_timeline": false,
+     "hash": "24ad40094291016aa081a3a1bf6e15b04f3f88b6fd09a50c8a7dfd73e13016ac",
+     "id": "l5wiasj8yc5m",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/l5wiasj8yc5m",
+     "name": "Elevated R2 error rates in Europe",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-19T00:34:00Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-23T17:38:00Z",
+       "2026-12-23T18:08:00Z"
+      ]
+     ],
+     "broad_min": "30.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-23T18:08:00Z",
+     "has_timeline": false,
+     "hash": "0535f606cb1b8e95cae9e81d93319b97a0f6a856d605ea52da19708ebf2420cf",
+     "id": "k05f87xs977v",
+     "impact": "none",
+     "link": "https://www.cloudflarestatus.com/incidents/k05f87xs977v",
+     "name": "AI Gateway TypeSafe Jev models returning 503 errors",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-23T17:38:00Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-27T21:22:27Z",
+       "2026-12-27T22:35:28Z"
+      ]
+     ],
+     "broad_min": "73.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-27T22:35:28Z",
+     "has_timeline": false,
+     "hash": "af229f79325f0e2c59a98100f25d4699c2ca4397df4b17b1c591712030c4719d",
+     "id": "v17wnpxzsg3p",
+     "impact": "none",
+     "link": "https://www.cloudflarestatus.com/incidents/v17wnpxzsg3p",
+     "name": "Dashboard unavailable for some users",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-27T21:22:27Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "0.0",
+    "broad_min": "1321.6",
+    "commitment_pct": "100",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "upper_min": "1321.6",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "97.0392"
+   },
+   "outcome": "EVIDENCE_REQUEST",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Business",
+    "required": "Business"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "The Service will serve Customer Content 100% of the time without qualification."
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
+    },
+    {
+     "key": "notice",
+     "on_live_page": true,
+     "text": "within five business days following the Incident"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
+    },
+    {
+     "key": "formula",
+     "on_live_page": true,
+     "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "COVERAGE_UNKNOWN",
+     "text": "We could not map this component to the SLA's scope; a person must confirm."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 225,
+   "sample": false,
+   "scope": "Unattributed",
+   "seconds": {
+    "allowance": 0,
+    "broad": 79300,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 79300
+   },
+   "sla_url": "https://www.cloudflare.com/business-sla/",
+   "vendor": "cloudflare",
+   "vendor_name": "Cloudflare"
+  },
+  {
+   "claim_draft": "",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2027-02-01T00:00:00Z",
    "eligible_at": "2026-12-05T15:58:01Z",
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether R2 is inside the SLA.",
@@ -339,6 +539,7 @@
      "name": "Elevated R2 error rates in Dar es Salaam",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-05T15:58:01Z",
      "strict": [],
      "strict_min": "0.0"
@@ -363,6 +564,7 @@
      "name": "Elevated R2 errors for buckets in Western North America",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-05T21:28:34Z",
      "strict": [],
      "strict_min": "0.0"
@@ -387,6 +589,7 @@
      "name": "Elevated R2 errors in Tel Aviv region",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-06T19:09:01Z",
      "strict": [],
      "strict_min": "0.0"
@@ -411,6 +614,7 @@
      "name": "Degraded R2 download performance in Western North America",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-07T18:20:38Z",
      "strict": [],
      "strict_min": "0.0"
@@ -435,6 +639,7 @@
      "name": "Elevated R2 error rates in Eastern North America region",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-11T16:15:03Z",
      "strict": [],
      "strict_min": "0.0"
@@ -459,6 +664,7 @@
      "name": "Elevated write errors for R2 Object Storage",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-16T18:10:34Z",
      "strict": [],
      "strict_min": "0.0"
@@ -483,6 +689,7 @@
      "name": "Errors on some R2 custom domains",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-30T01:35:05Z",
      "strict": [],
      "strict_min": "0.0"
@@ -610,6 +817,7 @@
      "name": "Cloudflare Network Interconnect Performance Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-07T16:12:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -637,6 +845,7 @@
      "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-10T14:57:27Z",
      "strict": [],
      "strict_min": "0.0"
@@ -662,6 +871,7 @@
      "name": "Network Performance Issues in Luoyang Beijiao, China",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-14T08:15:41Z",
      "strict": [],
      "strict_min": "0.0"
@@ -686,6 +896,7 @@
      "name": "Network Performance Issues in Asia Pacific",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-17T12:29:27Z",
      "strict": [],
      "strict_min": "0.0"
@@ -710,6 +921,7 @@
      "name": "Increased HTTP Response Times",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-17T17:15:05Z",
      "strict": [],
      "strict_min": "0.0"
@@ -735,6 +947,7 @@
      "name": "Increased latency and packet loss in Mumbai and New Delhi.",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-18T06:34:29Z",
      "strict": [],
      "strict_min": "0.0"
@@ -759,6 +972,7 @@
      "name": "Network Performance Issues in São Paulo, Brazil",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-19T19:35:20Z",
      "strict": [],
      "strict_min": "0.0"
@@ -783,6 +997,7 @@
      "name": "Increased HTTP 522 Errors in Frankfurt, Germany",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-24T09:28:05Z",
      "strict": [],
      "strict_min": "0.0"
@@ -869,6 +1084,683 @@
   },
   {
    "claim_draft": "",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2027-01-31T00:00:00Z",
+   "eligible_at": "2026-12-01T19:07:31Z",
+   "evidence_request": [
+    "Confirm with Supabase, or from your order form, whether Unattributed is inside the SLA.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify Supabase: 2027-01-31T00:00:00Z."
+   ],
+   "first_receipt": 226,
+   "headline": "We cannot tell from the SLA text whether Unattributed is covered. A person must confirm.",
+   "history_complete": true,
+   "id": "supabase/unattributed/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-01T18:22:53Z",
+       "2026-12-02T02:45:13Z"
+      ]
+     ],
+     "broad_min": "502.3",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-02T02:45:13Z",
+     "has_timeline": false,
+     "hash": "423ae42c9bae31e61e88cbc3ef2396c1ade533fb2b05ad9c4b009ab3998fec21",
+     "id": "01M8SDGTEFNA0KGTD36RK1MDB7",
+     "impact": "minor",
+     "link": "",
+     "name": "Auth Service Not Starting Correctly after Restore Operations",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-01T18:22:53Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-02T07:41:12Z",
+       "2026-12-02T12:38:21Z"
+      ]
+     ],
+     "broad_min": "297.1",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-02T12:38:21Z",
+     "has_timeline": false,
+     "hash": "6ca495f3fa2a7184cccafc83d43eee961b3a1772c55c8fa001e49676e763eda8",
+     "id": "01M8TV6JPZPD1B5X3C7F9CG8YY",
+     "impact": "minor",
+     "link": "",
+     "name": "Image Transformation errors in us-east-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-02T07:41:12Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-14T16:14:34Z",
+       "2026-12-14T17:31:43Z"
+      ]
+     ],
+     "broad_min": "77.1",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-14T17:31:43Z",
+     "has_timeline": false,
+     "hash": "4f45f217be63d2d66a4e4749ae9f434a9151c11b2db8c127892e67e5b37aa46d",
+     "id": "01M9TNB6NXYAF37YS7R6DZXHSQ",
+     "impact": "minor",
+     "link": "",
+     "name": "Logs and Metrics Issues",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-14T16:14:34Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-17T11:27:09Z",
+       "2026-12-17T20:24:19Z"
+      ]
+     ],
+     "broad_min": "537.1",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-17T20:24:19Z",
+     "has_timeline": false,
+     "hash": "6e58e28d1e581ba2471e1ef4a813810e0b245971067f8c02de30c86e05b1b5a1",
+     "id": "01MA1W338ZY39240D1MZ6A67RX",
+     "impact": "major",
+     "link": "",
+     "name": "Delayed project operations in EU regions",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-17T11:27:09Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-17T18:41:16Z",
+       "2026-12-18T03:11:22Z"
+      ]
+     ],
+     "broad_min": "510.1",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-18T03:11:22Z",
+     "has_timeline": false,
+     "hash": "11c23aaafc25be95fbeb927d6bfd561f01a21ba438c2239f5085aa26f48bc9c6",
+     "id": "01MA2MY02WW2GZ7M24PQFCYJSC",
+     "impact": "minor",
+     "link": "",
+     "name": "Intermittent 526 errors when connecting to projects",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-17T18:41:16Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-17T22:35:04Z",
+       "2026-12-18T00:07:33Z"
+      ]
+     ],
+     "broad_min": "92.4",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-18T00:07:33Z",
+     "has_timeline": false,
+     "hash": "3f3d6f8ee7acb2c899dbd10b8003ca11b46b6464a4bd67fe4530d8030c6c14a3",
+     "id": "01MA32A38W24ZT8BXZY26A9QX0",
+     "impact": "major",
+     "link": "",
+     "name": "Some users experiencing issues accessing the dashboard",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-17T22:35:04Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-21T23:11:36Z",
+       "2026-12-22T01:21:39Z"
+      ]
+     ],
+     "broad_min": "130.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-22T01:21:39Z",
+     "has_timeline": false,
+     "hash": "fc905b0199696ae669d2a5e152add89b32056570bc67937d7280172d12dffdb5",
+     "id": "01MADDZVT7FS53SH76SJTJAW3G",
+     "impact": "minor",
+     "link": "",
+     "name": "GitHub preview branches stuck at configure",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-21T23:11:36Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-27T17:09:16Z",
+       "2026-12-27T19:02:30Z"
+      ]
+     ],
+     "broad_min": "113.2",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-27T19:02:30Z",
+     "has_timeline": false,
+     "hash": "1d77524e8ed54441a6fa0ddeee652a3e1e6bd264ea3395012cef2aa14952943f",
+     "id": "01MAW7MQ44VZY83863VYA4Y06N",
+     "impact": "minor",
+     "link": "",
+     "name": "Customer Login Issues",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-27T17:09:16Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-30T03:12:54Z",
+       "2026-12-30T05:32:33Z"
+      ]
+     ],
+     "broad_min": "139.6",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-12-30T05:32:33Z",
+     "has_timeline": false,
+     "hash": "73ad6ba75076454abf970949215aa12c8f588c2dbabf8cf492f245f8e24ca278",
+     "id": "01MB2EZDZW7588ZHAX5BG3XRW3",
+     "impact": "none",
+     "link": "",
+     "name": "Project availability issues in sa-east-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-12-30T03:12:54Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "44.6",
+    "broad_min": "2203.7",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "upper_min": "2203.7",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "95.0632"
+   },
+   "outcome": "EVIDENCE_REQUEST",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "COVERAGE_UNKNOWN",
+     "text": "We could not map this component to the SLA's scope; a person must confirm."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 226,
+   "sample": false,
+   "scope": "Unattributed",
+   "seconds": {
+    "allowance": 2678,
+    "broad": 132227,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 132227
+   },
+   "sla_url": "https://supabase.com/sla",
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
+  },
+  {
+   "claim_draft": "",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2026-12-31T00:00:00Z",
+   "eligible_at": "2026-11-08T11:37:11Z",
+   "evidence_request": [
+    "Confirm with Supabase, or from your order form, whether Unattributed is inside the SLA.",
+    "Earliest reading of the deadline to notify Supabase: 2026-12-31T00:00:00Z."
+   ],
+   "first_receipt": 227,
+   "headline": "We cannot tell from the SLA text whether Unattributed is covered. A person must confirm.",
+   "history_complete": false,
+   "id": "supabase/unattributed/2026-11",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-11-08T10:53:59Z",
+       "2026-11-08T12:35:48Z"
+      ]
+     ],
+     "broad_min": "101.8",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-08T12:35:48Z",
+     "has_timeline": false,
+     "hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
+     "id": "01M6XCPARB0V5QQ23RKW273S1F",
+     "impact": "none",
+     "link": "",
+     "name": "Interruption in connections to Supavisor in eu-west-2",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-08T10:53:59Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-11T16:44:20Z",
+       "2026-11-11T21:32:28Z"
+      ]
+     ],
+     "broad_min": "288.1",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-11T21:32:28Z",
+     "has_timeline": false,
+     "hash": "8d6e44d833e1c640e59053467eb37be697617e07692c7455f1aa74db1c041ae3",
+     "id": "01M75QY01FTMG52WQ9WPN3EYYV",
+     "impact": "minor",
+     "link": "",
+     "name": "Project Lifecycle Issues in ap-northeast-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-11T16:44:20Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-12T14:48:12Z",
+       "2026-11-12T14:56:11Z"
+      ]
+     ],
+     "broad_min": "7.9",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-12T14:56:11Z",
+     "has_timeline": false,
+     "hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
+     "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
+     "impact": "minor",
+     "link": "",
+     "name": "Storage request degradation in eu-west-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-12T14:48:12Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-12T20:35:57Z",
+       "2026-11-12T23:40:00Z"
+      ]
+     ],
+     "broad_min": "184.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-12T23:40:00Z",
+     "has_timeline": false,
+     "hash": "3b0c19018d7ca8a126b7f2956df3871237eeeabe5cf334a4262f184b6b6d20f6",
+     "id": "01M78QJT3GQX4V7VV88MBTQ5X3",
+     "impact": "minor",
+     "link": "",
+     "name": "Database Connection Errors",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-12T20:35:57Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-12T22:13:36Z",
+       "2026-11-12T23:31:07Z"
+      ]
+     ],
+     "broad_min": "77.5",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-12T23:31:07Z",
+     "has_timeline": false,
+     "hash": "ef2ca4f96ac382f04057099001e2cd9677e2bac15abb23c5d680f8ceb7246159",
+     "id": "01M78X5M8A8EY7FHDQC0EMKR59",
+     "impact": "minor",
+     "link": "",
+     "name": "Elevated Error rates for All Supabase project APIs",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-12T22:13:36Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-17T03:59:44Z",
+       "2026-11-17T12:43:31Z"
+      ]
+     ],
+     "broad_min": "523.7",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-17T12:43:31Z",
+     "has_timeline": false,
+     "hash": "63e6e05774807f5164f68ba40b201bc92b253e29a9fd22a7c4d626979cb76f99",
+     "id": "01M7KTJ9JF2ZX7934BENS430HX",
+     "impact": "none",
+     "link": "",
+     "name": "Projects in sa-east-1 experiencing delayed event ingestion",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-17T03:59:44Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-17T06:14:23Z",
+       "2026-11-17T09:26:02Z"
+      ]
+     ],
+     "broad_min": "191.6",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-17T09:26:02Z",
+     "has_timeline": false,
+     "hash": "133de1e7b7c5529f1d6b2a10c16526c3c8f8fff1c1b009be56f12e7e8614383f",
+     "id": "01M7M28VB7RPQ89T93T9T1SBZ2",
+     "impact": "minor",
+     "link": "",
+     "name": "‘Project not specified’ errors reported for users in ap-northeast-2",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-17T06:14:23Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-17T20:36:21Z",
+       "2026-11-17T23:43:21Z"
+      ]
+     ],
+     "broad_min": "187.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-17T23:43:21Z",
+     "has_timeline": false,
+     "hash": "3381e24d2f0a5ec2c7b39da270dcea9ffdb4e68f17e254ad4ebb21a326604585",
+     "id": "01M7NKK4DEZ9Q8WBV1XBGD92NN",
+     "impact": "minor",
+     "link": "",
+     "name": "Edge Function Issues in ap-northeast-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-17T20:36:21Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-23T11:41:54Z",
+       "2026-11-23T13:55:36Z"
+      ]
+     ],
+     "broad_min": "133.7",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-23T13:55:36Z",
+     "has_timeline": false,
+     "hash": "88feffc7eff190417ce563c9012f4250062d1f18430bc9abe1749daadefbeaaf",
+     "id": "01M843CVR1J1RD508Y1PTFYFSJ",
+     "impact": "none",
+     "link": "",
+     "name": "Some invoices are not marked as paid after successful payment",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-23T11:41:54Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-23T22:58:49Z",
+       "2026-11-26T09:45:12Z"
+      ]
+     ],
+     "broad_min": "3526.3",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-26T09:45:12Z",
+     "has_timeline": false,
+     "hash": "b4ef567c981c85415b27988a65eeddde5bb489fac6b9402cf0e0ac65086aad99",
+     "id": "01M85A4AS1YN8A7ZZEFED974TR",
+     "impact": "minor",
+     "link": "",
+     "name": "API endpoint degradation observed Nov 13-16",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-23T22:58:49Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-26T16:23:20Z",
+       "2026-11-26T18:49:08Z"
+      ]
+     ],
+     "broad_min": "145.8",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-26T18:49:08Z",
+     "has_timeline": false,
+     "hash": "423b78793076a8552a83b0586ca78fdbe8d7da3dba56f4ceb5355c798dbb662b",
+     "id": "01M8CAPAKR35CS7HFN1FZH01AY",
+     "impact": "none",
+     "link": "",
+     "name": "Delays and Errors in Project Creation, Upgrades and Management API",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "reading": null,
+     "start": "2026-11-26T16:23:20Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "43.2",
+    "broad_min": "5098.6",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "upper_min": "5098.6",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "88.1975"
+   },
+   "outcome": "EVIDENCE_REQUEST",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "COVERAGE_UNKNOWN",
+     "text": "We could not map this component to the SLA's scope; a person must confirm."
+    }
+   ],
+   "receipt": 227,
+   "sample": false,
+   "scope": "Unattributed",
+   "seconds": {
+    "allowance": 2592,
+    "broad": 305919,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 305919
+   },
+   "sla_url": "https://supabase.com/sla",
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
+  },
+  {
+   "claim_draft": "",
    "covered": false,
    "customer_windows": [],
    "deadline": "2027-01-14T17:24:31Z",
@@ -900,6 +1792,7 @@
      "name": "Errors sending notifications",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-15T17:20:04Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1012,6 +1905,7 @@
      "name": "Delays in observability data",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-18T20:44:33Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1120,6 +2014,7 @@
      "name": "Build delays and degraded Vercel Dashboard performance",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-05T18:25:10Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1144,6 +2039,7 @@
      "name": "Delays in observability data",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-18T20:44:33Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1256,6 +2152,7 @@
      "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-10-10T00:15:49Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1363,6 +2260,7 @@
      "name": "Vercel Auth login failures for pages with Deployment Protection enabled",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-10-06T16:10:59Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1472,6 +2370,7 @@
      "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-10-10T00:15:49Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1497,6 +2396,7 @@
      "name": "Increased build and deployment failures",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-10-12T13:35:07Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1522,6 +2422,7 @@
      "name": "Delays in Logs and Observability data",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-10-23T16:31:02Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1634,6 +2535,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1658,6 +2560,7 @@
      "name": "Incident with Git Operations and Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-10T16:10:52Z",
      "strict": [
       [
@@ -1687,6 +2590,7 @@
      "name": "Incident with Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-13T15:47:12Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1711,6 +2615,7 @@
      "name": "Incident with Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-16T11:59:40Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1735,6 +2640,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [
       [
@@ -1764,6 +2670,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-02T16:26:01Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1788,6 +2695,7 @@
      "name": "Disruption with some GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-10T17:16:56Z",
      "strict": [
       [
@@ -1874,6 +2782,7 @@
      "name": "Incident with API, Git, and Copilot requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-03T13:25:19Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1898,6 +2807,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1922,6 +2832,7 @@
      "name": "Degraded performance for multiple GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-05T23:36:06Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1946,6 +2857,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [
       [
@@ -1979,6 +2891,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-02T16:26:01Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2003,6 +2916,7 @@
      "name": "Disruption with some GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-10T17:16:56Z",
      "strict": [
       [
@@ -2089,6 +3003,7 @@
      "name": "Incident with Git Operations",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-03T20:57:14Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2113,6 +3028,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2137,6 +3053,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2218,6 +3135,7 @@
      "name": "Incident with Actions, Pages, and Webhooks",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-10-30T17:50:54Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2242,6 +3160,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2266,6 +3185,7 @@
      "name": "Incident with Actions and Pages",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-04T16:05:31Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2290,6 +3210,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-04T17:40:33Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2314,6 +3235,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-05T16:50:11Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2338,6 +3260,7 @@
      "name": "Degraded performance for multiple GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-05T23:36:06Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2362,6 +3285,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-09T10:00:35Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2386,6 +3310,7 @@
      "name": "Incident with Actions and Checks API",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-09T18:12:37Z",
      "strict": [
       [
@@ -2415,6 +3340,7 @@
      "name": "Incident with Git Operations and Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-10T16:10:52Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2439,6 +3365,7 @@
      "name": "Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-11T20:48:12Z",
      "strict": [
       [
@@ -2468,6 +3395,7 @@
      "name": "Incident with Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-16T11:59:40Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2492,6 +3420,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2516,6 +3445,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-11-29T03:22:08Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2540,6 +3470,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-02T16:26:01Z",
      "strict": [
       [
@@ -2569,6 +3500,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-04T01:00:28Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2593,6 +3525,7 @@
      "name": "Disruption with GitHub Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-07T19:29:21Z",
      "strict": [
       [
@@ -2622,6 +3555,7 @@
      "name": "Disruption with some GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-12-10T17:16:56Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2703,6 +3637,7 @@
      "name": "Increased deployment failures",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-09-01T19:59:37Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2727,6 +3662,7 @@
      "name": "Elevated Errors Triggering Deployments",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-09-18T20:32:36Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2751,6 +3687,7 @@
      "name": "Deployment stuck in initializing state",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-09-18T21:36:09Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2775,6 +3712,7 @@
      "name": "Build failures and 500 errors for functions using Edge runtime",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-09-28T13:44:29Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2887,6 +3825,7 @@
      "name": "Partial disruption of Observability, Analytics, Firewall, Usage, and Login in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-17T14:30:28Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2994,6 +3933,7 @@
      "name": "New container functions are failing",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-20T17:46:33Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3101,6 +4041,7 @@
      "name": "Delays delivering log drains",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-06T16:37:10Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3128,6 +4069,7 @@
      "name": "Partial disruption of Observability, Analytics, Firewall, Usage, and Login in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-17T14:30:28Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3152,6 +4094,7 @@
      "name": "Logs unavailable to query in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-20T11:14:32Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3176,6 +4119,7 @@
      "name": "Elevated build initialization times",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-25T19:27:23Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3200,6 +4144,7 @@
      "name": "Failures logging in with Vercel CLI",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-08-26T03:06:11Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3312,6 +4257,7 @@
      "name": "Increase in Workflow runs stuck in pending, failed",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-01T16:57:02Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3336,6 +4282,7 @@
      "name": "Timeouts loading charts and observability data in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-23T07:33:48Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3443,6 +4390,7 @@
      "name": "Timeouts loading charts and observability data in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-23T07:33:48Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3552,6 +4500,7 @@
      "name": "Degraded performance on CDN, Dashboard, Functions in Washington, Cleveland (iad1, cle1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-02T16:31:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3576,6 +4525,7 @@
      "name": "Increased invocation failures for Hobby Team functions",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-17T14:12:58Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3683,6 +4633,7 @@
      "name": "Degraded performance on CDN, Dashboard, Functions in Washington, Cleveland (iad1, cle1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-02T16:31:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3707,6 +4658,7 @@
      "name": "Delays Processing Builds",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-08T18:05:09Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3732,6 +4684,7 @@
      "name": "Errors accessing teams that require 2FA",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-15T23:04:43Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3756,6 +4709,7 @@
      "name": "Missing Build CPU Minutes Usage Data",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-16T06:07:15Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3780,6 +4734,7 @@
      "name": "SAML Single Sign-On (SSO) errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-16T08:39:35Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3806,6 +4761,7 @@
      "name": "GitHub-linked deployments and authentication affected",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-16T23:09:29Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3830,6 +4786,7 @@
      "name": "Dashboard authentication errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-23T06:47:01Z",
      "strict": [
       [
@@ -3861,6 +4818,7 @@
      "name": "Timeouts loading charts and observability data in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-07-23T07:33:48Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3973,6 +4931,7 @@
      "name": "Increase in Workflow runs stuck as pending",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-06-25T07:45:00Z",
      "strict": [],
      "strict_min": "0.0"
@@ -4080,6 +5039,7 @@
      "name": "Intermittent Login Failures on Vercel Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "reading": null,
      "start": "2026-06-26T13:08:09Z",
      "strict": [
       [
@@ -4166,6 +5126,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T07:41:50Z",
- "run": "20261230T074150Z"
+ "generated_at": "2026-12-30T07:57:13Z",
+ "run": "20261230T075713Z"
 }

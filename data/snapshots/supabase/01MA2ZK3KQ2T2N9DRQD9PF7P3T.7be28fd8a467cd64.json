@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-12-17T18:10:00Z",
+ "id": "01MA2ZK3KQ2T2N9DRQD9PF7P3T",
+ "impact": "minor",
+ "name": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+ "resolved_at": "2026-12-17T18:10:00Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-17T18:10:00Z",
+   "body": "Due to transient degradation of the Supavisor cluster in the ap-south-1 region, some users may have experienced ECHECKOUTTIMEOUT errors when attempting to connect to their projects via the Shared Pooler. This issue has been resolved. ",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

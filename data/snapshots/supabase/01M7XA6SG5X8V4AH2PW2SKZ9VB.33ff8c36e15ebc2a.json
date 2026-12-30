@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-11-20T18:00:00Z",
+ "id": "01M7XA6SG5X8V4AH2PW2SKZ9VB",
+ "impact": "minor",
+ "name": "Gateway availability disruption ",
+ "resolved_at": "2026-11-20T18:00:00Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-20T18:00:00Z",
+   "body": "Between 18:00 and 18:20 UTC, an upstream provider experienced an issue that affected gateway availability for some customers. This issue may have manifested as dropped requests and/or 555 errors. The issue has since been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

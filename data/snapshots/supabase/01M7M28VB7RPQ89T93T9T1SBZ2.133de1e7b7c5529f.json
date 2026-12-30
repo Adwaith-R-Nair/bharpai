@@ -1,0 +1,30 @@
+{
+ "components": [],
+ "created_at": "2026-11-17T06:14:23Z",
+ "id": "01M7M28VB7RPQ89T93T9T1SBZ2",
+ "impact": "minor",
+ "name": "‘Project not specified’ errors reported for users in ap-northeast-2",
+ "resolved_at": "2026-11-17T09:26:02Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-17T06:14:23Z",
+   "body": "We are investigating reports of users receiving ‘Project not specified’ errors in ap-northeast-2.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-17T06:33:11Z",
+   "body": "Between 04:56 UTC - 06:20 UTC projects in ap-northeast-2 encountered 4xx/5xx http errors retrieving project configuration from our upstream network partner with the error: Project not specified. \n\nThe issue has since recovered and we are working with our network partner on a full review.\n\nWe will continue to monitor this issue until confirmed resolved.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-17T09:26:02Z",
+   "body": "Projects in ap-northeast-2 have recovered and this issue is now resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}
