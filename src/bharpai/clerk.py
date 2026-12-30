@@ -91,6 +91,23 @@ def _relied(assessment: Assessment) -> list:
     return [c for c in flagged if evidence.intersect(list(c.broad), confirmed)]
 
 
+def _after_fix(assessment: Assessment) -> bool:
+    """Do any of the minutes a claim rests on fall after the vendor posted that a fix was in
+    and it was watching? The status flags still count them. A person should know."""
+    relied = list(assessment.customer_windows) if assessment.facts.customer_s is not None \
+        else list(assessment.case.strict)
+    for contribution in _relied(assessment):
+        incident = contribution.incident
+        for index, update in enumerate(incident.updates):
+            if update.status != "monitoring":
+                continue
+            later = incident.updates[index + 1].at if index + 1 < len(incident.updates) else incident.resolved_at
+            watching = [(update.at, later)] if later and later > update.at else []
+            if evidence.intersect(evidence.intersect(watching, list(contribution.broad)), relied):
+                return True
+    return False
+
+
 def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool) -> list[str]:
     """What a person must still check. Empty unless the outcome is CLAIM_READY."""
     decision = assessment.decision
@@ -109,6 +126,13 @@ def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool) -> lis
                       "the SLA excludes and for who was affected.")
     if exclusion is not None:
         checks.append(f'The SLA excludes some causes: "{exclusion.text}".')
+    if _after_fix(assessment):
+        checks.append(f"Some of these minutes fall after {vendor.name} posted that a fix was in place and "
+                      "it was monitoring. Its status flags still showed a problem then, but expect "
+                      "those minutes to be questioned.")
+    if not assessment.case.history_complete:
+        checks.append("The agent's copy of the vendor's feed does not reach back to the start of this "
+                      "period, or the feed could not be read on this run. The totals may be low.")
     if "TIER_GAP" in decision.reasons:
         checks.append("Your availability falls between two rows of the vendor's credit table. "
                       "Ask the vendor which row applies.")
