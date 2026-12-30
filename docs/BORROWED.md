@@ -22,7 +22,7 @@ The owner's earlier competition repositories were read as a library of ideas and
 | From | What | Why not |
 |---|---|---|
 | Praman | One global ledger lock | Would not scale past one tenant; our ledger is per run and append-only in git |
-| Praman, last-good-dollar | Corpus and policy written by the same author; retest on disclosed cases reported as quality | Labels here come from a different model family plus an owner spot check, and the first run is the headline |
+| Praman, last-good-dollar | Corpus and policy written by the same author; retest on disclosed cases reported as quality | The reader's labels come from a different model family, and the first run is the headline |
 | plumbline | Same-model second solution; late review pass; reviewer that may rewrite | Measured there as no gain or a loss; both copies share the misreading |
 | Exhibita | Phrase lexicon as the classifier | Misreads never ended by adding phrases |
 | AegisAI | Confidence computed inside a prompt | A number the model invents is not evidence |

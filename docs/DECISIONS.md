@@ -70,7 +70,7 @@ A log used to count for every scope the buyer listed, and one failed line counte
 
 ## D-17 Billing-month deadlines: the earliest reading, per incident
 
-Cloudflare gives until the end of the billing month after the one the incident fell in. The agent does not know a buyer's billing day. It takes the earliest date the wording allows, one month after the incident began, and gives each incident its own date. An incident past its date drops out of the case's totals and out of the draft. The five-business-day notice clause is quoted on the checklist beside the draft as NOTICE_REQUIRED for a person to confirm; the agent cannot know whether notice was given.
+Cloudflare gives until the end of the billing month after the one the incident fell in. The agent does not know a buyer's billing day. It takes the earliest date the wording allows, one month after the incident began (or was first flagged, if that is earlier), and gives each incident its own date. An incident past its date drops out of the case's totals and out of the draft. The five-business-day notice clause is quoted on the checklist beside the draft as NOTICE_REQUIRED for a person to confirm; the agent cannot know whether notice was given.
 
 ## D-18 An incident out of sight is frozen at the moment it was last seen
 
@@ -131,3 +131,11 @@ A registry of four vendors typed in by hand does not grow by itself. The scout r
 ## D-30 A plain word is not a product
 
 "Issues with Actions" does not name GitHub Issues, and "project lifecycle functions" does not name Functions. A one-word product name counts only when the vendor wrote it with a capital letter. This misses some real mentions, and those go to a person.
+
+## D-31 What is signed besides the decisions
+
+A decision is only as good as what it was checked against. A run now also signs which write-ups were still open when it decided (`UNREAD`), the model's raw replies by hash, which version of an incident a finding belongs to, and a hash of the page's summary. Replies with no receipt are not used again. A finding that was signed and is gone holds its case, because a lost doubt must not look like no doubt. `replay` ends with status 1 for a difference and 2 when a decision could not be worked out again, so neither looks like a pass.
+
+## D-32 Time nobody watched is not evidence either way
+
+If the buyer's log was not running during a window the vendor flagged or wrote about, and that window could carry the case over the allowance, the case asks for logs that cover it. It is not refused. The same holds for an incident on the feed that the agent could not read: until it comes back readable, the history is not complete.

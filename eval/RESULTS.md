@@ -75,6 +75,10 @@ One more check was tried and taken out. It refused any time later than the posti
 
 Two holes in the scoring script itself were fixed as well. An incident with no stored answer now counts in the minute totals, not only in the window and incident counts, and `checks` no longer stops when an answer is missing. All 41 incidents have an answer, so no number here moved.
 
+## After the fourth review round (not an unseen number)
+
+A time written with an offset, such as "14:05 UTC+2", is now refused. Re-scoring the same stored answers gives the first table again, row for row: `eval/report_after_round4.json`.
+
 ## Failures
 
 All 4 missed windows are second windows inside incidents where the main window was found:

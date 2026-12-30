@@ -121,7 +121,7 @@ Every one has a test in `tests/test_review3.py`, `tests/test_evidence.py` or `te
 | 6 | A "free plan only" answer whose quote failed the check was dropped, and the claim went through | A doubt the model raised and could not quote still holds the claim (D-22) |
 | 7 | An incident older than 75 days was never read, and the checklist still said the write-ups had been read | An incident a live case rests on is read however old it is |
 | 8 | A stored record with no last-seen time and no updates shrank to zero length | It is known up to its resolution |
-| 9 | An incident running over midnight at month end got a second, later deadline for the part in the new month | The deadline is dated from the incident's first flag, before any cut at a month boundary |
+| 9 | An incident running over midnight at month end got a second, later deadline for the part in the new month | The deadline is dated from the incident's first flag, before any cut at a month boundary (from its start since round 4) |
 | 10 | Two updates inside one second tied after times were cut to whole seconds and were read in the wrong order, turning 0.8 seconds of outage into ten minutes | Updates are ordered by the time as the vendor wrote it |
 | 11 | The page's check passed when every case was removed, or a draft or a deadline was changed | Each run's last receipt signs a hash of the case file; `verify` and the page both check it (D-23) |
 | 12 | `verify` accepted a longer ledger that did not contain the recorded head | The recorded head must sit in the chain at the recorded place |
@@ -175,3 +175,68 @@ Codex pointed out that the made-up Vercel log failed between 20:25 and 20:50 on 
 ### Not done
 
 - A check that a claim's minutes do not come after a recovery the vendor stated in words. The checklist covers the "monitoring" status only.
+
+## Round 4, the second version (30 Dec 2026)
+
+The second version added the investigator, the scout, replay and a new page. Before it went live it was reviewed three times: by a Claude agent looking for security holes, by a second Claude agent told to be hostile, and by Codex, asked only whether the arithmetic and the rules are right. Each had a clean copy with no keys and no Git history.
+
+Two things did not work. Gemini gave no review of this version, because its free quota for the day was used up. Codex's first attempt was stopped by its own safety filter, so it was asked again with a narrower question, and its review covers correctness and not security.
+
+Every hole below was reproduced first. The tests are `tests/test_review4.py`, `tests/test_review5.py`, `tests/test_feeds_bounds.py` and `tests/test_archive.py`. All 14 tests in `test_review5.py` fail on the code as it stood before.
+
+### Security
+
+| # | Hole | Fix |
+|---|---|---|
+| 1 | One feed item with a broken name or a year 1 date stopped the whole run | The item is skipped and counted, and the run goes on |
+| 2 | The workflow's write token was left in the checkout, where every later step could use it | The token is given to the one step that pushes. It is never in an address |
+| 3 | Actions were named by tag, which can be moved | Named by commit |
+| 4 | A sample ledger that failed its check was still committed | It is left out, and so is anything that run stored in the shared folder |
+| 5 | If a vendor's live page redirected to the archived copy, the receipt said "live" | The address the text really came from is signed, and an archived copy can never make a case ready |
+
+No path was found from vendor text to a shell, a file name or a commit.
+
+### Correctness, from Codex
+
+| # | Hole | Fix |
+|---|---|---|
+| 1 | Two long addresses that differ only after character 300 passed as one target | Whole addresses are compared |
+| 2 | Replay used an edit seen by a run that broke off | Replay reads only what finished runs wrote |
+| 3 | A gap of 300.8 seconds between two checks passed as 300 | Gaps are judged on the exact time |
+| 4 | "99.9" was accepted as a promise because the sentence said "99.99%" | Whole percentages are compared |
+| 5 | An incident the agent could not read was forgotten once it left the page, and the history then looked whole | It counts as a hole until it comes back readable |
+| 6 | A claim against a vendor stayed in force after the buyer took that vendor off the list | The case is closed, with a receipt |
+| 7 | A deadline was counted from the first flag, though D-17 says from the start | Counted from the start, or the first flag if that is earlier |
+| 8 | One unrelated line in a log turned "bring your logs" into a refusal | Time the log did not watch is counted for the write-up's windows too (LOG_GAP) |
+| 9 | A case refused for too few minutes never reached the investigator, even when a clock time in the write-up was unused | It is looked into, after the open cases |
+| 10 | A question the model kept failing on starved the others in the same case | It goes to the back until it works |
+| 11 | GitHub Actions cases showed an allowance in minutes, though that SLA counts runs | No minutes are shown as allowed |
+| 12 | `replay` ended well when a decision could not be checked | It ends with status 2 |
+
+Codex also checked what holds: period boundaries from 2000 to 2100, leap years, every tier edge, and the interval arithmetic.
+
+### Told or stored wrongly, from the hostile Claude agent
+
+| # | Hole | Fix |
+|---|---|---|
+| 1 | A sentence inside an HTML comment counted as being on the SLA page | Comments are dropped first |
+| 2 | The scout took a vendor's own time to pay for the buyer's time to ask, and a clock that starts at the outage for one that starts at eligibility | The number, what starts the clock and who must act have to belong together |
+| 3 | A draft said "our records show" when the buyer had given no records | It says the vendor's status page reports it |
+| 4 | "14:05 UTC+2" was read as 14:05 UTC | A time with an offset is not used |
+| 5 | The checklist said no outside cause was found when the reader had found one | It prints the vendor's sentence |
+| 6 | An exclusion drafted by the scout had a key no other code reads | The draft tells the person which key to use |
+| 7 | Vendor text could rebuild the marker that fences it off in the prompt | Removed until none is left |
+| 8 | "A monthly fee" passed as a monthly measurement, and "5%" as an uptime promise | Whole words, and a promise must be 90 to 100% |
+| 9 | An edited transcript was replayed as the model's work, and a deleted finding took its doubt with it | A transcript is used only if a receipt names its hash. A missing finding holds the case |
+| 10 | Replay skipped a changed log, and took the list of unread write-ups from the decision it was checking | A changed log is a difference. Unread write-ups have their own receipt |
+| 11 | Anyone could edit the page's summary file unseen | Its hash is signed and `verify` checks it |
+| 12 | A doubt the model raised but could not quote asked the buyer for something the buyer cannot give | It asks a person to read the write-up |
+
+### What the stricter checks cost
+
+Re-scoring the reader's stored held-out answers gives the same table, row for row (`eval/report_after_round4.json`). Of 66 stored scout answers, 2 change: one wrong plan name is now refused, and one right period is refused because its sentence was about a monthly fee (`eval/scout/recheck.json`). The first scores are untouched.
+
+### Not done
+
+- Old terms that a page keeps in a visible history section still count as being on the page.
+- A very long write-up could fail every model call. It then holds its case for a person.

@@ -59,7 +59,7 @@ Three jobs are done by a model, because they are about reading prose: the **read
 
 **It reaches only what it must.** GET only, HTTPS only, only the hosts in the registry, every redirect checked again. The model sits at one fixed host. A test fails if any other module opens a connection.
 
-**It was attacked before it was submitted.** Two other model families were given a clean copy and asked to break it. The holes they found, the fixes and what was left alone are in [`docs/ATTACKS.md`](docs/ATTACKS.md).
+**It was attacked before it was submitted.** Three rounds of review, with models from three families, each given a clean copy of the code and asked to find what is wrong. The holes they found, the fixes and what was left alone are in [`docs/ATTACKS.md`](docs/ATTACKS.md).
 
 ## The code
 
@@ -120,7 +120,7 @@ python3 -m http.server -d _site 8000
 
 To include the model step, put a Gemini API key in `.env` as `GEMINI_API_KEY` and drop `--no-model`. Without a key the agent still runs; it just reads no prose.
 
-To watch your own vendors, copy `tenants/example.toml`, list what you use, and point `evidence` at a log of `time,target,ok|fail` lines if you have one. Say which of the things you use that log measures with `evidence_for`. A log counts only for those, and only for the time between two failed checks in a row. One log watches one target. The page lets you drag, type or paste when you were down against any case and see what it would count for, in your browser.
+To watch your own vendors, copy `tenants/example.toml`, list what you use, and point `evidence` at a log of `time,target,ok|fail` lines if you have one. Say which of the things you use that log measures with `evidence_for`. A log counts only for those, and only for the time between two failed checks in a row, at most five minutes apart. One log watches one target. The page lets you drag, type or paste when you were down against any case and see what it would count for, in your browser.
 
 To draft a new vendor (needs the Gemini key):
 
@@ -138,7 +138,7 @@ This table is the only place that says what works. A row says "run" only after t
 | Unattended run, signing, ledger commit | run: GitHub Actions workflow `watch`, since 30 Dec 2026 07:36 UTC. Each run arms a 30 minute timer that starts the next. GitHub's own schedule is also set and is slow to start: its first run came at 15:33 UTC (D-25) |
 | Backstop for a lost timer | both timer scripts run against a stand-in for the GitHub CLI in 8 situations. The 90 minute backstop has not yet had to start a real run |
 | Ledger check in CI and in the browser | run: every `watch` run, and on every page load |
-| Replay | run: on a copy of the live ledger, 31 of 31 and 12 of 12 decisions came out as signed |
+| Replay | run: on a copy of the live ledger taken on 30 Dec at 17:08 UTC, 31 of 31 and 12 of 12 decisions came out as signed. It ends with an error if one differs or could not be checked |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10), GitHub (12) |
 | Reader | run and scored on incidents it had not seen, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 model calls per run and buyer |
 | Investigator | run and measured on 20 development incidents, see below. Run on real open cases on a copy of the live data. Its search for reasons against a ready claim is built but off, because it was not measured |
@@ -167,7 +167,7 @@ Tested once on 41 incidents the prompt had never seen, against labels made by a 
 
 The code checks removed all 4 raw proposals that matched no label and removed nothing that was labelled. The 4 misses are all second windows inside incidents where the main window was found.
 
-After each outside review the quote checks were made stricter. Re-scoring the same stored answers gives the same table, row for row, both times (`eval/report_after_review.json`, `eval/report_after_round3.json`). Those are not unseen numbers. Each re-score caught one mistake in a new check: a rule that threw out a correct window was fixed the first time, and one that threw out three was taken out the second time.
+After each outside review the quote checks were made stricter. Re-scoring the same stored answers gives the same table, row for row, all three times (`eval/report_after_review.json`, `eval/report_after_round3.json`, `eval/report_after_round4.json`). Those are not unseen numbers. The first two re-scores each caught one mistake in a new check: a rule that threw out a correct window was fixed, and one that threw out three was taken out.
 
 The page shows the five proposals the code refused in that run, each with the model's own quotes and the reason.
 
@@ -197,7 +197,7 @@ So it earns its place on windows, where it finds the second outage inside a long
 | Right, refused by code | 2 |
 | Wrong, not stopped by code | 2, neither in a draft |
 
-Three vendors got a full draft (Atlassian, GitHub, Twilio), five have a rule our registry cannot express yet, and two ended with a term code still refused. GitHub's terms had also been pinned separately, and the two agree on the promise, the period, the tiers and the deadline, and differ on the plan's name. The labels were made by a model and not checked by a person. Every field: `eval/scout/report.json`, and on the page.
+Three vendors got a full draft (Atlassian, GitHub, Twilio), five have a rule our registry cannot express yet, and two ended with a term code still refused. GitHub's terms had also been pinned separately, and the two agree on the promise, the period, the tiers and the deadline, and differ on the plan's name. The labels were made by a model and not checked by a person. Every field: `eval/scout/report.json`, and on the page. A review then made four of the checks stricter. Over 66 stored answers that changes two: one wrong answer is now stopped, and one right answer is asked for again with a better quote (`eval/scout/recheck.json`).
 
 ## Cost and scale
 

@@ -35,6 +35,10 @@ One line: Bharpai prepares defensible SLA credit claims for teams that buy cloud
 
 Every gate ends with: the evidence, the new rubric score, the next action. Each gate gets a round in ATTACKS.md.
 
+## Second version (from 30 Dec 21:14)
+
+The first version met Gate 3 but was called "excellent guardrails, where is the agent?" So: an investigator that picks its own steps, a scout that drafts new vendors, replay of every decision, and a new page. Gate 4 now means: this version reviewed, fixed, run from a clean clone and live.
+
 ## The number
 
 First-run decision accuracy on unseen incidents, with zero unsupported claims. Target 90%.

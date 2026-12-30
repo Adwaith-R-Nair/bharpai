@@ -54,3 +54,8 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 22:08 Investigator connected to the run and to replay.
 - 22:14 Surprise: on a real case the investigator took "project lifecycle functions" for the product Functions. Fixed in code (D-30).
 - 22:18 On a copy of the live data, 24 calls over two runs: three Cloudflare cases worked on, two finished, 4 steps refused by code, no outcome changed, 31 of 31 and 12 of 12 decisions replayed exactly.
+- 22:22 Security review: one feed item with a broken name could stop the whole run. Fixed, with four holes in the workflow's handling of tokens and sample data.
+- 22:28 New page merged: it opens on one real outage, and dragging your own down time writes the letter or says why not.
+- 22:30 Codex and a hostile Claude agent reviewed the second version. Gemini could not: its free quota for the day was gone. Surprise: a gap of 300.8 seconds passed as 300, and an edit from a run that broke off could be replayed.
+- 22:41 All of it fixed, each with a test. 443 tests. My own first fix dropped a sentence from the claim letter; the test that compares the page's letter with the agent's caught it.
+- 22:47 Upgrade tried on a fresh copy of the public ledger, 17:08 UTC: five runs, four of them with the model. 31 of 31 and 12 of 12 decisions replay. Google answered 503 and 429 to some calls, and the agent held those cases and caught up on the next run.
