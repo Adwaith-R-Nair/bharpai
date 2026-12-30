@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "affecting the MAI Code 2 Flash model, causing elevated error rates for users. No other models were impacted",
+  "cause": "vendor",
+  "cause_quote": "caused by an infrastructure issue following a configuration change made while addressing an issue with an upstream model provider",
+  "windows": [
+   {
+    "end_quote": "service was restored by 08:56 UTC",
+    "end_utc": "2026-11-18T08:56:00Z",
+    "service": "Copilot AI Model Providers",
+    "severity": "degraded",
+    "start_quote": "between 08:29 and 08:56 UTC",
+    "start_utc": "2026-11-18T08:29:00Z"
+   }
+  ]
+ },
+ "incident": "891rm8181xdf",
+ "incident_hash": "f478389f9ca045566473e75c2abcac9f484ec300fb77d539eddd0d419e1695f2",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

@@ -1,0 +1,107 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "1s8rqbswvwqc"
+ ],
+ "prompt_version": "i1",
+ "question": "Vercel's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "1s8rqbswvwqc",
+      "tool": "list_updates",
+      "why": "List the updates for the incident to check the product and details."
+     },
+     {
+      "incident": "1s8rqbswvwqc",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read the update to see what product was affected."
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for words related to service availability or coverage.",
+      "words": "covered"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for words related to exclusions in the service.",
+      "words": "exclude"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for terms defining the service.",
+      "words": "service"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 9334,
+   "prompt_sha256": "12b6f2323f4783617a66bcc31e11db93521f586e2ff73e865b57f1a6330b761c",
+   "tokens_in": 720,
+   "tokens_out": 147
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "Traces and events forwarded via Drains during this window were dropped and are unrecoverable.",
+      "service": "Drains",
+      "source": "1s8rqbswvwqc",
+      "tool": "note_sentence",
+      "why": "Note the product that customers could not use properly from the incident text."
+     },
+     {
+      "about": "defines_service",
+      "quote": "Vercel Inc. (\" Vercel \", \" we \", \" us \" and/or \" our \") will use commercially reasonable efforts to make the platform as a service that serves your content to your websites and/or applications (\" Services \") available 99.99% of the time, excluding any Excused Downtime events, as defined below (\" Services Level \").",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence that defines the covered service."
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for more SLA details on Drains or platform features.",
+      "words": "Drains"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for platform definition in the SLA to see if Drains is covered.",
+      "words": "platform"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 7670,
+   "prompt_sha256": "eb5ed4337573f08b39c9f0c23bd9019471379b9cb34ae46164b4520b06a73e18",
+   "tokens_in": 1496,
+   "tokens_out": 330
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "may_exclude",
+      "quote": "For the avoidance of doubt, this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI).",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence that excludes components not serving content to websites and/or applications, which helps determine if Drains is covered."
+     },
+     {
+      "tool": "stop",
+      "why": "Stop since both the affected product and the relevant SLA sentences have been identified and noted."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 2394,
+   "prompt_sha256": "ad10c9d75c9ece2cc4831912e0feb75a98e3f92198f4362f9106bc25f9868b2b",
+   "tokens_in": 1878,
+   "tokens_out": 168
+  }
+ ]
+}

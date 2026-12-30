@@ -1,0 +1,79 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"AI Search\" is inside the SLA?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for AI Search in the SLA to see if it is explicitly named.",
+      "words": "AI Search"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for terms defining covered services in the SLA.",
+      "words": "Services"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for terms regarding exclusions in the SLA.",
+      "words": "exclude"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 7792,
+   "prompt_sha256": "89741a2cb126c14085b7a3e8270cd47e0ebabdb997f616cd08f9d617cdf749b3",
+   "tokens_in": 558,
+   "tokens_out": 137
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for terms related to covered features to see if AI Search is mentioned.",
+      "words": "Feature"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for scope definitions in the SLA.",
+      "words": "Scope"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 3629,
+   "prompt_sha256": "02c01b967060b3df994659338369c02736c7e2ea81824f1f7ab1c7a3f731c3b5",
+   "tokens_in": 937,
+   "tokens_out": 95
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "defines_service",
+      "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "service": "AI Search",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the definition of Service which covers features and functionality."
+     },
+     {
+      "tool": "stop",
+      "why": "I will stop now that I have found the service definition sentence."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 9003,
+   "prompt_sha256": "3438bb24d6a21192dde6fe18f881be72976fd36d3d8dcc98ac78efc77b5ce031",
+   "tokens_in": 1093,
+   "tokens_out": 163
+  }
+ ]
+}

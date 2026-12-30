@@ -1,0 +1,129 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"Email Sending\" is inside the SLA?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for Email in the SLA to locate relevant coverage details.",
+      "words": "Email"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for Sending in the SLA to find mentions of email sending.",
+      "words": "Sending"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for Covered in the SLA to see what services are defined as covered.",
+      "words": "Covered"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for Excluded in the SLA to see what services are listed as exclusions.",
+      "words": "Excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1028,
+   "prompt_sha256": "a42c4a6a90efe0171879a247303430e2adaec4560b33dde87469d72564703802",
+   "tokens_in": 558,
+   "tokens_out": 189
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for service definition terms to see how Cloudflare defines services in the SLA.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for availability terms to find general coverage language.",
+      "words": "Availability"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1549,
+   "prompt_sha256": "0d433113fd6db915bac8006f0805d3b7e85e3f33e2d7338325669cfd4da8a834",
+   "tokens_in": 805,
+   "tokens_out": 98
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "I will search for the word 'Services' to see if there is any definition or exclusion list.",
+      "words": "Services"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search for the word 'apply' to find applicability limitations.",
+      "words": "apply"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1940,
+   "prompt_sha256": "54a987ff9f9ad401701e71c58512dbe2f76a9c645ee18348f4c534444c194442",
+   "tokens_in": 1229,
+   "tokens_out": 106
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "I will search for the term 'Scope' to check for any service scoping language.",
+      "words": "Scope"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 2997,
+   "prompt_sha256": "b42754deba65d08a5a790d0fe60fa0190ce21dd9017ee04edcb8a865d02bd08c",
+   "tokens_in": 1445,
+   "tokens_out": 59
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "I will search for the word defined to find how the SLA defines its services.",
+      "words": "defined"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 8193,
+   "prompt_sha256": "edea6518c7a09fd35fd37c0c7e7e67b8b5b6ab3edef6996e1983403acc248b6f",
+   "tokens_in": 1501,
+   "tokens_out": 58
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "I have found the relevant definition of Service and the exceptions, and nothing more is needed."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1121,
+   "prompt_sha256": "379f41f34d25160014c6dc9b3f465361c0187a797e70eedbe2b150a44a60bd9e",
+   "tokens_in": 1582,
+   "tokens_out": 50
+  }
+ ]
+}

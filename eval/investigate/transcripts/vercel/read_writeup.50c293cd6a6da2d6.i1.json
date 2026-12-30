@@ -1,0 +1,60 @@
+{
+ "goal": "READ_WRITEUP",
+ "incidents": [
+  "qmwv4z7cdkq8"
+ ],
+ "prompt_version": "i1",
+ "question": "In which time windows do Vercel's own sentences say customers were affected? Find every window that has a clock time for its start and for its end.",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "qmwv4z7cdkq8",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all the updates for the incident to check for vendor sentences about customer impact."
+     },
+     {
+      "incident": "qmwv4z7cdkq8",
+      "tool": "find_times",
+      "why": "I will find all clock times mentioned in the vendor's sentences for this incident."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1301,
+   "prompt_sha256": "49086d9ac9cea7bc2b076a352280756f5c8fac66fb4600d209fada17fe64f783",
+   "tokens_in": 754,
+   "tokens_out": 138
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "end_quote": "December 2nd, 05:00 UTC",
+      "end_utc": "2026-12-02T05:00:00Z",
+      "incident": "qmwv4z7cdkq8",
+      "service": "Domain Registration",
+      "severity": "unavailable",
+      "start_quote": "December 1st, 19:00 UTC",
+      "start_utc": "2026-12-01T19:00:00Z",
+      "tool": "propose_window",
+      "why": "Propose the impact window for domain registration failures."
+     },
+     {
+      "tool": "stop",
+      "why": "Stop after proposing the found time window."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 6277,
+   "prompt_sha256": "d39574b4efb0caf6db5501994cf579544cc687d19774d587b6c04dc55071d228",
+   "tokens_in": 1025,
+   "tokens_out": 206
+  }
+ ]
+}
