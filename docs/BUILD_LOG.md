@@ -46,3 +46,11 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 20:51 Model reading switched on in the public run. 18 write-ups read across both buyers, 9 windows accepted, 2 refused by code, 3 of 21 calls failed with HTTP 503. No outcome changed.
 - 20:51 Surprise: one refused window came from "We're deploying a fix starting Friday 18 December 2026 at 06:00 UTC". The model took the time of the fix for the time of the outage. Code threw it out.
 - 20:51 On the ready case the reading moved the upper bound from 190 to 309 minutes and the claim stayed at 25. The receipt list said "Ready to file became Ready to file"; it now says the details changed.
+- 21:14 A friend of the owner looked at it and said it could be ten times better. Five critics with different jobs were asked why. The engineer's line stayed: "Excellent guardrails. Where is the agent?" Plan: an agent that picks its own steps, decisions anyone can replay, a way to add vendors, and a new page.
+- 21:41 Replay built. Six more holes from the engineer's review were real and fixed on the way. On a copy of the live ledger every decision came out as signed.
+- 21:55 Surprise: GitHub's SLA page was never down. It answers 500 to `curl` and 200 to our own client. Four GitHub cases went from refused to open (D-27).
+- 22:01 Investigator test on 20 development incidents: 11 of 11 labelled windows against 8 of 11 for the reader on the 7 both answered, at about 3.5 times the tokens. Scope questions: no better than a fixed search. Cause questions: not measured, so switched off.
+- 22:05 Scout test on ten SLA pages it had not seen: 70 of 77 terms right on the first run. Code missed two wrong ones, neither in a draft. Five vendors have rules our registry cannot express.
+- 22:08 Investigator connected to the run and to replay.
+- 22:14 Surprise: on a real case the investigator took "project lifecycle functions" for the product Functions. Fixed in code (D-30).
+- 22:18 On a copy of the live data, 24 calls over two runs: three Cloudflare cases worked on, two finished, 4 steps refused by code, no outcome changed, 31 of 31 and 12 of 12 decisions replayed exactly.
