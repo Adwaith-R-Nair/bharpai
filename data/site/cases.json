@@ -125,6 +125,7 @@
    "scope": "Content serving",
    "seconds": {
     "allowance": 267,
+    "broad": 11411,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -292,6 +293,7 @@
    "scope": "Workers",
    "seconds": {
     "allowance": 0,
+    "broad": 3011,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -555,6 +557,7 @@
    "scope": "R2",
    "seconds": {
     "allowance": 0,
+    "broad": 17765,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -854,6 +857,7 @@
    "scope": "Content serving",
    "seconds": {
     "allowance": 0,
+    "broad": 224101,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -966,6 +970,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 267,
+    "broad": 7811,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -1072,6 +1077,7 @@
    "scope": "Workflow",
    "seconds": {
     "allowance": 259,
+    "broad": 11360,
     "customer": null,
     "period": 2592000,
     "strict": 0,
@@ -1208,6 +1214,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 259,
+    "broad": 12872,
     "customer": null,
     "period": 2592000,
     "strict": 0,
@@ -1314,6 +1321,7 @@
    "scope": "Workflow",
    "seconds": {
     "allowance": 267,
+    "broad": 4870,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -1420,6 +1428,7 @@
    "scope": "Content serving",
    "seconds": {
     "allowance": 267,
+    "broad": 950,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -1583,6 +1592,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 267,
+    "broad": 32339,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -1822,6 +1832,7 @@
    "scope": "Pull Requests",
    "seconds": {
     "allowance": 7948,
+    "broad": 41587,
     "customer": null,
     "period": 7948800,
     "strict": 4588,
@@ -2036,6 +2047,7 @@
    "scope": "Issues",
    "seconds": {
     "allowance": 7948,
+    "broad": 17391,
     "customer": null,
     "period": 7948800,
     "strict": 1675,
@@ -2164,6 +2176,7 @@
    "scope": "Git Operations",
    "seconds": {
     "allowance": 7948,
+    "broad": 13299,
     "customer": null,
     "period": 7948800,
     "strict": 0,
@@ -2648,6 +2661,7 @@
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
+    "broad": 46250,
     "customer": null,
     "period": 7948800,
     "strict": 12982,
@@ -2831,6 +2845,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 259,
+    "broad": 10916,
     "customer": null,
     "period": 2592000,
     "strict": 0,
@@ -2937,6 +2952,7 @@
    "scope": "Firewall",
    "seconds": {
     "allowance": 267,
+    "broad": 24898,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -3043,6 +3059,7 @@
    "scope": "Content serving",
    "seconds": {
     "allowance": 267,
+    "broad": 2847,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -3253,6 +3270,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 267,
+    "broad": 38965,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -3383,6 +3401,7 @@
    "scope": "Workflow",
    "seconds": {
     "allowance": 267,
+    "broad": 8306,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -3489,6 +3508,7 @@
    "scope": "Firewall",
    "seconds": {
     "allowance": 267,
+    "broad": 2701,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -3621,6 +3641,7 @@
    "scope": "Content serving",
    "seconds": {
     "allowance": 267,
+    "broad": 4892,
     "customer": null,
     "period": 2678400,
     "strict": 0,
@@ -3910,6 +3931,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 267,
+    "broad": 33259,
     "customer": null,
     "period": 2678400,
     "strict": 3296,
@@ -4016,6 +4038,7 @@
    "scope": "Workflow",
    "seconds": {
     "allowance": 259,
+    "broad": 21502,
     "customer": null,
     "period": 2592000,
     "strict": 0,
@@ -4132,6 +4155,7 @@
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 259,
+    "broad": 6892,
     "customer": null,
     "period": 2592000,
     "strict": 3971,
@@ -4142,6 +4166,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T07:36:41Z",
- "run": "20261230T073641Z"
+ "generated_at": "2026-12-30T07:41:50Z",
+ "run": "20261230T074150Z"
 }
