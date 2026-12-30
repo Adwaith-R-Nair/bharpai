@@ -1,0 +1,99 @@
+"""Command line: run, verify, keygen."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+from . import __version__, ledger
+
+ENV_NAMES = (ledger.SIGNING_KEY_ENV, "GEMINI_API_KEY", "BHARPAI_MODEL")
+
+
+def load_dotenv(path: Path) -> None:
+    """Read the few names we use from an ignored .env file. Values are never printed."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        name, sep, value = line.strip().partition("=")
+        if sep and name in ENV_NAMES and name not in os.environ:
+            os.environ[name] = value.strip().strip('"').strip("'")
+
+
+def cmd_keygen(args: argparse.Namespace) -> int:
+    env_path, pub_path = Path(args.env), Path(args.pub)
+    existing = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
+    if f"{ledger.SIGNING_KEY_ENV}=" in existing:
+        print(f"{env_path} already holds a signing key; not replacing it", file=sys.stderr)
+        return 1
+    seed = ledger.generate_seed_b64()
+    public = ledger.public_b64(ledger.load_private_key(seed))
+    fd = os.open(env_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    with os.fdopen(fd, "a", encoding="utf-8") as handle:
+        handle.write(("" if existing.endswith("\n") or not existing else "\n")
+                     + f"{ledger.SIGNING_KEY_ENV}={seed}\n")
+    os.chmod(env_path, 0o600)
+    keys = json.loads(pub_path.read_text(encoding="utf-8"))["keys"] if pub_path.exists() else []
+    keys.append({"id": ledger.key_id(public), "alg": "ed25519", "public": public})
+    pub_path.parent.mkdir(parents=True, exist_ok=True)
+    pub_path.write_text(json.dumps({"keys": keys}, indent=1) + "\n", encoding="utf-8")
+    print(f"private seed written to {env_path} (not shown); public key {ledger.key_id(public)} in {pub_path}")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    try:
+        report = ledger.verify_file(Path(args.data) / "ledger.jsonl", ledger.load_trusted(Path(args.keys)))
+    except ledger.LedgerError as exc:
+        print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
+        return 1
+    print(f"ledger ok: {report.count} receipts, head {report.head[:16]}, keys {', '.join(report.keys) or 'none'}")
+    return 0
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    from . import run as run_mod
+    reader = None
+    if not args.no_model and os.environ.get("GEMINI_API_KEY"):
+        from . import reader as reader_mod
+        reader = reader_mod.build(Path(args.data))
+    try:
+        run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget)
+    except ledger.LedgerError as exc:
+        print(f"refusing to run: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="bharpai", description=__doc__)
+    parser.add_argument("--version", action="version", version=__version__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run_p = sub.add_parser("run", help="one unattended run")
+    run_p.add_argument("--data", default="data", help="directory holding the ledger and snapshots")
+    run_p.add_argument("--tenant", default="tenants/example.toml", help="the buyer's profile")
+    run_p.add_argument("--no-model", action="store_true", help="skip the narrative reading step")
+    run_p.add_argument("--budget", type=int, default=12, help="most model readings in one run")
+    run_p.set_defaults(func=cmd_run)
+
+    verify_p = sub.add_parser("verify", help="check every hash link and signature in the ledger")
+    verify_p.add_argument("--data", default="data")
+    verify_p.add_argument("--keys", default="keys/ledger.pub.json")
+    verify_p.set_defaults(func=cmd_verify)
+
+    key_p = sub.add_parser("keygen", help="make a ledger signing key")
+    key_p.add_argument("--env", default=".env")
+    key_p.add_argument("--pub", default="keys/ledger.pub.json")
+    key_p.set_defaults(func=cmd_keygen)
+
+    args = parser.parse_args(argv)
+    load_dotenv(Path(".env"))
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
