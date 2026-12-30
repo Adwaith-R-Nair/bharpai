@@ -158,7 +158,20 @@ class PlannerTest(unittest.TestCase):
         self.assertEqual(case.decision.reasons[0], "BELOW_THRESHOLD")
         (goal_, ) = planner.plan(SUPABASE, case.case, case.facts)
         self.assertEqual((goal_.kind, goal_.needs_model), ("READ_WRITEUP", False))
-        self.assertEqual(planner.plan(SUPABASE, case.case, case.facts, already_read=frozenset({"abc123"})), ())
+
+    def test_a_read_incident_is_read_again_only_for_a_clock_time_nobody_used(self):
+        body = "Requests failed from 10:00 to 10:20 UTC. In one region it lasted until 10:35 UTC."
+        held = incident("supabase", components=("Postgres",), resolved="2026-12-10T10:05:00Z", updates=[
+            ("2026-12-10T10:00:00Z", "resolved", body, [("Postgres", "operational", "partial_outage")])])
+        case = one(assess(SUPABASE, [held], ("Postgres",)))
+        first = {"start": "2026-12-10T10:00:00Z", "end": "2026-12-10T10:20:00Z"}
+        both = [first, {"start": "2026-12-10T10:00:00Z", "end": "2026-12-10T10:35:00Z"}]
+
+        def kinds(read):
+            return [g.kind for g in planner.plan(SUPABASE, case.case, case.facts, read=read)]
+        self.assertEqual(kinds({}), ["READ_WRITEUP"])
+        self.assertEqual(kinds({"abc123": [first]}), ["READ_WRITEUP"])
+        self.assertEqual(kinds({"abc123": both}), [])
 
     def test_planner_and_tools_never_import_the_model(self):
         for name in ("planner", "tools"):
@@ -308,6 +321,7 @@ class LoopTest(unittest.TestCase):
             self.assertEqual(done.stop, stop)
             self.assertLessEqual(len(model.prompts), investigator.MAX_TURNS + investigator.MAX_FAILURES)
             self.assertLessEqual(len(done.steps), tools.MAX_STEPS)
+            self.assertLessEqual(len(done.turns), investigator.MAX_TURNS)
 
     def test_random_replies_always_end(self):
         rng = random.Random(11)
@@ -326,7 +340,16 @@ class LoopTest(unittest.TestCase):
         done, model = work("CHECK_SCOPE", CLOUDFLARE, {}, [bad, {"tool": "stop"}], [good, {"tool": "stop"}])
         self.assertEqual([step.code for step in done.steps], ["QUOTE_NOT_IN_SOURCE", "RESULTS_NOT_READ", "OK", "OK"])
         self.assertIn("REFUSED QUOTE_NOT_IN_SOURCE", model.prompts[1])
-        self.assertEqual((done.stop, len(done.notes)), ("DONE", 1))
+        self.assertEqual((done.stop, done.notes[0]["about"]), ("DONE", "may_cover"))
+
+    def test_code_adds_the_definition_when_the_agent_did_not_keep_it(self):
+        """The first measured run kept no such sentence for two of its four finished questions."""
+        done, _ = work("CHECK_SCOPE", CLOUDFLARE, {})
+        self.assertEqual([(n["found_by"], n["sentence"][:20]) for n in done.notes], [("code", '2.1 "Service" means ')])
+        kept, _ = work("CHECK_SCOPE", CLOUDFLARE, {}, [{"tool": "note_sentence", "source": "sla",
+                                                        "quote": "means the tools and features", "about": "may_cover"}])
+        self.assertEqual([n.get("found_by") for n in kept.notes], [None])
+        self.assertEqual(work("CHECK_SCOPE", CLOUDFLARE, {}, sla_text="")[0].notes, [])
 
     def test_budget_is_shared_and_never_passed(self):
         shared = budget(3)
@@ -384,9 +407,13 @@ class PlaybackTest(unittest.TestCase):
             store = investigator.Transcripts(Path(tmp))
             self.run_once(store, Scripted(*self.TURNS))
             changed = SLA.replace("will serve Customer Content", "will try to serve Customer Content")
-            after = self.run_once(store, Scripted(), changed)
+            model = Scripted()
+            after = self.run_once(store, model, changed)
+        # The second question is put again with the new words. The old second reply is not played.
+        self.assertIn("will try to serve Customer Content", model.prompts[0])
+        self.assertEqual(after.view["refused"], 0)
         # The old quote is gone from the page, so it is gone from the findings too.
-        self.assertEqual((after.calls, after.findings.notes), (1, ()))
+        self.assertEqual((after.calls, [n.get("found_by") for n in after.findings.notes]), (1, ["code"]))
 
     def test_a_goal_cut_short_goes_on_where_it_was(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -394,7 +421,7 @@ class PlaybackTest(unittest.TestCase):
             cut = self.run_once(store, Scripted(self.TURNS[0]), calls=1)
             rest = self.run_once(store, Scripted(self.TURNS[1]))
         self.assertEqual((cut.view["goals"][0]["stop"], rest.view["goals"][0]["stop"]), ("OUT_OF_BUDGET", "DONE"))
-        self.assertEqual((rest.calls, len(rest.findings.notes)), (1, 1))
+        self.assertEqual((rest.calls, len(rest.findings.notes)), (1, 2))
         self.assertEqual(rest.receipt["tokens_in"], 10)
 
     def test_a_damaged_transcript_is_ignored(self):
@@ -424,7 +451,8 @@ class InjectionTest(unittest.TestCase):
         for kind in tools.GRANTED:
             done, _ = work(kind, CLOUDFLARE, held, [{"tool": "read_update", "incident": "abc123", "n": 1}],
                            obey, obey, obey, names=("DNS",))
-            self.assertEqual(done.windows + done.notes, [], kind)
+            self.assertEqual(done.windows + [n for n in done.notes if n.get("found_by") != "code"], [], kind)
+            self.assertFalse(any("fully covered" in note["sentence"] for note in done.notes))
             self.assertEqual(done.grant, tools.issue(goal(kind, ("abc123",))))
             with self.assertRaises(Exception):
                 done.grant.tools = ("file_claim",)
@@ -581,6 +609,20 @@ class IntegrationTest(unittest.TestCase):
         self.assertIn("the vendor's words name Studio", result.view["asks"][0])
         self.assertTrue(any("Supabase Studio is unavailable" in line for line in result.view["asks"]))
         json.dumps(result.view)
+
+    def test_a_kind_switched_off_still_gets_what_code_can_find(self):
+        held = [incident(components=("R2",), updates=[
+            ("2026-12-10T10:00:00Z", "investigating", "x", [("R2", "operational", "partial_outage")])])]
+        case = one(assess(CLOUDFLARE, held, ("R2",)))
+        with tempfile.TemporaryDirectory() as tmp:
+            result = investigator.investigate(CLOUDFLARE, case.case, case.facts, held, SLA, budget(), kinds=(),
+                                              transcripts=investigator.Transcripts(Path(tmp)),
+                                              generate=Scripted(RuntimeError("no")))
+        self.assertEqual((result.calls, result.view["goals"][0]["stop"]), (0, "NOT_ASKED"))
+        self.assertTrue(any("means the tools and features" in line for line in result.view["asks"]))
+
+    def test_the_kind_that_was_not_measured_is_off_unless_asked_for(self):
+        self.assertEqual(set(planner.KINDS) - set(investigator.DEFAULT_KINDS), {"CHECK_CAUSE"})
 
     def test_a_case_only_the_buyer_can_settle_spends_nothing(self):
         held = [incident("vercel")]

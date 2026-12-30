@@ -373,6 +373,14 @@ class Toolbox:
             raise Refused("NOT_A_SENTENCE", "these words are only in the page's menus, not in the SLA")
         return {"source": "sla", "about": about, "quote": quote, "sentence": sentence}
 
+    def add_definition(self) -> None:
+        """Whatever the agent kept about the scope, a person also needs the sentence that says what
+        the covered service is. Code finds that one by itself."""
+        _total, best = self.sla.search(["service"])
+        if best and not any(best[0] in note["sentence"] or note["sentence"] in best[0] for note in self.notes):
+            self.notes.append({"source": "sla", "about": "defines_service", "quote": best[0], "sentence": best[0],
+                               "found_by": "code"})
+
     def _incident_note(self, source: str, quote: str, about: str, service: str) -> dict[str, Any]:
         incident = self._granted(source)
         if about not in ABOUT_INCIDENT:

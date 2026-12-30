@@ -26,7 +26,7 @@ import json
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, Mapping
 
 from . import llm, planner, reader, tools
 from .cases import Case, Narrative
@@ -39,6 +39,7 @@ PROMPT_VERSION = "i1"
 MAX_TURNS = 6            # model replies in one goal
 MAX_ACTIONS = 5          # actions in one reply
 MAX_FAILURES = 3         # failed model calls in one goal
+DEFAULT_KINDS = tuple(kind for kind in planner.KINDS if kind != planner.CHECK_CAUSE)   # see investigate()
 MAX_IDLE = 2             # replies in a row in which nothing was allowed or worked
 CHECKS = tools.Checks(reader.check, reader.vendor_parts, reader._where)
 
@@ -46,6 +47,7 @@ STOPS = {
     "DONE": "The agent stopped by itself.",
     "SETTLED_BY_CODE": "Plain code answered this. No model call was spent.",
     "FOR_THE_BUYER": "Only the buyer can answer this. No model call was spent.",
+    "NOT_ASKED": "This kind of question is switched off for the agent. No model call was spent.",
     "TURN_LIMIT": "The limit on model replies was reached.",
     "STEP_LIMIT": "The limit on actions was reached.",
     "STUCK": "Nothing the agent tried in a row was allowed or worked.",
@@ -326,6 +328,8 @@ def work(goal: planner.Goal, vendor: Vendor, incidents: dict[str, Incident], sla
         if idle >= MAX_IDLE:
             done.stop = "STUCK"
             break
+    if goal.kind == planner.CHECK_SCOPE:
+        box.add_definition()
     return done
 
 
@@ -366,8 +370,8 @@ class Transcripts:
 
 
 def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterable[Incident], sla_text: str,
-                budget: Budget, transcripts: Transcripts, *, kinds: tuple[str, ...] = planner.KINDS,
-                already_read: frozenset[str] = frozenset(),
+                budget: Budget, transcripts: Transcripts, *, kinds: tuple[str, ...] = DEFAULT_KINDS,
+                read: Mapping[str, Iterable[Mapping[str, Any]]] | None = None,
                 generate: Callable[..., llm.Reply] = _ask_once) -> Investigation:
     """Plan and work on the open questions of one case. The one call run.py needs.
 
@@ -377,8 +381,11 @@ def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterabl
     sla_text              clauses.page_text of the SLA page fetched in this run, or "" if it was not
     budget                one Budget for the whole run, shared by all cases
     transcripts           Transcripts(data_dir / "investigations")
-    already_read          incidents whose windows the one-shot reader has read
-    kinds                 leave a kind out to plan it but not work on it
+    read                  what the one-shot reader accepted: {incident id: reading.accepted}. Such an
+                          incident is read again only when a clock time in it was left unused
+    kinds                 what the agent may work on. A kind left out is planned and shown, and code
+                          still hands over what it can find without the model. CHECK_CAUSE is off:
+                          the test in eval/investigate ran out of calls before it was measured
 
     Use the findings like a reading: pass `findings.widen(narrative)` to cases.build, and add
     `exclusion_ids` and `audience_ids` to the reader's sets before cases.assess. They cannot turn a
@@ -388,7 +395,7 @@ def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterabl
     """
     held = {incident.id: incident for incident in incidents}
     goals = planner.plan(vendor, case, facts, known=planner.known_names(vendor, held.values()),
-                         already_read=already_read)
+                         read=read)
     sla = tools.Sentences(sla_text)
     results = []
     for goal in goals:
@@ -401,6 +408,10 @@ def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterabl
             done = work(goal, vendor, held, sla, budget, generate=generate, saved=transcripts.load(path))
             if done.fresh_turns:
                 transcripts.save(path, done)
+            results.append(done)
+        else:
+            done = work(goal, vendor, held, sla, Budget(0))
+            done.stop = "NOT_ASKED"
             results.append(done)
     findings = _findings(vendor, results)
     calls = sum(done.fresh_calls for done in results)
@@ -439,26 +450,37 @@ def _receipt(vendor: Vendor, case: Case, results: list[Worked], findings: Findin
 
 def asks(vendor: Vendor, case: Case, held: dict[str, Incident], results: list[Worked]) -> list[str]:
     """What the person should do next, in exact words. Every sentence in quotes passed the checks."""
-    lines = []
+    lines: list[str] = []
+
+    def quote(notes: list[dict[str, Any]]) -> None:
+        lines.extend(f'  "{note["sentence"]}"' for note in notes)
+
     for done in results:
+        if done.goal.kind not in (planner.CHECK_SCOPE, planner.CHECK_CAUSE, planner.PLACE_INCIDENT):
+            continue
         from_sla = [note for note in done.notes if note["source"] == "sla"]
-        products = [note for note in done.notes if note["about"] == "product"]
+        title = f'"{held[done.goal.incidents[0]].name}"' if done.goal.incidents else ""
         if done.goal.kind == planner.CHECK_SCOPE and from_sla:
-            lines.append(f"To settle whether {case.scope} is covered, read these sentences on "
-                         f"{vendor.name}'s SLA page:")
+            lines.append(f"To settle whether {case.scope} is covered, read this on {vendor.name}'s SLA page:")
+            quote(from_sla)
         elif done.goal.kind == planner.CHECK_CAUSE and done.notes:
             lines.append(f"Before you file, read what {vendor.name} could answer with:")
-        elif products:
-            named = ", ".join(dict.fromkeys(note["service"] for note in products))
-            lines.append(f'"{held[done.goal.incidents[0]].name}": the vendor\'s words name {named}. '
-                         "Confirm that, then read:")
+            quote(done.notes)
+        elif done.stop == "SETTLED_BY_CODE":
+            lines.append(f"{title}: the vendor's words name no product we know. Ask {vendor.name} which product it was.")
         elif done.notes:
-            lines.append(f'About "{held[done.goal.incidents[0]].name}", read:')
-        lines += [f"  \"{note['sentence']}\"" for note in products
-                  + [n for n in done.notes if n["about"] != "product"]]
-        if done.stop == "SETTLED_BY_CODE" and done.goal.kind == planner.PLACE_INCIDENT:
-            lines.append(f'"{held[done.goal.incidents[0]].name}": the vendor\'s words name no product we know. '
-                         f"Ask {vendor.name} which product it was.")
+            products = [note for note in done.notes if note["about"] == "product"]
+            doubts = [note for note in done.notes if note["source"] != "sla" and note["about"] != "product"]
+            if products:
+                named = " and ".join(dict.fromkeys(note["service"] for note in products))
+                lines.append(f"{title}: the vendor's words name {named}. Confirm that from:")
+                quote(products)
+            if doubts:
+                lines.append(f"{title}: the vendor's words also raise a doubt:")
+                quote(doubts)
+            if from_sla:
+                lines.append(f"{title}: then read this on {vendor.name}'s SLA page:")
+                quote(from_sla)
     return lines
 
 

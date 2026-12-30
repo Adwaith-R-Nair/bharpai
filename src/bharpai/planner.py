@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
-from typing import Iterable
+from typing import Any, Iterable, Mapping
 
 from . import bounds, gate
 from .bounds import UNATTRIBUTED
@@ -102,6 +102,14 @@ def could_hold_window(incident: Incident) -> bool:
     return len(clock_times(incident)) >= 2
 
 
+def times_left_over(incident: Incident, windows: Iterable[Mapping[str, Any]]) -> list[str]:
+    """Clock times in the vendor's words that no window found so far starts or ends at. The one-shot
+    reader tends to find the main window and miss a second one, and a time it did not use is
+    where a second one would be."""
+    used = {window[edge][11:16] for window in windows for edge in ("start", "end")}
+    return [time for time in clock_times(incident) if time.zfill(5) not in used]
+
+
 def known_names(vendor: Vendor, incidents: Iterable[Incident]) -> tuple[str, ...]:
     """Every product name we have a source for: the registry's, and the ones the vendor's feed has
     used. Data centre names, which the registry covers with a pattern, are left out."""
@@ -131,10 +139,11 @@ def _why(before: gate.Decision, could: tuple[str, ...]) -> str:
 
 
 def plan(vendor: Vendor, case: Case, facts: gate.CaseFacts, *, known: tuple[str, ...] = (),
-         already_read: frozenset[str] = frozenset()) -> tuple[Goal, ...]:
+         read: Mapping[str, Iterable[Mapping[str, Any]]] | None = None) -> tuple[Goal, ...]:
     """The open questions for one case, most useful first. `known` comes from `known_names`.
-    `already_read` holds the incidents whose windows the one-shot reader has read, so the same
-    prose is not read twice."""
+    `read` holds the windows the one-shot reader accepted, by incident. An incident it has read is
+    looked at again only when its words hold a clock time that no accepted window uses."""
+    read = read or {}
     before, changes = gate.decide(facts), probe(facts)
     known = known or vendor.service_names
     goals: list[Goal] = []
@@ -156,7 +165,7 @@ def plan(vendor: Vendor, case: Case, facts: gate.CaseFacts, *, known: tuple[str,
                 "" if names else "The vendor's words for this incident name no product we know.")
     if "wider" in changes:
         for incident in (c.incident for c in _largest_first(case.counted)):
-            if incident.id not in already_read:
+            if incident.id not in read or times_left_over(incident, read[incident.id]):
                 add(READ_WRITEUP, "wider", writeup_question(vendor), (incident.id,), settled=
                     "" if could_hold_window(incident) else "The vendor's words hold fewer than two clock times, "
                                                            "so no window can be quoted from them.")
