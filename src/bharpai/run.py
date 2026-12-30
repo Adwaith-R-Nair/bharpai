@@ -462,7 +462,10 @@ def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOut
             runs.append({"run": body["run"], "ts": body["ts"], "seq": receipt.seq,
                          "trigger": starts.get(body["run"], {}).get("trigger", ""),
                          "receipts": inner["receipts"], "decisions": inner["decisions"],
-                         "cases": inner["cases"], "duration_ms": inner["duration_ms"]})
+                         "cases": inner["cases"], "duration_ms": inner["duration_ms"],
+                         "snapshots": inner.get("snapshots", 0), "vetoes": inner.get("vetoes", 0),
+                         "readings": inner.get("readings", 0),
+                         "reading_failures": inner.get("reading_failures", 0)})
     order = {gate.CLAIM_READY: 0, gate.EVIDENCE_REQUEST: 1, gate.REFUSED: 2}
     views = sorted(views, key=lambda view: (order[view["outcome"]], view["period_start"]), reverse=False)
     views.sort(key=lambda view: view["period_start"], reverse=True)

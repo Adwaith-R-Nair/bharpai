@@ -69,7 +69,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     reader = None
     if not args.no_model and os.environ.get("GEMINI_API_KEY"):
         from . import reader as reader_mod
-        reader = reader_mod.build(Path(args.data))
+        # Readings depend only on the vendor's text, so two buyers can share one cache.
+        reader = reader_mod.build(Path(args.readings_from or args.data))
     try:
         keys = Path(args.keys)
         trusted = ledger.load_trusted(keys) if keys.exists() else None
@@ -126,6 +127,8 @@ def main(argv: list[str] | None = None) -> int:
     run_p.add_argument("--tenant", default="tenants/example.toml", help="the buyer's profile")
     run_p.add_argument("--no-model", action="store_true", help="skip the narrative reading step")
     run_p.add_argument("--budget", type=int, default=12, help="most model calls in one run")
+    run_p.add_argument("--readings-from", default="", metavar="DIR",
+                       help="reuse the model readings kept under another data directory")
     run_p.add_argument("--keys", default="keys/ledger.pub.json",
                        help="public keys whose earlier receipts may already be in the ledger")
     run_p.set_defaults(func=cmd_run)
