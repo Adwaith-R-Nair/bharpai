@@ -86,7 +86,10 @@ jobs:
       - name: Verify every hash link and signature
         env:
           PYTHONPATH: src
-        run: python -m bharpai verify --data _ledger/data --keys keys/ledger.pub.json
+        # Staged here, before the sample buyer's run writes to the same folder. See "Commit the receipts".
+        run: |
+          python -m bharpai verify --data _ledger/data --keys keys/ledger.pub.json
+          git -C _ledger add data
 
       # A second buyer whose logs were written by a script, to show the path a
       # buyer with logs takes. It has its own ledger. If this run or its check
@@ -111,9 +114,14 @@ jobs:
           cd _ledger
           git config user.name "bharpai-agent"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          # A sample ledger that broke off or did not verify is not kept, so the next run starts from the last good one.
-          if [ "$SAMPLE_OK" = success ]; then git add sample; fi
+          # A sample ledger that broke off or did not verify is not kept, so the next run starts from the last
+          # good one. What that run stored in data goes too, because its receipts are in no ledger we keep.
+          if [ "$SAMPLE_OK" = success ]; then
+            git add data sample
+          else
+            git restore --worktree data
+            git clean -fdq data
+          fi
           git commit --quiet -m "run: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing new"
           git -c credential.helper='!gh auth git-credential' push --quiet origin ledger
 
