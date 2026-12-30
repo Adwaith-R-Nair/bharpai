@@ -153,15 +153,18 @@ def read(path: Path) -> list[Receipt]:
 class Ledger:
     """Appends receipts to one JSONL file. Opening it verifies the whole chain."""
 
-    def __init__(self, path: Path, private_key: Ed25519PrivateKey) -> None:
+    def __init__(self, path: Path, private_key: Ed25519PrivateKey,
+                 trusted: dict[str, str] | None = None) -> None:
+        """`trusted` lists older public keys whose receipts may already be in the file."""
         self.path = path
         self._key = private_key
         self.public_b64 = public_b64(private_key)
         self.key_id = key_id(self.public_b64)
         existing = read(path)
         if existing:
-            # Never extend a chain we cannot vouch for.
-            verify_receipts(existing, {self.key_id: self.public_b64}, allow_other_keys=True)
+            # Never extend a chain we cannot vouch for. Every receipt already in the file must
+            # carry a good signature from our key or from a key we were told to trust.
+            verify_receipts(existing, {**(trusted or {}), self.key_id: self.public_b64})
         self._seq = existing[-1].seq if existing else 0
         self._prev = existing[-1].hash if existing else GENESIS
 
@@ -189,10 +192,12 @@ class VerifyReport:
     keys: tuple[str, ...]
 
 
-def verify_receipts(
-    receipts: list[Receipt], trusted: dict[str, str], allow_other_keys: bool = False
-) -> VerifyReport:
-    """Raise LedgerError at the first broken link. `trusted` maps key id to public key (base64)."""
+def verify_receipts(receipts: list[Receipt], trusted: dict[str, str]) -> VerifyReport:
+    """Raise LedgerError at the first broken link. `trusted` maps key id to public key (base64).
+
+    This shows that every receipt present is signed by a trusted key and that none was changed,
+    reordered or taken out of the middle. It cannot show that the newest receipts were not cut
+    off the end: for that, compare `head` with a copy kept elsewhere (see verify_file)."""
     prev = GENESIS
     seen_keys: list[str] = []
     for index, receipt in enumerate(receipts, start=1):
@@ -204,15 +209,13 @@ def verify_receipts(
             raise LedgerError(f"receipt {index}: payload does not match its hash")
         pub = trusted.get(receipt.key)
         if pub is None:
-            if not allow_other_keys:
-                raise LedgerError(f"receipt {index}: signed by unknown key {receipt.key}")
-        else:
-            try:
-                Ed25519PublicKey.from_public_bytes(base64.b64decode(pub)).verify(
-                    base64.b64decode(receipt.sig), bytes.fromhex(receipt.hash)
-                )
-            except (InvalidSignature, ValueError) as exc:
-                raise LedgerError(f"receipt {index}: bad signature") from exc
+            raise LedgerError(f"receipt {index}: signed by unknown key {receipt.key}")
+        try:
+            Ed25519PublicKey.from_public_bytes(base64.b64decode(pub)).verify(
+                base64.b64decode(receipt.sig), bytes.fromhex(receipt.hash)
+            )
+        except (InvalidSignature, ValueError) as exc:
+            raise LedgerError(f"receipt {index}: bad signature") from exc
         if receipt.key not in seen_keys:
             seen_keys.append(receipt.key)
         receipt.body()  # payload must parse
@@ -237,5 +240,20 @@ def load_trusted(path: Path) -> dict[str, str]:
     return trusted
 
 
-def verify_file(path: Path, trusted: dict[str, str]) -> VerifyReport:
-    return verify_receipts(read(path), trusted)
+def verify_file(path: Path, trusted: dict[str, str], expect_head: str | None = None,
+                expect_count: int | None = None, whole_runs: bool = False) -> VerifyReport:
+    """Verify a ledger file. An empty or missing ledger is a failure, not a pass.
+
+    `expect_head` and `expect_count` are the head hash and length recorded somewhere else, for
+    example in the site summary or a git commit. With them, a ledger cut short is caught too."""
+    receipts = read(path)
+    if not receipts:
+        raise LedgerError(f"{path} holds no receipts")
+    report = verify_receipts(receipts, trusted)
+    if whole_runs and receipts[-1].body().get("kind") != "RUN_FINISHED":
+        raise LedgerError("the ledger stops in the middle of a run")
+    if expect_count is not None and report.count < expect_count:
+        raise LedgerError(f"the ledger holds {report.count} receipts; {expect_count} were recorded elsewhere")
+    if expect_head is not None and expect_count == report.count and report.head != expect_head:
+        raise LedgerError("the ledger's last receipt is not the one recorded elsewhere")
+    return report
