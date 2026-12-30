@@ -12,7 +12,7 @@ import json
 import os
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
@@ -22,23 +22,17 @@ from . import tenant as tenant_mod
 from .feeds import Incident, iso
 
 FEED_PAGE_SIZE = 50
-ALL_HISTORY = datetime(1970, 1, 1, tzinfo=timezone.utc)
 CHEAP_REFUSALS = ("NOT_COVERED_SERVICE", "CLAUSE_UNVERIFIED", "DEADLINE_PASSED", "PLAN_NOT_COVERED")
 
 
 class Reader(Protocol):
     """The seam the model sits behind. See reader.py."""
 
-    def read(self, vendor: registry_mod.Vendor, incident: Incident) -> "ReadingLike | None": ...
+    def read(self, vendor: registry_mod.Vendor, incident: Incident) -> Any: ...
     def stats(self) -> dict[str, Any]: ...
 
 
-class ReadingLike(Protocol):
-    windows: dict[str, list[bounds.Interval]]
-    exclusion_risk: bool
-    vetoes: list[dict[str, Any]]
-    receipt: dict[str, Any]
-    fresh: bool
+READ_HORIZON_DAYS = 75   # older incidents are past every deadline in the registry
 
 
 # ---------------------------------------------------------------- storage
@@ -111,19 +105,20 @@ class VendorOutcome:
     skipped: int
     coverage_start: datetime | None
     assessments: list[cases.Assessment]
+    readings: dict[str, Any] = field(default_factory=dict)   # incident id -> checked reading
 
 
 def _coverage(state: State, vendor_id: str, result: feeds.FeedResult,
               known_before: set[str]) -> datetime | None:
-    """From when do we hold every incident? The feed only returns the latest page."""
+    """From when do we hold every incident? Never earlier than the oldest one we have seen:
+    the feed returns only its latest page, and a short feed may simply have been pruned."""
     if not result.incidents:
-        return ALL_HISTORY if not result.skipped else None
+        return None
     feed_oldest = min(incident.created_at for incident in result.incidents)
-    if len(result.incidents) + len(result.skipped) < FEED_PAGE_SIZE:
-        return ALL_HISTORY
     previous = state.coverage_start.get(vendor_id)
+    truncated = len(result.incidents) + len(result.skipped) >= FEED_PAGE_SIZE
     overlap = known_before & {incident.id for incident in result.incidents}
-    if previous and overlap:
+    if previous and (overlap or not truncated):
         return min(feeds.parse_time(previous, "coverage_start"), feed_oldest)
     return feed_oldest
 
@@ -251,16 +246,24 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         # 4. The model reads the vendor's narrative, only where it could still matter.
         narrative: cases.Narrative = {}
         risky: set[str] = set()
-        if reader is not None:
+        readings: dict[str, Any] = {}
+        if reader is not None and clause.ok:
             wanted: dict[str, Incident] = {}
             for assessment in assessments:
                 if assessment.decision.reasons[0] in CHEAP_REFUSALS:
                     continue
                 for contribution in assessment.case.contributions:
                     wanted[contribution.incident.id] = contribution.incident
+            for incident in incidents:
+                # No component data at all: only the written account can place this incident.
+                if not incident.components and not incident.has_timeline:
+                    wanted[incident.id] = incident
+            horizon = now - timedelta(days=READ_HORIZON_DAYS)
             for incident in sorted(wanted.values(), key=lambda item: item.created_at, reverse=True):
-                if counts["readings"] >= reader_budget:
-                    break
+                if incident.created_at < horizon or incident.impact == "maintenance":
+                    continue
+                if counts["readings"] >= reader_budget and not reader.cached(incident):
+                    continue
                 reading = reader.read(vendor, incident)
                 if reading is None:
                     continue
@@ -270,7 +273,9 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                     for item in reading.vetoes:
                         veto("reading", item.get("code", "REJECTED"), item.get("detail", ""),
                              vendor=vendor.id, incident=incident.id)
-                narrative[incident.id] = reading.windows
+                readings[incident.id] = reading
+                if reading.windows:
+                    narrative[incident.id] = reading.windows
                 if reading.exclusion_risk:
                     risky.add(incident.id)
             if narrative or risky:
@@ -281,7 +286,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                     for case in built]
 
         outcomes.append(VendorOutcome(vendor, clause, feed_ok, feed_error, incidents, skipped,
-                                      coverage, assessments))
+                                      coverage, assessments, readings))
 
     # 5. One signed receipt per decision, written only when the decision or its inputs changed.
     views: list[dict[str, Any]] = []
@@ -327,6 +332,16 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
 
 def _pairs(intervals: list[bounds.Interval] | tuple[bounds.Interval, ...]) -> list[list[str]]:
     return [[iso(start), iso(end)] for start, end in intervals]
+
+
+def _reading_view(reading: Any, components: tuple[str, ...]) -> dict[str, Any] | None:
+    """What the model read in the vendor's write-up for this incident, after the code checks."""
+    if reading is None:
+        return None
+    return {"windows": [w for w in reading.accepted if w["service"] in components],
+            "cause": reading.cause, "cause_quote": reading.cause_quote,
+            "audience": reading.audience, "audience_quote": reading.audience_quote,
+            "vetoed": len(reading.vetoes)}
 
 
 def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tenant_mod.Tenant,
@@ -386,6 +401,7 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
             "narrative_min": sla.fmt_minutes(bounds.total_seconds(list(c.narrative))),
             "strict": _pairs(c.strict), "broad": _pairs(c.broad), "narrative": _pairs(c.narrative),
             "hash": c.incident.content_hash,
+            "reading": _reading_view(outcome.readings.get(c.incident.id), c.components),
         } for c in case.contributions],
         "receipt": last["seq"], "first_receipt": last["first_seq"],
     }

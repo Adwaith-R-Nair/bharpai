@@ -16,9 +16,14 @@ uses = ["Content serving", "Build and control plane", "Firewall", "Workflow"]
 [[subscription]]
 vendor = "cloudflare"
 plan = "Business"
-uses = ["Content serving", "R2", "Workers"]
+uses = ["Content serving", "R2", "Workers", "Unattributed"]
 
 [[subscription]]
 vendor = "github"
 plan = "Enterprise Cloud"
 uses = ["Actions", "Pull Requests", "Issues", "Git Operations"]
+
+[[subscription]]
+vendor = "supabase"
+plan = "Enterprise"
+uses = ["Postgres", "Auth", "Data APIs", "Storage", "Studio", "Pooler", "Unattributed"]
