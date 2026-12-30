@@ -555,11 +555,18 @@ function openHeldout(userAction) {
 }
 
 async function loadHeldout() {
+  // A browser can hold an older copy of the page beside a newer copy of this script, or the
+  // other way round. This panel is an extra: if anything it needs is missing, it stays hidden
+  // and the cases and the ledger check carry on without it.
+  if (!$("heldout-open") || !$("heldout-actions")) return;
+  let found;
   try {
-    state.heldout = await getJson("heldout.json");
+    found = await getJson("heldout.json");
   } catch (err) {
-    return;          // an older site folder has no such file; the page works without it
+    return;
   }
+  if (!found || !Array.isArray(found.refused) || !found.first_run || !found.raw_proposals) return;
+  state.heldout = found;
   const n = state.heldout.refused.length;
   $("heldout-open").textContent = `Show the ${plural(n, "proposal", "proposals")} code refused in the reader test`;
   $("heldout-open").addEventListener("click", () => openHeldout(true));
@@ -636,7 +643,7 @@ async function start() {
   const wanted = decodeURIComponent(location.hash.slice(1));
   const first = state.cases.find((c) => c.id === wanted) || state.cases[0];
   if (first) openCase(first.id, false);
-  const heldout = loadHeldout();
+  const heldout = loadHeldout().catch(() => {});
 
   try {
     const reply = await fetch(`${state.base}/ledger.jsonl`, { cache: "no-store" });
