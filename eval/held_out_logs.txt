@@ -1,0 +1,488 @@
+=== KEY cloudflare/1nr1elmmgf2x
+TITLE: Temporary Audit logs ingestion issues
+[U1] 2026-12-09T18:45:00Z resolved
+Cloudflare experienced temporary ingestion issues for our Audit Logs v1 product between 14:10 to 18:45UTC on 9th December 2026. Ingestion is now restored, logs not ingested during the affected period will be backfilled.
+
+=== KEY cloudflare/1se6byabmz0c
+TITLE: Network Performance Issues in São Paulo, Brazil
+[U1] 2026-12-19T19:35:20Z investigating
+Cloudflare is investigating an issue affecting network performance in São Paulo, Brazil (GRU). We are working to resolve this issue.
+[U2] 2026-12-19T21:21:01Z identified
+The issue has been identified and a fix is being implemented.
+[U3] 2026-12-20T07:36:49Z monitoring
+A fix has been implemented and we are monitoring the results.
+[U4] 2026-12-20T15:53:47Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/21nr44vfl9we
+TITLE: Network Performance Issues in Paris, France
+[U1] 2026-12-13T11:00:00Z resolved
+Cloudflare is aware that between 10:56 and 11:00 UTC, there were Network Performance issues in Paris, France (CDG) datacenter. Users may have seen an increase in HTTP errors.  This has since been recovered.
+
+=== KEY cloudflare/228mnyxy3xlo
+TITLE: Magic Transit packet loss in São Paulo
+[U1] 2026-12-16T16:20:39Z identified
+Cloudflare has identified an issue affecting Magic Transit customers with Advanced TCP Protection enabled whose traffic is served from our São Paulo, Brazil (GRU) data centers. Since approximately 10:20 UTC on December 16, affected customers may see intermittent packet loss, TCP connection timeouts and increased latency for traffic passing through this location. Traffic in other locations is not affected.
+[U2] 2026-12-16T16:51:10Z monitoring
+A fix has been implemented and we are monitoring the results.
+[U3] 2026-12-16T18:12:19Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/g80h2zlfznd0
+TITLE: Cloudflare Dashboard issues in EU region
+[U1] 2026-12-09T19:24:26Z investigating
+Cloudflare is investigating issues with Cloudflare Dashboard. These issues do not affect the serving of cached files via the Cloudflare CDN or other security features at the Cloudflare Edge. Customers using the Dashboard may experience slow responses.
+[U2] 2026-12-09T20:06:11Z identified
+The issue has been identified and a fix is being implemented.
+[U3] 2026-12-09T20:22:24Z monitoring
+A fix has been implemented and we are monitoring the results.
+[U4] 2026-12-09T20:43:01Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/hbkppuwxmyjw
+TITLE: Increased latency and cache purge delays in London, UK
+[U1] 2026-12-23T03:12:47Z monitoring
+Between 02:22 and 03:04 UTC, some customers experienced increased latency and delayed cache purges in London, UK. A fix is in place and we are monitoring the results.
+[U2] 2026-12-23T07:30:10Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/nkg8k3b47m44
+TITLE: Elevated R2 errors for buckets in Western North America
+[U1] 2026-12-05T21:28:34Z investigating
+We are investigating an issue where requests to R2 buckets in Western North America may experience elevated error rates.
+[U2] 2026-12-05T22:13:57Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/nmqedpx9x5rc
+TITLE: Unable to Change CNI Configuration
+[U1] 2026-12-08T18:14:10Z investigating
+Cloudflare is aware of, and investigating an issue with CNI configurations. Existing CNIs are unaffected but modifications are failing.
+[U2] 2026-12-08T18:16:28Z identified
+The issue has been identified and a fix is being implemented.
+[U3] 2026-12-08T19:54:43Z monitoring
+A fix has been implemented and we are monitoring the results.
+[U4] 2026-12-09T00:07:10Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/opouehn312z5
+TITLE: Cloudflare Workers API Error
+[U1] 2026-12-15T18:34:23Z identified
+Cloudflare identified an increased errors when interacting with Workers API and Workers configuration in the dashboard. Customers might experience longer wait times on Workers endpoints, particularly when deploying a script. Workers that are already running in production are not affected. More updates to follow shortly.
+[U2] 2026-12-15T18:42:00Z monitoring
+API is recovering
+[U3] 2026-12-15T18:47:31Z resolved
+This incident has been resolved.
+
+=== KEY cloudflare/q0xt1rlnok88
+TITLE: Temporary disruption in logpush delivery
+[U1] 2026-12-09T21:20:00Z resolved
+Logpush delivery to some destinations were delayed for 40 minutes between 20:40 UTC and 21:20 UTC on 9th December.
+
+=== KEY cloudflare/qknwl1v68721
+TITLE: Incorrect geo location for some Cloudflare WARP users
+[U1] 2026-12-18T07:25:49Z investigating
+Cloudflare is investigating issues with customers using Cloudflare WARP dedicated egress IPs being incorrectly geolocated by some third party services.
+[U2] 2026-12-21T15:35:44Z investigating
+We’re continuing to investigate an issue that prevents some Cloudflare One users from signing in to Microsoft 365. Some connections are being reported as coming from the wrong country, which can block sign-ins for organizations that restrict access by location. We’re working with a third party to confirm which connections are affected. We don’t yet have an estimated time for resolution.
+
+=== KEY cloudflare/s2g82n3biqra
+TITLE: Elevated latency and 5xx errors in Auckland
+[U1] 2026-12-08T07:43:00Z resolved
+Between 07:16-07:43 UTC customers reaching Auckland, NZ may have experienced increased latency and elevated number of 5xx errors due to congestion.
+
+=== KEY cloudflare/t434k4xonhkg
+TITLE: Increased HTTP Errors from Los Angeles, USA
+[U1] 2026-12-09T14:12:00Z resolved
+Cloudflare is aware of and has resolved an increased level of HTTP errors originating from our Los Angeles, USA (LAX) datacenter. This occurred between 12:12 and 14:12 UTC.
+
+=== KEY github/0fj57jwq889s
+TITLE: Incident with Actions
+[U1] 2026-11-29T03:22:08Z investigating
+We are investigating reports of degraded performance for Actions
+[U2] 2026-11-29T03:24:36Z investigating
+We are currently investigating issues with Actions. Users may see delayed jobs or job failures. We will provide further updates as we investigate.
+[U3] 2026-11-29T03:42:13Z monitoring
+The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.
+[U4] 2026-11-29T03:48:17Z resolved
+On November 29, 2026, between 03:01 UTC and 03:32 UTC, GitHub Actions was degraded. During this time, 5% of workflow runs failed to start within 5 minutes and 2% of workflow runs failed with an infrastructure error. <br /><br />A node within one of our Redis clusters responsible for orchestrating workflow runs became unresponsive, causing failures to in-flight workflow runs. Recovery began after failing over the node, which allowed workflow runs to resume around 3:32 UTC. We are working with our service provider to investigate what caused this node to become unresponsive and identify how to prevent this failure scenario from reoccurring.  <br /><br />We are working on long term improvements to move data required for in-flight workflow runs to more durable storage to improve our resiliency and speed to failover when a cache node becomes unavailable.
+
+=== KEY github/121bhnw0ptrb
+TITLE: Incident with Webhooks and Actions
+[U1] 2026-12-02T16:26:01Z investigating
+We are investigating reports of degraded performance for Actions and Webhooks
+[U2] 2026-12-02T16:29:48Z investigating
+We are investigating delays with Webhooks and Actions workflows.
+[U3] 2026-12-02T16:34:26Z investigating
+Actions is experiencing degraded availability. We are continuing to investigate.
+[U4] 2026-12-02T16:50:17Z investigating
+Actions is experiencing degraded availability. We are continuing to investigate.
+[U5] 2026-12-02T16:55:35Z investigating
+Issues is experiencing degraded performance. We are continuing to investigate.
+[U6] 2026-12-02T17:02:06Z investigating
+We are experiencing degraded performance for GitHub Actions and Notifications, and delays for webhooks, code scanning, Projects, and fine-grained personal access token creation. Some Actions workflow runs may be delayed or fail to start. We have identified a database-related cause and are working on mitigation. We will provide another update within 30 minutes.
+[U7] 2026-12-02T17:38:15Z investigating
+We are deploying a fix for delays affecting GitHub Actions, webhooks, Notifications, Issues, Projects and personal access token creation. Some Actions workflow runs may still be delayed or fail to start, and search results in Issues and Projects may be out of date. Impact to GitHub Enterprise Cloud with Data Residency has been mitigated. We will provide another update within 30 minutes.
+[U8] 2026-12-02T17:42:06Z investigating
+Pull Requests is experiencing degraded performance. We are continuing to investigate.
+[U9] 2026-12-02T18:13:04Z investigating
+We are adding capacity to address the underlying cause of delays affecting GitHub Actions, Notifications, webhooks, Issues, Projects, pull requests and Slack integration. Some background work has been temporarily paused to prevent loss and will be processed once service recovers, so you may see delays before it catches up. Some Actions workflow runs may still be delayed or fail to start. We will provide another update within 30 minutes.
+[U10] 2026-12-02T18:23:31Z investigating
+We identified a cascading failure that caused delays across GitHub Actions, Notifications, webhooks, Issues, Projects, pull requests and Slack integration, and we have applied a mitigation. We are gradually allowing traffic back and are seeing recovery. Paused background work will be processed as service recovers, so some delays may continue while it catches up. We will share an estimated time to resolution as soon as we have one.
+[U11] 2026-12-02T18:48:04Z investigating
+Webhook deliveries have recovered. We are continuing to recover GitHub Actions and Notifications, and some lower-priority Actions processing remains temporarily paused to speed up recovery, so some workflow runs may be delayed. Issues, Projects, pull requests and dashboards may show delayed updates while background work catches up. We will provide another update within 30 minutes.
+[U12] 2026-12-02T19:08:18Z investigating
+Webhooks is operating normally.
+[U13] 2026-12-02T19:12:37Z monitoring
+The degradation affecting Actions, Issues and Pull Requests has been mitigated. We are monitoring to ensure stability.
+[U14] 2026-12-02T19:25:31Z investigating
+Most affected services have recovered, including GitHub Actions, webhooks, code scanning, Issues, Projects, pull requests and dashboards. Notifications are still impacted and we are actively working on recovery. Some workflow-triggering events, including push and pull request events, were not processed during the incident and cannot be replayed automatically. Customers may need to repeat the triggering action by pushing a new commit, updating the pull request, or manually re-running the workflow where applicable. We will provide another update within 30 minutes.
+[U15] 2026-12-02T19:52:27Z investigating
+GitHub Actions has fully recovered, and most other affected services are recovering. Notifications are still delayed, and we are gradually restoring notification processing. Some workflow-triggering events from earlier in the incident were not processed and may need to be repeated by pushing a new commit, updating the pull request, or re-running the workflow. We will provide another update within 30 minutes.
+[U16] 2026-12-02T20:31:19Z investigating
+Notifications are now recovering and we are processing the backlog of delayed notifications. Other affected services, including GitHub Actions, have recovered. Some workflow-triggering events from earlier in the incident were not processed and may need to be repeated by pushing a new commit, updating the pull request, or re-running the workflow. We will provide another update within 30 minutes.
+[U17] 2026-12-02T20:51:24Z resolved
+On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed. Actions recovered by 19:42 UTC, and notification delivery recovered shortly after 23:00 UTC. Some push and pull request events expired before Actions could process them and could not be replayed. If an expected workflow never started, you’ll need to trigger it again.<br /><br />Connections to an internal service that helps manage database load failed. Automatic retries added load, and background jobs backed up. The incident was mitigated by limiting inbound connections to the service, scaling up underlying infrastructure, and slowing or pausing background jobs to help the system catch up. The contributing factor to this incident was a combination of under provisioned infrastructure and aggressive retries policies that combined saturated the system.<br />To prevent reoccurrence, we’re adopting more resilient retry mechanisms, improving monitoring to detect this pattern sooner, and improving self-healing capabilities in the platform.<br />
+
+=== KEY github/3frb6d8ttxj6
+TITLE: Incident with Webhooks
+[U1] 2026-12-13T19:13:26Z investigating
+We are investigating reports of degraded performance for Webhooks
+[U2] 2026-12-13T19:30:35Z monitoring
+The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability.
+[U3] 2026-12-13T19:47:00Z monitoring
+We have performed a system failover which has mitigated the degradation affecting Webhooks, and are monitoring for any residual impact or regressions.
+[U4] 2026-12-13T21:00:32Z resolved
+On December 13, 2026, from 17:25 through 19:23 UTC, some requests to the webhooks REST API were slow or failed. About 0.54% of requests to the webhooks REST API failed during this period, with a peak one-minute failure rate of 1.65%. Webhook delivery itself was not affected. The requests were slowed by degraded read performance in one region of our cloud database provider. We mitigated the impact by moving reads to a healthy region. We are working to improve our regional failure detection and failover process to reduce time to mitigation.
+
+=== KEY github/b88q5hs9vljn
+TITLE: Incident with Multiple GitHub Services
+[U1] 2026-12-10T16:00:00Z resolved
+On December 10, 2026, between 15:47 and 15:51 UTC, users experienced errors across GitHub.com, the REST and GraphQL APIs, Git operations over HTTPS, GitHub Actions, GitHub Pages, and package registries. On average, 18% of API requests and 25% of web requests failed, peaking at 60% and 65% respectively at 15:48 UTC. About 0.16% of Actions workflow runs failed to start or complete.
+
+A brief network disruption in one of our regions overloaded the internal DNS service in several of our application clusters. Services in those clusters could not reach their dependencies until DNS recovered. Service recovered automatically by 15:51 UTC.
+
+We have since increased the capacity of our internal DNS service in the affected region and enabled it to scale based on memory pressure. We are also reducing how much DNS traffic our applications generate during network disruptions and improving our alerting so we detect this failure faster.
+
+=== KEY github/d3qyz0m9fr1n
+TITLE: Disruption with some GitHub services due to Docker outage
+[U1] 2026-12-16T21:05:45Z investigating
+We are investigating reports of impacted performance for some GitHub services.
+[U2] 2026-12-16T21:10:50Z investigating
+We are investigating reports of users encountering errors doing Docker downloads using Actions Runners.
+[U3] 2026-12-16T21:41:30Z investigating
+We are seeing recovery in affected GitHub Actions runs. We are continuing to monitor for full recovery.
+[U4] 2026-12-16T21:41:35Z monitoring
+The degradation has been mitigated. We are monitoring to ensure stability.
+[U5] 2026-12-16T21:48:33Z resolved
+On December 16, 2026, from approximately 20:16 to 21:22 UTC, Docker operations on GitHub-hosted runners failed at an elevated rate. During this period, an average of 22% of Docker action steps failed to pull images from Docker Hub.<br /><br />An authentication issue affected image pulls from public Docker Hub repositories. Pulls from private repositories and workflows on self-hosted runners were unaffected.<br /><br />We resolved the authentication issue at 21:17 UTC, and image pull failure rates returned to normal by 21:22 UTC.<br /><br />To reduce the likelihood and impact of similar incidents, we are strengthening how GitHub-hosted runners authenticate with Docker Hub and improving how quickly we detect, escalate, and mitigate these failures.
+
+=== KEY github/dvy0t3mvh1lg
+TITLE: Impact across multiple GitHub products including Actions, Pages, and Copilot products.
+[U1] 2026-11-11T20:48:12Z investigating
+We are investigating reports of degraded availability for Pages
+[U2] 2026-11-11T20:48:25Z investigating
+Actions is experiencing degraded availability. We are continuing to investigate.
+[U3] 2026-11-11T20:48:46Z investigating
+Webhooks is experiencing degraded performance. We are continuing to investigate.
+[U4] 2026-11-11T20:56:26Z investigating
+Pages is experiencing degraded availability. We are continuing to investigate.
+[U5] 2026-11-11T20:56:49Z investigating
+We’re investigating issues impacting multiple GitHub products including Actions, Pages, and Copilot products.
+[U6] 2026-11-11T20:57:40Z investigating
+Copilot is experiencing degraded availability. We are continuing to investigate.
+[U7] 2026-11-11T21:07:24Z monitoring
+The degradation affecting Actions, Copilot, Pages and Webhooks has been mitigated. We are monitoring to ensure stability.
+[U8] 2026-11-11T21:07:26Z monitoring
+We’re seeing recovery across all services and continuing to monitor. The backlog of Actions jobs are being processed. We’ll update when we see full recovery.
+[U9] 2026-11-11T21:21:32Z monitoring
+The backlog of Actions jobs has been fully processed. We’re observing full recovery across all impacted services.
+[U10] 2026-11-11T21:21:39Z resolved
+On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features, including Code Review. GitHub Pages builds were also delayed.<br /><br />Nearly all GitHub Actions runs triggered between 20:18 and 20:55 UTC were delayed or failed, leaving approximately 3.4 million partially created runs that are being canceled. No GitHub Pages deployments completed during the incident. In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded; those deliveries reached their destinations but remain unavailable to view or redeliver. Between approximately 20:20 and 21:00 UTC, Copilot code review on github.com completed 87% fewer reviews than normal and some other Copilot features were also unavailable.<br /><br />The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services. Per Cosmos’s RCA, a configuration change to the Central US gateways exposed a latent race condition under a specific high-load traffic pattern, causing gateway crashes and health-probe failures. Cosmos mitigated by rolling back the change. Service health recovered around 21:02 UTC, and the queued Actions backlog finished processing by 21:21 UTC.<br /><br />Our follow-up work focuses on validating regional database failover across affected services and developing tested recovery procedures. We are also improving recovery tools to quickly clear stuck Actions checks and runs after incidents so they do not remain uncancelable or block pull request merges.
+
+=== KEY github/gl7yhd7jx00v
+TITLE: Incident with Webhooks API
+[U1] 2026-11-12T18:43:13Z investigating
+We are investigating reports of degraded performance for Webhooks
+[U2] 2026-11-12T18:52:18Z investigating
+Webhooks API is experiencing timeouts and errors impacting about 1% of customer traffic. We are working through possible mitigation strategies.
+[U3] 2026-11-12T19:20:08Z investigating
+Webhooks API has traffic has recovered. We will continue to monitor for stability.
+[U4] 2026-11-12T19:20:14Z monitoring
+The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability.
+[U5] 2026-11-12T19:33:54Z resolved
+On November 12, 2026, between 17:59 UTC and 19:05 UTC, the GitHub Webhooks API experienced elevated latency and timeouts. During this time, about 1.23% of Webhooks API requests were slower than normal or timed out, peaking at about 3.63% of requests for a short period. 0.14% of webhook API requests failed during the incident. Webhook deliveries were unaffected. We traced the slow responses to elevated latency in an upstream database service that the Webhooks API depends on. Latency returned to normal at 19:05 UTC, and we continued to monitor until we resolved the incident at 19:33 UTC. We are working with our database provider to understand the cause and are improving our playbooks to detect degradations more quickly.
+
+=== KEY github/qn8mfv6q5hlx
+TITLE: Investigating degraded experiences across GitHub products
+[U1] 2026-11-25T15:55:19Z investigating
+We are investigating reports of degraded performance for Actions and Webhooks
+[U2] 2026-11-25T15:56:50Z investigating
+Pull Requests is experiencing degraded performance. We are continuing to investigate.
+[U3] 2026-11-25T15:57:42Z investigating
+Pages is experiencing degraded performance. We are continuing to investigate.
+[U4] 2026-11-25T15:58:08Z investigating
+Issues is experiencing degraded availability. We are continuing to investigate.
+[U5] 2026-11-25T15:58:49Z investigating
+Issues is experiencing degraded performance. We are continuing to investigate.
+[U6] 2026-11-25T16:05:03Z investigating
+Git Operations is experiencing degraded availability. We are continuing to investigate.
+[U7] 2026-11-25T16:05:17Z investigating
+Pull Requests is experiencing degraded availability. We are continuing to investigate.
+[U8] 2026-11-25T16:07:28Z investigating
+Actions is experiencing degraded availability. We are continuing to investigate.
+[U9] 2026-11-25T16:07:50Z investigating
+Issues is experiencing degraded availability. We are continuing to investigate.
+[U10] 2026-11-25T16:08:13Z investigating
+Packages is experiencing degraded availability. We are continuing to investigate.
+[U11] 2026-11-25T16:08:45Z investigating
+Git Operations is experiencing degraded performance. We are continuing to investigate.
+[U12] 2026-11-25T16:10:04Z investigating
+Pull Requests is experiencing degraded availability. We are continuing to investigate.
+[U13] 2026-11-25T16:11:14Z investigating
+Pages is experiencing degraded availability. We are continuing to investigate.
+[U14] 2026-11-25T16:14:11Z investigating
+We are investigating increased failures due to high database load and are working on mitigations to reduce load and restore service.
+[U15] 2026-11-25T16:21:25Z investigating
+API Requests is experiencing degraded performance. We are continuing to investigate.
+[U16] 2026-11-25T16:25:34Z investigating
+The degradation affecting Git Operations has been mitigated. We are monitoring to ensure stability.
+[U17] 2026-11-25T16:25:42Z investigating
+We’ve updated our database load distribution and are starting to see recovery. We are continuing to monitor.
+[U18] 2026-11-25T16:28:29Z investigating
+The degradation affecting Pages has been mitigated. We are monitoring to ensure stability.
+[U19] 2026-11-25T16:28:37Z investigating
+Issues is experiencing degraded performance. We are continuing to investigate.
+[U20] 2026-11-25T16:31:10Z investigating
+Pull Requests is experiencing degraded availability. We are continuing to investigate.
+[U21] 2026-11-25T16:32:46Z investigating
+The degradation affecting Issues has been mitigated. We are monitoring to ensure stability.
+[U22] 2026-11-25T16:33:37Z investigating
+The degradation affecting API Requests has been mitigated. We are monitoring to ensure stability.
+[U23] 2026-11-25T16:36:44Z monitoring
+The degradation affecting Actions, Packages, Pull Requests and Webhooks has been mitigated. We are monitoring to ensure stability.
+[U24] 2026-11-25T16:44:15Z monitoring
+The degradation has been mitigated. We are monitoring to ensure stability.
+[U25] 2026-11-25T16:45:50Z monitoring
+The degradation has been mitigated. We are monitoring to ensure stability.
+[U26] 2026-11-25T16:47:14Z monitoring
+The degradation has been mitigated. We are monitoring to ensure stability.
+[U27] 2026-11-25T16:48:10Z monitoring
+The degradation has been mitigated. We are monitoring to ensure stability.
+[U28] 2026-11-25T16:52:16Z resolved
+On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded. Customers encountered errors or delays using Git operations over SSH, Issues, Pull Requests, Actions, Webhooks, and the GitHub API. Between 15:43 and 16:21 UTC, server errors averaged 3.92% of web application requests, peaking at 17.3%. API errors averaged 2.09% and peaked at 4.4% during that same interval.<br /><br />A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy. The proxy remained saturated after the database resumed processing, causing requests to fail or time out.<br /><br />We paused background work to reduce load, then initiated a failover to another database primary at 16:19 UTC. This cleared the connection backlog, and services recovered progressively through 16:36 UTC.<br /><br />We have shortened database connection-wait timeouts and reduced connection retry limits to help prevent similar backlogs. We are also strengthening background-write throttling and improving incident response procedures to identify and mitigate similar issues more quickly.
+
+=== KEY github/r2ffm5ty5sfc
+TITLE: Increased latency for GitHub notifications
+[U1] 2026-12-01T21:27:08Z investigating
+We are investigating reports of impacted performance for some GitHub services.
+[U2] 2026-12-01T21:30:12Z investigating
+We’re investigating increased latency affecting GitHub notifications. We’ll share updates as we learn more.
+[U3] 2026-12-01T22:07:58Z investigating
+We’re continuing to investigate increased latency affecting GitHub notifications. Updates will be provided as we learn more.
+[U4] 2026-12-01T22:51:24Z investigating
+We identified the source of increased GitHub notifications latency and are implementing a mitigation. We will provide another update as more progress is available.
+[U5] 2026-12-01T23:12:34Z investigating
+The issue causing increased latency for GitHub notifications has been resolved, and service has returned to normal.
+[U6] 2026-12-01T23:12:41Z resolved
+On December 1, 2026, between 19:45 and 23:15 UTC, notifications on GitHub were delayed. At the peak, the median delivery delay was about 44 minutes. During the worst part of the incident, about 24% of notifications were delivered within 10 minutes. The delays happened because a database cluster that stores notification subscription data ran out of available connections after a configuration change to our database throttling system. We rolled back the configuration change and added worker capacity, and all delayed notifications were delivered by 23:15 UTC. We are reducing database contention in notification subscription processing and improving how we validate database throttling changes in order to detect this condition earlier.
+
+=== KEY github/xxb3l2bm76dr
+TITLE: Incident with Webhooks and Actions
+[U1] 2026-11-09T10:00:35Z investigating
+We are investigating reports of degraded performance for Actions and Webhooks
+[U2] 2026-11-09T10:28:19Z investigating
+We're investigating delays in Actions runs start times and webhook deliveries.
+[U3] 2026-11-09T10:47:25Z investigating
+We've applied a mitigation and are monitoring for recovery.
+[U4] 2026-11-09T11:06:35Z investigating
+The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.
+[U5] 2026-11-09T11:17:28Z investigating
+Webhooks is experiencing degraded availability. We are continuing to investigate.
+[U6] 2026-11-09T11:42:04Z investigating
+Webhooks is experiencing degraded performance. We are continuing to investigate.
+[U7] 2026-11-09T11:45:07Z monitoring
+The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability.
+[U8] 2026-11-09T11:50:35Z resolved
+On November 9, 2026, from 09:23 to 11:40 UTC, one of our job queue clusters was degraded, delaying webhook deliveries, Actions workflow runs, and Dependabot and dependency graph updates. Until mitigation at 10:37 UTC, an average of 26% of webhook deliveries were delayed, peaking at 30%, and the backlog cleared by 11:40 UTC. Some deliveries were delayed by up to 3.5 hours, and delays for a small share began as early as 01:00 UTC. Actions skips events older than 30 minutes, so some workflow runs did not start. <br /><br />The incident was caused by a degraded host that had slowed one of the cluster's Kafka brokers since November 7. The broker stopped reporting the metrics our alerts rely on, so we did not identify it until it stalled the cluster on November 9. <br /><br />We mitigated the incident by removing the broker from service. We have since added an alert that pages us within 30 minutes when a host slows a broker this way, so we can remove the broker before it affects customers.
+
+=== KEY supabase/01M75QY01FTMG52WQ9WPN3EYYV
+TITLE: Project Lifecycle Issues in ap-northeast-1
+[U1] 2026-11-11T16:44:20Z investigating
+Project lifecycle operations have been impacted by an issue in ap-northeast-1. We are investigating along with our upstream provider.
+[U2] 2026-11-11T17:05:25Z identified
+The issue has been identified by our upstream provider and is being addressed.
+[U3] 2026-11-11T18:14:08Z identified
+Our upstream provider is reporting improvements to project lifecycle actions. We are internally validating the recovery of our systems. We will re-enable functionality after we have confirmed recovery.
+[U4] 2026-11-11T18:39:30Z monitoring
+We are seeing recovery of project operations. We will continue to monitor to ensure all project lifecycle functions stabilize.
+[U5] 2026-11-11T21:32:28Z resolved
+All operations have returned to normal and have remained stable.
+
+=== KEY supabase/01M783P2MAAXZ8TR7ZRJSTNJEZ
+TITLE: Storage request degradation in eu-west-1
+[U1] 2026-11-12T14:48:12Z monitoring
+Between 14:14-14:18 UTC and 14:25-14:29, Storage requests may have been slow or aborted in the eu-west-1 region. This issue has been resolved and we do not expect recurrence. We are monitoring the region.
+[U2] 2026-11-12T14:56:11Z resolved
+We have mitigated the issue with the Storage service and we have not observed any further issues during our monitoring period. We consider this incident to be resolved.
+
+=== KEY supabase/01M7XA6SG5X8V4AH2PW2SKZ9VB
+TITLE: Gateway availability disruption 
+[U1] 2026-11-20T18:00:00Z resolved
+Between 18:00 and 18:20 UTC, an upstream provider experienced an issue that affected gateway availability for some customers. This issue may have manifested as dropped requests and/or 555 errors. The issue has since been resolved.
+
+=== KEY supabase/01M8TV6JPZPD1B5X3C7F9CG8YY
+TITLE: Image Transformation errors in us-east-1
+[U1] 2026-12-02T07:41:12Z investigating
+We have received reports of errors related to image transformations in the us-east-1 region and we’re investigating.
+
+Errors are HTTP 400 Too many requests with content {“statusCode”:“429",“error”:“InvalidRequest”,“message”:“Too many requests”,“code”:“InvalidRequest”}
+[U2] 2026-12-02T07:56:27Z monitoring
+We have increased capacity in the impacted region and are seeing rate limit errors decreasing. We will continue to monitor for further issues. 
+[U3] 2026-12-02T12:38:21Z resolved
+This incident has been resolved and services are operating normally.
+
+=== KEY supabase/01M9TNB6NXYAF37YS7R6DZXHSQ
+TITLE: Logs and Metrics Issues
+[U1] 2026-12-14T16:14:34Z investigating
+Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there. We are investigating.
+[U2] 2026-12-14T16:25:23Z identified
+We have identified the cause of the problem and implementing a fix.
+[U3] 2026-12-14T16:59:04Z monitoring
+Logs ingestion and metrics have returned to normal. We will continue to monitor.
+[U4] 2026-12-14T17:31:43Z resolved
+All logs and metrics operations have returned to normal.
+
+=== KEY supabase/01MAFX82HQ07TBWW25NMMNW6B4
+TITLE: Errors while connecting to projects in eu-west-1 on 21 December
+[U1] 2026-12-21T04:30:00Z resolved
+> From 04:30 to 14:40 UTC on 21 December, some Free Plan projects in the eu-west-1 region where suspended when idle and failed to wake on connecting to these projects. 
+> 
+> These errors were due to a transient issue in a component of our infrastructure in that region. This issue has since been resolved, and have taken steps to ensure that the issue does not recur. We apologize for any inconvenience.
+
+=== KEY supabase/01MAW7MQ44VZY83863VYA4Y06N
+TITLE: Customer Login Issues
+[U1] 2026-12-27T17:09:16Z investigating
+Some customers are unable to login using SAML. We are investigating
+[U2] 2026-12-27T17:18:33Z identified
+We have identified the cause of the issues and are working on a fix.
+[U3] 2026-12-27T17:55:23Z identified
+A fix has been developed and is being reviewed for deployment.
+[U4] 2026-12-27T18:26:39Z identified
+We are deploying a fix now.
+[U5] 2026-12-27T18:31:51Z monitoring
+The fix has been implemented and login capabilities are recovering. We will monitor to ensure that all degraded login issues resolve.
+[U6] 2026-12-27T18:39:01Z monitoring
+Login problems are now resolved. We will continue to monitor.
+[U7] 2026-12-27T19:02:30Z resolved
+Login is working as expected.
+
+=== KEY vercel/9mwnzxknwysy
+TITLE: Intermittent Login Failures on Vercel Dashboard
+[U1] 2026-06-26T13:08:09Z investigating
+We are currently investigating the issue. Some users are experiencing errors logging in. The issue started at 11:30 AM UTC.
+[U2] 2026-06-26T13:23:02Z investigating
+We are continuing to investigate this issue.
+[U3] 2026-06-26T14:08:10Z investigating
+We are continuing to investigate this issue and will provide an update as soon as we have more information.
+[U4] 2026-06-26T14:11:59Z identified
+The issue has been identified and a fix is being implemented.
+[U5] 2026-06-26T14:29:14Z identified
+Login is recovering for most users. We're monitoring to ensure stability.
+[U6] 2026-06-26T15:03:01Z monitoring
+A fix has been implemented and we are monitoring the results.
+[U7] 2026-06-26T15:14:03Z resolved
+This incident has been resolved.
+
+=== KEY vercel/bwkmw4hmrgmk
+TITLE: Elevated Errors Triggering Deployments
+[U1] 2026-09-18T20:32:37Z investigating
+We are currently investigating an issue causing increased errors triggering deployments. We'll provide additional updates as they become available.
+[U2] 2026-09-18T20:56:18Z investigating
+We are continuing to investigate an issue causing elevated errors triggering deployments. We'll provide additional updates as they become available.
+[U3] 2026-09-18T21:07:13Z identified
+The issue has been identified and a fix is being implemented.
+[U4] 2026-09-18T21:13:28Z monitoring
+A fix has been implemented and we are monitoring the results.
+[U5] 2026-09-18T21:22:27Z resolved
+The issue causing elevated errors triggering deployments has been resolved. 
+
+Existing deployments and traffic are unaffected and no action is required.
+
+=== KEY vercel/gk45lsnmx35m
+TITLE: Delays loading Build Logs
+[U1] 2026-07-09T13:16:00Z resolved
+The issue affecting Build Logs has been resolved. Between Jul 8 19:05 UTC and Jul 9 13:16 UTC, some Pro customers using standard machine types may have experienced missing Build Logs.
+
+New builds after the impact period are unaffected.
+
+=== KEY vercel/j0ll7yc1jscj
+TITLE: Increased Build failure rates
+[U1] 2026-07-10T21:22:09Z monitoring
+We've identified an issue where some customers may experience failed Builds beginning at 21:05 UTC.
+
+A rollback is in progress to mitigate this issue. We will provide additional updates as they become available.
+
+Failed deployments can be retried and should succeed.
+[U2] 2026-07-10T23:28:43Z resolved
+This incident has been resolved.
+
+=== KEY vercel/j6cdljvmf2wf
+TITLE: Elevated Vercel KMS and Connect Errors
+[U1] 2026-09-18T12:00:00Z resolved
+Customers using Vercel KMS, Connect, Passport, or the Snowflake V0 Integration may have experienced elevated errors. We have resolved the incident and are continuing to monitor.
+
+=== KEY vercel/kndhly1hl696
+TITLE: Increase in Workflow runs stuck in pending, failed
+[U1] 2026-07-01T16:57:03Z identified
+We've identified an issue where some workflow runs created between June 30 at 22:24 UTC and July 1 at 16:08 UTC may be stuck in a pending state or have reached a failed state. 
+
+New workflow runs are not impacted. We are working on a fix for runs stuck in a pending state and will provide additional updates as they become available.
+[U2] 2026-07-01T17:49:13Z identified
+We are continuing to work on recovering affected workflow runs that may be stuck in a pending state or have reached a failed state. 
+
+New workflow runs are not impacted.
+[U3] 2026-07-01T18:30:29Z resolved
+The issue affecting workflow runs getting stuck in a pending or failed state has been resolved. New workflow runs after the impact period are unaffected.
+
+Affected workflow runs have been recovered where possible. Runs that could be resumed safely were resumed and runs that could not be resumed safely were transitioned to a cancelled state.
+
+=== KEY vercel/l0msz49j1f81
+TITLE: Errors when starting Sandboxes from private Container Registry images
+[U1] 2026-11-24T13:00:00Z resolved
+Sandbox creations or resumes using private VCR images returned a 404 error for teams that previously had access to those images, between 13:10 and 13:56 UTC. This issue has been resolved.
+
+=== KEY vercel/mskkl0ryk3zn
+TITLE: Increased invocation failures for Hobby Team functions
+[U1] 2026-07-17T14:12:58Z investigating
+There are elevated rates of invocation failures for Hobby Team functions in new deployments. Existing deployments are unaffected. We are investigating. Mitigation is possible by rolling back to a previous deployment.
+[U2] 2026-07-17T14:19:52Z identified
+We have identified the source of errors and are implementing a fix.
+[U3] 2026-07-17T14:27:39Z monitoring
+We have deployed a fix and are continuing to monitor. Function invocations for new Hobby Team deployments should no longer fail. If you are still experiencing function invocation errors, redeploy or rollback to a previous deployment.
+[U4] 2026-07-17T15:19:53Z resolved
+This incident has been resolved.
+
+A subset of deployments created under the Hobby plan teams during Jul 17, 2026 10:18 - Jul 17, 2026 14:10 UTC were impacted by this incident. New deployments after this window are unaffected.
+
+=== KEY vercel/xfkn71bbvc99
+TITLE: Missing Build CPU Minutes Usage Data
+[U1] 2026-07-16T06:07:15Z monitoring
+We've identified an issue where some users may see missing Build CPU Minutes data on Usage pages in the Vercel Dashboard. The issue has been resolved, and we are backfilling the affected usage data.
+[U2] 2026-07-16T09:27:19Z resolved
+The missing Build CPU Minutes data has been backfilled. Users with missing Build CPU Minutes data will be able to see it on Usage pages in the Vercel Dashboard.
+
+=== KEY vercel/ydqg5447j7j0
+TITLE: Errors accessing teams that require 2FA
+[U1] 2026-07-15T23:04:43Z identified
+We have identified an increase in erroneous 2FA (two-factor authentication) challenges and errors when accessing the Vercel dashboard and multiple API services for teams that require 2FA. We will share more information once we have it.
+[U2] 2026-07-15T23:16:23Z monitoring
+A fix has been implemented and services have recovered. We are continuing to monitor to ensure that the services remain stable. We will provide additional updates as they become available.
+[U3] 2026-07-15T23:34:54Z resolved
+This incident has been resolved.
+
+=== KEY vercel/yy1sm6x5l83q
+TITLE: Build failures and 500 errors for functions using Edge runtime
+[U1] 2026-09-28T13:44:30Z monitoring
+A small number of customers who built or deployed functions using Edge runtime between 13:01 and 13:11 UTC experienced elevated rates of build failures due to unexpected error. Some builds succeeded but resulted in 500 errors from functions using Edge runtime. Re-deploy functions using Edge runtime to accelerate remediation.
+[U2] 2026-09-28T14:11:29Z resolved
+This incident has been resolved.
