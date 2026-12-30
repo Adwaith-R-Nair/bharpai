@@ -1,0 +1,105 @@
+/* Two accounts, one clock. Vendor is blue, you are yellow, green is where both agree.
+   One theme on purpose: the three colours need a light sheet to read. */
+@font-face {
+  font-family: "Anek Latin";
+  src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --vendor: #1F3FC4;
+  --yours: #FFC21A;
+  --both: #0B7A4B;
+  --ink: #111A2E;
+  --fog: #E9EDF4;
+  --fault: #C2261A;
+  --sheet: #FFFFFF;
+  --ink-2: #4A556B;
+  --ink-3: #6B768C;
+  --hair: #C3CAD8;
+  --on-blue-2: #D2D9F3;
+  --on-blue-3: #9AA9E4;
+  --both-on-blue: #8CF0C0;
+  --both-tint: #CDEBDC;
+  --text: "Anek Latin", "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+  --code: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--fog); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sheet); color: var(--ink); font: 400 1.0625rem/1.5 var(--text); font-optical-sizing: auto; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+.measure { max-width: 68ch; }
+
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote, pre { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+h4 { font-size: 1.0625rem; line-height: 1.3; font-weight: 600; }
+a { color: var(--vendor); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.small { font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
+.fault { color: var(--fault); }
+.strong { font-weight: 600; }
+.nowrap { white-space: nowrap; }
+
+button, select, input, textarea { font: inherit; color: inherit; }
+button, .cta { font-size: 0.9375rem; line-height: 1.3; font-weight: 600; }
+button { min-height: 40px; padding: 0 16px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; cursor: pointer; }
+button:hover { background: var(--fog); }
+button.primary { background: var(--ink); color: var(--sheet); }
+button.primary:hover { background: var(--vendor); border-color: var(--vendor); }
+button.link { min-height: 28px; padding: 0; border: 0; background: none; color: var(--vendor); text-decoration: underline; text-underline-offset: 0.18em; }
+button.link:hover { background: none; text-decoration-thickness: 2px; }
+input, select { height: 40px; padding: 0 10px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; }
+input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ink); }
+textarea { width: 100%; padding: 10px 12px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; font: 400 0.875rem/1.55 var(--code); resize: vertical; }
+pre { padding: 16px; background: var(--fog); font: 400 0.875rem/1.55 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair); }
+thead th { font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--vendor); outline-offset: 2px; }
+.vendor-ground :focus-visible { outline-color: var(--yours); }
+h2:focus-visible { outline: none; }
+
+.skip { position: absolute; left: 16px; top: -60px; z-index: 5; padding: 10px 16px; background: var(--sheet); color: var(--ink); font-weight: 600; }
+.skip:focus { top: 8px; }
+.alarm, .new-run { padding: 12px clamp(16px, 3vw, 40px); font-weight: 600; }
+.alarm { background: var(--fault); color: var(--sheet); }
+.new-run { background: var(--ink); color: var(--sheet); }
+.new-run .link { color: var(--yours); }
+
+/* The mark. Same three shapes at every size. */
+.mark { display: inline-block; vertical-align: middle; flex: none; overflow: visible; }
+.m-vendor { fill: var(--vendor); }
+.m-yours { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.m-both { fill: var(--both); }
+.m-out { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.m-strike { stroke: var(--ink); stroke-width: 2.5; }
+.vendor-ground .m-vendor { fill: #fff; }
+.vendor-ground .m-yours { fill: none; stroke: var(--yours); }
+.vendor-ground .m-both { fill: var(--both-on-blue); }
+.vendor-ground .m-out { stroke: var(--on-blue-3); }
+.vendor-ground .m-strike { stroke: #fff; }
+
+.who-tag { display: inline-block; min-width: 46px; font-size: 0.9375rem; line-height: 1.35; font-weight: 600; font-stretch: 85%; color: var(--ink-2); }
+.who-tag.model { color: var(--ink); text-decoration: underline dashed 1.5px var(--vendor); text-underline-offset: 4px; }
+
+details > summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+details > summary:hover { color: var(--vendor); }
+
+@media (forced-colors: active) {
+  .m-vendor, .m-out, .m-yours { fill: none; stroke: CanvasText; }
+  .m-both, .b-both, .both { fill: Highlight; }
+  .m-strike { stroke: CanvasText; }
+}
