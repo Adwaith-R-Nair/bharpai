@@ -1,0 +1,24 @@
+# An example buyer. The buyer is made up. Everything about the vendors is real
+# and is read live from their public status pages and SLA pages.
+#
+# This profile supplies no logs, so for a vendor whose SLA asks for the
+# customer's own logs, no case here can end as CLAIM_READY.
+
+name = "Example buyer"
+note = "A made-up buyer profile with no logs. Vendor data is real and read live."
+sample_evidence = false
+
+[[subscription]]
+vendor = "vercel"
+plan = "Enterprise"
+uses = ["Content serving", "Build and control plane", "Firewall", "Workflow"]
+
+[[subscription]]
+vendor = "cloudflare"
+plan = "Business"
+uses = ["Content serving", "R2", "Workers"]
+
+[[subscription]]
+vendor = "github"
+plan = "Enterprise Cloud"
+uses = ["Actions", "Pull Requests", "Issues", "Git Operations"]
