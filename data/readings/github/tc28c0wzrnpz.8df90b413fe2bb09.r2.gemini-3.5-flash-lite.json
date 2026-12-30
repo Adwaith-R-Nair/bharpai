@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some Copilot agent users experienced errors",
+  "cause": "vendor",
+  "cause_quote": "The issue occurred when increased task-list traffic and expensive queries exhausted shared database capacity.",
+  "windows": [
+   {
+    "end_quote": "and 10:01 UTC",
+    "end_utc": "2026-11-04T10:01:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "between approximately 03:40 UTC",
+    "start_utc": "2026-11-04T03:40:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "728e3546e7ff5808f68383bc8bdeb1bd83c539bdcbeb050e81ebc4bc7ffac9f6",
+ "format": 2,
+ "incident": "tc28c0wzrnpz",
+ "incident_hash": "8df90b413fe2bb09f175be2235632cde7904b983f88c0c4184d31284fff64bc7",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-11-04T03:40:00Z\",\n      \"end_utc\": \"2026-11-04T10:01:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between approximately 03:40 UTC\",\n      \"end_quote\": \"and 10:01 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"The issue occurred when increased task-list traffic and expensive queries exhausted shared database capacity.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some Copilot agent users experienced errors\"\n}",
+ "receipt": {
+  "hash": "a06870f1a00f9944059ee25b8d8643c84a79fd2ba6ac44005f5cc6d2afe559eb",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"728e3546e7ff5808f68383bc8bdeb1bd83c539bdcbeb050e81ebc4bc7ffac9f6\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"8df90b413fe2bb09f175be2235632cde7904b983f88c0c4184d31284fff64bc7\",\"incident\":\"tc28c0wzrnpz\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":6276,\"prompt_sha256\":\"358e6d480c3407b058718301c22ccb0226de3b647fda74a86afa10d3abfff8d0\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":926,\"tokens_out\":186,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T183835Z\",\"ts\":\"2026-12-30T18:38:35Z\"}",
+  "prev": "22d12129ae417001ef5b391f223f5844a8b6315aab47675cc778b97771ebee22",
+  "seq": 696,
+  "sig": "3nweFR3mhjRVzoAMG9IWxbgczhRZ6YClj6K3GFoekOL506Vwpyr6KjGuWXWi7/dd5R9/vU6gnrD2qZXUoq5uDA=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
