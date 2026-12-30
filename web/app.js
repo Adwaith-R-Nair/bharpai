@@ -154,6 +154,29 @@ async function runVerification(receipts, note) {
   }
 }
 
+function renderCost() {
+  // Every model call leaves a signed READING receipt with its token counts and time.
+  const calls = [];
+  let bytes = 0;
+  for (const receipt of state.ledger) {
+    bytes += receipt.payload.length;
+    if (!receipt.payload.includes('"kind":"READING"')) continue;
+    const payload = JSON.parse(receipt.payload);
+    if (payload.kind === "READING") calls.push(payload.body);
+  }
+  const sum = (field) => calls.reduce((total, call) => total + (call[field] || 0), 0);
+  const times = calls.map((call) => call.ms || 0).sort((a, b) => a - b);
+  const runs = state.summary.runs;
+  const seconds = runs.map((run) => run.duration_ms / 1000).sort((a, b) => a - b);
+  const middle = (list) => (list.length ? list[Math.floor(list.length / 2)] : 0);
+  const quiet = runs.filter((run) => !run.decisions && !run.snapshots);
+  $("model-cost").textContent = (calls.length
+    ? `This ledger records ${plural(calls.length, "model call", "model calls")}: ${sum("tokens_in").toLocaleString("en")} tokens in, ${sum("tokens_out").toLocaleString("en")} out, ${(middle(times) / 1000).toFixed(1)} s each at the median. `
+    : "This ledger records no model call yet. ")
+    + `A run takes ${middle(seconds).toFixed(1)} s at the median${quiet.length ? `, and a run where nothing changed writes ${quiet[quiet.length - 1].receipts} receipts` : ""}. `
+    + `The whole ledger is ${Math.round(bytes / 1024)} kB of signed text.`;
+}
+
 function tamperDemo() {
   // Works on a copy in memory. The published ledger is not touched.
   const decisions = state.ledger.map((r, i) => [r, i]).filter(([r]) => r.payload.includes('"kind":"DECISION"'));
@@ -473,6 +496,7 @@ async function start() {
     const text = await reply.text();
     state.ledger = text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
     if (state.open) openCase(state.open, false);
+    renderCost();
     await runVerification(state.ledger);
   } catch (err) {
     $("verify-status").dataset.state = "bad";
