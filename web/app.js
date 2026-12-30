@@ -184,6 +184,10 @@ function renderSentence() {
     pick("EVIDENCE_REQUEST", `asked for evidence on ${counts.EVIDENCE_REQUEST}`), " and found ",
     pick("CLAIM_READY", `${counts.CLAIM_READY} ready to file`), ".",
   );
+  // What a rule that trusts the status page alone would say, from the same cases.
+  const over = (field) => state.cases.filter((c) => c.seconds[field] > c.seconds.allowance).length;
+  $("baseline").textContent = `Counting every minute the vendor flagged, ${over("broad")} of these ${state.cases.length} cases are past the SLA's allowance. `
+    + `Counting major outages only, ${over("strict")} are. The agent found ${counts.CLAIM_READY} it can defend today.`;
   $("who").textContent = `Buyer profile: ${summary.tenant.name}. ${summary.tenant.note}`;
 }
 
