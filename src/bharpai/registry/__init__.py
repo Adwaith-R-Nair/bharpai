@@ -1,0 +1,178 @@
+"""The vendor registry: SLA terms tied to quotes, and the hosts the agent may reach."""
+
+from __future__ import annotations
+
+import tomllib
+from dataclasses import dataclass
+from fnmatch import fnmatchcase
+from importlib import resources
+from urllib.parse import urlsplit
+
+from ..sla import DEADLINE_RULES, PERIODS, Tier, pct
+
+CREDIT_MODELS = ("tiers", "formula")
+
+
+class RegistryError(Exception):
+    """The registry file is wrong. Nothing runs on a registry we cannot trust."""
+
+
+@dataclass(frozen=True)
+class Quote:
+    key: str
+    text: str
+    must_contain: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Scope:
+    name: str
+    covered: bool
+    components: tuple[str, ...]
+    patterns: tuple[str, ...]
+    quote: str | None
+
+    def matches(self, component: str) -> bool:
+        return component in self.components or any(fnmatchcase(component, p) for p in self.patterns)
+
+
+@dataclass(frozen=True)
+class Vendor:
+    id: str
+    name: str
+    status_host: str
+    sla_url: str
+    plan: str
+    period: str
+    commitment: str
+    credit_model: str
+    deadline_rule: str
+    deadline_days: int
+    customer_logs_required: bool
+    unpinned: bool
+    tiers: tuple[Tier, ...]
+    tier_quotes: tuple[str, ...]
+    quotes: tuple[Quote, ...]
+    scopes: tuple[Scope, ...]
+
+    @property
+    def feed_url(self) -> str:
+        return f"https://{self.status_host}/api/v2/incidents.json"
+
+    def incident_url(self, incident_id: str) -> str:
+        return f"https://{self.status_host}/api/v2/incidents/{incident_id}.json"
+
+    @property
+    def hosts(self) -> frozenset[str]:
+        return frozenset({self.status_host, (urlsplit(self.sla_url).hostname or "").lower()})
+
+    def quote(self, key: str) -> Quote | None:
+        return next((q for q in self.quotes if q.key == key), None)
+
+    def scope_of(self, component: str) -> Scope | None:
+        return next((scope for scope in self.scopes if scope.matches(component)), None)
+
+
+def _need(table: dict, key: str, kind: type, where: str):  # type: ignore[type-arg]
+    value = table.get(key)
+    if not isinstance(value, kind) or isinstance(value, bool) != (kind is bool):
+        raise RegistryError(f"{where}: {key} must be {kind.__name__}")
+    return value
+
+
+def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
+    where = f"vendor {raw.get('id', '?')}"
+    vendor_id = _need(raw, "id", str, where)
+    if not vendor_id.isalnum() or not vendor_id.islower():
+        raise RegistryError(f"{where}: id must be lower-case letters and digits")
+    period = _need(raw, "period", str, where)
+    if period not in PERIODS:
+        raise RegistryError(f"{where}: unknown period {period!r}")
+    credit_model = _need(raw, "credit_model", str, where)
+    if credit_model not in CREDIT_MODELS:
+        raise RegistryError(f"{where}: unknown credit model {credit_model!r}")
+    rule = _need(raw, "deadline_rule", str, where)
+    if rule not in DEADLINE_RULES:
+        raise RegistryError(f"{where}: unknown deadline rule {rule!r}")
+    commitment = _need(raw, "commitment", str, where)
+    pct(commitment)
+    sla_url = _need(raw, "sla_url", str, where)
+    if urlsplit(sla_url).scheme != "https":
+        raise RegistryError(f"{where}: sla_url must be https")
+    quotes = tuple(
+        Quote(_need(q, "key", str, where), _need(q, "text", str, where),
+              tuple(q.get("must_contain", ())))
+        for q in raw.get("quote", [])
+    )
+    keys = [q.key for q in quotes]
+    if len(keys) != len(set(keys)):
+        raise RegistryError(f"{where}: duplicate quote key")
+    for quote in quotes:
+        for needle in quote.must_contain:
+            if needle not in quote.text:
+                raise RegistryError(f"{where}: quote {quote.key} does not contain {needle!r}")
+    tiers, tier_quotes = [], []
+    for tier in raw.get("tier", []):
+        for bound in ("lo", "hi"):
+            if bound in tier:
+                pct(tier[bound])
+        tiers.append(Tier(tier.get("lo"), tier.get("hi"), bool(tier.get("lo_inclusive", False)),
+                          bool(tier.get("hi_inclusive", False)), _need(tier, "credit_pct", int, where)))
+        tier_quote = _need(tier, "quote", str, where)
+        if tier_quote not in keys:
+            raise RegistryError(f"{where}: tier points at missing quote {tier_quote!r}")
+        tier_quotes.append(tier_quote)
+    scopes = tuple(
+        Scope(_need(s, "name", str, where), _need(s, "covered", bool, where),
+              tuple(s.get("components", ())), tuple(s.get("patterns", ())), s.get("quote"))
+        for s in raw.get("scope", [])
+    )
+    for scope in scopes:
+        if scope.quote is not None and scope.quote not in keys:
+            raise RegistryError(f"{where}: scope points at missing quote {scope.quote!r}")
+    unpinned = bool(raw.get("unpinned", False))
+    if not unpinned:
+        for required in ("commitment", "deadline"):
+            if required not in keys:
+                raise RegistryError(f"{where}: needs a {required!r} quote or unpinned = true")
+        commitment_quote = next(q for q in quotes if q.key == "commitment")
+        if commitment not in commitment_quote.text:
+            raise RegistryError(f"{where}: commitment {commitment} is not in its quote")
+        if credit_model == "tiers" and not tiers:
+            raise RegistryError(f"{where}: tiers model needs tiers")
+    return Vendor(
+        id=vendor_id, name=_need(raw, "name", str, where),
+        status_host=_need(raw, "status_host", str, where).lower(), sla_url=sla_url,
+        plan=_need(raw, "plan", str, where), period=period, commitment=commitment,
+        credit_model=credit_model, deadline_rule=rule,
+        deadline_days=_need(raw, "deadline_days", int, where),
+        customer_logs_required=_need(raw, "customer_logs_required", bool, where),
+        unpinned=unpinned, tiers=tuple(tiers), tier_quotes=tuple(tier_quotes),
+        quotes=quotes, scopes=scopes,
+    )
+
+
+def parse(text: str) -> tuple[Vendor, ...]:
+    try:
+        raw = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as exc:
+        raise RegistryError(f"registry is not valid TOML: {exc}") from exc
+    if raw.get("schema") != 1:
+        raise RegistryError("registry schema must be 1")
+    vendors = tuple(_vendor(item) for item in raw.get("vendor", []))
+    ids = [vendor.id for vendor in vendors]
+    if not vendors or len(ids) != len(set(ids)):
+        raise RegistryError("registry needs at least one vendor and unique ids")
+    return vendors
+
+
+def load() -> tuple[Vendor, ...]:
+    text = resources.files(__package__).joinpath("vendors.toml").read_text(encoding="utf-8")
+    return parse(text)
+
+
+def allowed_hosts(vendors: tuple[Vendor, ...]) -> frozenset[str]:
+    hosts: set[str] = set()
+    for vendor in vendors:
+        hosts |= vendor.hosts
+    return frozenset(hosts)
