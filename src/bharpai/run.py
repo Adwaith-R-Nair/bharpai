@@ -172,7 +172,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         "version": __version__, "tenant": tenant.name, "sample_evidence": tenant.sample_evidence,
         "tenant_sha256": file_sha256(tenant_path),
         "registry_sha256": hashlib.sha256(registry_text).hexdigest(),
-        "trigger": os.environ.get("GITHUB_EVENT_NAME", "local"),
+        "trigger": trigger_name(),
         "commit": os.environ.get("GITHUB_SHA", ""),
         "model": bool(reader),
     })
@@ -482,6 +482,15 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         } for c in case.contributions],
         "receipt": last["seq"], "first_receipt": last["first_seq"],
     }
+
+
+def trigger_name() -> str:
+    """What started this run, for the signed RUN_STARTED receipt. The scheduler workflow
+    says "timer" when its own half-hour timer started the run; anything else is the event
+    name GitHub gives, or "local" on a laptop."""
+    if os.environ.get("BHARPAI_TRIGGER") == "timer":
+        return "timer"
+    return os.environ.get("GITHUB_EVENT_NAME", "local")
 
 
 def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOutcome],

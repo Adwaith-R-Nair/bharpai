@@ -243,8 +243,8 @@ function renderProof() {
   const { summary } = state;
   const late = Date.now() - new Date(summary.generated_at).getTime() > 3 * 3600 * 1000;
   const last = summary.runs[summary.runs.length - 1] || {};
-  const starters = { schedule: "the half-hourly schedule", push: "a code push", workflow_dispatch: "a manual start",
-    local: "a local command" };
+  const starters = { schedule: "GitHub's schedule", timer: "the agent's own half-hour timer", push: "a code push",
+    workflow_dispatch: "a manual start", local: "a local command" };
   const byWhat = {};
   for (const run of summary.runs) byWhat[run.trigger] = (byWhat[run.trigger] || 0) + 1;
   const mix = Object.entries(byWhat).map(([trigger, n]) => `${n} by ${starters[trigger] || trigger || "an unknown trigger"}`).join(", ");
@@ -252,7 +252,7 @@ function renderProof() {
     + `${starters[last.trigger] || last.trigger || "an unknown trigger"}. It took ${((last.duration_ms || 0) / 1000).toFixed(1)} s `
     + `and wrote ${plural(last.receipts || 0, "receipt", "receipts")}. `
     + `Of the last ${plural(summary.runs.length, "run", "runs")}: ${mix}.`
-    + (late ? " The schedule is running late." : "");
+    + (late ? " The next run is late." : "");
   const ticks = $("ticks");
   const peak = Math.max(...summary.runs.map((run) => run.receipts), 1);
   ticks.replaceChildren(...summary.runs.map((run) => {

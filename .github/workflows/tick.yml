@@ -1,0 +1,46 @@
+name: tick
+
+# The half-hour timer between unattended runs.
+#
+# GitHub's own schedule did not start a single run of `watch` in this new repository's
+# first hours. So every `watch` run arms this workflow as its last step. The job below
+# waits 30 minutes on the wait timer of the `half-hour-timer` environment, which uses
+# no runner, and then starts the next `watch` run. A newer timer replaces an older one,
+# so there is one chain and not several.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: tick
+  cancel-in-progress: true
+
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: half-hour-timer
+    steps:
+      # If the wait timer were ever missing, this job would start at once and the two
+      # workflows would chase each other. So it starts nothing when a run began in the
+      # last 25 minutes. That run armed its own timer.
+      - name: Start the next run, unless one began in the last 25 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow watch.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+          if [ -n "$last" ]; then
+            age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) ))
+            if [ "$age" -lt 1500 ]; then
+              echo "The last run began ${age} s ago. Starting nothing."
+              exit 0
+            fi
+          fi
+          for try in 1 2 3; do
+            gh workflow run watch.yml --repo "$GITHUB_REPOSITORY" --ref main -f by=timer && exit 0
+            sleep 10
+          done
+          exit 1

@@ -1,13 +1,21 @@
 name: watch
 
-# The unattended run. On a half-hourly schedule it reads the vendors, decides, signs the
-# receipts, commits them to the `ledger` branch and republishes the dashboard.
-# Nobody presses anything.
+# The unattended run. It reads the vendors, decides, signs the receipts, commits them
+# to the `ledger` branch and republishes the dashboard. Nobody presses anything.
+#
+# Two things start it with nobody there. GitHub's schedule below, which did not start
+# a single run in this new repository's first hours. And the run itself: its last step
+# arms the `tick` workflow, which waits half an hour and starts the next run.
 
 on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      by:
+        description: "What started this run. The tick workflow sends timer."
+        type: string
+        default: hand
   push:
     branches: [main]
     paths:
@@ -22,6 +30,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: watch
@@ -34,6 +43,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      # Written into the signed RUN_STARTED receipt, so the ledger says which runs the timer started.
+      BHARPAI_TRIGGER: ${{ github.event_name == 'workflow_dispatch' && inputs.by == 'timer' && 'timer' || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -113,3 +125,15 @@ jobs:
       - name: Deploy again if the first try failed
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # Runs whatever happened above, so one failed run does not stop the next one.
+      - name: Arm the timer for the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for try in 1 2 3; do
+            gh workflow run tick.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep 10
+          done
+          echo "could not arm the timer; the next push or scheduled run will"
