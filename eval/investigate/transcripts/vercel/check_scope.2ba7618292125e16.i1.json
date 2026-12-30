@@ -1,0 +1,92 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Vercel's SLA should a person read to decide whether \"Firewall\" is inside the SLA?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for the term firewall in the SLA to see where it appears.",
+      "words": "Firewall"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the general term service to see how the SLA defines its scope.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the term included to identify what is covered under the SLA.",
+      "words": "included"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the term excluded to identify what is explicitly left out of the SLA.",
+      "words": "excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 8002,
+   "prompt_sha256": "c9a4424fa5f21c1384bdcf5e75c4fb168b8e9ef1dc7d647654e2481ae715dd95",
+   "tokens_in": 559,
+   "tokens_out": 192
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "I will search for the term platform to see how the service is defined.",
+      "words": "platform"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search for the term downtime to check for exclusions.",
+      "words": "downtime"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1102,
+   "prompt_sha256": "0aab88a3e4e26dce0b423551b9e764a0a9da85c1a519c41c03ffca44cea6c153",
+   "tokens_in": 1079,
+   "tokens_out": 102
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "defines_service",
+      "quote": "Vercel Inc. (\" Vercel \", \" we \", \" us \" and/or \" our \") will use commercially reasonable efforts to make the platform as a service that serves your content to your websites and/or applications (\" Services \") available 99.99% of the time, excluding any Excused Downtime events, as defined below (\" Services Level \").",
+      "service": "Firewall",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the sentence defining what the Services include."
+     },
+     {
+      "about": "may_exclude",
+      "quote": "For the avoidance of doubt, this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI).",
+      "service": "Firewall",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the sentence explaining components that are excluded from the SLA."
+     },
+     {
+      "tool": "stop",
+      "why": "I am finished since I have identified the definitive sentences for the service scope."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1569,
+   "prompt_sha256": "2c72df9bfc35b026dddac4a3f0a19f0a0307ee19918a6eeed9f0d864a8a28e1e",
+   "tokens_in": 1617,
+   "tokens_out": 310
+  }
+ ]
+}

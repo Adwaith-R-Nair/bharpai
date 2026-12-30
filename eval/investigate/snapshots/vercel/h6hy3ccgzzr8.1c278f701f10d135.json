@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-12-29T17:49:21Z",
+ "id": "h6hy3ccgzzr8",
+ "impact": "none",
+ "name": "Partial delivery failures for external drains",
+ "resolved_at": "2026-12-29T17:49:21Z",
+ "shortlink": "https://stspg.io/9ks1lyfkjtk8",
+ "updates": [
+  {
+   "at": "2026-12-29T17:49:21Z",
+   "body": "On December 29, 2026, some Vercel Functions runtime logs from Washington (iad1) did not reach external drains between 12:27 and 14:26 UTC. Some AI Gateway events also did not reach external drains between 12:35 and 14:22 UTC.\n\nLive drain delivery returned to normal at 14:26 UTC. No action is required to restore delivery, but missing events will not be sent automatically. Vercel retained the affected data. The runtime logs are available in Vercel Dashboard → Logs. If you need help retrieving data from the affected window, contact Vercel Support.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

@@ -22,6 +22,7 @@ class State:
     seen: dict[str, dict[str, str]] = field(default_factory=dict)        # vendor -> id -> last seen in feed
     # vendor -> id -> {"hash", "count", "last"}: write-ups the reader asked about and got no answer
     reading_failures: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
+    stalled: dict[str, str] = field(default_factory=dict)   # case id -> when the model last failed on it
 
     @classmethod
     def from_json(cls, text: str) -> "State":

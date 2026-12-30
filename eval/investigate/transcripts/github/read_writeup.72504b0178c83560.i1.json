@@ -1,0 +1,76 @@
+{
+ "goal": "READ_WRITEUP",
+ "incidents": [
+  "hnf21m9jkl3c"
+ ],
+ "prompt_version": "i1",
+ "question": "In which time windows do GitHub's own sentences say customers were affected? Find every window that has a clock time for its start and for its end.",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "hnf21m9jkl3c",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read all updates for the incident to check for affected time windows."
+     },
+     {
+      "incident": "hnf21m9jkl3c",
+      "tool": "list_updates",
+      "why": "List all updates for the incident to get a structured view."
+     },
+     {
+      "incident": "hnf21m9jkl3c",
+      "tool": "find_times",
+      "why": "Find all clock times in the incident text."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1023,
+   "prompt_sha256": "df29775f4eac8f1e4f02e0e0e7c64f47f6cbbdd238d3dcb4a2537c9245fbd481",
+   "tokens_in": 688,
+   "tokens_out": 178
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "end_quote": "17:55 UTC",
+      "end_utc": "2026-11-10T17:55:00Z",
+      "incident": "hnf21m9jkl3c",
+      "service": "Pages",
+      "severity": "degraded",
+      "start_quote": "15:00 UTC",
+      "start_utc": "2026-11-10T15:00:00Z",
+      "tool": "propose_window",
+      "why": "Propose the overall degraded performance window mentioned in U9."
+     },
+     {
+      "end_quote": "16:50 UTC",
+      "end_utc": "2026-11-10T16:50:00Z",
+      "incident": "hnf21m9jkl3c",
+      "service": "Actions",
+      "severity": "degraded",
+      "start_quote": "16:30",
+      "start_utc": "2026-11-10T16:30:00Z",
+      "tool": "propose_window",
+      "why": "Propose the peak window for GitHub Actions workflows delays mentioned in U9."
+     },
+     {
+      "tool": "stop",
+      "why": "Stop investigation as all valid windows from the text have been proposed."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1861,
+   "prompt_sha256": "4e31a9a0a4cb4eba4c48d108a75d9bcb71fb839993c6218c4c5e64cb615ffb60",
+   "tokens_in": 2184,
+   "tokens_out": 361
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "components": [
+  "Git Operations",
+  "API Requests",
+  "Issues",
+  "Pull Requests",
+  "Actions"
+ ],
+ "created_at": "2026-11-04T09:49:55Z",
+ "id": "smtdswd1h2w4",
+ "impact": "major",
+ "name": "Incident with Pull Requests, Git Operations and Issues",
+ "resolved_at": "2026-11-04T11:50:06Z",
+ "shortlink": "https://stspg.io/18blsgwnbyy6",
+ "updates": [
+  {
+   "at": "2026-11-04T09:49:55Z",
+   "body": "We are investigating reports of degraded performance for Git Operations, Issues and Pull Requests",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T09:50:47Z",
+   "body": "Actions is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T09:53:38Z",
+   "body": "Pull Requests is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T10:38:49Z",
+   "body": "We're investigating elevated errors and intermittent failures affecting GitHub including Pull Requests, Git Operations, and Issues. We'll continue to keep users updated as we work toward mitigation.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T11:11:30Z",
+   "body": "API Requests is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T11:17:52Z",
+   "body": "We're currently working on mitigating elevated errors and intermittent failures affecting GitHub, including Pull Requests, Git Operations, and Issues. Some requests may fail or be delayed while we work to restore service. We'll provide another update as more information becomes available.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T11:30:42Z",
+   "body": "The degradation affecting API Requests, Git Operations, Issues and Pull Requests has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-04T11:43:52Z",
+   "body": "The degradation affecting Actions has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-04T11:50:06Z",
+   "body": "n November 4, 2026, between 09:35 UTC and 11:43 UTC, customers experienced intermittent errors and timeouts across GitHub.com, primarily on actions that write data. At peak, about 20% of pull request write operations (such as merging, commenting, and reviewing) failed, along with about 10% of issue creates and edits and 10–15% of project item edits. Git pushes over SSH, REST and GraphQL API requests, code scanning uploads, releases, and package operations were also affected, and about 1% of Actions runs were delayed by more than five minutes or failed to start. Overall, nearly 4% of all requests to GitHub.com failed at the worst point. Reads were largely unaffected, and retrying a failed action a short time later usually succeeded.<br /><br />The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases. Although that contention cleared, the backlog of waiting requests kept our database connection layer overloaded, and it did not recover on its own. We mitigated the incident by failing over to a new primary database host. Most services recovered by 11:31 UTC, and Actions recovered by 11:43 UTC.<br /><br />Since the incident, we have disabled the code path that triggered the contention, increased the processing capacity of our database connection layer by 50%, and added alerting to detect this type of overload earlier. We are also improving our procedures so we can fail over sooner in similar situations.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

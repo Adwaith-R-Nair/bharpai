@@ -42,7 +42,7 @@ class Inputs:
     log_sha256: str | None = None
     sample_evidence: bool = False
     readings: dict[str, Any] = field(default_factory=dict)
-    findings: dict[str, Any] = field(default_factory=dict)      # what an investigator step added
+    findings: dict[str, Any] = field(default_factory=dict)      # what the investigator added
     unread: frozenset[str] = frozenset()    # the reader should have read these write-ups and could not
 
 

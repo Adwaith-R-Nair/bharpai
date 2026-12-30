@@ -101,6 +101,7 @@ def _parse(raw: bytes, model: str, ms: int) -> Reply:
         candidate = envelope["candidates"][0]
         text = "".join(part.get("text", "") for part in candidate["content"]["parts"])
         data = json.loads(text)
+        json.dumps(data, ensure_ascii=False).encode("utf-8")    # half a character cannot be stored or hashed
     except (ValueError, KeyError, IndexError, TypeError) as exc:
         raise LlmError("model reply was not the JSON we asked for") from exc
     if not isinstance(data, dict):

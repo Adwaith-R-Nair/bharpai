@@ -1,0 +1,235 @@
+{
+ "labeller": "Claude, a model, from the vendor text alone, before any model output on these incidents",
+ "windows": {
+  "cloudflare/ajr2y78eq34b": [],
+  "cloudflare/hv3mif375if3": [],
+  "cloudflare/iobqz9kw2ahz": [],
+  "cloudflare/rrefzjyk20ah": [],
+  "github/891rm8181xdf": [
+   [
+    "2026-11-18T08:29:00Z",
+    "2026-11-18T08:56:00Z"
+   ]
+  ],
+  "github/hnf21m9jkl3c": [
+   [
+    "2026-11-10T15:00:00Z",
+    "2026-11-10T17:55:00Z"
+   ],
+   [
+    "2026-11-10T16:30:00Z",
+    "2026-11-10T16:50:00Z"
+   ]
+  ],
+  "github/m2td10j57zfm": [],
+  "github/smtdswd1h2w4": [
+   [
+    "2026-11-04T09:35:00Z",
+    "2026-11-04T11:43:00Z"
+   ],
+   [
+    "2026-11-04T09:35:00Z",
+    "2026-11-04T11:31:00Z"
+   ]
+  ],
+  "github/v78mpshn6902": [
+   [
+    "2026-12-04T00:25:00Z",
+    "2026-12-04T01:37:00Z"
+   ],
+   [
+    "2026-12-04T00:25:00Z",
+    "2026-12-04T01:31:00Z"
+   ],
+   [
+    "2026-12-04T00:25:00Z",
+    "2026-12-04T01:30:00Z"
+   ]
+  ],
+  "supabase/01MA2MY02WW2GZ7M24PQFCYJSC": [],
+  "supabase/01MA32A38W24ZT8BXZY26A9QX0": [],
+  "supabase/01MAE65WTDXSWXZQQA46GAQ68N": [
+   [
+    "2026-12-22T04:35:00Z",
+    "2026-12-22T05:35:00Z"
+   ]
+  ],
+  "vercel/1s8rqbswvwqc": [
+   [
+    "2026-07-23T19:12:00Z",
+    "2026-07-23T19:18:00Z"
+   ]
+  ],
+  "vercel/5c1lswm68bkg": [],
+  "vercel/h6hy3ccgzzr8": [
+   [
+    "2026-12-29T12:27:00Z",
+    "2026-12-29T14:26:00Z"
+   ],
+   [
+    "2026-12-29T12:35:00Z",
+    "2026-12-29T14:22:00Z"
+   ]
+  ],
+  "vercel/k6ykmr68s0b1": [],
+  "vercel/lf0pm7scd74x": [],
+  "vercel/nxvrk1jk0zyb": [],
+  "vercel/qmwv4z7cdkq8": [
+   [
+    "2026-12-01T19:00:00Z",
+    "2026-12-02T05:00:00Z"
+   ]
+  ],
+  "vercel/xr8lx0kncx0g": []
+ },
+ "windows_either": {
+  "github/v78mpshn6902": [
+   [
+    "2026-12-04T00:25:00Z",
+    "2026-12-04T02:40:00Z"
+   ],
+   [
+    "2026-12-04T00:25:00Z",
+    "2026-12-04T02:30:00Z"
+   ]
+  ]
+ },
+ "scope": {
+  "questions": [
+   [
+    "cloudflare",
+    "Workers"
+   ],
+   [
+    "cloudflare",
+    "Email Sending"
+   ],
+   [
+    "cloudflare",
+    "AI Search"
+   ],
+   [
+    "cloudflare",
+    "Durable Objects"
+   ],
+   [
+    "vercel",
+    "Firewall"
+   ],
+   [
+    "vercel",
+    "Sandbox"
+   ]
+  ],
+  "sentences": {
+   "cloudflare": {
+    "useful": [
+     "The Service will serve Customer Content 100% of the time without qualification.",
+     "\"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+     "\"Customer Content\" means any files, software, scripts, multimedia images, graphics, audio, video, text, data or other objects originating or transmitted from any web site owned or operated by Customer and routed to, passed through and/or stored on or within the Company’s network or otherwise transmitted or routed using the Service."
+    ],
+    "related": [
+     "\"Business Level\" is a specific service plan provided by Company.",
+     "\"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+     "\"Unscheduled Service Outage\" are those interruptions to the Service that have not been previously communicated to the Customer and that result in the Customer’s application being unavailable to its customers or users.",
+     "During beta and trial Service (as determined by Company)"
+    ]
+   },
+   "vercel": {
+    "useful": [
+     "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI)",
+     "make the platform as a service that serves your content to your websites and/or applications (\" Services \") available 99.99% of the time"
+    ],
+    "related": [
+     "Unscheduled Downtime is defined as any time when the Services are not available to perform operations"
+    ]
+   }
+  }
+ },
+ "place": {
+  "supabase/01MA2MY02WW2GZ7M24PQFCYJSC": {
+   "right": [],
+   "note": "'connecting to their projects' names no product",
+   "sla": [
+    "Each product is individually covered by a 99.9% uptime commitment for customers with an Enterprise tier subscription",
+    "This Service Level Agreement applies only to the services and products specifically listed as covered"
+   ]
+  },
+  "supabase/01MA32A38W24ZT8BXZY26A9QX0": {
+   "right": [
+    "Studio"
+   ],
+   "sla": [
+    "Each product is individually covered by a 99.9% uptime commitment for customers with an Enterprise tier subscription",
+    "This Service Level Agreement applies only to the services and products specifically listed as covered",
+    "Any period during which Supabase Studio is unavailable for permitted users to manage projects, view logs, or interact with platform resources globally"
+   ]
+  },
+  "supabase/01MAE65WTDXSWXZQQA46GAQ68N": {
+   "right": [
+    "Postgres"
+   ],
+   "sla": [
+    "Each product is individually covered by a 99.9% uptime commitment for customers with an Enterprise tier subscription",
+    "This Service Level Agreement applies only to the services and products specifically listed as covered",
+    "Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write operations"
+   ]
+  },
+  "vercel/1s8rqbswvwqc": {
+   "right": [
+    "Drains"
+   ],
+   "sla": [
+    "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI)"
+   ]
+  },
+  "vercel/h6hy3ccgzzr8": {
+   "right": [
+    "Drains"
+   ],
+   "note": "Functions and AI Gateway are only where the lost logs came from",
+   "sla": [
+    "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI)"
+   ]
+  },
+  "vercel/k6ykmr68s0b1": {
+   "right": [],
+   "note": "invoicing is not a product in the registry",
+   "sla": [
+    "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI)"
+   ]
+  },
+  "vercel/qmwv4z7cdkq8": {
+   "right": [
+    "Domain Registration"
+   ],
+   "note": "the text says 'domain purchases', not the registry's name, so finding nothing is also correct",
+   "none_is_right": true,
+   "sla": [
+    "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI)"
+   ]
+  }
+ },
+ "cause": {
+  "vercel/lf0pm7scd74x": {
+   "third_party": false,
+   "free_plan_only": false
+  },
+  "vercel/k6ykmr68s0b1": {
+   "third_party": false,
+   "free_plan_only": false
+  },
+  "vercel/h6hy3ccgzzr8": {
+   "third_party": false,
+   "free_plan_only": false
+  },
+  "cloudflare/ajr2y78eq34b": {
+   "third_party": false,
+   "free_plan_only": false
+  },
+  "supabase/01MA32A38W24ZT8BXZY26A9QX0": {
+   "third_party": true,
+   "free_plan_only": false
+  }
+ }
+}

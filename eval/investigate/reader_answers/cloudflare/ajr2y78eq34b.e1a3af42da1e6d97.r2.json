@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Customers newly onboarding to Email Sending",
+  "cause": "vendor",
+  "cause_quote": "Cloudflare is investigating issues with Email Sending setup.",
+  "windows": []
+ },
+ "incident": "ajr2y78eq34b",
+ "incident_hash": "e1a3af42da1e6d9768ae2ddf67ec4c3bc8572f370415a55a1b6dd913033fd04d",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

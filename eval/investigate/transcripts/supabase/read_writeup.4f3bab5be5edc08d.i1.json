@@ -1,0 +1,71 @@
+{
+ "goal": "READ_WRITEUP",
+ "incidents": [
+  "01MAE65WTDXSWXZQQA46GAQ68N"
+ ],
+ "prompt_version": "i1",
+ "question": "In which time windows do Supabase's own sentences say customers were affected? Find every window that has a clock time for its start and for its end.",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read all updates for the incident to check for affected time windows."
+     },
+     {
+      "incident": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "tool": "find_times",
+      "why": "Find all clock times mentioned in the incident text."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 9021,
+   "prompt_sha256": "c6faaf5ec7e2cd34d63d4ef860c5cb90abb2523ad249b5d8abef6defa2979065",
+   "tokens_in": 711,
+   "tokens_out": 146
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "end_quote": "05:35",
+      "end_utc": "2026-12-22T05:35:00Z",
+      "incident": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "service": "Postgres",
+      "severity": "unavailable",
+      "start_quote": "04:35",
+      "start_utc": "2026-12-22T04:35:00Z",
+      "tool": "propose_window",
+      "why": "Propose the impact window identified in the update between 04:35 and 05:35 UTC Dec 22nd 2026."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 9602,
+   "prompt_sha256": "e2216420da87deb1b519150ba1b325f2eff5b3c6896ab083ea6f1cd288a82172",
+   "tokens_in": 1074,
+   "tokens_out": 199
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "I have proposed the only window found in the incident update and there are no further updates or times to investigate."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 8952,
+   "prompt_sha256": "3d71293473e4ff1e7edd08a639d4f436a0ec8561726bb0615a217943cc9cc0d4",
+   "tokens_in": 1245,
+   "tokens_out": 54
+  }
+ ]
+}

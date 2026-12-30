@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "We have deployed a fix and are adding additional monitoring to detect and prevent this failure mode from happening in the future.",
+  "windows": [
+   {
+    "end_quote": "19:18 UTC on July 23, 2026",
+    "end_utc": "2026-07-23T19:18:00Z",
+    "service": "Drains",
+    "severity": "unavailable",
+    "start_quote": "Between 19:12 and 19:18 UTC",
+    "start_utc": "2026-07-23T19:12:00Z"
+   }
+  ]
+ },
+ "incident": "1s8rqbswvwqc",
+ "incident_hash": "cd3736aadbb0780ea3544f24eedf3b91b027bd3f91ebd71157d68a64ac31e276",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

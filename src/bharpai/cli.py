@@ -97,18 +97,20 @@ def _reader(readings: Path, data: Path, trusted: dict[str, str]):  # type: ignor
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    from . import run as run_mod
+    from . import casework, run as run_mod
+    from . import reader as reader_mod
     try:
         keys = Path(args.keys)
         trusted = ledger.load_trusted(keys) if keys.exists() else {}
-        reader = None
+        reader = investigate = None
         if not args.no_model and os.environ.get("GEMINI_API_KEY"):
             own = ledger.public_b64(ledger.load_private_key())
-            # Readings depend only on the vendor's text, so two buyers can share one cache.
-            reader = _reader(Path(args.readings_from or args.data), Path(args.data),
-                             {**trusted, ledger.key_id(own): own})
+            # Readings and findings depend only on the vendor's text, so two buyers can share them.
+            shared, known = Path(args.readings_from or args.data), {**trusted, ledger.key_id(own): own}
+            reader = _reader(shared, Path(args.data), known)
+            investigate = casework.Casework(shared, known)
         run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget,
-                    trusted_keys=trusted)
+                    investigate=investigate, call_gap_s=reader_mod.CALL_GAP_S, trusted_keys=trusted)
     except ledger.LedgerError as exc:
         print(f"refusing to run: {exc}", file=sys.stderr)
         return 1
@@ -204,10 +206,10 @@ def main(argv: list[str] | None = None) -> int:
     run_p = sub.add_parser("run", help="one unattended run")
     run_p.add_argument("--data", default="data", help="directory holding the ledger and snapshots")
     run_p.add_argument("--tenant", default="tenants/example.toml", help="the buyer's profile")
-    run_p.add_argument("--no-model", action="store_true", help="skip the narrative reading step")
+    run_p.add_argument("--no-model", action="store_true", help="read no write-up and investigate no case")
     run_p.add_argument("--budget", type=int, default=12, help="most model calls in one run")
     run_p.add_argument("--readings-from", default="", metavar="DIR",
-                       help="reuse the model readings kept under another data directory")
+                       help="share the model readings and findings kept under another data directory")
     run_p.add_argument("--keys", default="keys/ledger.pub.json",
                        help="public keys whose earlier receipts may already be in the ledger")
     run_p.set_defaults(func=cmd_run)
@@ -223,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     replay_p.add_argument("--tenant", default="", help="the buyer's profile, for the buyer's log; "
                                                        "by default every profile under tenants/ is searched")
     replay_p.add_argument("--readings-from", default="", metavar="DIR",
-                          help="the data directory that holds the model readings, if it is another one")
+                          help="the data directory that holds the model readings and findings, if it is another one")
     replay_p.add_argument("--keys", default="keys/ledger.pub.json")
     replay_p.set_defaults(func=cmd_replay)
 

@@ -1,0 +1,91 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01MAE65WTDXSWXZQQA46GAQ68N"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "n": 0,
+      "tool": "read_update",
+      "why": "Read the update to find out which product was affected by the incident."
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search SLA for database to find covered products.",
+      "words": "database"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search SLA for Postgres to find covered products.",
+      "words": "Postgres"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search SLA for service to find product definitions.",
+      "words": "service"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 10182,
+   "prompt_sha256": "5215d8fa3185225e86ed3bdd2ca73326173ccf10f9d593dd9c3ae7cf78d93faa",
+   "tokens_in": 724,
+   "tokens_out": 120
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "customer databases",
+      "service": "Postgres",
+      "source": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "tool": "note_sentence",
+      "why": "Note the product affected from the incident update text"
+     },
+     {
+      "about": "defines_service",
+      "quote": "Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write operations.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the Postgres SLA scope and downtime"
+     },
+     {
+      "about": "limited_audience",
+      "quote": "This change was rolled out to 'Supabase for Platform' projects only, Free, Pro and Team Customer Projects were not affected.",
+      "source": "01MAE65WTDXSWXZQQA46GAQ68N",
+      "tool": "note_sentence",
+      "why": "Note the limited audience restriction from the incident update text"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1932,
+   "prompt_sha256": "bc2d2b144f78f18be7a88b303ea2d4288ecb87b5cdff9c7d4a5485c3033a86c9",
+   "tokens_in": 1587,
+   "tokens_out": 296
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "I will stop now because all required product, service definition, and audience limitations have been successfully noted."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1378,
+   "prompt_sha256": "ddd92338f2fbee552da14fc99d32330214b757f0655f42a7cbf60cecdbeb907b",
+   "tokens_in": 1785,
+   "tokens_out": 52
+  }
+ ]
+}

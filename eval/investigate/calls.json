@@ -1,0 +1,68 @@
+{
+ "investigator": {
+  "READ_WRITEUP github/891rm8181xdf": {
+   "calls": 3,
+   "failed_calls": 0
+  },
+  "READ_WRITEUP github/hnf21m9jkl3c": {
+   "calls": 5,
+   "failed_calls": 3
+  },
+  "READ_WRITEUP github/smtdswd1h2w4": {
+   "calls": 3,
+   "failed_calls": 0
+  },
+  "READ_WRITEUP github/v78mpshn6902": {
+   "calls": 5,
+   "failed_calls": 1
+  },
+  "READ_WRITEUP supabase/01MAE65WTDXSWXZQQA46GAQ68N": {
+   "calls": 3,
+   "failed_calls": 0
+  },
+  "READ_WRITEUP vercel/1s8rqbswvwqc": {
+   "calls": 2,
+   "failed_calls": 0
+  },
+  "READ_WRITEUP vercel/h6hy3ccgzzr8": {
+   "calls": 4,
+   "failed_calls": 1
+  },
+  "READ_WRITEUP vercel/qmwv4z7cdkq8": {
+   "calls": 3,
+   "failed_calls": 1
+  },
+  "CHECK_SCOPE cloudflare/Workers": {
+   "calls": 9,
+   "failed_calls": 3
+  },
+  "CHECK_SCOPE cloudflare/Email Sending": {
+   "calls": 8,
+   "failed_calls": 2
+  },
+  "CHECK_SCOPE cloudflare/AI Search": {
+   "calls": 3,
+   "failed_calls": 0
+  },
+  "PLACE_INCIDENT supabase/01MA32A38W24ZT8BXZY26A9QX0": {
+   "calls": 4,
+   "failed_calls": 0
+  },
+  "PLACE_INCIDENT supabase/01MAE65WTDXSWXZQQA46GAQ68N": {
+   "calls": 3,
+   "failed_calls": 0
+  },
+  "PLACE_INCIDENT vercel/1s8rqbswvwqc": {
+   "calls": 4,
+   "failed_calls": 1
+  },
+  "CHECK_SCOPE vercel/Firewall": {
+   "calls": 3,
+   "failed_calls": 0
+  }
+ },
+ "reader_failed": {
+  "github/hnf21m9jkl3c": 1,
+  "github/smtdswd1h2w4": 6
+ }
+}

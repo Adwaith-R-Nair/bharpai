@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "an average of 11.85% of workflow runs experienced start delays",
+  "cause": "vendor",
+  "cause_quote": "The disruption occurred after routing changes during network gateway maintenance triggered aggressive cache client reconnections across multiple services, exceeding a shared cross-region gateway's connection limit and causing timeouts.",
+  "windows": [
+   {
+    "end_quote": "between 00:25 UTC and 01:37 UTC, GitHub Actions, Copilot agent sessions, and code search experienced degraded availability",
+    "end_utc": "2026-12-04T01:37:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "between 00:25 UTC and 01:37 UTC, GitHub Actions, Copilot agent sessions, and code search experienced degraded availability",
+    "start_utc": "2026-12-04T00:25:00Z"
+   }
+  ]
+ },
+ "incident": "v78mpshn6902",
+ "incident_hash": "8c4f025e5cb9bf2a6b279bf7798a31c2f7277ca71ac26eb63d625733ae01fccd",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

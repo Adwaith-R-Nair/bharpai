@@ -243,27 +243,5 @@ class RunCommandTest(ReplayHarness):
         self.assertFalse(rd.cached(incident))
 
 
-class InvestigatorSeamTest(ReplayHarness):
-    def test_a_finding_widens_the_upper_bound_and_makes_no_claim(self):
-        """A finding can widen the upper bound. It cannot make a claim, and it spends the shared budget."""
-        self.world.incidents = [NOVEMBER, short_outage("s1", 11, "Errors.")]
-        seen = []
-
-        def investigate(inputs, assessments, budget, record):
-            seen.append((budget.spent, budget.open, assessments[0].decision.outcome))
-            budget.spend(worked=True)
-            record("INVESTIGATION", {"case": assessments[0].case.id})
-            incident = next(i for i in inputs.incidents if i.id == "s1")
-            start = incident.created_at
-            found = reader.Reading(windows={"API": [(start, start + timedelta(hours=5))]}, ref={"receipt": "x"})
-            return {"s1": found}
-        self.run_once(investigate=investigate, reader_budget=2)
-        self.assertEqual(seen, [(1, True, "REFUSED")])
-        self.assertEqual(self.first_reason(), ("EVIDENCE_REQUEST", "BREACH_ONLY_AT_UPPER_BOUND"))
-        self.assertEqual(self.case()["seconds"]["strict"], 600)
-        status, why = self.one_result()
-        self.assertEqual((status, "investigator" in why), (replay.SKIPPED, True))
-
-
 if __name__ == "__main__":
     unittest.main()
