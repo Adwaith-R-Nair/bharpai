@@ -120,17 +120,17 @@ class VendorOutcome:
 
 def _coverage(state: State, vendor_id: str, result: feeds.FeedResult,
               known_before: set[str]) -> datetime | None:
-    """From when do we hold every incident? Never earlier than the oldest one we have seen:
-    the feed returns only its latest page, and a short feed may simply have been pruned."""
-    if not result.incidents:
+    """From when do we hold every incident? The page lists only the latest ones, so it reaches
+    back as far as its earliest posting and no further. An incident posted late with an old
+    start says nothing about what else happened around that old start."""
+    if not result.incidents or result.covers_from is None:
         return None
-    feed_oldest = min(incident.created_at for incident in result.incidents)
     previous = state.coverage_start.get(vendor_id)
     truncated = len(result.incidents) + len(result.skipped) >= FEED_PAGE_SIZE
     overlap = known_before & {incident.id for incident in result.incidents}
     if previous and (overlap or not truncated):
-        return min(feeds.parse_time(previous, "coverage_start"), feed_oldest)
-    return feed_oldest
+        return min(feeds.parse_time(previous, "coverage_start"), result.covers_from)
+    return result.covers_from
 
 
 def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,

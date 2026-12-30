@@ -127,6 +127,16 @@ def _start_time(raw: dict[str, Any]) -> datetime:
     return min(times)
 
 
+def _posted_time(raw: dict[str, Any]) -> datetime:
+    """When this incident went up on the page, as late as the record allows. Vendors post some
+    incidents afterwards with an old start, and which of the two times orders their page differs
+    from vendor to vendor. The latest of the start times and the first update is safe for both."""
+    first_update = [parse_time(item["created_at"], "created_at") for item in raw["incident_updates"]
+                    if item.get("created_at")]
+    times = [parse_time(raw[key], key) for key in ("started_at", "created_at") if raw.get(key)]
+    return max(times + ([min(first_update)] if first_update else []))
+
+
 def parse_incident(vendor: str, raw: Any) -> Incident:
     if not isinstance(raw, dict):
         raise FeedError("incident is not an object")
@@ -194,6 +204,7 @@ class FeedResult:
     page_name: str
     incidents: tuple[Incident, ...]
     skipped: tuple[tuple[str, str], ...]  # (incident id or "?", reason)
+    covers_from: datetime | None = None   # every incident that began after this is on the page
 
 
 def parse_feed(vendor: str, body: bytes) -> FeedResult:
@@ -205,14 +216,18 @@ def parse_feed(vendor: str, body: bytes) -> FeedResult:
         raise FeedError("feed has no incident list")
     incidents: list[Incident] = []
     skipped: list[tuple[str, str]] = []
+    posted: list[datetime] = []
     for item in raw["incidents"]:
         try:
-            incidents.append(parse_incident(vendor, item))
+            incident = parse_incident(vendor, item)
+            posted.append(_posted_time(item))
+            incidents.append(incident)
         except FeedError as exc:
             ident = str(item.get("id"))[:64] if isinstance(item, dict) else "?"
             skipped.append((ident, str(exc)))
     page = raw.get("page") if isinstance(raw.get("page"), dict) else {}
-    return FeedResult(vendor, str(page.get("name", ""))[:100], tuple(incidents), tuple(skipped))
+    return FeedResult(vendor, str(page.get("name", ""))[:100], tuple(incidents), tuple(skipped),
+                      min(posted, default=None))
 
 
 def parse_single(vendor: str, body: bytes) -> Incident:
