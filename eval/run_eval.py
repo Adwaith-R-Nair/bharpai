@@ -61,19 +61,10 @@ def score(data: Path) -> None:
     for key in SPLIT["held_out_ids"]:
         incident = load(data, key)
         totals["incidents"] += 1
-        if not rd.cached(incident):
-            # An incident with no answer still counts: its labels are missed and it is not exact.
-            totals["unread"] += 1
-            totals["labelled"] += len(labels.get(key, set()))
-            rows.append({"key": key, "name": incident.name, "labelled": sorted(labels.get(key, set())),
-                         "accepted": [], "unsupported": [], "missed": sorted(labels.get(key, set())),
-                         "vetoes": [], "exact": False, "unread": True})
-            continue
-        result = rd.read(VENDORS[incident.vendor], incident)
-        got = {(w["start"], w["end"]) for w in result.accepted}
         want = labels.get(key, set())
-        matched = got & want
-        # Baseline: what the status flags alone show for this incident, any component.
+        # Baseline: what the agent already counts from the feed without the model, any component.
+        # That is the status flags, or the whole incident span where the feed gives no
+        # per-component timeline (the agent's upper bound for such an incident).
         flagged = []
         for component in bounds.component_names(incident):
             flagged += bounds.windows_for(incident, component, incident.resolved_at or incident.created_at).broad
@@ -84,6 +75,19 @@ def score(data: Path) -> None:
             covered = sum(bounds.total_seconds(bounds.clip(flagged, a, b)) for a, b in spans)
             return (bounds.total_seconds(spans) - covered) // 60
 
+        if not rd.cached(incident):
+            # An incident with no answer still counts everywhere: its labels and their minutes
+            # are missed and it is not exact.
+            totals["unread"] += 1
+            totals["labelled"] += len(want)
+            totals["label_minutes_beyond_flags"] += beyond(want)
+            rows.append({"key": key, "name": incident.name, "labelled": sorted(want),
+                         "accepted": [], "unsupported": [], "missed": sorted(want),
+                         "vetoes": [], "exact": False, "unread": True})
+            continue
+        result = rd.read(VENDORS[incident.vendor], incident)
+        got = {(w["start"], w["end"]) for w in result.accepted}
+        matched = got & want
         totals["labelled"] += len(want)
         totals["accepted"] += len(got)
         totals["matched"] += len(matched)
@@ -120,11 +124,14 @@ def checks(data: Path) -> None:
     labels = {row["key"]: {(a, b) for a, b in row["windows"]}
               for row in json.loads((HERE / "labels.json").read_text(encoding="utf-8"))["labels"]}
     rd = reader.GeminiReader(HERE / "answers")
-    raw_total = raw_match = kept_total = kept_match = unreadable = 0
+    raw_total = raw_match = kept_total = kept_match = unreadable = unread = 0
     blocked = []
     for key in SPLIT["held_out_ids"]:
         incident = load(data, key)
         path = rd._path(incident)
+        if not path.exists():
+            unread += 1          # no stored answer: nothing was proposed and nothing kept
+            continue
         answer = json.loads(path.read_text(encoding="utf-8"))["answer"]
         want = labels.get(key, set())
         raw = set()
@@ -150,6 +157,7 @@ def checks(data: Path) -> None:
         "after_checks": {"windows": kept_total, "match_a_label": kept_match,
                          "pct": round(100 * kept_match / kept_total, 1) if kept_total else None},
         "unreadable_times": unreadable,
+        "incidents_with_no_stored_answer": unread,
         "blocked_by_checks": blocked,
         "blocked_that_were_labelled": sum(1 for row in blocked if row["labelled"]),
     }

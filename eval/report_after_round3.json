@@ -1,0 +1,764 @@
+{
+ "split_rule": "int(sha256(id)[:8], 16) % 4 == 0",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "totals": {
+  "incidents": 41,
+  "unread": 0,
+  "labelled": 32,
+  "accepted": 28,
+  "matched": 28,
+  "vetoed": 5,
+  "exact_incidents": 38,
+  "label_minutes_beyond_flags": 4767,
+  "recovered_minutes_beyond_flags": 4066,
+  "unsupported_minutes": 0
+ },
+ "incident_exact_pct": 92.7,
+ "window_precision_pct": 100.0,
+ "window_recall_pct": 87.5,
+ "rows": [
+  {
+   "key": "cloudflare/1nr1elmmgf2x",
+   "name": "Temporary Audit logs ingestion issues",
+   "labelled": [
+    [
+     "2026-12-09T14:10:00Z",
+     "2026-12-09T18:45:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-09T14:10:00Z",
+     "2026-12-09T18:45:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/1se6byabmz0c",
+   "name": "Network Performance Issues in São Paulo, Brazil",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/21nr44vfl9we",
+   "name": "Network Performance Issues in Paris, France",
+   "labelled": [
+    [
+     "2026-12-13T10:56:00Z",
+     "2026-12-13T11:00:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-13T10:56:00Z",
+     "2026-12-13T11:00:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/228mnyxy3xlo",
+   "name": "Magic Transit packet loss in São Paulo",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [
+    {
+     "code": "TIME_NOT_IN_QUOTE",
+     "detail": "UNKNOWN 2026-12-16T10:20:00Z to 2026-12-16T18:12:19Z"
+    }
+   ],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/g80h2zlfznd0",
+   "name": "Cloudflare Dashboard issues in EU region",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/hbkppuwxmyjw",
+   "name": "Increased latency and cache purge delays in London, UK",
+   "labelled": [
+    [
+     "2026-12-23T02:22:00Z",
+     "2026-12-23T03:04:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-23T02:22:00Z",
+     "2026-12-23T03:04:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/nkg8k3b47m44",
+   "name": "Elevated R2 errors for buckets in Western North America",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/nmqedpx9x5rc",
+   "name": "Unable to Change CNI Configuration",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/opouehn312z5",
+   "name": "Cloudflare Workers API Error",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [
+    {
+     "code": "TIME_NOT_IN_QUOTE",
+     "detail": "Workers 2026-12-15T18:34:23Z to 2026-12-15T18:47:31Z"
+    }
+   ],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/q0xt1rlnok88",
+   "name": "Temporary disruption in logpush delivery",
+   "labelled": [
+    [
+     "2026-12-09T20:40:00Z",
+     "2026-12-09T21:20:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-09T20:40:00Z",
+     "2026-12-09T21:20:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/qknwl1v68721",
+   "name": "Incorrect geo location for some Cloudflare WARP users",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/s2g82n3biqra",
+   "name": "Elevated latency and 5xx errors in Auckland",
+   "labelled": [
+    [
+     "2026-12-08T07:16:00Z",
+     "2026-12-08T07:43:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-08T07:16:00Z",
+     "2026-12-08T07:43:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "cloudflare/t434k4xonhkg",
+   "name": "Increased HTTP Errors from Los Angeles, USA",
+   "labelled": [
+    [
+     "2026-12-09T12:12:00Z",
+     "2026-12-09T14:12:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-09T12:12:00Z",
+     "2026-12-09T14:12:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/0fj57jwq889s",
+   "name": "Incident with Actions",
+   "labelled": [
+    [
+     "2026-11-29T03:01:00Z",
+     "2026-11-29T03:32:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-29T03:01:00Z",
+     "2026-11-29T03:32:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/121bhnw0ptrb",
+   "name": "Incident with Webhooks and Actions",
+   "labelled": [
+    [
+     "2026-12-02T16:00:00Z",
+     "2026-12-02T19:42:00Z"
+    ],
+    [
+     "2026-12-02T16:00:00Z",
+     "2026-12-02T23:00:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-02T16:00:00Z",
+     "2026-12-02T19:42:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [
+    [
+     "2026-12-02T16:00:00Z",
+     "2026-12-02T23:00:00Z"
+    ]
+   ],
+   "vetoes": [
+    {
+     "code": "TIME_NOT_IN_QUOTE",
+     "detail": "Webhooks 2026-12-02T16:00:00Z to 2026-12-02T19:08:18Z"
+    }
+   ],
+   "exact": false
+  },
+  {
+   "key": "github/3frb6d8ttxj6",
+   "name": "Incident with Webhooks",
+   "labelled": [
+    [
+     "2026-12-13T17:25:00Z",
+     "2026-12-13T19:23:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-13T17:25:00Z",
+     "2026-12-13T19:23:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/b88q5hs9vljn",
+   "name": "Incident with Multiple GitHub Services",
+   "labelled": [
+    [
+     "2026-12-10T15:47:00Z",
+     "2026-12-10T15:51:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-10T15:47:00Z",
+     "2026-12-10T15:51:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/d3qyz0m9fr1n",
+   "name": "Disruption with some GitHub services due to Docker outage",
+   "labelled": [
+    [
+     "2026-12-16T20:16:00Z",
+     "2026-12-16T21:22:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-16T20:16:00Z",
+     "2026-12-16T21:22:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/dvy0t3mvh1lg",
+   "name": "Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
+   "labelled": [
+    [
+     "2026-11-11T20:05:00Z",
+     "2026-11-11T21:02:00Z"
+    ],
+    [
+     "2026-11-11T20:06:00Z",
+     "2026-11-11T20:50:00Z"
+    ],
+    [
+     "2026-11-11T20:18:00Z",
+     "2026-11-11T20:55:00Z"
+    ],
+    [
+     "2026-11-11T20:20:00Z",
+     "2026-11-11T21:00:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-11T20:05:00Z",
+     "2026-11-11T21:02:00Z"
+    ],
+    [
+     "2026-11-11T20:06:00Z",
+     "2026-11-11T20:50:00Z"
+    ],
+    [
+     "2026-11-11T20:18:00Z",
+     "2026-11-11T20:55:00Z"
+    ],
+    [
+     "2026-11-11T20:20:00Z",
+     "2026-11-11T21:00:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [
+    {
+     "code": "QUOTE_NOT_IN_SOURCE",
+     "detail": "Pages 2026-11-11T20:05:00Z to 2026-11-11T21:02:00Z"
+    }
+   ],
+   "exact": true
+  },
+  {
+   "key": "github/gl7yhd7jx00v",
+   "name": "Incident with Webhooks API",
+   "labelled": [
+    [
+     "2026-11-12T17:59:00Z",
+     "2026-11-12T19:05:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-12T17:59:00Z",
+     "2026-11-12T19:05:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/qn8mfv6q5hlx",
+   "name": "Investigating degraded experiences across GitHub products",
+   "labelled": [
+    [
+     "2026-11-25T15:43:00Z",
+     "2026-11-25T16:21:00Z"
+    ],
+    [
+     "2026-11-25T15:43:00Z",
+     "2026-11-25T16:36:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-25T15:43:00Z",
+     "2026-11-25T16:36:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [
+    [
+     "2026-11-25T15:43:00Z",
+     "2026-11-25T16:21:00Z"
+    ]
+   ],
+   "vetoes": [],
+   "exact": false
+  },
+  {
+   "key": "github/r2ffm5ty5sfc",
+   "name": "Increased latency for GitHub notifications",
+   "labelled": [
+    [
+     "2026-12-01T19:45:00Z",
+     "2026-12-01T23:15:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-01T19:45:00Z",
+     "2026-12-01T23:15:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "github/xxb3l2bm76dr",
+   "name": "Incident with Webhooks and Actions",
+   "labelled": [
+    [
+     "2026-11-09T01:00:00Z",
+     "2026-11-09T11:40:00Z"
+    ],
+    [
+     "2026-11-09T09:23:00Z",
+     "2026-11-09T10:37:00Z"
+    ],
+    [
+     "2026-11-09T09:23:00Z",
+     "2026-11-09T11:40:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-09T09:23:00Z",
+     "2026-11-09T11:40:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [
+    [
+     "2026-11-09T01:00:00Z",
+     "2026-11-09T11:40:00Z"
+    ],
+    [
+     "2026-11-09T09:23:00Z",
+     "2026-11-09T10:37:00Z"
+    ]
+   ],
+   "vetoes": [],
+   "exact": false
+  },
+  {
+   "key": "supabase/01M75QY01FTMG52WQ9WPN3EYYV",
+   "name": "Project Lifecycle Issues in ap-northeast-1",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "supabase/01M783P2MAAXZ8TR7ZRJSTNJEZ",
+   "name": "Storage request degradation in eu-west-1",
+   "labelled": [
+    [
+     "2026-11-12T14:14:00Z",
+     "2026-11-12T14:18:00Z"
+    ],
+    [
+     "2026-11-12T14:25:00Z",
+     "2026-11-12T14:29:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-12T14:14:00Z",
+     "2026-11-12T14:18:00Z"
+    ],
+    [
+     "2026-11-12T14:25:00Z",
+     "2026-11-12T14:29:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "supabase/01M7XA6SG5X8V4AH2PW2SKZ9VB",
+   "name": "Gateway availability disruption ",
+   "labelled": [
+    [
+     "2026-11-20T18:00:00Z",
+     "2026-11-20T18:20:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-20T18:00:00Z",
+     "2026-11-20T18:20:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "supabase/01M8TV6JPZPD1B5X3C7F9CG8YY",
+   "name": "Image Transformation errors in us-east-1",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "supabase/01M9TNB6NXYAF37YS7R6DZXHSQ",
+   "name": "Logs and Metrics Issues",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "supabase/01MAFX82HQ07TBWW25NMMNW6B4",
+   "name": "Errors while connecting to projects in eu-west-1 on 21 December",
+   "labelled": [
+    [
+     "2026-12-21T04:30:00Z",
+     "2026-12-21T14:40:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-12-21T04:30:00Z",
+     "2026-12-21T14:40:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "supabase/01MAW7MQ44VZY83863VYA4Y06N",
+   "name": "Customer Login Issues",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/9mwnzxknwysy",
+   "name": "Intermittent Login Failures on Vercel Dashboard",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/bwkmw4hmrgmk",
+   "name": "Elevated Errors Triggering Deployments",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/gk45lsnmx35m",
+   "name": "Delays loading Build Logs",
+   "labelled": [
+    [
+     "2026-07-08T19:05:00Z",
+     "2026-07-09T13:16:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-07-08T19:05:00Z",
+     "2026-07-09T13:16:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/j0ll7yc1jscj",
+   "name": "Increased Build failure rates",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [
+    {
+     "code": "QUOTE_NOT_IN_SOURCE",
+     "detail": "Builds 2026-07-10T21:05:00Z to 2026-07-10T23:28:43Z"
+    }
+   ],
+   "exact": true
+  },
+  {
+   "key": "vercel/j6cdljvmf2wf",
+   "name": "Elevated Vercel KMS and Connect Errors",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/kndhly1hl696",
+   "name": "Increase in Workflow runs stuck in pending, failed",
+   "labelled": [
+    [
+     "2026-06-30T22:24:00Z",
+     "2026-07-01T16:08:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-06-30T22:24:00Z",
+     "2026-07-01T16:08:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/l0msz49j1f81",
+   "name": "Errors when starting Sandboxes from private Container Registry images",
+   "labelled": [
+    [
+     "2026-11-24T13:10:00Z",
+     "2026-11-24T13:56:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-11-24T13:10:00Z",
+     "2026-11-24T13:56:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/mskkl0ryk3zn",
+   "name": "Increased invocation failures for Hobby Team functions",
+   "labelled": [
+    [
+     "2026-07-17T10:18:00Z",
+     "2026-07-17T14:10:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-07-17T10:18:00Z",
+     "2026-07-17T14:10:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/xfkn71bbvc99",
+   "name": "Missing Build CPU Minutes Usage Data",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/ydqg5447j7j0",
+   "name": "Errors accessing teams that require 2FA",
+   "labelled": [],
+   "accepted": [],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  },
+  {
+   "key": "vercel/yy1sm6x5l83q",
+   "name": "Build failures and 500 errors for functions using Edge runtime",
+   "labelled": [
+    [
+     "2026-09-28T13:01:00Z",
+     "2026-09-28T13:11:00Z"
+    ]
+   ],
+   "accepted": [
+    [
+     "2026-09-28T13:01:00Z",
+     "2026-09-28T13:11:00Z"
+    ]
+   ],
+   "unsupported": [],
+   "missed": [],
+   "vetoes": [],
+   "exact": true
+  }
+ ]
+}

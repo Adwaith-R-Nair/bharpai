@@ -34,9 +34,11 @@ From `report.json`:
 | Labelled windows the agent found | 28 of 32 (87.5%) |
 | Incidents where the two agree exactly | 38 of 41 (92.7%) |
 | Proposals vetoed by code | 5 |
-| Labelled minutes that the status flags alone do not show | 4,767 |
+| Labelled minutes beyond what the agent already counts from the feed | 4,767 |
 | Of those, minutes the agent recovered | 4,066 (85.3%) |
 | Unsupported minutes added | 0 |
+
+"What the agent already counts from the feed" is the status flags, or the whole incident span where the feed gives no per-component timeline. An earlier version of this page called that "the status flags alone", which was too narrow a name for it.
 
 The run's own log showed no failed model call. That log was not committed, so the files here show only that all 41 incidents have an answer.
 
@@ -62,6 +64,16 @@ Two other model families attacked the code after the first result (see `docs/ATT
 The model was not called again. The same stored answers were re-checked and re-scored into `report_after_review.json` and `checks_after_review.json`. Every row is the same as in the first report: 28 of 28 accepted windows match a label, 28 of 32 labelled windows found, 38 of 41 incidents exact, 5 vetoes.
 
 This is a regression check, not a second unseen result. The first version of the whole-word rule threw out one correct window, whose end quote began with a hyphen ("-07:43 UTC"). The re-score showed that, the rule was fixed, and a test now holds the case. So the held-out set has now been used once to find a mistake.
+
+## After the second outside review (not an unseen number)
+
+The same two outside models were asked to break the fixes (see `docs/ATTACKS.md`, round 3). Four more reader checks came out of it: a quote may not stop at a clock time when the vendor's text goes on with am or pm, a time written in a zone other than UTC is not used, a quote that names a day holds the window to that day, and a proposed time with a fraction of a second is thrown out.
+
+The model was not called again. The stored answers were re-checked and re-scored into `report_after_round3.json` and `checks_after_round3.json`. Every row is again the same as in the first report.
+
+One more check was tried and taken out. It refused any time later than the posting time of the update it was quoted from, to stop "we expect to be back by 15:00" being read as an end time. On these same stored answers it threw out 3 correct windows (25 of 32 found instead of 28), because vendors backdate a write-up to the start of the incident it describes. The held-out set has now been used twice to find a mistake in a check. Neither time was the prompt or the model changed.
+
+Two holes in the scoring script itself were fixed as well. An incident with no stored answer now counts in the minute totals, not only in the window and incident counts, and `checks` no longer stops when an answer is missing. All 41 incidents have an answer, so no number here moved.
 
 ## Failures
 

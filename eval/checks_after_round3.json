@@ -1,0 +1,50 @@
+{
+ "what": "distinct start and end pairs, before and after the code checks, on the held-out answers",
+ "model_raw": {
+  "windows": 32,
+  "match_a_label": 28,
+  "pct": 87.5
+ },
+ "after_checks": {
+  "windows": 28,
+  "match_a_label": 28,
+  "pct": 100.0
+ },
+ "unreadable_times": 0,
+ "incidents_with_no_stored_answer": 0,
+ "blocked_by_checks": [
+  {
+   "key": "cloudflare/228mnyxy3xlo",
+   "window": [
+    "2026-12-16T10:20:00Z",
+    "2026-12-16T18:12:19Z"
+   ],
+   "labelled": false
+  },
+  {
+   "key": "cloudflare/opouehn312z5",
+   "window": [
+    "2026-12-15T18:34:23Z",
+    "2026-12-15T18:47:31Z"
+   ],
+   "labelled": false
+  },
+  {
+   "key": "github/121bhnw0ptrb",
+   "window": [
+    "2026-12-02T16:00:00Z",
+    "2026-12-02T19:08:18Z"
+   ],
+   "labelled": false
+  },
+  {
+   "key": "vercel/j0ll7yc1jscj",
+   "window": [
+    "2026-07-10T21:05:00Z",
+    "2026-07-10T23:28:43Z"
+   ],
+   "labelled": false
+  }
+ ],
+ "blocked_that_were_labelled": 0
+}
