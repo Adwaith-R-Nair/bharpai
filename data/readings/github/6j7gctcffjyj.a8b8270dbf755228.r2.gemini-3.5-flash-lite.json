@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "The issue appeared to affect unauthenticated downloads, including automated tools and CI workflows that fetch release assets.",
+  "cause": "vendor",
+  "cause_quote": "We believe the failures are linked to a configuration change in our caching layer that extended how long cached responses could be reused.",
+  "windows": [
+   {
+    "end_quote": "On November 30, 2026, between 20:15 UTC and December 1, 2026 at 18:40 UTC, some downloads of release assets from github.com failed intermittently.",
+    "end_utc": "2026-12-01T18:40:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "On November 30, 2026, between 20:15 UTC and December 1, 2026 at 18:40 UTC, some downloads of release assets from github.com failed intermittently.",
+    "start_utc": "2026-11-30T20:15:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "7c48ec40154682b9c7d530a8188a47b592f33a11fcb856c3aa2480e1a84430fe",
+ "format": 2,
+ "incident": "6j7gctcffjyj",
+ "incident_hash": "a8b8270dbf755228be318dbf3cd65f0366688a615a8f662730b9d93f99023663",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-11-30T20:15:00Z\",\n      \"end_utc\": \"2026-12-01T18:40:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On November 30, 2026, between 20:15 UTC and December 1, 2026 at 18:40 UTC, some downloads of release assets from github.com failed intermittently.\",\n      \"end_quote\": \"On November 30, 2026, between 20:15 UTC and December 1, 2026 at 18:40 UTC, some downloads of release assets from github.com failed intermittently.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"We believe the failures are linked to a configuration change in our caching layer that extended how long cached responses could be reused.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"The issue appeared to affect unauthenticated downloads, including automated tools and CI workflows that fetch release assets.\"\n}",
+ "receipt": {
+  "hash": "1ee25ae4879cfc301627fefe334e6d043f27efdc35d3fa49a84e1012fc06afb3",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"7c48ec40154682b9c7d530a8188a47b592f33a11fcb856c3aa2480e1a84430fe\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"a8b8270dbf755228be318dbf3cd65f0366688a615a8f662730b9d93f99023663\",\"incident\":\"6j7gctcffjyj\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1216,\"prompt_sha256\":\"81d254310099707c6e884982fdc60049842c0635c27318bbfd1ded4f349fab34\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":913,\"tokens_out\":287,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T172346Z\",\"ts\":\"2026-12-30T17:23:46Z\"}",
+  "prev": "dca27e8d1cb2c87b149ed7130bdd296f35813841eb87f6d856722d2f1220747b",
+  "seq": 615,
+  "sig": "DlCLgNdDkwvn9oMIShVZRWLBnVaqrXVbt5b0Gv8ZQXXd5Fk9njoMbtUDjX6cH0senJ49JjDB8MuU0JT5C8lDCw=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "a transient database infrastructure failure",
+  "windows": [
+   {
+    "end_quote": "and 16:06 UTC",
+    "end_utc": "2026-12-17T16:06:00Z",
+    "service": "API Requests",
+    "severity": "degraded",
+    "start_quote": "between 15:58",
+    "start_utc": "2026-12-17T15:58:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "97f929b52184ddab0040b683f73cfa2581e68f3849ce7678eb481ff5ff6f3e7b",
+ "format": 2,
+ "incident": "0vblkkm11jp4",
+ "incident_hash": "5a1f2740719c55683efd33202f04aa41d05da226bb8c8d98f96ac99c39526b44",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"API Requests\",\n      \"start_utc\": \"2026-12-17T15:58:00Z\",\n      \"end_utc\": \"2026-12-17T16:06:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 15:58\",\n      \"end_quote\": \"and 16:06 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"a transient database infrastructure failure\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "01be1843dabfe49259ee69111b47338b4c416a26db448da9034a769c3323dc87",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"97f929b52184ddab0040b683f73cfa2581e68f3849ce7678eb481ff5ff6f3e7b\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"5a1f2740719c55683efd33202f04aa41d05da226bb8c8d98f96ac99c39526b44\",\"incident\":\"0vblkkm11jp4\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1027,\"prompt_sha256\":\"92a260d2c0a1462ef80ab99643d0289e40f2ebcb3b1b3c28ec2a4756515485ca\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":579,\"tokens_out\":165,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T172346Z\",\"ts\":\"2026-12-30T17:23:46Z\"}",
+  "prev": "dd44fd5a934daa8cd11e525deeb6ac5a4da768cc8ae77a03ff9736c60f441b1f",
+  "seq": 608,
+  "sig": "DPOVDjQmAQbAzn1YkzPZ+1AoFjT/dwPGmuF3OXmjlFVRB+20YcUBVMbwfg/lIJ3FpuIrjNGnRTDoypv+zlyVBw=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

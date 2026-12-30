@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some users",
+  "cause": "vendor",
+  "cause_quote": "a network infrastructure change we made to curb abusive traffic",
+  "windows": [
+   {
+    "end_quote": "the rollback was complete at approximately 20:13 UTC",
+    "end_utc": "2026-12-18T20:13:00Z",
+    "service": "Git Operations",
+    "severity": "degraded",
+    "start_quote": "starting around 19:55 UTC, some users may have encountered errors when pushing commits or using Git Large File Storage",
+    "start_utc": "2026-12-18T19:55:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "e7612016ac516f6e1abe0ee2da8e6b7e6966459a77ee645b2df7dec7e261b5f2",
+ "format": 2,
+ "incident": "clgx3d626whl",
+ "incident_hash": "ee313887d1803809aa9eaef482b1b9ef7cd333735760a14e2c6fa463e2bb50a5",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Git Operations\",\n      \"start_utc\": \"2026-12-18T19:55:00Z\",\n      \"end_utc\": \"2026-12-18T20:13:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"starting around 19:55 UTC, some users may have encountered errors when pushing commits or using Git Large File Storage\",\n      \"end_quote\": \"the rollback was complete at approximately 20:13 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"a network infrastructure change we made to curb abusive traffic\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some users\"\n}",
+ "receipt": {
+  "hash": "dd44fd5a934daa8cd11e525deeb6ac5a4da768cc8ae77a03ff9736c60f441b1f",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"e7612016ac516f6e1abe0ee2da8e6b7e6966459a77ee645b2df7dec7e261b5f2\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"ee313887d1803809aa9eaef482b1b9ef7cd333735760a14e2c6fa463e2bb50a5\",\"incident\":\"clgx3d626whl\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1099,\"prompt_sha256\":\"694d51f524cd63113dfb93bb7b6a7833d502bea2f81d561bac41702490b5c634\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":569,\"tokens_out\":196,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T172346Z\",\"ts\":\"2026-12-30T17:23:46Z\"}",
+  "prev": "c9c69b3e3be874beff0c052ced9185a699f21f08999daddf6e56f9d90e59ebf8",
+  "seq": 607,
+  "sig": "ddEIeaaVbtX1Hta0XslrKOE8JoKG38rrTrSj74eTvV/CiMGxaVm+Ll5rRERgMKPfefPC9EHvZB2M0W4ClpwWBw=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

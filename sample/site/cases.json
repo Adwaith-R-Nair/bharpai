@@ -9,6 +9,8 @@
     "The period is still open. If more downtime is flagged the numbers will change."
    ],
    "claim_draft": "SAMPLE: the customer log behind this draft is made-up test data.\nDRAFT. Nothing has been sent. A person must review and send this.\n\nTo: Vercel support\nSubject: Service credit request, Content serving, 2026-12\n\nWe are a customer on the Enterprise plan (Sample buyer). Under your SLA (https://vercel.com/legal/sla) you commit to 99.99% availability per month.\nFor 2026-12 our records show 25.0 minutes of unavailability for Content serving, inside windows your own status page reports. The allowance at 99.99% is 4.4 minutes.\nThat is an availability of 99.9439%.\nYour published table gives a credit of 10% for that level.\n\nWindows (UTC), each inside an incident on your status page:\n  2026-12-20T20:25:00Z to 2026-12-20T20:50:00Z\n\nStatus page incidents relied on:\n  Elevated CDN request and function errors (https://stspg.io/hpyv3rdptmv5)\n\nOur log files for these windows are attached.",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [
     [
@@ -18,6 +20,7 @@
    ],
    "deadline": "2027-01-19T20:23:39Z",
    "eligible_at": "2026-12-20T20:23:39Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 106,
    "headline": "Defensible claim: 25.0 minutes of downtime against an allowance of 4.4. Published credit tier: 10%. Waiting for your approval.",
@@ -121,6 +124,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "190.1",
@@ -147,31 +152,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     },
     {
      "key": "tier_10",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "99.1% to 99.98% 10%"
     }
@@ -186,7 +197,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 252,
+   "receipt": 290,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -197,6 +208,11 @@
     "strict": 0,
     "upper": 18551
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -205,19 +221,32 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-12-05T14:08:13Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-07T16:12:55Z",
    "eligible_at": "2026-12-07T16:12:55Z",
+   "evidence_help": {
+    "command": null,
+    "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
+    "steps": [
+     "Take it from your own monitoring or request logs, for the windows listed in this case.",
+     "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
+     "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
+    ],
+    "title": "Bring a log for these windows"
+   },
    "evidence_request": [
-    "Your logs have no checks in these flagged windows (UTC). Export logs that cover them:",
+    "Your logs have no checks in these windows (UTC). Export logs that cover them:",
     "  2026-12-30T08:49:56Z to 2026-12-30T14:07:14Z",
     "You need more than 0.0 minutes of failures inside flagged windows for a claim to stand. So far your logs show 0.0.",
+    "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 117,
-   "headline": "Your logs missed 317.3 of the 4052.3 minutes Cloudflare flagged. We will not call that uptime.",
+   "headline": "Your logs were not watching for 317.3 minutes that Cloudflare flagged or wrote about. We will not call that uptime.",
    "history_complete": false,
    "id": "cloudflare/content-serving/2026-12",
    "incidents": [
@@ -566,6 +595,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "0.0",
     "broad_min": "4052.3",
@@ -592,31 +623,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "The Service will serve Customer Content 100% of the time without qualification."
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
     },
     {
      "key": "notice",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within five business days following the Incident"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
     },
     {
      "key": "formula",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
     }
@@ -624,14 +661,14 @@
    "reasons": [
     {
      "code": "LOG_GAP",
-     "text": "Your logs do not cover every window the vendor flagged. The time they missed could still add up to a breach."
+     "text": "Your logs do not cover every window the vendor flagged or wrote about. The time they missed could still pass the allowance."
     },
     {
      "code": "PERIOD_OPEN",
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 253,
+   "receipt": 301,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -641,6 +678,11 @@
     "period": 2678400,
     "strict": 0,
     "upper": 245807
+   },
+   "sla_text": {
+    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "source": "live",
+    "url": "https://www.cloudflare.com/business-sla/"
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [
@@ -655,10 +697,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2027-01-14T17:24:31Z",
    "eligible_at": "2026-12-15T17:24:31Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 107,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -694,6 +739,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "130.1",
@@ -720,31 +767,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -755,7 +808,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 107,
+   "receipt": 291,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -766,6 +819,11 @@
     "strict": 0,
     "upper": 7811
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -774,10 +832,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-12-05T18:29:29Z",
    "eligible_at": "2026-11-05T18:29:29Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 108,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -840,6 +901,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.3",
     "broad_min": "214.5",
@@ -866,31 +929,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -901,7 +970,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 108,
+   "receipt": 292,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -912,6 +981,11 @@
     "strict": 0,
     "upper": 12874
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -920,10 +994,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2026-11-05T16:15:26Z",
    "eligible_at": "2026-10-06T16:15:26Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 109,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -958,6 +1035,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "15.8",
@@ -984,26 +1063,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -1014,7 +1098,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 146,
+   "receipt": 293,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -1024,6 +1108,11 @@
     "period": 2678400,
     "strict": 0,
     "upper": 950
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
    },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [
@@ -1038,10 +1127,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-11-09T00:20:17Z",
    "eligible_at": "2026-10-10T00:20:17Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 110,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -1134,6 +1226,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "538.9",
@@ -1160,31 +1254,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -1195,7 +1295,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 110,
+   "receipt": 294,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -1206,6 +1306,11 @@
     "strict": 0,
     "upper": 32339
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -1214,10 +1319,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-10-01T20:03:56Z",
    "eligible_at": "2026-09-01T20:03:56Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 111,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -1333,6 +1441,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.3",
     "broad_min": "181.9",
@@ -1359,31 +1469,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -1394,7 +1510,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 111,
+   "receipt": 295,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -1405,6 +1521,11 @@
     "strict": 0,
     "upper": 10919
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -1413,10 +1534,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2026-09-19T17:51:00Z",
    "eligible_at": "2026-08-20T17:51:00Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 112,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -1451,6 +1575,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "47.4",
@@ -1477,26 +1603,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -1507,7 +1638,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 147,
+   "receipt": 296,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -1517,6 +1648,11 @@
     "period": 2678400,
     "strict": 0,
     "upper": 2847
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
    },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [
@@ -1531,10 +1667,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-09-05T16:41:37Z",
    "eligible_at": "2026-08-06T16:41:37Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 113,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -1680,6 +1819,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "649.4",
@@ -1706,31 +1847,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -1741,7 +1888,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 113,
+   "receipt": 297,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -1752,6 +1899,11 @@
     "strict": 0,
     "upper": 38967
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -1760,10 +1912,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2026-08-01T16:36:22Z",
    "eligible_at": "2026-07-02T16:36:22Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 114,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -1827,6 +1982,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "81.5",
@@ -1853,26 +2010,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -1883,7 +2045,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 148,
+   "receipt": 298,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -1893,6 +2055,11 @@
     "period": 2678400,
     "strict": 0,
     "upper": 4893
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
    },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [
@@ -1911,10 +2078,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-08-01T16:36:22Z",
    "eligible_at": "2026-07-02T16:36:22Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 115,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -2148,6 +2318,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "554.4",
@@ -2174,31 +2346,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -2209,7 +2387,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 115,
+   "receipt": 299,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -2220,6 +2398,11 @@
     "strict": 3296,
     "upper": 33264
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -2228,10 +2411,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Vercel's status feed starts at 2026-06-25T07:45:00Z. This period began at 2026-06-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-07-26T13:12:28Z",
    "eligible_at": "2026-06-26T13:12:28Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 116,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -2271,6 +2457,8 @@
      "strict_min": "66.2"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.3",
     "broad_min": "114.8",
@@ -2297,31 +2485,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -2332,7 +2526,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 116,
+   "receipt": 300,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -2343,12 +2537,17 @@
     "strict": 3972,
     "upper": 6892
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T17:08:01Z",
- "run": "20261230T170801Z"
+ "generated_at": "2026-12-30T17:25:36Z",
+ "run": "20261230T172536Z"
 }

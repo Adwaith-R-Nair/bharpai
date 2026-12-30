@@ -3,10 +3,23 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-19T20:23:39Z",
    "eligible_at": "2026-12-20T20:23:39Z",
+   "evidence_help": {
+    "command": "vercel logs requests --environment production --since 2026-12-20T20:19:12Z --until 2026-12-20T23:29:23Z --limit 10000 --json >> vercel-requests.jsonl",
+    "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
+    "steps": [
+     "Run the command from your project's folder. Vercel describes it (https://vercel.com/docs/cli/logs). It returns at most 10,000 records for one window and says when there are more.",
+     "Do this soon. Vercel keeps runtime logs for 3 days on Enterprise, or 30 days with Observability Plus (https://vercel.com/docs/logs/runtime#limits). For an older window, use logs you kept yourself or an outside monitor.",
+     "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
+     "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
+    ],
+    "title": "Export your request records from Vercel"
+   },
    "evidence_request": [
     "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
     "  2026-12-20T20:19:12Z to 2026-12-20T23:29:23Z",
@@ -117,6 +130,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "190.1",
@@ -143,26 +158,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -177,7 +197,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 483,
+   "receipt": 619,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -188,6 +208,11 @@
     "strict": 0,
     "upper": 18551
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -196,12 +221,16 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-12-05T14:08:13Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2027-01-09T21:13:19Z",
    "eligible_at": "2026-12-09T21:13:19Z",
+   "evidence_help": null,
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether Workers is inside the SLA.",
+    "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-09T21:13:19Z."
    ],
@@ -313,6 +342,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "0.0",
     "broad_min": "50.2",
@@ -339,31 +370,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "The Service will serve Customer Content 100% of the time without qualification."
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
     },
     {
      "key": "notice",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within five business days following the Incident"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
     },
     {
      "key": "formula",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
     }
@@ -378,7 +415,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 581,
+   "receipt": 636,
    "sample": false,
    "scope": "Workers",
    "seconds": {
@@ -389,6 +426,11 @@
     "strict": 0,
     "upper": 3013
    },
+   "sla_text": {
+    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "source": "live",
+    "url": "https://www.cloudflare.com/business-sla/"
+   },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [],
    "vendor": "cloudflare",
@@ -397,12 +439,16 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-12-05T14:08:13Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2027-01-16T16:20:39Z",
    "eligible_at": "2026-12-16T16:20:39Z",
+   "evidence_help": null,
    "evidence_request": [
-    "Confirm with Cloudflare, or from your order form, whether Unattributed is inside the SLA.",
+    "Ask Cloudflare which product these incidents hit, and whether it is inside the SLA. The status page names none.",
+    "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-16T16:20:39Z."
    ],
@@ -578,6 +624,95 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": {
+    "asks": [
+     "\"Magic Transit packet loss in São Paulo\": the vendor's words name no product we know. Ask Cloudflare which product it was."
+    ],
+    "goals": [
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "l5wiasj8yc5m"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "228mnyxy3xlo"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "v17wnpxzsg3p"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "k05f87xs977v"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     }
+    ],
+    "notes": [],
+    "outside_grant": 0,
+    "refused": 0,
+    "windows": []
+   },
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "0.0",
     "broad_min": "1321.6",
@@ -604,31 +739,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "The Service will serve Customer Content 100% of the time without qualification."
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
     },
     {
      "key": "notice",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within five business days following the Incident"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
     },
     {
      "key": "formula",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
     }
@@ -643,7 +784,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 511,
+   "receipt": 637,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -654,6 +795,11 @@
     "strict": 0,
     "upper": 79301
    },
+   "sla_text": {
+    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "source": "live",
+    "url": "https://www.cloudflare.com/business-sla/"
+   },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [],
    "vendor": "cloudflare",
@@ -662,12 +808,16 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-12-05T14:08:13Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2027-01-05T15:58:01Z",
    "eligible_at": "2026-12-05T15:58:01Z",
+   "evidence_help": null,
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether R2 is inside the SLA.",
+    "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-05T15:58:01Z."
    ],
@@ -930,6 +1080,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "0.0",
     "broad_min": "296.1",
@@ -956,31 +1108,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "The Service will serve Customer Content 100% of the time without qualification."
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
     },
     {
      "key": "notice",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within five business days following the Incident"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
     },
     {
      "key": "formula",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
     }
@@ -995,7 +1153,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 512,
+   "receipt": 638,
    "sample": false,
    "scope": "R2",
    "seconds": {
@@ -1006,6 +1164,11 @@
     "strict": 0,
     "upper": 66554
    },
+   "sla_text": {
+    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "source": "live",
+    "url": "https://www.cloudflare.com/business-sla/"
+   },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [],
    "vendor": "cloudflare",
@@ -1014,10 +1177,22 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-12-05T14:08:13Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-07T16:12:55Z",
    "eligible_at": "2026-12-07T16:12:55Z",
+   "evidence_help": {
+    "command": null,
+    "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
+    "steps": [
+     "Take it from your own monitoring or request logs, for the windows listed in this case.",
+     "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
+     "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
+    ],
+    "title": "Bring a log for these windows"
+   },
    "evidence_request": [
     "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
     "  2026-12-07T16:12:55Z to 2026-12-07T18:06:01Z",
@@ -1028,6 +1203,7 @@
     "  2026-12-24T09:28:05Z to 2026-12-24T10:04:55Z",
     "  2026-12-30T08:49:56Z to 2026-12-30T14:07:14Z",
     "You need more than 0.0 minutes of failures inside those windows for a claim to stand.",
+    "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
@@ -1381,6 +1557,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "0.0",
     "broad_min": "4052.3",
@@ -1407,31 +1585,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "The Service will serve Customer Content 100% of the time without qualification."
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
     },
     {
      "key": "notice",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within five business days following the Incident"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
     },
     {
      "key": "formula",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
     }
@@ -1446,7 +1630,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 513,
+   "receipt": 639,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -1457,6 +1641,11 @@
     "strict": 0,
     "upper": 245807
    },
+   "sla_text": {
+    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "source": "live",
+    "url": "https://www.cloudflare.com/business-sla/"
+   },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [],
    "vendor": "cloudflare",
@@ -1465,12 +1654,15 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-11-08T10:53:59Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": "2026-12-01T19:07:31Z",
+   "evidence_help": null,
    "evidence_request": [
-    "Confirm with Supabase, or from your order form, whether Unattributed is inside the SLA.",
+    "Ask Supabase which product these incidents hit, and whether it is inside the SLA. The status page names none.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Supabase: 2027-01-31T00:00:00Z."
    ],
@@ -1889,6 +2081,194 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": {
+    "asks": [
+     "\"Intermittent 526 errors when connecting to projects\": the vendor's words name no product we know. Ask Supabase which product it was.",
+     "\"Image Transformation errors in us-east-1\": the vendor's words name no product we know. Ask Supabase which product it was.",
+     "\"Project availability issues in sa-east-1\": the vendor's words name no product we know. Ask Supabase which product it was."
+    ],
+    "goals": [
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01MA1W338ZY39240D1MZ6A67RX"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01MA2MY02WW2GZ7M24PQFCYJSC"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M8SDGTEFNA0KGTD36RK1MDB7"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M8TV6JPZPD1B5X3C7F9CG8YY"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01MB2EZDZW7588ZHAX5BG3XRW3"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01MADDZVT7FS53SH76SJTJAW3G"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01MAW7MQ44VZY83863VYA4Y06N"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01MA32A38W24ZT8BXZY26A9QX0"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M9TNB6NXYAF37YS7R6DZXHSQ"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     }
+    ],
+    "notes": [],
+    "outside_grant": 0,
+    "refused": 0,
+    "windows": []
+   },
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "44.6",
     "broad_min": "2203.7",
@@ -1915,26 +2295,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "If the Uptime Commitment is not met during any particular calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
     }
@@ -1949,7 +2334,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 561,
+   "receipt": 644,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -1960,6 +2345,11 @@
     "strict": 0,
     "upper": 176096
    },
+   "sla_text": {
+    "sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "source": "live",
+    "url": "https://supabase.com/sla"
+   },
    "sla_url": "https://supabase.com/sla",
    "unwatched_windows": [],
    "vendor": "supabase",
@@ -1968,10 +2358,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-11-08T10:53:59Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": null,
+   "evidence_help": null,
    "evidence_request": [
     "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
     "  2026-12-22T04:35:00Z to 2026-12-22T05:35:00Z",
@@ -2029,6 +2422,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "44.6",
     "broad_min": "0.0",
@@ -2055,26 +2450,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "If the Uptime Commitment is not met during any particular calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
     }
@@ -2089,7 +2489,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 537,
+   "receipt": 645,
    "sample": false,
    "scope": "Postgres",
    "seconds": {
@@ -2100,6 +2500,11 @@
     "strict": 0,
     "upper": 3600
    },
+   "sla_text": {
+    "sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "source": "live",
+    "url": "https://supabase.com/sla"
+   },
    "sla_url": "https://supabase.com/sla",
    "unwatched_windows": [],
    "vendor": "supabase",
@@ -2108,12 +2513,16 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-11-08T10:53:59Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2026-12-31T00:00:00Z",
    "eligible_at": "2026-11-08T11:37:11Z",
+   "evidence_help": null,
    "evidence_request": [
-    "Confirm with Supabase, or from your order form, whether Unattributed is inside the SLA.",
+    "Ask Supabase which product these incidents hit, and whether it is inside the SLA. The status page names none.",
+    "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "Earliest reading of the deadline to notify Supabase: 2026-12-31T00:00:00Z."
    ],
    "first_receipt": 227,
@@ -2555,6 +2964,232 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": {
+    "asks": [
+     "\"Project Lifecycle Issues in ap-northeast-1\": the vendor's words name no product we know. Ask Supabase which product it was.",
+     "\"‘Project not specified’ errors reported for users in ap-northeast-2\": the vendor's words name no product we know. Ask Supabase which product it was.",
+     "\"Some invoices are not marked as paid after successful payment\": the vendor's words name no product we know. Ask Supabase which product it was."
+    ],
+    "goals": [
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M85A4AS1YN8A7ZZEFED974TR"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M7KTJ9JF2ZX7934BENS430HX"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M75QY01FTMG52WQ9WPN3EYYV"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M7M28VB7RPQ89T93T9T1SBZ2"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M7NKK4DEZ9Q8WBV1XBGD92NN"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M78QJT3GQX4V7VV88MBTQ5X3"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M8CAPAKR35CS7HFN1FZH01AY"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M843CVR1J1RD508Y1PTFYFSJ"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M6XCPARB0V5QQ23RKW273S1F"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M78X5M8A8EY7FHDQC0EMKR59"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
+       "01M783P2MAAXZ8TR7ZRJSTNJEZ"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "steps": [],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     }
+    ],
+    "notes": [],
+    "outside_grant": 0,
+    "refused": 0,
+    "windows": []
+   },
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "43.2",
     "broad_min": "5098.6",
@@ -2581,26 +3216,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "If the Uptime Commitment is not met during any particular calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
     }
@@ -2611,7 +3251,7 @@
      "text": "We could not map this component to the SLA's scope; a person must confirm."
     }
    ],
-   "receipt": 583,
+   "receipt": 647,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -2622,258 +3262,10 @@
     "strict": 0,
     "upper": 307119
    },
-   "sla_url": "https://supabase.com/sla",
-   "unwatched_windows": [],
-   "vendor": "supabase",
-   "vendor_name": "Supabase"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": false,
-   "customer_windows": [],
-   "deadline": "2027-01-14T17:24:31Z",
-   "eligible_at": "2026-12-15T17:24:31Z",
-   "evidence_request": [],
-   "first_receipt": 159,
-   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
-   "history_complete": true,
-   "id": "vercel/build-and-control-plane/2026-12",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-12-15T17:20:04Z",
-       "2026-12-15T19:30:15Z"
-      ]
-     ],
-     "broad_min": "130.1",
-     "components": [
-      "Dashboard",
-      "API"
-     ],
-     "end": "2026-12-15T19:30:15Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "5dc11d6305b40962d1d0a1524aab5b58eec91c5a07e8c5ddb832f72ede72b733",
-     "id": "k7gbhq72cbbr",
-     "impact": "major",
-     "link": "https://stspg.io/zmk08z76blrl",
-     "name": "Errors sending notifications",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-12-15T17:20:04Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.4",
-    "broad_min": "130.1",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "130.1",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.7083"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-12",
-   "period_end": "2027-01-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": true,
-   "period_start": "2026-12-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "scope_exclusion",
-     "on_live_page": true,
-     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "NOT_COVERED_SERVICE",
-     "text": "The SLA text excludes this part of the product."
-    }
-   ],
-   "receipt": 159,
-   "sample": false,
-   "scope": "Build and control plane",
-   "seconds": {
-    "allowance": 267,
-    "broad": 7811,
-    "customer": null,
-    "period": 2678400,
-    "strict": 0,
-    "upper": 7811
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": true,
-   "customer_windows": [],
-   "deadline": "2027-01-31T00:00:00Z",
-   "eligible_at": null,
-   "evidence_request": [],
-   "first_receipt": 538,
-   "headline": "Supabase admits at most 15.0 minutes; the SLA allows 44.6. No breach.",
-   "history_complete": true,
-   "id": "supabase/pooler/2026-12",
-   "incidents": [
-    {
-     "broad": [],
-     "broad_min": "0.0",
-     "components": [
-      "Pooler"
-     ],
-     "end": "2026-12-17T18:10:00Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "7be28fd8a467cd64f6cfc84ce7b6c0019ea08a4c3c164a1d195f4a537e85a5f8",
-     "id": "01MA2ZK3KQ2T2N9DRQD9PF7P3T",
-     "impact": "minor",
-     "link": "",
-     "name": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
-     "narrative": [
-      [
-       "2026-12-17T18:10:00Z",
-       "2026-12-17T18:25:00Z"
-      ]
-     ],
-     "narrative_min": "15.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "some users may have experienced ECHECKOUTTIMEOUT errors when attempting to connect to their projects via the Shared Pooler",
-      "cause": "vendor",
-      "cause_quote": "Due to transient degradation of the Supavisor cluster in the ap-south-1 region",
-      "vetoed": 0,
-      "windows": [
-       {
-        "end": "2026-12-17T18:25:00Z",
-        "end_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
-        "proposed_service": "Pooler",
-        "service": "Pooler",
-        "severity": "degraded",
-        "start": "2026-12-17T18:10:00Z",
-        "start_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December"
-       }
-      ]
-     },
-     "start": "2026-12-17T18:10:00Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "44.6",
-    "broad_min": "0.0",
-    "commitment_pct": "99.9",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "15.0",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.9663"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-12",
-   "period_end": "2027-01-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": true,
-   "period_start": "2026-12-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "If the Uptime Commitment is not met during any particular calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "BELOW_THRESHOLD",
-     "text": "Even counting every minute the vendor admits, uptime stays within the commitment."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
-    }
-   ],
-   "receipt": 538,
-   "sample": false,
-   "scope": "Pooler",
-   "seconds": {
-    "allowance": 2678,
-    "broad": 0,
-    "customer": null,
-    "period": 2678400,
-    "strict": 0,
-    "upper": 900
+   "sla_text": {
+    "sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "source": "live",
+    "url": "https://supabase.com/sla"
    },
    "sla_url": "https://supabase.com/sla",
    "unwatched_windows": [],
@@ -2883,947 +3275,38 @@
   {
    "before_filing": [],
    "claim_draft": "",
-   "covered": null,
-   "customer_windows": [],
-   "deadline": "2026-12-18T20:48:52Z",
-   "eligible_at": "2026-11-18T20:48:52Z",
-   "evidence_request": [],
-   "first_receipt": 160,
-   "headline": "The window to ask Vercel for this credit has closed.",
-   "history_complete": true,
-   "id": "vercel/workflow/2026-11",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-11-18T20:44:33Z",
-       "2026-11-18T23:53:54Z"
-      ]
-     ],
-     "broad_min": "189.3",
-     "components": [
-      "Workflow"
-     ],
-     "end": "2026-11-18T23:53:54Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
-     "id": "c83fx5n8008f",
-     "impact": "major",
-     "link": "https://stspg.io/mskmcg5p67tp",
-     "name": "Delays in observability data",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-11-18T20:44:33Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.3",
-    "broad_min": "189.3",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "189.3",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.5616"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-11",
-   "period_end": "2026-12-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-11-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "DEADLINE_PASSED",
-     "text": "The window to request this credit has closed."
-    }
-   ],
-   "receipt": 258,
-   "sample": false,
-   "scope": "Workflow",
-   "seconds": {
-    "allowance": 259,
-    "broad": 11361,
-    "customer": null,
-    "period": 2592000,
-    "strict": 0,
-    "upper": 11361
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": false,
-   "customer_windows": [],
-   "deadline": "2026-12-05T18:29:29Z",
-   "eligible_at": "2026-11-05T18:29:29Z",
-   "evidence_request": [],
-   "first_receipt": 161,
-   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
-   "history_complete": true,
-   "id": "vercel/build-and-control-plane/2026-11",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-11-05T18:25:10Z",
-       "2026-11-05T18:50:23Z"
-      ]
-     ],
-     "broad_min": "25.2",
-     "components": [
-      "Dashboard",
-      "Builds"
-     ],
-     "end": "2026-11-05T18:50:23Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "b7f5f41d5e0edcbd63b9ad8a97318334bcde5991b1c313e24aaea4c407300fb2",
-     "id": "w661l7k3kf4p",
-     "impact": "minor",
-     "link": "https://stspg.io/y6fmg7s9m5t2",
-     "name": "Build delays and degraded Vercel Dashboard performance",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-11-05T18:25:10Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-18T20:44:33Z",
-       "2026-11-18T23:53:54Z"
-      ]
-     ],
-     "broad_min": "189.3",
-     "components": [
-      "Observability"
-     ],
-     "end": "2026-11-18T23:53:54Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
-     "id": "c83fx5n8008f",
-     "impact": "major",
-     "link": "https://stspg.io/mskmcg5p67tp",
-     "name": "Delays in observability data",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-11-18T20:44:33Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.3",
-    "broad_min": "214.5",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "214.5",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.5033"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-11",
-   "period_end": "2026-12-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-11-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "scope_exclusion",
-     "on_live_page": true,
-     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "NOT_COVERED_SERVICE",
-     "text": "The SLA text excludes this part of the product."
-    }
-   ],
-   "receipt": 259,
-   "sample": false,
-   "scope": "Build and control plane",
-   "seconds": {
-    "allowance": 259,
-    "broad": 12874,
-    "customer": null,
-    "period": 2592000,
-    "strict": 0,
-    "upper": 12874
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": true,
-   "customer_windows": [],
-   "deadline": "2026-12-31T00:00:00Z",
-   "eligible_at": null,
-   "evidence_request": [],
-   "first_receipt": 584,
-   "headline": "We do not hold the whole period yet, so we cannot say the commitment was met or missed.",
-   "history_complete": false,
-   "id": "supabase/storage/2026-11",
-   "incidents": [
-    {
-     "broad": [],
-     "broad_min": "0.0",
-     "components": [
-      "Storage"
-     ],
-     "end": "2026-11-12T14:56:11Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
-     "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
-     "impact": "minor",
-     "link": "",
-     "name": "Storage request degradation in eu-west-1",
-     "narrative": [
-      [
-       "2026-11-12T14:14:00Z",
-       "2026-11-12T14:18:00Z"
-      ],
-      [
-       "2026-11-12T14:25:00Z",
-       "2026-11-12T14:29:00Z"
-      ]
-     ],
-     "narrative_min": "8.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "all",
-      "audience_quote": "",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": [
-       {
-        "end": "2026-11-12T14:18:00Z",
-        "end_quote": "Between 14:14-14:18 UTC",
-        "proposed_service": "Storage",
-        "service": "Storage",
-        "severity": "degraded",
-        "start": "2026-11-12T14:14:00Z",
-        "start_quote": "Between 14:14-14:18 UTC"
-       },
-       {
-        "end": "2026-11-12T14:29:00Z",
-        "end_quote": "and 14:25-14:29",
-        "proposed_service": "Storage",
-        "service": "Storage",
-        "severity": "degraded",
-        "start": "2026-11-12T14:25:00Z",
-        "start_quote": "and 14:25-14:29"
-       }
-      ]
-     },
-     "start": "2026-11-12T14:48:12Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "43.2",
-    "broad_min": "0.0",
-    "commitment_pct": "99.9",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "8.0",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.9814"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-11",
-   "period_end": "2026-12-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-11-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "If the Uptime Commitment is not met during any particular calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "INCOMPLETE_HISTORY",
-     "text": "We do not hold every incident for this period, so the total is not known."
-    }
-   ],
-   "receipt": 584,
-   "sample": false,
-   "scope": "Storage",
-   "seconds": {
-    "allowance": 2592,
-    "broad": 0,
-    "customer": null,
-    "period": 2592000,
-    "strict": 0,
-    "upper": 480
-   },
-   "sla_url": "https://supabase.com/sla",
-   "unwatched_windows": [],
-   "vendor": "supabase",
-   "vendor_name": "Supabase"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": true,
-   "customer_windows": [],
-   "deadline": "2026-12-31T00:00:00Z",
-   "eligible_at": null,
-   "evidence_request": [],
-   "first_receipt": 585,
-   "headline": "We do not hold the whole period yet, so we cannot say the commitment was met or missed.",
-   "history_complete": false,
-   "id": "supabase/pooler/2026-11",
-   "incidents": [
-    {
-     "broad": [],
-     "broad_min": "0.0",
-     "components": [
-      "Pooler"
-     ],
-     "end": "2026-11-08T12:35:48Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
-     "id": "01M6XCPARB0V5QQ23RKW273S1F",
-     "impact": "none",
-     "link": "",
-     "name": "Interruption in connections to Supavisor in eu-west-2",
-     "narrative": [
-      [
-       "2026-11-08T09:42:00Z",
-       "2026-11-08T09:52:00Z"
-      ]
-     ],
-     "narrative_min": "10.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "for some users",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": [
-       {
-        "end": "2026-11-08T09:52:00Z",
-        "end_quote": "and 09:52 GMT",
-        "proposed_service": "Pooler",
-        "service": "Pooler",
-        "severity": "unavailable",
-        "start": "2026-11-08T09:42:00Z",
-        "start_quote": "between 09:42"
-       }
-      ]
-     },
-     "start": "2026-11-08T10:53:59Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "43.2",
-    "broad_min": "0.0",
-    "commitment_pct": "99.9",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "10.0",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.9768"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-11",
-   "period_end": "2026-12-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-11-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "If the Uptime Commitment is not met during any particular calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "INCOMPLETE_HISTORY",
-     "text": "We do not hold every incident for this period, so the total is not known."
-    }
-   ],
-   "receipt": 585,
-   "sample": false,
-   "scope": "Pooler",
-   "seconds": {
-    "allowance": 2592,
-    "broad": 0,
-    "customer": null,
-    "period": 2592000,
-    "strict": 0,
-    "upper": 600
-   },
-   "sla_url": "https://supabase.com/sla",
-   "unwatched_windows": [],
-   "vendor": "supabase",
-   "vendor_name": "Supabase"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": null,
-   "customer_windows": [],
-   "deadline": "2026-11-09T00:20:17Z",
-   "eligible_at": "2026-10-10T00:20:17Z",
-   "evidence_request": [],
-   "first_receipt": 162,
-   "headline": "The window to ask Vercel for this credit has closed.",
-   "history_complete": true,
-   "id": "vercel/workflow/2026-10",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-10-10T00:15:50Z",
-       "2026-10-10T01:37:00Z"
-      ]
-     ],
-     "broad_min": "81.1",
-     "components": [
-      "Workflow"
-     ],
-     "end": "2026-10-10T01:37:00Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
-     "id": "bpzq72pgngc7",
-     "impact": "major",
-     "link": "https://stspg.io/mz4bqspyxvy7",
-     "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-10-10T00:15:49Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.4",
-    "broad_min": "81.1",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "81.1",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.8181"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-10",
-   "period_end": "2026-11-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-10-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "DEADLINE_PASSED",
-     "text": "The window to request this credit has closed."
-    }
-   ],
-   "receipt": 162,
-   "sample": false,
-   "scope": "Workflow",
-   "seconds": {
-    "allowance": 267,
-    "broad": 4870,
-    "customer": null,
-    "period": 2678400,
-    "strict": 0,
-    "upper": 4870
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": true,
-   "customer_windows": [],
-   "deadline": "2026-11-05T16:15:26Z",
-   "eligible_at": "2026-10-06T16:15:26Z",
-   "evidence_request": [],
-   "first_receipt": 163,
-   "headline": "The window to ask Vercel for this credit has closed.",
-   "history_complete": true,
-   "id": "vercel/content-serving/2026-10",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-10-06T16:10:59Z",
-       "2026-10-06T16:26:49Z"
-      ]
-     ],
-     "broad_min": "15.8",
-     "components": [
-      "Routing Middleware"
-     ],
-     "end": "2026-10-06T16:26:49Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "8732cccedb3ab3815f58cbc5c5002fbf7b7618833b4a68e5536d9cec42d50173",
-     "id": "1dp8c0nfchtg",
-     "impact": "major",
-     "link": "https://stspg.io/l76txmwrzdcp",
-     "name": "Vercel Auth login failures for pages with Deployment Protection enabled",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-10-06T16:10:59Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.4",
-    "broad_min": "15.8",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "15.8",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.9645"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-10",
-   "period_end": "2026-11-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-10-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "DEADLINE_PASSED",
-     "text": "The window to request this credit has closed."
-    }
-   ],
-   "receipt": 163,
-   "sample": false,
-   "scope": "Content serving",
-   "seconds": {
-    "allowance": 267,
-    "broad": 950,
-    "customer": null,
-    "period": 2678400,
-    "strict": 0,
-    "upper": 950
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
-   "covered": false,
-   "customer_windows": [],
-   "deadline": "2026-11-09T00:20:17Z",
-   "eligible_at": "2026-10-10T00:20:17Z",
-   "evidence_request": [],
-   "first_receipt": 164,
-   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
-   "history_complete": true,
-   "id": "vercel/build-and-control-plane/2026-10",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-10-10T00:15:50Z",
-       "2026-10-10T01:37:00Z"
-      ]
-     ],
-     "broad_min": "81.1",
-     "components": [
-      "Drains",
-      "Logs",
-      "Observability"
-     ],
-     "end": "2026-10-10T01:37:00Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
-     "id": "bpzq72pgngc7",
-     "impact": "major",
-     "link": "https://stspg.io/mz4bqspyxvy7",
-     "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-10-10T00:15:49Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-10-12T13:35:07Z",
-       "2026-10-12T20:11:12Z"
-      ]
-     ],
-     "broad_min": "396.0",
-     "components": [
-      "Builds",
-      "Git Integrations"
-     ],
-     "end": "2026-10-12T20:11:12Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "8bc0beabe96e8a86bfc806bb2c8cea346436896d800f60dd15ab7ab9ee340d35",
-     "id": "sps6n39gm4sg",
-     "impact": "major",
-     "link": "https://stspg.io/cfrfjg8fqxfr",
-     "name": "Increased build and deployment failures",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-10-12T13:35:07Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-10-23T16:31:02Z",
-       "2026-10-23T17:32:46Z"
-      ]
-     ],
-     "broad_min": "61.7",
-     "components": [
-      "Logs",
-      "Observability"
-     ],
-     "end": "2026-10-23T17:32:46Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "d8479e1c52fd3229fece963576429659e95c28c1967d6cc845d59c1403b136ac",
-     "id": "4lgcbsr7l8xn",
-     "impact": "minor",
-     "link": "https://stspg.io/ywxtzgsnw6dn",
-     "name": "Delays in Logs and Observability data",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-10-23T16:31:02Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.4",
-    "broad_min": "538.9",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "538.9",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "98.7926"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-10",
-   "period_end": "2026-11-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-10-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "scope_exclusion",
-     "on_live_page": true,
-     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "NOT_COVERED_SERVICE",
-     "text": "The SLA text excludes this part of the product."
-    }
-   ],
-   "receipt": 164,
-   "sample": false,
-   "scope": "Build and control plane",
-   "seconds": {
-    "allowance": 267,
-    "broad": 32339,
-    "customer": null,
-    "period": 2678400,
-    "strict": 0,
-    "upper": 32339
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
+   "coverage_note": "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-10-30T17:50:54Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": "2026-11-10T16:42:33Z",
-   "evidence_request": [],
+   "evidence_help": {
+    "command": null,
+    "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
+    "steps": [
+     "Take it from your own monitoring or request logs, for the windows listed in this case.",
+     "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
+     "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
+    ],
+    "title": "Bring a log for these windows"
+   },
+   "evidence_request": [
+    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
+    "  2026-11-10T16:10:52Z to 2026-11-10T17:55:03Z",
+    "  2026-11-13T15:47:12Z to 2026-11-13T17:28:01Z",
+    "  2026-11-16T11:59:41Z to 2026-11-16T16:07:32Z",
+    "  2026-11-25T15:56:50Z to 2026-11-25T16:36:44Z",
+    "  2026-12-02T17:42:06Z to 2026-12-02T19:12:37Z",
+    "  2026-12-10T17:19:09Z to 2026-12-10T17:28:16Z",
+    "You need more than 132.4 minutes of failures inside those windows for a claim to stand.",
+    "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
+   ],
    "first_receipt": 178,
-   "headline": "We could not confirm GitHub's SLA wording today, so we will not rely on it.",
+   "headline": "The allowance is passed only if the degraded minutes count as downtime. Your logs for the listed windows decide.",
    "history_complete": false,
    "id": "github/pull-requests/2026-Q4",
    "incidents": [
@@ -4032,6 +3515,8 @@
      "strict_min": "9.1"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "132.4",
     "broad_min": "693.1",
@@ -4045,7 +3530,7 @@
     "uptime_at_defensible_pct": "99.9422",
     "uptime_at_upper_pct": "99.4767"
    },
-   "outcome": "REFUSED",
+   "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
@@ -4055,14 +3540,55 @@
     "declared": "Enterprise Cloud",
     "required": "Enterprise Cloud"
    },
-   "quotes": [],
-   "reasons": [
+   "quotes": [
     {
-     "code": "CLAUSE_UNVERIFIED",
-     "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "GitHub commits to maintain at least 99.9% Uptime for the applicable GitHub service."
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Applicable Period” means the calendar quarter in which a Service Credit is owed."
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Customer may redeem Service Credits only upon written request within thirty (30) days of the end of the Applicable Period."
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "That result from the use of services, hardware, or software not provided by us"
+    },
+    {
+     "key": "scope_features",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Service Feature” is one of the following components of GitHub Enterprise Cloud: git Operations, Issues, Pages, Pull Requests, Webhooks, and API requests to these components."
+    },
+    {
+     "key": "measure_minutes",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Downtime” is a period of time where either (i) the error rate exceeds five percent (5%) in a given minute for a Service feature or (ii) the Service was unavailable as determined by a combination of GitHub’s internal and external monitoring systems."
     }
    ],
-   "receipt": 270,
+   "reasons": [
+    {
+     "code": "BREACH_ONLY_AT_UPPER_BOUND",
+     "text": "The allowance is passed only if degraded minutes count; your logs decide."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 640,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
@@ -4073,6 +3599,11 @@
     "strict": 4590,
     "upper": 41590
    },
+   "sla_text": {
+    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "source": "live",
+    "url": "https://github.com/customer-terms/github-online-services-sla"
+   },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
    "vendor": "github",
@@ -4081,13 +3612,37 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-10-30T17:50:54Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": "2026-11-25T16:20:33Z",
-   "evidence_request": [],
+   "evidence_help": {
+    "command": null,
+    "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
+    "steps": [
+     "Take it from your own monitoring or request logs, for the windows listed in this case.",
+     "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
+     "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
+    ],
+    "title": "Bring a log for these windows"
+   },
+   "evidence_request": [
+    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "  2026-11-03T13:42:17Z to 2026-11-03T13:43:50Z",
+    "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
+    "  2026-11-05T23:58:28Z to 2026-11-06T00:06:11Z",
+    "  2026-11-25T15:58:08Z to 2026-11-25T16:32:46Z",
+    "  2026-12-02T16:55:35Z to 2026-12-02T19:12:37Z",
+    "  2026-12-10T17:20:05Z to 2026-12-10T17:28:16Z",
+    "You need more than 132.4 minutes of failures inside those windows for a claim to stand.",
+    "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
+   ],
    "first_receipt": 179,
-   "headline": "We could not confirm GitHub's SLA wording today, so we will not rely on it.",
+   "headline": "The allowance is passed only if the degraded minutes count as downtime. Your logs for the listed windows decide.",
    "history_complete": false,
    "id": "github/issues/2026-Q4",
    "incidents": [
@@ -4268,6 +3823,8 @@
      "strict_min": "6.4"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "132.4",
     "broad_min": "289.9",
@@ -4281,7 +3838,7 @@
     "uptime_at_defensible_pct": "99.9789",
     "uptime_at_upper_pct": "99.7811"
    },
-   "outcome": "REFUSED",
+   "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
@@ -4291,14 +3848,55 @@
     "declared": "Enterprise Cloud",
     "required": "Enterprise Cloud"
    },
-   "quotes": [],
-   "reasons": [
+   "quotes": [
     {
-     "code": "CLAUSE_UNVERIFIED",
-     "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "GitHub commits to maintain at least 99.9% Uptime for the applicable GitHub service."
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Applicable Period” means the calendar quarter in which a Service Credit is owed."
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Customer may redeem Service Credits only upon written request within thirty (30) days of the end of the Applicable Period."
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "That result from the use of services, hardware, or software not provided by us"
+    },
+    {
+     "key": "scope_features",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Service Feature” is one of the following components of GitHub Enterprise Cloud: git Operations, Issues, Pages, Pull Requests, Webhooks, and API requests to these components."
+    },
+    {
+     "key": "measure_minutes",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Downtime” is a period of time where either (i) the error rate exceeds five percent (5%) in a given minute for a Service feature or (ii) the Service was unavailable as determined by a combination of GitHub’s internal and external monitoring systems."
     }
    ],
-   "receipt": 271,
+   "reasons": [
+    {
+     "code": "BREACH_ONLY_AT_UPPER_BOUND",
+     "text": "The allowance is passed only if degraded minutes count; your logs decide."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 641,
    "sample": false,
    "scope": "Issues",
    "seconds": {
@@ -4309,6 +3907,11 @@
     "strict": 1677,
     "upper": 17394
    },
+   "sla_text": {
+    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "source": "live",
+    "url": "https://github.com/customer-terms/github-online-services-sla"
+   },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
    "vendor": "github",
@@ -4317,13 +3920,34 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-10-30T17:50:54Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": "2026-11-04T10:22:01Z",
-   "evidence_request": [],
+   "evidence_help": {
+    "command": null,
+    "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
+    "steps": [
+     "Take it from your own monitoring or request logs, for the windows listed in this case.",
+     "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
+     "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
+    ],
+    "title": "Bring a log for these windows"
+   },
+   "evidence_request": [
+    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "  2026-11-03T20:57:14Z to 2026-11-03T22:37:36Z",
+    "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
+    "  2026-11-25T16:05:03Z to 2026-11-25T16:25:34Z",
+    "You need more than 132.4 minutes of failures inside those windows for a claim to stand.",
+    "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
+   ],
    "first_receipt": 180,
-   "headline": "We could not confirm GitHub's SLA wording today, so we will not rely on it.",
+   "headline": "The allowance is passed only if the degraded minutes count as downtime. Your logs for the listed windows decide.",
    "history_complete": false,
    "id": "github/git-operations/2026-Q4",
    "incidents": [
@@ -4409,6 +4033,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "132.4",
     "broad_min": "221.6",
@@ -4422,7 +4048,7 @@
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8326"
    },
-   "outcome": "REFUSED",
+   "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
@@ -4432,14 +4058,55 @@
     "declared": "Enterprise Cloud",
     "required": "Enterprise Cloud"
    },
-   "quotes": [],
-   "reasons": [
+   "quotes": [
     {
-     "code": "CLAUSE_UNVERIFIED",
-     "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "GitHub commits to maintain at least 99.9% Uptime for the applicable GitHub service."
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Applicable Period” means the calendar quarter in which a Service Credit is owed."
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Customer may redeem Service Credits only upon written request within thirty (30) days of the end of the Applicable Period."
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "That result from the use of services, hardware, or software not provided by us"
+    },
+    {
+     "key": "scope_features",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Service Feature” is one of the following components of GitHub Enterprise Cloud: git Operations, Issues, Pages, Pull Requests, Webhooks, and API requests to these components."
+    },
+    {
+     "key": "measure_minutes",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Downtime” is a period of time where either (i) the error rate exceeds five percent (5%) in a given minute for a Service feature or (ii) the Service was unavailable as determined by a combination of GitHub’s internal and external monitoring systems."
     }
    ],
-   "receipt": 272,
+   "reasons": [
+    {
+     "code": "BREACH_ONLY_AT_UPPER_BOUND",
+     "text": "The allowance is passed only if degraded minutes count; your logs decide."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 642,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
@@ -4450,6 +4117,11 @@
     "strict": 0,
     "upper": 13300
    },
+   "sla_text": {
+    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "source": "live",
+    "url": "https://github.com/customer-terms/github-online-services-sla"
+   },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
    "vendor": "github",
@@ -4458,13 +4130,48 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-10-30T17:50:54Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
-   "eligible_at": "2026-11-04T11:21:30Z",
-   "evidence_request": [],
+   "eligible_at": null,
+   "evidence_help": {
+    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
+    "paste_format": "run,OWNER/REPO,1234567890,push,2026-12-10T10:00:00Z,2026-12-10T10:07:30Z,success,.github/workflows/ci.yml",
+    "steps": [
+     "Sign in to GitHub's command line tool with an account that can read your repositories: gh auth login.",
+     "Copy the command and change OWNER/REPO to your own repositories, with a space between them. It only reads. GitHub describes the calls it makes (https://docs.github.com/en/rest/actions/workflow-runs).",
+     "It writes actions-runs.csv: how many runs you triggered in the whole period, and each run created in the windows GitHub flagged, with the time it was created and the time its first step started. Each window opens 5 minutes before the flag, because a run triggered then could have been held up.",
+     "Check the file with: python -m bharpai actions-check actions-runs.csv",
+     "The SLA counts runs that failed to start at any time in the period, also outside these windows. To look wider, add your own windows to the list. GitHub returns at most 1,000 runs for one window."
+    ],
+    "title": "List your own workflow runs"
+   },
+   "evidence_request": [
+    "This SLA does not count minutes for Actions. It counts your own executions that failed to run.",
+    "In the SLA's words: “Unavailable Executions” is the total number of executions within Total Triggered Executions which failed to run in a calendar quarter. An execution failed to run when the Actions history log did not capture any output five (5) minutes after the trigger was successfully fired.",
+    "A credit needs more than 0.1% of them to have failed over the whole quarter.",
+    "Look in your own records first for these windows (UTC), where GitHub flagged a problem:",
+    "  2026-10-30T17:50:54Z to 2026-10-30T18:32:39Z",
+    "  2026-11-04T09:50:47Z to 2026-11-04T11:43:52Z",
+    "  2026-11-04T16:05:31Z to 2026-11-04T16:48:03Z",
+    "  2026-11-04T17:40:33Z to 2026-11-04T18:07:51Z",
+    "  2026-11-05T16:50:11Z to 2026-11-05T17:04:46Z",
+    "  2026-11-05T23:36:06Z to 2026-11-06T00:06:11Z",
+    "  2026-11-09T10:00:35Z to 2026-11-09T11:06:35Z",
+    "  2026-11-09T18:12:37Z to 2026-11-09T18:43:24Z",
+    "  2026-11-10T16:26:37Z to 2026-11-10T17:28:17Z",
+    "  2026-11-11T20:48:25Z to 2026-11-11T21:07:24Z",
+    "  2026-11-16T15:33:14Z to 2026-11-16T16:07:32Z",
+    "  2026-11-25T15:55:19Z to 2026-11-25T16:36:44Z",
+    "  and 6 more windows listed in the case data",
+    "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
+   ],
    "first_receipt": 181,
-   "headline": "We could not confirm GitHub's SLA wording today, so we will not rely on it.",
+   "headline": "GitHub flagged a problem with Actions in 18 windows. That only says where to look: the SLA counts your own executions that failed to run, not minutes. Your own records decide.",
    "history_complete": false,
    "id": "github/actions/2026-Q4",
    "incidents": [
@@ -4975,20 +4682,22 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "executions",
    "numbers": {
-    "allowance_min": "132.4",
+    "allowance_min": null,
     "broad_min": "1007.3",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
-    "defensible_min": "216.4",
+    "defensible_min": "0.0",
     "strict_min": "216.4",
     "unwatched_min": null,
     "upper_min": "1007.3",
-    "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.2396"
+    "uptime_at_defensible_pct": null,
+    "uptime_at_upper_pct": null
    },
-   "outcome": "REFUSED",
+   "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
@@ -4998,23 +4707,63 @@
     "declared": "Enterprise Cloud",
     "required": "Enterprise Cloud"
    },
-   "quotes": [],
-   "reasons": [
+   "quotes": [
     {
-     "code": "CLAUSE_UNVERIFIED",
-     "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "GitHub commits to maintain at least 99.9% Uptime for the applicable GitHub service."
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Applicable Period” means the calendar quarter in which a Service Credit is owed."
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Customer may redeem Service Credits only upon written request within thirty (30) days of the end of the Applicable Period."
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "That result from the use of services, hardware, or software not provided by us"
+    },
+    {
+     "key": "measure_executions",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "“Unavailable Executions” is the total number of executions within Total Triggered Executions which failed to run in a calendar quarter. An execution failed to run when the Actions history log did not capture any output five (5) minutes after the trigger was successfully fired."
     }
    ],
-   "receipt": 582,
+   "reasons": [
+    {
+     "code": "CUSTOMER_LOGS_REQUIRED",
+     "text": "The SLA counts your own executions that failed to run, not minutes, so only your own records can show them."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 643,
    "sample": false,
    "scope": "Actions",
    "seconds": {
-    "allowance": 7948,
+    "allowance": null,
     "broad": 60439,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
     "upper": 60439
+   },
+   "sla_text": {
+    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "source": "live",
+    "url": "https://github.com/customer-terms/github-online-services-sla"
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
@@ -5024,10 +4773,1338 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2027-01-14T17:24:31Z",
+   "eligible_at": "2026-12-15T17:24:31Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 159,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-15T17:20:04Z",
+       "2026-12-15T19:30:15Z"
+      ]
+     ],
+     "broad_min": "130.1",
+     "components": [
+      "Dashboard",
+      "API"
+     ],
+     "end": "2026-12-15T19:30:15Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "5dc11d6305b40962d1d0a1524aab5b58eec91c5a07e8c5ddb832f72ede72b733",
+     "id": "k7gbhq72cbbr",
+     "impact": "major",
+     "link": "https://stspg.io/zmk08z76blrl",
+     "name": "Errors sending notifications",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-12-15T17:20:04Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "130.1",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "130.1",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.7083"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 620,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 7811,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 7811
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-11-08T10:53:59Z",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2027-01-31T00:00:00Z",
+   "eligible_at": null,
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 538,
+   "headline": "Supabase admits at most 15.0 minutes; the SLA allows 44.6. No claim.",
+   "history_complete": true,
+   "id": "supabase/pooler/2026-12",
+   "incidents": [
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Pooler"
+     ],
+     "end": "2026-12-17T18:10:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "7be28fd8a467cd64f6cfc84ce7b6c0019ea08a4c3c164a1d195f4a537e85a5f8",
+     "id": "01MA2ZK3KQ2T2N9DRQD9PF7P3T",
+     "impact": "minor",
+     "link": "",
+     "name": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+     "narrative": [
+      [
+       "2026-12-17T18:10:00Z",
+       "2026-12-17T18:25:00Z"
+      ]
+     ],
+     "narrative_min": "15.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some users may have experienced ECHECKOUTTIMEOUT errors when attempting to connect to their projects via the Shared Pooler",
+      "cause": "vendor",
+      "cause_quote": "Due to transient degradation of the Supavisor cluster in the ap-south-1 region",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-17T18:25:00Z",
+        "end_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December",
+        "proposed_service": "Pooler",
+        "service": "Pooler",
+        "severity": "degraded",
+        "start": "2026-12-17T18:10:00Z",
+        "start_quote": "Supavisor degradation in ap-south-1 from 18:10-18:25 UTC on 17 December"
+       }
+      ]
+     },
+     "start": "2026-12-17T18:10:00Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "44.6",
+    "broad_min": "0.0",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "15.0",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9663"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "BELOW_THRESHOLD",
+     "text": "Even counting every minute the vendor admits, uptime stays within the commitment."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 646,
+   "sample": false,
+   "scope": "Pooler",
+   "seconds": {
+    "allowance": 2678,
+    "broad": 0,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 900
+   },
+   "sla_text": {
+    "sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "source": "live",
+    "url": "https://supabase.com/sla"
+   },
+   "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2026-12-18T20:48:52Z",
+   "eligible_at": "2026-11-18T20:48:52Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 160,
+   "headline": "The window to ask Vercel for this credit has closed.",
+   "history_complete": true,
+   "id": "vercel/workflow/2026-11",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-11-18T20:44:33Z",
+       "2026-11-18T23:53:54Z"
+      ]
+     ],
+     "broad_min": "189.3",
+     "components": [
+      "Workflow"
+     ],
+     "end": "2026-11-18T23:53:54Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
+     "id": "c83fx5n8008f",
+     "impact": "major",
+     "link": "https://stspg.io/mskmcg5p67tp",
+     "name": "Delays in observability data",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-11-18T20:44:33Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "4.3",
+    "broad_min": "189.3",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "189.3",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.5616"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 621,
+   "sample": false,
+   "scope": "Workflow",
+   "seconds": {
+    "allowance": 259,
+    "broad": 11361,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 11361
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-12-05T18:29:29Z",
+   "eligible_at": "2026-11-05T18:29:29Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 161,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-11",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-11-05T18:25:10Z",
+       "2026-11-05T18:50:23Z"
+      ]
+     ],
+     "broad_min": "25.2",
+     "components": [
+      "Dashboard",
+      "Builds"
+     ],
+     "end": "2026-11-05T18:50:23Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "b7f5f41d5e0edcbd63b9ad8a97318334bcde5991b1c313e24aaea4c407300fb2",
+     "id": "w661l7k3kf4p",
+     "impact": "minor",
+     "link": "https://stspg.io/y6fmg7s9m5t2",
+     "name": "Build delays and degraded Vercel Dashboard performance",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-11-05T18:25:10Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-18T20:44:33Z",
+       "2026-11-18T23:53:54Z"
+      ]
+     ],
+     "broad_min": "189.3",
+     "components": [
+      "Observability"
+     ],
+     "end": "2026-11-18T23:53:54Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
+     "id": "c83fx5n8008f",
+     "impact": "major",
+     "link": "https://stspg.io/mskmcg5p67tp",
+     "name": "Delays in observability data",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-11-18T20:44:33Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "4.3",
+    "broad_min": "214.5",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "214.5",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.5033"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 622,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 259,
+    "broad": 12874,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 12874
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-11-08T10:53:59Z",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2026-12-31T00:00:00Z",
+   "eligible_at": null,
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 584,
+   "headline": "We do not hold the whole period yet, so we cannot say the commitment was met or missed.",
+   "history_complete": false,
+   "id": "supabase/storage/2026-11",
+   "incidents": [
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Storage"
+     ],
+     "end": "2026-11-12T14:56:11Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
+     "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
+     "impact": "minor",
+     "link": "",
+     "name": "Storage request degradation in eu-west-1",
+     "narrative": [
+      [
+       "2026-11-12T14:14:00Z",
+       "2026-11-12T14:18:00Z"
+      ],
+      [
+       "2026-11-12T14:25:00Z",
+       "2026-11-12T14:29:00Z"
+      ]
+     ],
+     "narrative_min": "8.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-12T14:18:00Z",
+        "end_quote": "Between 14:14-14:18 UTC",
+        "proposed_service": "Storage",
+        "service": "Storage",
+        "severity": "degraded",
+        "start": "2026-11-12T14:14:00Z",
+        "start_quote": "Between 14:14-14:18 UTC"
+       },
+       {
+        "end": "2026-11-12T14:29:00Z",
+        "end_quote": "and 14:25-14:29",
+        "proposed_service": "Storage",
+        "service": "Storage",
+        "severity": "degraded",
+        "start": "2026-11-12T14:25:00Z",
+        "start_quote": "and 14:25-14:29"
+       }
+      ]
+     },
+     "start": "2026-11-12T14:48:12Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "43.2",
+    "broad_min": "0.0",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "8.0",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9814"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "INCOMPLETE_HISTORY",
+     "text": "We do not hold every incident for this period, so the total is not known."
+    }
+   ],
+   "receipt": 648,
+   "sample": false,
+   "scope": "Storage",
+   "seconds": {
+    "allowance": 2592,
+    "broad": 0,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 480
+   },
+   "sla_text": {
+    "sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "source": "live",
+    "url": "https://supabase.com/sla"
+   },
+   "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-11-08T10:53:59Z",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2026-12-31T00:00:00Z",
+   "eligible_at": null,
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 585,
+   "headline": "We do not hold the whole period yet, so we cannot say the commitment was met or missed.",
+   "history_complete": false,
+   "id": "supabase/pooler/2026-11",
+   "incidents": [
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Pooler"
+     ],
+     "end": "2026-11-08T12:35:48Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
+     "id": "01M6XCPARB0V5QQ23RKW273S1F",
+     "impact": "none",
+     "link": "",
+     "name": "Interruption in connections to Supavisor in eu-west-2",
+     "narrative": [
+      [
+       "2026-11-08T09:42:00Z",
+       "2026-11-08T09:52:00Z"
+      ]
+     ],
+     "narrative_min": "10.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for some users",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-08T09:52:00Z",
+        "end_quote": "and 09:52 GMT",
+        "proposed_service": "Pooler",
+        "service": "Pooler",
+        "severity": "unavailable",
+        "start": "2026-11-08T09:42:00Z",
+        "start_quote": "between 09:42"
+       }
+      ]
+     },
+     "start": "2026-11-08T10:53:59Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "43.2",
+    "broad_min": "0.0",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "10.0",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9768"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "INCOMPLETE_HISTORY",
+     "text": "We do not hold every incident for this period, so the total is not known."
+    }
+   ],
+   "receipt": 649,
+   "sample": false,
+   "scope": "Pooler",
+   "seconds": {
+    "allowance": 2592,
+    "broad": 0,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 600
+   },
+   "sla_text": {
+    "sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "source": "live",
+    "url": "https://supabase.com/sla"
+   },
+   "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2026-11-09T00:20:17Z",
+   "eligible_at": "2026-10-10T00:20:17Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 162,
+   "headline": "The window to ask Vercel for this credit has closed.",
+   "history_complete": true,
+   "id": "vercel/workflow/2026-10",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-10-10T00:15:50Z",
+       "2026-10-10T01:37:00Z"
+      ]
+     ],
+     "broad_min": "81.1",
+     "components": [
+      "Workflow"
+     ],
+     "end": "2026-10-10T01:37:00Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
+     "id": "bpzq72pgngc7",
+     "impact": "major",
+     "link": "https://stspg.io/mz4bqspyxvy7",
+     "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-10T00:15:49Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "81.1",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "81.1",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.8181"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-10",
+   "period_end": "2026-11-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-10-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 623,
+   "sample": false,
+   "scope": "Workflow",
+   "seconds": {
+    "allowance": 267,
+    "broad": 4870,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 4870
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2026-11-05T16:15:26Z",
+   "eligible_at": "2026-10-06T16:15:26Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 163,
+   "headline": "The window to ask Vercel for this credit has closed.",
+   "history_complete": true,
+   "id": "vercel/content-serving/2026-10",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-10-06T16:10:59Z",
+       "2026-10-06T16:26:49Z"
+      ]
+     ],
+     "broad_min": "15.8",
+     "components": [
+      "Routing Middleware"
+     ],
+     "end": "2026-10-06T16:26:49Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "8732cccedb3ab3815f58cbc5c5002fbf7b7618833b4a68e5536d9cec42d50173",
+     "id": "1dp8c0nfchtg",
+     "impact": "major",
+     "link": "https://stspg.io/l76txmwrzdcp",
+     "name": "Vercel Auth login failures for pages with Deployment Protection enabled",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-06T16:10:59Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "15.8",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "15.8",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9645"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-10",
+   "period_end": "2026-11-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-10-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 624,
+   "sample": false,
+   "scope": "Content serving",
+   "seconds": {
+    "allowance": 267,
+    "broad": 950,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 950
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-11-09T00:20:17Z",
+   "eligible_at": "2026-10-10T00:20:17Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 164,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-10",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-10-10T00:15:50Z",
+       "2026-10-10T01:37:00Z"
+      ]
+     ],
+     "broad_min": "81.1",
+     "components": [
+      "Drains",
+      "Logs",
+      "Observability"
+     ],
+     "end": "2026-10-10T01:37:00Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
+     "id": "bpzq72pgngc7",
+     "impact": "major",
+     "link": "https://stspg.io/mz4bqspyxvy7",
+     "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-10T00:15:49Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-10-12T13:35:07Z",
+       "2026-10-12T20:11:12Z"
+      ]
+     ],
+     "broad_min": "396.0",
+     "components": [
+      "Builds",
+      "Git Integrations"
+     ],
+     "end": "2026-10-12T20:11:12Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "8bc0beabe96e8a86bfc806bb2c8cea346436896d800f60dd15ab7ab9ee340d35",
+     "id": "sps6n39gm4sg",
+     "impact": "major",
+     "link": "https://stspg.io/cfrfjg8fqxfr",
+     "name": "Increased build and deployment failures",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-12T13:35:07Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-10-23T16:31:02Z",
+       "2026-10-23T17:32:46Z"
+      ]
+     ],
+     "broad_min": "61.7",
+     "components": [
+      "Logs",
+      "Observability"
+     ],
+     "end": "2026-10-23T17:32:46Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "d8479e1c52fd3229fece963576429659e95c28c1967d6cc845d59c1403b136ac",
+     "id": "4lgcbsr7l8xn",
+     "impact": "minor",
+     "link": "https://stspg.io/ywxtzgsnw6dn",
+     "name": "Delays in Logs and Observability data",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-23T16:31:02Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "538.9",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "538.9",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "98.7926"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-10",
+   "period_end": "2026-11-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-10-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 625,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 32339,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 32339
+   },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-10-01T20:03:56Z",
    "eligible_at": "2026-09-01T20:03:56Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 165,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -5143,6 +6220,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.3",
     "broad_min": "181.9",
@@ -5169,31 +6248,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -5204,7 +6289,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 260,
+   "receipt": 626,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -5215,6 +6300,11 @@
     "strict": 0,
     "upper": 10919
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -5223,10 +6313,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2026-09-16T14:34:55Z",
    "eligible_at": "2026-08-17T14:34:55Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 166,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -5261,6 +6354,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "414.9",
@@ -5287,26 +6382,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -5317,7 +6417,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 166,
+   "receipt": 627,
    "sample": false,
    "scope": "Firewall",
    "seconds": {
@@ -5328,6 +6428,11 @@
     "strict": 0,
     "upper": 24898
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -5336,10 +6441,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2026-09-19T17:51:00Z",
    "eligible_at": "2026-08-20T17:51:00Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 167,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -5374,6 +6482,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "47.4",
@@ -5400,26 +6510,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -5430,7 +6545,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 167,
+   "receipt": 628,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -5441,6 +6556,11 @@
     "strict": 0,
     "upper": 2847
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -5449,10 +6569,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-09-05T16:41:37Z",
    "eligible_at": "2026-08-06T16:41:37Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 168,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -5598,6 +6721,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "649.4",
@@ -5624,31 +6749,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -5659,7 +6790,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 261,
+   "receipt": 629,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -5670,6 +6801,11 @@
     "strict": 0,
     "upper": 38967
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -5678,10 +6814,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2026-07-31T17:01:30Z",
    "eligible_at": "2026-07-01T17:01:30Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 169,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -5743,6 +6882,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "138.4",
@@ -5769,26 +6910,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -5799,7 +6945,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 262,
+   "receipt": 630,
    "sample": false,
    "scope": "Workflow",
    "seconds": {
@@ -5810,6 +6956,11 @@
     "strict": 0,
     "upper": 8307
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -5818,10 +6969,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2026-08-22T07:38:15Z",
    "eligible_at": "2026-07-23T07:38:15Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 170,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -5856,6 +7010,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "45.0",
@@ -5882,26 +7038,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -5912,7 +7073,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 170,
+   "receipt": 631,
    "sample": false,
    "scope": "Firewall",
    "seconds": {
@@ -5923,6 +7084,11 @@
     "strict": 0,
     "upper": 2701
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -5931,10 +7097,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
    "deadline": "2026-08-01T16:36:22Z",
    "eligible_at": "2026-07-02T16:36:22Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 171,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -5998,6 +7167,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "81.5",
@@ -6024,26 +7195,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -6054,7 +7230,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 263,
+   "receipt": 632,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -6065,6 +7241,11 @@
     "strict": 0,
     "upper": 4893
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -6073,10 +7254,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-08-01T16:36:22Z",
    "eligible_at": "2026-07-02T16:36:22Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 172,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -6310,6 +7494,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.4",
     "broad_min": "554.4",
@@ -6336,31 +7522,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -6371,7 +7563,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 264,
+   "receipt": 633,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -6382,6 +7574,11 @@
     "strict": 3296,
     "upper": 33264
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -6390,10 +7587,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Vercel's status feed starts at 2026-06-25T07:45:00Z. This period began at 2026-06-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": null,
    "customer_windows": [],
    "deadline": "2026-07-25T07:49:19Z",
    "eligible_at": "2026-06-25T07:49:19Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 173,
    "headline": "The window to ask Vercel for this credit has closed.",
@@ -6428,6 +7628,8 @@
      "strict_min": "0.0"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.3",
     "broad_min": "358.3",
@@ -6454,26 +7656,31 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -6484,7 +7691,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 173,
+   "receipt": 634,
    "sample": false,
    "scope": "Workflow",
    "seconds": {
@@ -6495,6 +7702,11 @@
     "strict": 0,
     "upper": 21502
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
@@ -6503,10 +7715,13 @@
   {
    "before_filing": [],
    "claim_draft": "",
+   "coverage_note": "Our copy of Vercel's status feed starts at 2026-06-25T07:45:00Z. This period began at 2026-06-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-06-25T07:45:00Z",
    "covered": false,
    "customer_windows": [],
    "deadline": "2026-07-26T13:12:28Z",
    "eligible_at": "2026-06-26T13:12:28Z",
+   "evidence_help": null,
    "evidence_request": [],
    "first_receipt": 174,
    "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
@@ -6546,6 +7761,8 @@
      "strict_min": "66.2"
     }
    ],
+   "investigation": null,
+   "measured_in": "minutes",
    "numbers": {
     "allowance_min": "4.3",
     "broad_min": "114.8",
@@ -6572,31 +7789,37 @@
    "quotes": [
     {
      "key": "commitment",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "available 99.99% of the time"
     },
     {
      "key": "period",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "during an applicable calendar month"
     },
     {
      "key": "deadline",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
     },
     {
      "key": "evidence",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
     },
     {
      "key": "scope_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
     },
     {
      "key": "cause_exclusion",
+     "on_archived_copy": false,
      "on_live_page": true,
      "text": "excluding any outages caused by the failure of any third-party vendor"
     }
@@ -6607,7 +7830,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 265,
+   "receipt": 635,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -6618,12 +7841,17 @@
     "strict": 3972,
     "upper": 6892
    },
+   "sla_text": {
+    "sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "source": "live",
+    "url": "https://vercel.com/legal/sla"
+   },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T17:07:58Z",
- "run": "20261230T170758Z"
+ "generated_at": "2026-12-30T17:23:46Z",
+ "run": "20261230T172346Z"
 }

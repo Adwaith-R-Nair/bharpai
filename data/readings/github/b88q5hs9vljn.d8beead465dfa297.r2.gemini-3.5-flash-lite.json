@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "A brief network disruption in one of our regions overloaded the internal DNS service in several of our application clusters.",
+  "windows": [
+   {
+    "end_quote": "Service recovered automatically by 15:51 UTC.",
+    "end_utc": "2026-12-10T15:51:00Z",
+    "service": "API Requests",
+    "severity": "unavailable",
+    "start_quote": "between 15:47 and 15:51 UTC",
+    "start_utc": "2026-12-10T15:47:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "e2505f798456ef642bbc3f2c02458b1f49c48be70953d86b8eddb7f728d882b7",
+ "format": 2,
+ "incident": "b88q5hs9vljn",
+ "incident_hash": "d8beead465dfa29731b609aab9404eae3d44ce9c860e1ab992b207de5ab4d9b5",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"API Requests\",\n      \"start_utc\": \"2026-12-10T15:47:00Z\",\n      \"end_utc\": \"2026-12-10T15:51:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 15:47 and 15:51 UTC\",\n      \"end_quote\": \"Service recovered automatically by 15:51 UTC.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"A brief network disruption in one of our regions overloaded the internal DNS service in several of our application clusters.\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "08d8d0f7c9dfa87f7007b32cf20b85a4a4278dc3b596a6a92dceaaa5b559a8cb",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"e2505f798456ef642bbc3f2c02458b1f49c48be70953d86b8eddb7f728d882b7\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"d8beead465dfa29731b609aab9404eae3d44ce9c860e1ab992b207de5ab4d9b5\",\"incident\":\"b88q5hs9vljn\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":6644,\"prompt_sha256\":\"504fb87ff0b4aa66a4897cbbd9d2135f681d7202dc13bdfc91725ef155990d3c\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":709,\"tokens_out\":190,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T172346Z\",\"ts\":\"2026-12-30T17:23:46Z\"}",
+  "prev": "ea1a43704c74142c6ec4aaa181ef8c57c63ff1a157f853e85ea38ac96d10d5b6",
+  "seq": 611,
+  "sig": "P1UTexOlU8DMT0qiv8TSQEdAGRUuLWsHg0gMXX+CVmG3CB9QnmFIljkwb4+UjxgAhJQVD8iebJtohCpR56JiDw=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

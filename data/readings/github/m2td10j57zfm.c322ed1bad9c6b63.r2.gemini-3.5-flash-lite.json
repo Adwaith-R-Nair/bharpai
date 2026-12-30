@@ -1,0 +1,27 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some PRs",
+  "cause": "vendor",
+  "cause_quote": "We’ve rolled back the change contributing to elevated error rates",
+  "windows": []
+ },
+ "answer_sha256": "a6d184686dfa3ac46c7e5b25f8ae03560861688a647cd83e7a6da015959a4174",
+ "format": 2,
+ "incident": "m2td10j57zfm",
+ "incident_hash": "c322ed1bad9c6b63b01b145ae1febe80975f57b681928480932849a966904b76",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"We’ve rolled back the change contributing to elevated error rates\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some PRs\"\n}",
+ "receipt": {
+  "hash": "c9c69b3e3be874beff0c052ced9185a699f21f08999daddf6e56f9d90e59ebf8",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":0,\"answer_sha256\":\"a6d184686dfa3ac46c7e5b25f8ae03560861688a647cd83e7a6da015959a4174\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"c322ed1bad9c6b63b01b145ae1febe80975f57b681928480932849a966904b76\",\"incident\":\"m2td10j57zfm\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":990,\"prompt_sha256\":\"31f6ef5f4928cceed31eb4facf7c4095e1ded8f4dd993aa0a4d08bce1d954df1\",\"prompt_version\":\"r2\",\"proposed\":0,\"tokens_in\":680,\"tokens_out\":58,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T172346Z\",\"ts\":\"2026-12-30T17:23:46Z\"}",
+  "prev": "eef441179b14fe29dd0bd91b28af616489ad371c98215d63f41a41a4f72085bc",
+  "seq": 606,
+  "sig": "ichgRAkSsQH4nx14OLLtKbDnTF97pb2cxDO5+eNf/Y4yPocEG+1iXuRmna7TwJXnx8oh/RCxak0uI30jzV3aBA=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "infrastructure saturation and aggressive retry behavior caused a backlog of background jobs",
+  "windows": [
+   {
+    "end_quote": "On December 2, 2026, from 22:17 to 23:06 UTC, GitHub experienced delays in notification delivery for approximately 49 minutes.",
+    "end_utc": "2026-12-02T23:06:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "On December 2, 2026, from 22:17 to 23:06 UTC, GitHub experienced delays in notification delivery for approximately 49 minutes.",
+    "start_utc": "2026-12-02T22:17:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "681ac3ca4e1a4199e13e0343e86dc71d3ed91284da514540dd3e20364e5172f0",
+ "format": 2,
+ "incident": "fz3np48rbd0h",
+ "incident_hash": "e2eb07a1c0e746bc99e5e333e9d8a33fdfd22119916f85a6698540c05e56b67f",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-12-02T22:17:00Z\",\n      \"end_utc\": \"2026-12-02T23:06:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On December 2, 2026, from 22:17 to 23:06 UTC, GitHub experienced delays in notification delivery for approximately 49 minutes.\",\n      \"end_quote\": \"On December 2, 2026, from 22:17 to 23:06 UTC, GitHub experienced delays in notification delivery for approximately 49 minutes.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"infrastructure saturation and aggressive retry behavior caused a backlog of background jobs\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "bb2039736f66489df8134a33b17a382dee4c97c2ea8a0e7c63506defcea8a997",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"681ac3ca4e1a4199e13e0343e86dc71d3ed91284da514540dd3e20364e5172f0\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"e2eb07a1c0e746bc99e5e333e9d8a33fdfd22119916f85a6698540c05e56b67f\",\"incident\":\"fz3np48rbd0h\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1585,\"prompt_sha256\":\"7a1109c5e49508d1ba262b7b925b22717bac1b1323c49d59bec7a4f8a831f663\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":766,\"tokens_out\":234,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T172346Z\",\"ts\":\"2026-12-30T17:23:46Z\"}",
+  "prev": "08d8d0f7c9dfa87f7007b32cf20b85a4a4278dc3b596a6a92dceaaa5b559a8cb",
+  "seq": 612,
+  "sig": "IWXFo4MWrzauXP1UZC6q0KOvgTVp7axmc0E7TDSaI6eaPXIpEC7fu5TmuY9q3mEDMGjKAj8AmLiGe0JLOrGnBg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
