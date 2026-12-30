@@ -38,7 +38,8 @@ ABOUT_INCIDENT = ("product", "outside_cause", "free_plan_only", "limited_audienc
 
 HELP = {
     "list_updates": 'list_updates(incident): the number, time, status and first words of each update.',
-    "read_update": 'read_update(incident, n, part): the full text of update n. part is 1 unless told there is more.',
+    "read_update": 'read_update(incident, n, part): the full text of update n, or of all updates when n is 0. '
+                   'part is 1 unless told there is more.',
     "find_times": 'find_times(incident): every clock time in the vendor\'s sentences, with words you can quote.',
     "search_sla": 'search_sla(words): the sentences of the vendor\'s SLA page that hold these words. '
                   'Give one to four words. It matches words, not meaning.',
@@ -140,14 +141,14 @@ def _word_pattern(word: str) -> re.Pattern[str]:
     return re.compile(rf"(?<!\w){stem}", re.IGNORECASE)
 
 
-class SlaText:
-    """The visible text of the SLA page, cut into sentences that can be searched."""
+class Sentences:
+    """A text cut into sentences that can be searched: the SLA page, or one update."""
 
     def __init__(self, text: str) -> None:
         self.text = squash(text)
         self.spans: list[tuple[int, int]] = []
         start = 0
-        for match in re.finditer(r"[.!?]\s+(?=[\w\"“(<])", self.text):
+        for match in re.finditer(r"[.!?]\s+(?=[\w\"“<])", self.text):
             self.spans.append((start, match.start() + 1))
             start = match.end()
         if start < len(self.text):
@@ -193,7 +194,7 @@ class Toolbox:
     """Runs one goal's actions inside its grant and keeps what passed the checks."""
     vendor: Vendor
     incidents: Mapping[str, Incident]
-    sla: SlaText
+    sla: Sentences
     grant: Grant
     checks: Checks
     products: tuple[str, ...] = ()                             # the closed list a product note may name
@@ -213,7 +214,9 @@ class Toolbox:
             if tool not in self.grant.tools:
                 raise Refused("TOOL_NOT_GRANTED", f"{tool} is not granted. Granted: {', '.join(self.grant.tools)}")
             wanted, args = self._arguments(tool, action)
-            key = repr((tool, sorted(wanted.items())))
+            key = repr((tool, sorted(wanted.items()))).lower()
+            if tool == "search_sla":        # "Service" and "services" give the same answer
+                key = repr(sorted(word.rstrip("s") for word in re.findall(r"\w+", wanted["words"].lower())))
             if key in self.done:
                 raise Refused("REPEATED_ACTION", "you already did this. The answer is above")
             result, short = getattr(self, "_" + tool)(**wanted)
@@ -272,15 +275,17 @@ class Toolbox:
 
     def _read_update(self, incident: str, n: int, part: int) -> tuple[str, str]:
         updates = self._granted(incident).updates
-        if not 1 <= n <= len(updates):
+        if not 0 <= n <= len(updates):
             raise Refused("BAD_ARGS", f"there is no update {n}. There are {len(updates)}")
-        body = squash(updates[n - 1].body)
+        chosen = range(1, len(updates) + 1) if n == 0 else [n]
+        body = "\n".join(f"U{i} {iso(updates[i - 1].at)} {updates[i - 1].status}: {squash(updates[i - 1].body)}"
+                         for i in chosen)
         pages = max(1, -(-len(body) // PAGE_CHARS))
         if not 1 <= part <= pages:
-            raise Refused("BAD_ARGS", f"update {n} has {pages} part(s)")
+            raise Refused("BAD_ARGS", f"there are {pages} part(s) to read")
         text = body[(part - 1) * PAGE_CHARS:part * PAGE_CHARS]
         more = f"\n(part {part} of {pages})" if pages > 1 else ""
-        return f"U{n} {iso(updates[n - 1].at)} {updates[n - 1].status}: {text}{more}", f"{len(text)} characters read"
+        return text + more, f"{len(text)} characters read"
 
     def _find_times(self, incident: str) -> tuple[str, str]:
         found = self._granted(incident)
@@ -317,7 +322,10 @@ class Toolbox:
     # ------------------------------------------------------------ findings
 
     def _propose_window(self, incident: str, **window: str) -> tuple[str, str]:
-        reading = self.checks.window(self.vendor, self._granted(incident), {
+        found = self._granted(incident)
+        for name in ("start_quote", "end_quote"):
+            window[name] = self._with_context(found, window[name])
+        reading = self.checks.window(self.vendor, found, {
             "windows": [window], "cause": "unstated", "cause_quote": "", "audience": "all", "audience_quote": ""})
         if not reading.accepted:
             veto = reading.vetoes[0]
@@ -328,6 +336,17 @@ class Toolbox:
             self.windows.append(kept)
         text = f"accepted {kept['start']} to {kept['end']} for {kept['service']}"
         return text, text
+
+    def _with_context(self, incident: Incident, quote: str) -> str:
+        """A bare "11:34" is in the text but tells a person nothing, and it hides the day the vendor
+        wrote beside it from the date check. So a very short quote is replaced by its sentence."""
+        parts = self.checks.parts(incident)
+        places = self.checks.where(quote, parts)
+        if not places or len(quote.split()) >= MIN_WORDS:
+            return quote
+        whole = Sentences(parts[places[0]]).sentence_of(quote)
+        at = whole.find(quote)
+        return around(whole, at, at + len(quote), SNIPPET) if at >= 0 else quote
 
     def _note_sentence(self, source: str, quote: str, about: str, service: str) -> tuple[str, str]:
         if source.lower() == "sla":
@@ -342,7 +361,8 @@ class Toolbox:
 
     def _sla_note(self, quote: str, about: str) -> dict[str, Any]:
         if about not in ABOUT_SLA:
-            raise Refused("BAD_ARGS", f"about must be one of {', '.join(ABOUT_SLA)} for the SLA")
+            raise Refused("BAD_ARGS", f"for the SLA, about is one of {', '.join(ABOUT_SLA)}. "
+                                      "For words from an incident, source is the incident's id")
         if len(quote.split()) < MIN_WORDS:
             raise Refused("QUOTE_TOO_SHORT", f"quote at least {MIN_WORDS} words of the sentence")
         if len(quote) > SENTENCE or not self.checks.where(quote, [self.sla.text]):
@@ -356,11 +376,13 @@ class Toolbox:
     def _incident_note(self, source: str, quote: str, about: str, service: str) -> dict[str, Any]:
         incident = self._granted(source)
         if about not in ABOUT_INCIDENT:
-            raise Refused("BAD_ARGS", f"about must be one of {', '.join(ABOUT_INCIDENT)} for an incident")
+            raise Refused("BAD_ARGS", f"for an incident, about is one of {', '.join(ABOUT_INCIDENT)}")
         if len(quote) > 240 or not self.checks.where(quote, self.checks.parts(incident)):
             raise Refused("QUOTE_NOT_IN_SOURCE", "these words are not in the incident's own text, word for word, "
                                                  "inside one update, in at most 240 characters")
-        note = {"source": source, "about": about, "quote": quote, "sentence": quote}
+        text = self.checks.parts(incident)[self.checks.where(quote, self.checks.parts(incident))[0]]
+        note = {"source": source, "about": about, "quote": quote,
+                "sentence": Sentences(text).sentence_of(quote) or quote}
         if about == "product":
             if service not in self.products:
                 raise Refused("SERVICE_NOT_LISTED", f"service must be one of: {', '.join(self.products)}")
