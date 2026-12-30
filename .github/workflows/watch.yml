@@ -1,6 +1,6 @@
 name: watch
 
-# The unattended run. Twice an hour it reads the vendors, decides, signs the
+# The unattended run. On a half-hourly schedule it reads the vendors, decides, signs the
 # receipts, commits them to the `ledger` branch and republishes the dashboard.
 # Nobody presses anything.
 

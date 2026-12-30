@@ -4,14 +4,14 @@
 
 Live dashboard: https://adwaith-r-nair.github.io/bharpai/
 
-When a cloud or SaaS vendor misses its uptime promise, you are owed a service credit. You only get it if you ask, with evidence, before a deadline. Most teams never ask, and the tools that do the asking for them turn a status page straight into "you are owed money", which is wrong most of the time.
+When a cloud or SaaS vendor misses its uptime promise, you are owed a service credit. You only get it if you ask, with evidence, before a deadline. A status page alone does not settle it: the SLAs read here measure the buyer's own service, ask for the buyer's logs and carve out causes. "The vendor was down, so you are owed money" skips the hard part.
 
-Bharpai (Hindi: making good a loss) is an autonomous agent that does the careful version of that job. Twice an hour, with nobody pressing anything, it:
+Bharpai (Hindi: making good a loss) is an autonomous agent that does the careful version of that job. On every run, with nobody pressing anything, it:
 
 1. reads each vendor's public status feed and keeps a copy of every incident,
 2. fetches the vendor's SLA page again and checks that every sentence it relies on is still there, word for word,
 3. computes how much downtime the vendor itself admits, as a lower and an upper bound,
-4. has a model read the vendor's written updates for time windows the status flags missed, and throws out every proposal whose quote is not in the text,
+4. has a model read the vendor's written updates for time windows the status flags missed, for a stated cause and for who was affected, and throws out every proposal whose quote is not in the text,
 5. lets plain code decide the outcome, and
 6. signs a receipt for every decision into an append-only ledger that anyone can verify, in the terminal or in the browser.
 
@@ -27,15 +27,17 @@ Built for the Zyrelyx Global AI Hackathon, 30 to 31 December 2026.
 
 ## What makes it different
 
-**The model cannot create a claim.** The model reads prose and proposes time windows. Code checks each one: the quoted words must be in the vendor's text, the clock time must be inside the quote, the window must sit near the incident. What survives can only widen the upper bound, which can turn a refusal into a question for a person. It can never turn anything into "ready to file". A test checks this over more than 300,000 combinations of inputs (`tests/test_gate.py`).
+**What the model reads can only add doubt.** The model reads the vendor's write-up and proposes time windows, a stated cause and who was affected. Code checks each one: the quoted words must sit inside one update of the vendor's text as whole words, the clock time must be written in the quote, the window must sit near the incident. What survives can widen the upper bound, which can turn a refusal into a question for a person. It can also hold a claim back: an outside cause the SLA excludes, an incident the vendor limits to free plans, or a write-up the reader failed to read. It cannot move a deadline, change what is covered, add to the minutes a claim rests on, or turn anything into "ready to file". Two tests check this. One runs the gate over 622,080 combinations of facts (`tests/test_gate.py`). The other throws random model readings at whole cases under three deadline rules, more than 9,000 case checks, and requires the deadline, the coverage and the defensible minutes to stay exactly as code alone set them (`tests/test_review.py`).
 
-**Every number is tied to a sentence.** The registry (`src/bharpai/registry/vendors.toml`) holds each vendor's commitment, credit tiers and deadline next to the sentence it was copied from. The file will not load if a number is not inside its own quote. If the live SLA page stops containing a sentence, that vendor is quarantined and every case for it is refused.
+**Every number is tied to a sentence.** The registry (`src/bharpai/registry/vendors.toml`) holds each vendor's commitment, credit tiers and deadline next to the sentence it was copied from. The file will not load if a commitment, a credit percentage, a tier boundary or a deadline in days is not written in its own quote. If the live SLA page stops containing a sentence, that vendor is quarantined and every case for it is refused.
 
-**Missing data is never a yes.** Feed down, SLA page unreadable, plan unknown, component not mapped, history incomplete: each has its own reason code, and none of them ends as "ready to file".
+**Missing data is never a yes.** Feed down, SLA page unreadable, plan unknown, component not mapped, history incomplete, a gap in the buyer's log, a write-up the reader could not read: each has its own reason code, and none of them ends as "ready to file". An incident that drops out of sight while still open is frozen at the moment it was last seen.
 
-**It reaches only what it must.** Plain fetches go through a default-deny policy: GET only, HTTPS only, only the hosts in the registry, every redirect checked again. The model is reached at one fixed host. A test fails if any other module opens a connection.
+**It reaches only what it must.** Plain fetches go through a default-deny policy: GET only, HTTPS only, only the hosts in the registry, every redirect checked again, proxy settings in the environment ignored. The model is reached at one fixed host, and its key is never sent along a redirect. A test fails if any other module opens a connection.
 
-**The log is the product.** Each run appends signed, hash-chained receipts to the `ledger` branch. When a vendor edits an incident after the fact, both versions are kept and the case is decided again, with a receipt that points at the one it replaces.
+**The log is the product.** Each run appends signed, hash-chained receipts to the `ledger` branch. When a vendor edits an incident after the fact, both versions are kept and the case is decided again, with a receipt that points at the one it replaces. The page checks every signature in your browser and then checks that each outcome it shows is the one that was signed.
+
+**It was attacked before it was submitted.** Two other model families were given a clean copy and asked to break it. They found real holes, including two ways a model reading could still reach a claim. Each one is fixed and kept as a test. The list, with what was not fixed, is in [`docs/ATTACKS.md`](docs/ATTACKS.md).
 
 ## How it works
 
@@ -104,14 +106,18 @@ python3 -m bharpai keygen --env .env --pub my-keys.json
 python3 -m bharpai run --data data --tenant tenants/example.toml --no-model
 python3 -m bharpai verify --data data --keys my-keys.json
 
-# 4. The dashboard for your run.
-python3 -m bharpai site --data data --keys my-keys.json --out _site
+# 4. The same for a made-up buyer whose logs were written by a script. One case ends ready to file.
+python3 -m bharpai run --data data-sample --tenant tenants/sample.toml --no-model
+python3 -m bharpai verify --data data-sample --keys my-keys.json
+
+# 5. The dashboard for both runs.
+python3 -m bharpai site --data data --keys my-keys.json --out _site --extra sample=data-sample
 python3 -m http.server -d _site 8000
 ```
 
 To include the model step, put a Gemini API key in `.env` as `GEMINI_API_KEY` and drop `--no-model`. Without a key the agent still runs; it just reads no prose.
 
-To watch your own vendors, copy `tenants/example.toml`, list what you use, and point `evidence` at a log of `time,target,ok|fail` lines if you have one.
+To watch your own vendors, copy `tenants/example.toml`, list what you use, and point `evidence` at a log of `time,target,ok|fail` lines if you have one. Say which of the things you use that log measures with `evidence_for`. A log counts only for those, and only for the time between two checks.
 
 ## Status
 
@@ -126,7 +132,8 @@ This table is the only place that says what works. A row says "run" only after t
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10) |
 | GitHub | quarantined: its SLA document address returned HTTP 500 on every try, so nothing is pinned and every GitHub case is refused |
 | Model reading of write-ups | run locally and scored, see below. In the scheduled run it is on only once the repository has a `GEMINI_API_KEY` secret; the dashboard says which |
-| Buyer log path (ready to file) | run in tests with made-up logs only. No real buyer log has been through it |
+| Buyer log path (ready to file) | run: the scheduled run also decides for a second, made-up buyer (`tenants/sample.toml`) whose logs were written by `tenants/make_sample_logs.py`. Its one ready-to-file case is marked as sample data on the page, in the receipt and in the draft. No real buyer log has been through it |
+| Outside review | run: Codex CLI and Gemini CLI on a clean copy, 30 Dec 2026. Findings and fixes in `docs/ATTACKS.md`, one test per finding in `tests/test_review.py` |
 | Filing a claim | not built, on purpose |
 
 ## Measured
@@ -135,7 +142,7 @@ The model is used in one place: reading a vendor's write-up for time windows. Th
 
 | First run on held-out incidents, 30 Dec 2026 | |
 |---|---|
-| Incidents read | 41 of 41, no failed calls |
+| Incidents with an answer from the model | 41 of 41 |
 | Windows the agent accepted that match a label | 28 of 28 |
 | Windows accepted with no support in the labels | 0 |
 | Labelled windows the agent found | 28 of 32 |
@@ -143,6 +150,8 @@ The model is used in one place: reading a vendor's write-up for time windows. Th
 | The model's raw proposals that match a label, before the code checks | 28 of 32 |
 
 The code checks removed all 4 raw proposals that matched no label and removed nothing that was labelled. The 4 misses are all second windows inside incidents where the main window was found.
+
+After the outside review the quote checks were made stricter. Re-scoring the same stored answers gives the same table, row for row (`eval/report_after_review.json`). That second number is not an unseen one: the re-score caught a mistake in the first stricter rule, which was then fixed.
 
 This is a small test: one run, 32 labelled windows, a model as labeller. The method, every failure and the limits are in [`eval/RESULTS.md`](eval/RESULTS.md). To re-score it yourself with no key and no network:
 
@@ -157,13 +166,18 @@ PYTHONPATH=src python3 eval/run_eval.py score eval mine.json
 - It does not know your contract. It reads the vendor's public SLA. A negotiated agreement overrides it.
 - It does not turn credit percentages into money. It never sees your bill.
 - It does not judge whether an incident "really" affected you. Where the SLA asks for your logs, it asks you for them.
-- The buyer in the public run is an example profile with no logs, so the public run cannot show a "ready to file" case for a vendor whose SLA requires logs. That is what should happen.
+- Both buyers in the public run are made up. The first has no logs, so it cannot reach "ready to file" for a vendor whose SLA requires logs. That is what should happen. The second has logs written by a script, so its one ready case shows the path and nothing more.
+- It does not know your billing dates. Months are calendar months in UTC. Where an SLA counts in billing months (Cloudflare), the deadline shown is the earliest date that wording allows, one month after each incident began.
+- It does not check every condition an SLA sets. A notice clause such as Cloudflare's five business days is quoted on the draft for a person to confirm.
+- The reader trusts the vendor's own text. A sentence planted in a vendor write-up would pass the quote checks. The harm is bounded, because a reading can only widen an upper bound or hold a claim back.
+- Times are kept to the whole second, so a window can be off by under a second at each end.
+- The signature chain shows that no receipt was changed or taken out of the middle. Receipts cut off the end are caught by the head the run summary records and by the history of the `ledger` branch, not by the chain alone.
 - Which status page components fall under an SLA's scope is the operator's reading, written down in the registry. Components the operator has not mapped end as "coverage unknown" for a person.
 - Each feed returns only its latest page of incidents. A period that starts before the oldest incident held is marked incomplete, and the agent will not say "no breach" for it.
 
 ## Other tools in this space
 
-Complaya, Fintropy, SLA Witness, SLA Credit Watch, Uptime Audit and StackShare Stack Monitor work on SLA credits. I did not copy any of them and have not used them. Where Bharpai differs is the refusal outcome, the evidence gate, the proof that the model cannot create a claim, and the public, verifiable decision log.
+Complaya, Fintropy, SLA Witness, SLA Credit Watch, Uptime Audit and StackShare Stack Monitor work on SLA credits. I did not copy any of them and have not used them. I have not measured them, so I make no claim about how they decide. What Bharpai sets out to do is this: refusal as an outcome with a reason code, an evidence gate, tests that a model reading cannot create a claim, and a public decision log anyone can verify.
 
 ## Credits and disclosure
 

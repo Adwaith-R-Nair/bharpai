@@ -23,4 +23,5 @@ private/
 out/
 _site/
 /data/
+/data-sample/
 /my-keys.json
