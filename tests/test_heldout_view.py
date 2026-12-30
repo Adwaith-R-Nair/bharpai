@@ -43,7 +43,7 @@ class HeldOutViewTest(unittest.TestCase):
             self.assertIn(row["code"], [veto["code"] for veto in reading.vetoes], row["key"])
 
     def test_the_page_has_words_for_every_veto_code(self):
-        script = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        script = (ROOT / "web" / "words.js").read_text(encoding="utf-8")
         source = (ROOT / "src" / "bharpai" / "reader.py").read_text(encoding="utf-8")
         import re
         codes = set(re.findall(r'veto\("([A-Z_]+)"', source))

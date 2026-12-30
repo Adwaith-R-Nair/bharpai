@@ -1,0 +1,97 @@
+{
+ "what": "published credit rows per vendor, copied from src/bharpai/registry by tests/test_site_tiers.py",
+ "vendors": {
+  "vercel": {
+   "tiers": [
+    {
+     "lo": "99.1",
+     "hi": "99.98",
+     "lo_inclusive": true,
+     "hi_inclusive": true,
+     "credit_pct": 10,
+     "quote": "tier_10"
+    },
+    {
+     "lo": "95",
+     "hi": "99",
+     "lo_inclusive": true,
+     "hi_inclusive": true,
+     "credit_pct": 25,
+     "quote": "tier_25"
+    },
+    {
+     "lo": null,
+     "hi": "95",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 50,
+     "quote": "tier_50"
+    }
+   ]
+  },
+  "supabase": {
+   "tiers": [
+    {
+     "lo": "99.0",
+     "hi": "99.9",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "tier_10"
+    },
+    {
+     "lo": "98.0",
+     "hi": "99.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 15,
+     "quote": "tier_15"
+    },
+    {
+     "lo": "96.0",
+     "hi": "98.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 20,
+     "quote": "tier_20"
+    },
+    {
+     "lo": null,
+     "hi": "96.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 30,
+     "quote": "tier_30"
+    }
+   ]
+  },
+  "github": {
+   "tiers": [
+    {
+     "lo": "99.5",
+     "hi": "99.9",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 5,
+     "quote": "tier_5"
+    },
+    {
+     "lo": "99.0",
+     "hi": "99.5",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "tier_10"
+    },
+    {
+     "lo": null,
+     "hi": "99.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 25,
+     "quote": "tier_25"
+    }
+   ]
+  }
+ }
+}

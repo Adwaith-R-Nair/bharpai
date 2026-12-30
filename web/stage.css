@@ -1,0 +1,131 @@
+/* A stage: the live drawing, the result under it and the letter it writes. */
+.draw-wrap { position: relative; padding-top: 28px; }
+.trial-tag { position: absolute; right: 0; top: -14px; padding: 2px 10px; background: var(--ink); color: #fff; font-size: 0.9375rem; font-weight: var(--label); }
+.draw { position: relative; min-height: 220px; user-select: none; -webkit-user-select: none; }
+.draw.can-try { touch-action: pan-y; }
+.draw[data-hover="new"] { cursor: crosshair; }
+.draw[data-hover="move"], .draw.dragging { cursor: grabbing; }
+.draw[data-hover="edge"] { cursor: ew-resize; }
+.drawing { display: block; overflow: visible; }
+
+.drawing text { font-family: var(--text); fill: var(--ink); }
+.drawing .clock { font-size: 14px; font-weight: 500; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.drawing .clock.dim { fill: var(--ink-2); }
+.drawing .clock.strong { font-size: 17px; font-weight: 600; }
+.drawing .on-flag { fill: #fff; }
+.drawing .read-words { fill: var(--vendor); }
+.drawing .callout { font-size: 17px; font-weight: 600; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.drawing .callout.fault { fill: var(--fault); }
+.drawing .who { font-size: 17px; font-weight: 600; }
+.drawing .sum { font-size: 26px; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.drawing .sum-small { font-weight: 700; font-variant-numeric: tabular-nums; }
+.drawing .agree { fill: var(--both); }
+.drawing .sum.on, .drawing .clock.agree.on { fill: #fff; }
+.drawing .invite { font-size: 17px; font-weight: 600; pointer-events: none; }
+
+.strip-period { fill: var(--fog); }
+.strip-line { stroke: var(--hair); stroke-width: 1; }
+.strip-flag { fill: var(--vendor); }
+.strip-read { fill: #fff; stroke: var(--vendor); stroke-width: 1.5; stroke-dasharray: 2 1.5; }
+.strip-gap { fill: url(#dots); }
+.dot { fill: var(--ink-3); }
+.strip-mark { stroke: var(--ink); stroke-width: 1.5; }
+.strip-pennant { fill: var(--ink); }
+.strip-late { stroke: var(--ink); stroke-width: 1.5; }
+.zoom { fill: var(--fog); opacity: 0.75; }
+
+.flag { fill: var(--vendor); }
+.flag.struck { fill: #fff; stroke: var(--vendor); stroke-width: 1.5; }
+.major { fill: var(--ink); }
+.read { fill: #fff; stroke: var(--vendor); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.allowed { fill: url(#hatch); }
+.allowed.struck { fill: url(#hatch-out); }
+.hatch { stroke: #fff; stroke-width: 5; }
+.hatch-out { stroke: var(--vendor); stroke-width: 3; }
+.limit { stroke: var(--ink); stroke-width: 2; }
+.axis { stroke: var(--ink); stroke-width: 2; }
+.tick { stroke: var(--ink); stroke-width: 1.5; }
+.tick.on { stroke: #fff; }
+.cut { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.strike { stroke: var(--ink); stroke-width: 3; }
+.lane { fill: #fff; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.lane.given { stroke: var(--hair); stroke-dasharray: none; stroke-width: 1; }
+.watch { stroke: var(--ink); stroke-width: 3; }
+.down { fill: var(--yours); stroke: var(--ink); stroke-width: 1.5; }
+.both { fill: var(--both); stroke: #fff; stroke-width: 2; }
+.both.fuse { transform-box: fill-box; transform-origin: center; animation: fuse 500ms var(--ease) 250ms both; }
+@keyframes fuse { from { transform: scaleY(0.13); } to { transform: scaleY(1); } }
+.cursor line { stroke: var(--ink); stroke-width: 1.5; }
+.cursor rect { fill: var(--ink); }
+.drawing .cursor text { fill: #fff; }
+.cursor { pointer-events: none; }
+
+.result { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.25; font-weight: 600; max-width: 46ch; text-wrap: pretty; }
+.result:empty { display: none; }
+.result[data-state="good"] { color: var(--both); }
+.result[data-state="bad"] { color: var(--fault); font-size: 1.0625rem; }
+.money { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+.money label { grid-column: 1 / -1; font-weight: 600; }
+.money input { width: 100%; }
+.money p { max-width: 52ch; line-height: 1.35; }
+.money > p:only-child { grid-column: 1 / -1; }
+
+/* The letter. Paper on the sheet, and what your own log put into it is marked in your colour. */
+.letter { background: #FFFDF6; border: 1.5px solid var(--ink); padding: 14px 18px; }
+.letter.blank { background: none; border: 1.5px dashed var(--ink); }
+.letter.blank .paper, .letter.blank .letter-stamp { color: var(--ink-3); }
+.blank-value { display: inline-block; width: 5.6em; height: 1.1em; vertical-align: -0.2em; border: 1.5px dashed var(--ink); background: #FFF3CC; }
+.paper .in .blank-value { width: 100%; }
+.letter-title { font-size: 1.0625rem; font-weight: 700; }
+.letter-stamp { font-size: 0.9375rem; font-weight: var(--label); color: var(--fault); }
+.letter-empty { padding-top: 6px; color: var(--ink-2); text-wrap: pretty; }
+.paper { margin-top: 10px; font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.paper .gap { height: 0.6em; }
+.paper .in { padding-left: 14px; }
+.paper mark { padding: 1px 2px; background: var(--yours); color: inherit; }
+.letter.signed .paper mark { background: none; }
+.letter-checks { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.letter-checks button { margin-top: 10px; }
+.letter-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.ticks li { padding: 5px 0; }
+.ticks label { display: grid; grid-template-columns: 20px 1fr; gap: 12px; line-height: 1.4; }
+.ticks input:checked + span { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* The first screen: one case on white, straight under the headline's blue band. */
+.live { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 0 32px; align-content: start; padding-block: 18px 24px; }
+.live .link { text-align: left; }
+.live-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding-bottom: 6px; }
+.live-head h2 { font-size: 1.375rem; line-height: 1.25; letter-spacing: 0; }
+.live-facts { flex: 1 1 auto; }
+.made-up { padding: 1px 8px; background: var(--yours); font-size: 0.9375rem; }
+.live .draw-wrap { grid-column: 1; padding-top: 4px; }
+.live-under { grid-column: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 12px 32px; align-items: start; padding-top: 14px; }
+.live-under .result { font-size: 1.25rem; min-height: 2.5em; }
+.live-under .actions { padding-top: 10px; }
+.live .letter { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-direction: column; min-height: 0; max-height: 100%; contain: size; }
+.live .paper { flex: 1; overflow: auto; line-height: 1.33; padding-bottom: 18px; mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+
+/* The desk's own row under its drawing. */
+.try { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: start; padding-top: 20px; }
+.try-result { padding-top: 20px; }
+.try .try-result { padding-top: 0; }
+.try .small, .try-result .small { max-width: 62ch; padding-top: 6px; }
+.try-result .actions { padding-top: 12px; }
+.try .money { padding-top: 24px; }
+.try section:not(.letter) { padding-top: 36px; }
+.try h3 { padding-bottom: 8px; }
+.try p + p, .try table + p, .try button + p { padding-top: 10px; }
+.try .money p, .try .letter p, .try .trail p { padding-top: 0; }
+
+@media (max-width: 1159px) {
+  .live { grid-template-columns: minmax(0, 1fr); }
+  .live .letter { grid-column: 1; grid-row: auto; margin-top: 18px; contain: none; }
+  .live .paper { max-height: 420px; }
+}
+@media (max-width: 699px) {
+  .live { padding-block: 16px 28px; }
+  .live-under { grid-template-columns: minmax(0, 1fr); }
+  .money { grid-template-columns: minmax(0, 1fr); }
+  .money input { width: 100%; height: 44px; }
+  .trial-tag { top: 2px; }
+}

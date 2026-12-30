@@ -1,103 +1,178 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version="2.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Bharpai watches your vendors' status pages and decides whether an SLA credit claim can be defended. It refuses what it cannot defend.">
-<title>Bharpai: the SLA claim agent that refuses what it cannot defend</title>
-<link rel="stylesheet" href="style.css">
+<title>Bharpai: would your outage claim hold up?</title>
+<meta name="description" content="An agent that checks cloud vendors' outage reports against their uptime contracts every half hour. It drafts the claims that hold up, asks for what is missing, and refuses the rest.">
+<meta property="og:title" content="Your cloud vendor went down. Would your claim hold up?">
+<meta property="og:description" content="Bharpai checks real outage reports against real uptime contracts, every half hour, and refuses what it cannot defend.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adwaith-r-nair.github.io/bharpai/">
+<meta property="og:image" content="https://adwaith-r-nair.github.io/bharpai/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3FC4">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=2.0">
+<link rel="stylesheet" href="board.css?v=2.0">
+<link rel="stylesheet" href="stage.css?v=2.0">
+<link rel="stylesheet" href="desk.css?v=2.0">
+<link rel="stylesheet" href="below.css?v=2.0">
 </head>
 <body>
+<a class="skip" href="#board-section">Skip to every case</a>
+<p id="alarm" class="alarm" role="alert" hidden></p>
+<p id="new-run" class="new-run" aria-live="polite" hidden></p>
 
-<header class="masthead">
-  <div class="wordmark">
-    <span class="name">Bharpai</span>
-    <span class="gloss">Hindi, <i>bharpāī</i>: making good a loss</span>
+<div class="vendor-ground" id="top">
+  <header class="top wrap">
+    <p class="wordmark"><svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect class="m-both" x="1" y="1" width="20" height="20"/></svg>
+      <span class="name" lang="hi-Latn">Bharpai</span> <span class="gloss">Hindi for making good a loss</span></p>
+    <p id="run-status" class="run-status"></p>
+    <nav aria-label="This project"><a href="#how">How it works</a> <a href="https://github.com/Adwaith-R-Nair/bharpai">Source</a></nav>
+  </header>
+
+  <div class="intro wrap">
+    <h1>Your cloud vendor went down. <span>Would your claim hold up?</span></h1>
+    <p class="lead">An agent checks real outages against real uptime contracts (SLAs), every half hour.</p>
   </div>
-  <nav class="mast-links" aria-label="Project">
-    <a href="https://github.com/Adwaith-R-Nair/bharpai">Source</a>
-    <a href="https://github.com/Adwaith-R-Nair/bharpai#how-it-works">How it works</a>
-    <a id="raw-ledger" href="https://github.com/Adwaith-R-Nair/bharpai/tree/ledger/data">Raw ledger</a>
-  </nav>
-</header>
+</div>
+
+<section class="live wrap" id="first" aria-label="One real case, live" hidden></section>
+
+<div class="vendor-ground">
+  <section class="board-section wrap" id="board-section" aria-labelledby="board-title">
+    <h2 id="board-title">Every case in the last run</h2>
+    <div class="board-bar">
+      <div id="filters" class="filters" role="group" aria-label="Show one outcome"></div>
+      <div id="buyers" class="buyers" role="group" aria-label="Whose claims"></div>
+    </div>
+    <div class="board-bar second">
+      <div id="stack" class="stack" role="group" aria-label="Vendors you pay for"></div>
+      <p class="how-read" id="how-read">Above each line, what the vendor flagged. Below it, your side.</p>
+    </div>
+    <div id="bills" class="bills" hidden></div>
+    <div id="board" class="board"><noscript>Turn on JavaScript to see the cases.</noscript></div>
+    <div class="board-foot" id="board-foot">
+      <p id="board-line" class="board-line"></p>
+      <p class="board-actions"><button type="button" id="watch-agent" class="primary" hidden>Watch the agent work a case</button>
+        <button type="button" id="all-deadlines" hidden>All open deadlines (.ics)</button>
+        <button type="button" id="replay" hidden>Play the months</button></p>
+    </div>
+  </section>
+</div>
 
 <main>
-  <section class="report" aria-live="polite">
-    <p class="what">An agent that reads your vendors' status pages against their published SLAs and tells you
-      which service credits you can defend, which need your logs, and which to drop.</p>
-    <p class="sentence" id="sentence">Reading the latest run.</p>
-    <p class="baseline" id="baseline"></p>
-    <p class="who" id="who"></p>
-    <p class="buyers" id="buyers" hidden></p>
+  <section class="desk wrap" id="desk" aria-labelledby="case-title">
+    <div class="desk-head">
+      <span id="case-mark"></span>
+      <div><h2 id="case-title" tabindex="-1">The open case</h2><p id="case-sub" class="desk-sub"></p></div>
+      <div class="picker"><label for="case-pick">Case</label> <select id="case-pick"></select>
+        <button type="button" id="case-prev">Previous</button> <button type="button" id="case-next">Next</button></div>
+    </div>
+    <div id="case-body"></div>
   </section>
 
-  <section class="proof" aria-label="Proof that this runs unattended">
-    <div class="proof-item">
-      <h2>Last run</h2>
-      <p id="last-run">.</p>
-      <div class="ticks" id="ticks" role="img" aria-label="Recent runs"></div>
-    </div>
-    <div class="proof-item">
-      <h2>Receipts</h2>
-      <p id="verify-status">Checking the ledger in your browser.</p>
-      <p class="proof-actions">
-        <button type="button" id="verify-again">Check again</button>
-        <button type="button" id="tamper">Alter one receipt and check</button>
-      </p>
-    </div>
-    <div class="proof-item">
-      <h2>Where the model sits</h2>
-      <p id="model-status">.</p>
-      <p id="model-cost"></p>
-      <p class="proof-actions" id="heldout-actions" hidden>
-        <button type="button" id="heldout-open">Show what code refused in the reader test</button>
-      </p>
+  <section class="how" id="how" aria-labelledby="how-title"><div class="wrap">
+    <h2 id="how-title">How it works</h2>
+    <ol class="how-steps">
+      <li><h3>Code sets the question</h3><p>Every half hour, plain code reads each vendor’s status page and SLA page. <span data-with="investigator" hidden>It works out which missing fact could still change a case. Only that becomes a question.</span> <span data-with="reader">What needs reading, not adding up, becomes a question.</span></p></li>
+      <li class="by-model"><h3 data-with="investigator" hidden>The model chooses the steps</h3><h3 data-with="reader">The model reads the words</h3>
+        <p data-with="investigator" hidden>For each question the model picks its own next step: read an update, look for clock times, search the SLA, mark a sentence, or stop.</p>
+        <p data-with="reader">The model reads the vendor’s write-ups. It proposes when things were down, why, and who was hit.</p></li>
+      <li><h3>Code checks each one</h3><p><span data-with="investigator" hidden>A step outside the question is refused. So is any quote that is not in the text, word for word.</span> <span data-with="reader">A quote that is not in the text, word for word, is refused. So is a time the text does not give.</span> Refusals are kept and shown.</p></li>
+      <li><h3>Code decides</h3><p>Ready to file, evidence needed, or refused, always with a reason. What the model finds can hold a claim back. It cannot create one.</p></li>
+      <li><h3>Everything is signed</h3><p>Every decision leaves a signed receipt, linked to the one before. A person sends the claim. The agent never does.</p></li>
+    </ol>
+    <p id="how-now" class="how-now"></p>
+  </div></section>
+
+  <section class="receipts wrap" id="receipts" aria-labelledby="receipts-title">
+    <h2 id="receipts-title">Every decision leaves a signed receipt</h2>
+    <p id="receipts-intro">Each one carries the fingerprint of the one before.</p>
+    <p class="receipts-again">After each run the agent works every decision in force out again from its stored inputs, with no model and no network, and compares it with the receipt.</p>
+    <canvas id="overview" class="overview" height="48" tabindex="0" role="slider" aria-label="Move along the receipts" aria-valuemin="1" aria-valuenow="1"></canvas>
+    <div id="chain" class="chain"></div>
+    <pre id="raw-receipt" class="raw" tabindex="0" hidden></pre>
+    <div class="check">
+      <dl><dt>Links</dt><dd id="check-links">Checking in your browser</dd><dt>Signatures</dt><dd id="check-signatures"></dd><dt>Case file</dt><dd id="check-file"></dd></dl>
+      <div><p class="actions"><button type="button" class="primary" id="tamper">Change a receipt</button> <button type="button" id="check-again">Check again</button></p>
+        <p id="check-note" class="check-note" aria-live="polite"></p></div>
     </div>
   </section>
 
-  <section class="docket">
-    <div class="register">
-      <div class="register-head">
-        <h2>Cases</h2>
-        <label class="vendor-pick">Vendor
-          <select id="vendor-filter"><option value="">All</option></select>
-        </label>
+  <div class="fog">
+    <section class="wrap scout" id="scout" aria-labelledby="scout-title" hidden>
+      <h2 id="scout-title">Adding a vendor</h2>
+      <div class="scout-head"><p id="scout-lead" class="scout-lead"></p><p id="scout-note" class="measure"></p></div>
+      <ul id="scout-legend" class="scout-legend" aria-label="What the marks mean"></ul>
+      <div id="scout-list"></div>
+    </section>
+
+    <section class="wrap model" id="model" aria-labelledby="model-title">
+      <div class="model-say"><h2 id="model-title">Would you have caught these?</h2>
+        <p>A model reads the vendor’s write-ups and proposes time windows. Code keeps one only if the quoted words and the clock time are in the text. These are the real proposals code refused in our test.</p></div>
+      <div id="quiz" class="quiz"></div>
+    </section>
+
+    <section class="wrap" id="hood" aria-labelledby="hood-title"><details id="hood-box" class="hood">
+      <summary><h2 id="hood-title">Under the hood</h2><span id="hood-line"></span></summary>
+      <div class="runs" id="runs-part">
+        <h3 id="runs-title">It runs by itself</h3>
+        <div id="runs" class="run-clock"></div>
+        <p id="run-line" class="run-line"></p>
       </div>
-      <ol class="rows" id="rows"></ol>
-      <p class="empty" id="empty" hidden>No case matches. Clear the filter in the sentence above.</p>
-    </div>
-    <article class="file" id="file" tabindex="-1" aria-live="polite">
-      <p class="file-empty">Pick a case to open its file.</p>
-    </article>
-  </section>
+      <div id="promises-part">
+        <h3 id="promises-title">What each vendor promised</h3>
+        <p class="measure">Every number comes from a sentence in the vendor’s own SLA. If the sentence is gone, every case for that vendor is refused.</p>
+        <table id="promises" class="promises"></table>
+      </div>
+      <div><h3>What the model costs, and how it scored</h3><div id="model-facts" class="facts-lines"></div></div>
+    </details></section>
 
-  <section class="vendors">
-    <h2>Vendors watched</h2>
-    <p class="lede">Every number the agent uses is tied to a sentence copied from the vendor's own SLA page.
-      On each run it fetches the page again. If a sentence is gone, that vendor is quarantined and every case for it is refused.</p>
-    <div class="vendor-list" id="vendor-list"></div>
-  </section>
+    <section class="wrap" aria-labelledby="limits-title">
+      <h2 id="limits-title">What it does not do</h2>
+      <ul class="limits">
+        <li>It does not send anything. A person does.</li>
+        <li>It does not measure your service. A status page is only what the vendor admits.</li>
+        <li>It does not know your bill. Any sum here is arithmetic on a number you typed.</li>
+        <li>It does not know a private contract. It reads the public SLA.</li>
+        <li>It uses calendar months and quarters in UTC, and the earliest last day the wording allows.</li>
+        <li>The two buyers are made up. The sample logs were written by a script. The vendor data is real.</li>
+      </ul>
+    </section>
 
-  <section class="limits">
-    <h2>What this does not do</h2>
-    <ul>
-      <li>It does not file anything. A person reads the draft and sends it.</li>
-      <li>It does not say a vendor "breached". A status page is the vendor's own admission, which is a floor, not a measurement of your service.</li>
-      <li>It does not turn credit percentages into money. It never sees your bill.</li>
-      <li>It does not let the model decide. The model reads text and proposes time windows. Code checks every quote and picks every outcome.</li>
-      <li>It does not know your billing dates. Months here are calendar months in UTC, and a deadline is the earliest date the SLA's wording allows.</li>
-      <li>The buyers on this page are made up. Where a buyer has logs, a script wrote them and every case that uses them says so. Vendor data is real and read live.</li>
-    </ul>
-  </section>
+    <footer class="wrap">
+      <p>Built for the Zyrelyx Global AI Hackathon, December 2026, by Adwaith R Nair. MIT licence.
+        Typeface: Anek Latin by Ek Type, <a href="fonts/OFL-AnekLatin.txt">SIL Open Font License</a>. This page makes no request to any other site.</p>
+      <p class="links"><a href="https://github.com/Adwaith-R-Nair/bharpai">Source</a> <a href="#how">How it works</a>
+        <a id="raw-ledger" href="https://github.com/Adwaith-R-Nair/bharpai/tree/ledger/data">Raw ledger</a>
+        <a href="https://github.com/Adwaith-R-Nair/bharpai/blob/main/docs/ATTACKS.md">Attack log</a></p>
+    </footer>
+  </div>
 </main>
 
-<footer>
-  <p>Built for the Zyrelyx Global AI Hackathon, December 2026, by Adwaith R Nair. MIT licence.
-    The page is static. It reads only files the unattended run committed and makes no other request.</p>
-</footer>
-
-<script src="logcheck.js"></script>
-<script src="app.js"></script>
+<script src="dom.js?v=2.0"></script>
+<script src="words.js?v=2.0"></script>
+<script src="geometry.js?v=2.0"></script>
+<script src="calendar.js?v=2.0"></script>
+<script src="logcheck.js?v=2.0"></script>
+<script src="drawing.js?v=2.0"></script>
+<script src="trial.js?v=2.0"></script>
+<script src="letter.js?v=2.0"></script>
+<script src="stage.js?v=2.0"></script>
+<script src="first.js?v=2.0"></script>
+<script src="desk.js?v=2.0"></script>
+<script src="investigation.js?v=2.0"></script>
+<script src="trail.js?v=2.0"></script>
+<script src="check.js?v=2.0"></script>
+<script src="receipts.js?v=2.0"></script>
+<script src="board.js?v=2.0"></script>
+<script src="stack.js?v=2.0"></script>
+<script src="below.js?v=2.0"></script>
+<script src="scout.js?v=2.0"></script>
+<script src="app.js?v=2.0"></script>
 </body>
 </html>
