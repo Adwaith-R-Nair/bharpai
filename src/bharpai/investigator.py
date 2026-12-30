@@ -162,6 +162,12 @@ class Worked:
     notes: list[dict[str, Any]] = field(default_factory=list)
     fresh_calls: int = 0        # calls made in this run, failed ones included
     fresh_turns: int = 0        # replies received in this run; the rest were played back
+    fresh_failures: int = 0     # calls in this run that brought no reply
+
+    @property
+    def failed(self) -> bool:
+        """The model was asked and did not answer. A question that was never put has not failed."""
+        return self.fresh_failures > 0 and (self.fresh_turns == 0 or self.stop == "MODEL_FAILED")
 
     @property
     def refused(self) -> int:
@@ -205,10 +211,21 @@ class Investigation:
     receipt: dict[str, Any] | None     # None when no model call was made in this run
     view: dict[str, Any]
     calls: int
+    failed: tuple[str, ...] = ()       # goal_key of every question the model did not answer in this run
+    answered: tuple[str, ...] = ()     # and of every one it did
 
 
 def _sha(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def turns_sha256(turns: list[dict[str, Any]]) -> str:
+    """The hash of the model's raw replies to one question. The receipt names it."""
+    return _sha(turns)
+
+
+def goal_key(case_id: str, goal: planner.Goal) -> str:
+    return f"{case_id}#{goal.kind.lower()}:{','.join(goal.incidents)}"
 
 
 def _ask_once(prompt: str, schema: dict[str, Any]) -> llm.Reply:
@@ -216,6 +233,13 @@ def _ask_once(prompt: str, schema: dict[str, Any]) -> llm.Reply:
 
 
 # ---------------------------------------------------------------- the prompt
+
+
+def _unfenced(text: str, fence: str) -> str:
+    """The text without the fence. Taking one out can put another together, so look again."""
+    while fence in text:
+        text = text.replace(fence, "")
+    return text
 
 
 def _history(steps: list[tools.Step], fence: str) -> str:
@@ -227,7 +251,7 @@ def _history(steps: list[tools.Step], fence: str) -> str:
         lines.append(f"[{number}] {step.tool} {json.dumps(step.args, ensure_ascii=False, sort_keys=True)}: "
                      f"{'ok' if step.ok else 'REFUSED ' + step.code}")
         if step.ok and step.tool in tools.READS:
-            lines += [fence, step.result.replace(fence, ""), fence]
+            lines += [fence, _unfenced(step.result, fence), fence]
         else:
             lines.append(step.result)
     return "\n".join(lines) + "\n"
@@ -238,7 +262,7 @@ def _context(goal: planner.Goal, incidents: dict[str, Incident], fence: str) -> 
         return ""
     titles = [f"{key}: {tools.squash(incidents[key].name)} ({len(incidents[key].updates)} updates)"
               for key in goal.incidents if key in incidents]
-    return "INCIDENTS YOU MAY READ (id: title)\n" + "\n".join([fence, *(t.replace(fence, "") for t in titles), fence]) + "\n"
+    return "INCIDENTS YOU MAY READ (id: title)\n" + "\n".join([fence, *(_unfenced(t, fence) for t in titles), fence]) + "\n"
 
 
 def _prompt(goal: planner.Goal, incidents: dict[str, Incident], grant: tools.Grant, names: tuple[str, ...],
@@ -309,6 +333,7 @@ def work(goal: planner.Goal, vendor: Vendor, incidents: dict[str, Incident], sla
                 reply = generate(prompt, schema(grant))
             except llm.LlmError:
                 failures += 1
+                done.fresh_failures += 1
                 budget.failed_in_a_row += 1
                 if failures >= MAX_FAILURES:
                     done.stop = "MODEL_FAILED"
@@ -340,8 +365,11 @@ class Transcripts:
     """The model's raw replies, by what was asked about. The key leaves out the case and its
     period: the same question about the same text has the same answer next month."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, signed: set[str] | None = None) -> None:
+        """`signed`: the hashes that receipts we trust name. Replies with another hash are not used.
+        None, for the tests under eval/, takes a file as it is."""
         self.root = root
+        self._signed = signed
 
     def path(self, goal: planner.Goal, vendor: Vendor, incidents: dict[str, Incident]) -> Path:
         key = _sha([PROMPT_VERSION, goal.kind, goal.question, list(goal.names),
@@ -355,11 +383,15 @@ class Transcripts:
             good = isinstance(turns, list) and all(
                 isinstance(t, dict) and isinstance(t["answer"], dict) and isinstance(t["model"], str)
                 and all(isinstance(t[name], int) for name in ("tokens_in", "tokens_out", "ms")) for t in turns)
+            if self._signed is not None and turns_sha256(turns) not in self._signed:
+                return []       # edited, or left by a run that never signed for it: ask again
             return turns if good else []
         except (OSError, ValueError, KeyError, TypeError):
             return []
 
     def save(self, path: Path, done: Worked) -> None:
+        if self._signed is not None:
+            self._signed.add(turns_sha256(done.turns))      # the receipt of this run will name it
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({
             "prompt_version": PROMPT_VERSION, "goal": done.goal.kind, "question": done.goal.question,
@@ -373,7 +405,8 @@ class Transcripts:
 def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterable[Incident], sla_text: str,
                 budget: Budget, transcripts: Transcripts, *, kinds: tuple[str, ...] = DEFAULT_KINDS,
                 read: Mapping[str, Iterable[Mapping[str, Any]]] | None = None,
-                generate: Callable[..., llm.Reply] = _ask_once) -> Investigation:
+                generate: Callable[..., llm.Reply] = _ask_once,
+                failed: Mapping[str, str] | None = None) -> Investigation:
     """Plan and work on the open questions of one case. The one call run.py needs.
 
     vendor, case, facts   from cases.build and cases.assess
@@ -388,6 +421,8 @@ def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterabl
                           still hands over what it can find without the model. CHECK_CAUSE is off:
                           the test in eval/investigate ran out of calls before it was measured
 
+    failed                questions the model failed on, by goal_key, and when. They are asked last
+
     Use the findings like a reading: pass `findings.widen(narrative)` to cases.build, and add
     `exclusion_ids` and `audience_ids` to the reader's sets before cases.assess. They cannot turn a
     case into CLAIM_READY. Record `receipt` as an INVESTIGATION receipt when it is not None, and put
@@ -398,26 +433,30 @@ def investigate(vendor: Vendor, case: Case, facts: CaseFacts, incidents: Iterabl
     goals = planner.plan(vendor, case, facts, known=planner.known_names(vendor, held.values()),
                          read=read)
     sla = tools.Sentences(sla_text)
-    results = []
-    for goal in goals:
+    worked: dict[int, Worked] = {}
+    turn = {goal_key(case.id, goal): (failed or {}).get(goal_key(case.id, goal), "") for goal in goals}
+    for place, goal in sorted(enumerate(goals), key=lambda item: turn[goal_key(case.id, item[1])]):
         if goal.kind == planner.ASK_BUYER:
-            results.append(Worked(goal, "FOR_THE_BUYER"))
+            worked[place] = Worked(goal, "FOR_THE_BUYER")
         elif goal.settled:
-            results.append(Worked(goal, "SETTLED_BY_CODE"))
+            worked[place] = Worked(goal, "SETTLED_BY_CODE")
         elif goal.kind in kinds:
             path = transcripts.path(goal, vendor, held)
             done = work(goal, vendor, held, sla, budget, generate=generate, saved=transcripts.load(path))
             if done.fresh_turns:
                 transcripts.save(path, done)
-            results.append(done)
+            worked[place] = done
         else:
             done = work(goal, vendor, held, sla, Budget(0))
             done.stop = "NOT_ASKED"
-            results.append(done)
+            worked[place] = done
+    results = [worked[place] for place in range(len(goals))]      # shown in the planner's order
     findings = _findings(vendor, results)
     calls = sum(done.fresh_calls for done in results)
     return Investigation(findings, _receipt(vendor, case, results, findings) if calls else None,
-                         _view(vendor, case, held, results, findings), calls)
+                         _view(vendor, case, held, results, findings), calls,
+                         tuple(goal_key(case.id, done.goal) for done in results if done.failed),
+                         tuple(goal_key(case.id, done.goal) for done in results if done.fresh_turns and not done.failed))
 
 
 def _findings(vendor: Vendor, results: list[Worked]) -> Findings:
@@ -444,7 +483,8 @@ def _receipt(vendor: Vendor, case: Case, results: list[Worked], findings: Findin
         "outside_grant": sum(done.outside for done in worked),
         "goals": [{"grant": done.grant.to_body(), "stop": done.stop, "replies": len(done.turns),
                    "played_back": len(done.turns) - done.fresh_turns, "steps": len(done.steps),
-                   "refused": done.refused, "transcript_sha256": done.transcript_sha256()}
+                   "refused": done.refused, "transcript_sha256": done.transcript_sha256(),
+                   "turns_sha256": turns_sha256(done.turns)}
                   for done in worked if done.grant is not None],
     }
 

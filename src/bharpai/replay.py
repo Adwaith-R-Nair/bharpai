@@ -67,18 +67,31 @@ class Decided:
     body: dict[str, Any]
 
 
+def whole_runs(receipts: list[ledger.Receipt]) -> list[tuple[int, dict[str, Any]]]:
+    """The receipts of every run that finished, in order. What a run that broke off wrote down
+    is left out, its snapshots too, because the next run did not build on it."""
+    kept: list[tuple[int, dict[str, Any]]] = []
+    part: list[tuple[int, dict[str, Any]]] = []
+    for receipt in receipts:
+        payload = receipt.body()
+        if payload["kind"] == "RUN_STARTED":
+            part = []
+        part.append((receipt.seq, payload))
+        if payload["kind"] == "RUN_FINISHED":
+            kept, part = kept + part, []
+    return kept
+
+
 def in_force(receipts: list[ledger.Receipt]) -> tuple[str, list[Decided]]:
     """The newest finished run, and the decisions that stood when it ended. A decision is signed
     again only when it changes, so most of these were signed by an earlier run. Receipts of a
     run that broke off are left out, because the next run did not build on them."""
-    payloads = [(receipt.seq, receipt.body()) for receipt in receipts]
+    payloads = whole_runs(receipts)
     finished = [payload["run"] for _seq, payload in payloads if payload["kind"] == "RUN_FINISHED"]
     if not finished:
         raise ledger.LedgerError("no finished run to replay")
     standing: dict[str, Decided] = {}
     for seq, payload in payloads:
-        if payload["run"] not in finished:
-            continue
         if payload["kind"] == "DECISION":
             standing[payload["body"]["case"]] = Decided(seq, payload["run"], payload["ts"], payload["body"])
         elif payload["kind"] == "CASE_CLOSED":
@@ -90,29 +103,37 @@ class Archive:
     """The stored inputs, read back and checked."""
 
     def __init__(self, data: Path, receipts: list[ledger.Receipt], trusted: dict[str, str],
-                 readings: Path, logs: Iterable[Path]) -> None:
+                 readings: Path, logs: Iterable[Path], buyers: Iterable[tuple[str, str]] = ()) -> None:
         self._store = Store(data)
-        self._payloads = [(receipt.seq, receipt.body()) for receipt in receipts]
+        self._payloads = whole_runs(receipts)
         self._trusted = trusted
         self._readings = readings / "readings"
         self._shelf = findings.Shelf(readings / "findings", trusted)
         self._logs = {hashlib.sha256(raw).hexdigest(): raw for raw in (path.read_bytes() for path in logs)}
+        self._buyers = frozenset(buyers)     # (buyer, vendor) pairs whose current log is one of `logs`
         self._snapshots: dict[tuple[str, str, str], Incident] = {}
 
     def receipt_of(self, decided: Decided, kind: str, vendor: str | None = None) -> dict[str, Any]:
         """The newest receipt of this kind before the decision, from the same run."""
-        for seq, payload in reversed(self._payloads[:decided.seq]):
-            if payload["run"] == decided.run and payload["kind"] == kind \
+        for seq, payload in reversed(self._payloads):
+            if seq < decided.seq and payload["run"] == decided.run and payload["kind"] == kind \
                     and vendor in (None, payload["body"].get("vendor")):
                 return payload["body"]
         raise Mismatch(f"the run has no {kind} receipt for this decision")
+
+    def unread(self, decided: Decided, vendor: str) -> frozenset[str]:
+        """The write-ups the run wrote down as not settled. Taken from the run's own receipts and not
+        from the decision, so a decision that forgot one shows up."""
+        return frozenset(incident for _seq, payload in self._payloads
+                         if payload["run"] == decided.run and payload["kind"] == "UNREAD"
+                         and payload["body"]["vendor"] == vendor for incident in payload["body"]["incidents"])
 
     def incidents(self, vendor: str, before: int) -> tuple[Incident, ...]:
         """Every incident held for this vendor when the decision was made, not only the ones it
         counts. An incident left out of a decision would show up here."""
         held: dict[str, str] = {}
-        for _seq, payload in self._payloads[:before]:
-            if payload["kind"] == "SNAPSHOT" and payload["body"]["vendor"] == vendor:
+        for seq, payload in self._payloads:
+            if seq < before and payload["kind"] == "SNAPSHOT" and payload["body"]["vendor"] == vendor:
                 held[payload["body"]["incident"]] = payload["body"]["hash"]
         return tuple(self._snapshot(vendor, incident_id, digest) for incident_id, digest in held.items())
 
@@ -146,7 +167,9 @@ class Archive:
         except findings.FindingError as exc:
             raise Mismatch(f"a finding about incident {incident.id}: {exc} (looked in {self._shelf.root})") from exc
 
-    def log(self, digest: str) -> tuple[evidence.Probe, ...]:
+    def log(self, digest: str, buyer: str, vendor: str) -> tuple[evidence.Probe, ...]:
+        if digest not in self._logs and (buyer, vendor) in self._buyers:
+            raise Mismatch("the buyer's log is not the file this decision was signed with")
         if digest not in self._logs:
             raise CannotReplay("rests on a buyer's log that is not here; name the buyer with --tenant")
         return evidence.parse_log(self._logs[digest].decode("utf-8"))
@@ -184,8 +207,8 @@ def inputs_of(decided: Decided, archive: Archive, registry: dict[str, Vendor]) -
         known_until={incident_id: parse_time(seen, "seen") for incident_id, seen in feed["frozen"]},
         coverage_start=parse_time(feed["coverage_start"], "coverage_start") if feed["coverage_start"] else None,
         trustworthy=feed["ok"] and not feed["skipped"],
-        probes=archive.log(log_sha256) if log_sha256 else None, log_sha256=log_sha256,
-        sample_evidence=started["sample_evidence"], readings=readings, findings=found, unread=frozenset(body["unread"]))
+        probes=archive.log(log_sha256, started["tenant"], vendor.id) if log_sha256 else None, log_sha256=log_sha256,
+        sample_evidence=started["sample_evidence"], readings=readings, findings=found, unread=archive.unread(decided, vendor.id))
 
 
 def compare(signed: dict[str, Any], again: dict[str, Any]) -> tuple[str, ...]:
@@ -215,11 +238,11 @@ def replay_one(decided: Decided, archive: Archive, registry: dict[str, Vendor]) 
 
 
 def replay(data: Path, registry: tuple[Vendor, ...], trusted: dict[str, str], readings: Path | None = None,
-           logs: Iterable[Path] = ()) -> tuple[str, list[Result]]:
+           logs: Iterable[Path] = (), buyers: Iterable[tuple[str, str]] = ()) -> tuple[str, list[Result]]:
     """The newest finished run and one result for each decision in force. The ledger is verified first."""
     receipts = ledger.read(data / "ledger.jsonl")
     ledger.verify_receipts(receipts, trusted)
-    archive = Archive(data, receipts, trusted, readings or data, logs)
+    archive = Archive(data, receipts, trusted, readings or data, logs, buyers)
     run_id, standing = in_force(receipts)
     vendors = {vendor.id: vendor for vendor in registry}
     return run_id, [replay_one(decided, archive, vendors) for decided in standing]

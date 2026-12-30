@@ -33,7 +33,7 @@ FEED_PAGE_SIZE = 50
 # DECISION receipt. The SLA text is not part of the inputs, because no decision may rest on it
 # except through the clause check. See casework.py.
 Investigate = Callable[[list[tuple[derive.Inputs, str]], Budget, Any, dict[str, str]],
-                       list[tuple[dict[str, Any], dict[str, Any]]]]
+                       list[tuple[dict[str, Any], dict[str, Any], frozenset[str]]]]
 
 
 # ---------------------------------------------------------------- gathering the inputs
@@ -84,6 +84,16 @@ def _coverage(state: State, vendor_id: str, result: feeds.FeedResult,
     if previous and (overlap or not truncated):
         return min(feeds.parse_time(previous, "coverage_start"), result.covers_from)
     return result.covers_from
+
+
+def _blind_until(state: State, vendor_id: str, result: feeds.FeedResult | None, stamp: str) -> datetime | None:
+    """Until when could an incident we could never read have happened? It goes on counting after it
+    has left the page, until it comes back readable. Our history starts after it."""
+    blind = state.blind.setdefault(vendor_id, {})
+    blind.update({ident: stamp for ident, _why in (result.skipped if result else ())})
+    for incident in result.incidents if result else ():
+        blind.pop(incident.id, None)
+    return max((feeds.parse_time(seen, "blind") for seen in blind.values()), default=None)
 
 
 def _fetch_text(url: str, policy: netpolicy.Policy, fetch: Callable[..., netpolicy.Fetched],
@@ -189,8 +199,13 @@ def _gather(vendor: registry_mod.Vendor, subscription: tenant_mod.Subscription, 
         coverage = _coverage(state, vendor.id, result, known_before)
         if coverage is not None:
             state.coverage_start[vendor.id] = iso(coverage)
-    elif vendor.id in state.coverage_start:
-        coverage = feeds.parse_time(state.coverage_start[vendor.id], "coverage_start")
+        blind = _blind_until(state, vendor.id, result, iso(now))
+    else:
+        if vendor.id in state.coverage_start:
+            coverage = feeds.parse_time(state.coverage_start[vendor.id], "coverage_start")
+        blind = _blind_until(state, vendor.id, None, iso(now))
+    if coverage is not None and blind is not None:
+        coverage = max(coverage, blind)
     skipped = result.skipped if result else ()
     current = {incident.id: incident for incident in result.incidents} if result else {}
 
@@ -240,11 +255,13 @@ def _settle(outcomes: list[VendorOutcome], state: State, notes: Notes) -> None:
             state.cases[case_id] = {"fingerprint": fingerprint, "seq": receipt.seq,
                                     "outcome": assessment.decision.outcome,
                                     "first_seq": last["first_seq"] if last else receipt.seq}
-    readable = {outcome.vendor.id for outcome in outcomes if outcome.feed_ok}
+    readable = {outcome.vendor.id: outcome.feed_ok for outcome in outcomes}
     for case_id in sorted(set(state.cases) - live_ids):
-        if case_id.split("/", 1)[0] in readable:
-            notes.record("CASE_CLOSED", {"case": case_id, "supersedes": state.cases[case_id]["seq"],
-                                         "detail": "the vendor feed no longer supports this case"})
+        # A feed that is down closes nothing. A vendor the buyer took off the list does.
+        if readable.get(case_id.split("/", 1)[0], True):
+            why = "the vendor feed no longer supports this case" if case_id.split("/", 1)[0] in readable \
+                else "the buyer no longer lists this vendor"
+            notes.record("CASE_CLOSED", {"case": case_id, "supersedes": state.cases[case_id]["seq"], "detail": why})
             del state.cases[case_id]
 
 
@@ -297,9 +314,13 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     # Then it looks into the cases still open, with the calls that are left.
     if investigate is not None:
         found = investigate([(outcome.inputs, outcome.sla_text) for outcome in outcomes], budget, notes, state.stalled)
-        for outcome, (findings, seen) in zip(outcomes, found):
-            outcome.inputs = replace(outcome.inputs, findings=findings)
+        for outcome, (findings, seen, lost) in zip(outcomes, found):
+            outcome.inputs = replace(outcome.inputs, findings=findings, unread=outcome.inputs.unread | lost)
             outcome.investigations = seen
+    for outcome in outcomes:
+        if outcome.inputs.unread:
+            # Signed apart from the decisions, so that one that leaves an open write-up out is found.
+            notes.record("UNREAD", {"vendor": outcome.vendor.id, "incidents": sorted(outcome.inputs.unread)})
     # 3. Decide, from the inputs alone, and sign what changed.
     for outcome in outcomes:
         outcome.assessments = derive.assess(outcome.inputs)
@@ -316,13 +337,15 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     # The file the page shows is hashed and the hash goes into the run's last signed receipt.
     # A case taken off the page, or a draft or deadline changed on it, no longer matches.
     cases_text = json_text({"generated_at": stamp, "run": run_id, "cases": views})
+    summary = summary_of(tenant, outcomes, views, run_id, stamp, reader)
     notes.record("RUN_FINISHED", {**counts, "receipts": counts["receipts"] + 1, "cases": len(views),
                                   "outcomes": tally, "duration_ms": int((time.monotonic() - started) * 1000),
                                   "model": reader.stats() if reader else None,
                                   "cases_sha256": hashlib.sha256(cases_text.encode("utf-8")).hexdigest(),
+                                  "summary_sha256": summary_sha256(summary),
                                   "state_sha256": store.prepare_state(state)})
     store.commit_state()
-    summary = write_site(store, tenant, outcomes, views, cases_text, run_id, stamp, state, reader, book)
+    write_site(store, summary, cases_text, book)
     log(f"run {run_id}: {len(views)} cases {tally}, {counts['receipts']} receipts, "
         f"{counts['snapshots']} snapshots, {counts['readings']} model readings, "
         f"{counts['investigator_calls']} investigator calls")
@@ -367,6 +390,13 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
                "on_archived_copy": clause.archived and quote.key in clause.found}
               for quote in vendor.quotes if quote.key in relied]
     sample = tenant.sample_evidence and facts.customer_s is not None
+    minutes = clerk.counts_minutes(assessment)
+    readings, here = outcome.inputs.readings, [c.incident.id for c in case.counted]
+    blamed = tuple(dict.fromkeys(readings[i].cause_quote for i in here
+                                 if i in readings and readings[i].cause in ("third_party", "customer")
+                                 and readings[i].cause_quote))
+    # Read, but not settled: asking again would give the same answer, so a person has to look.
+    for_a_person = any(i in readings for i in derive.unread_here(case, outcome.inputs))
     return {
         "id": case.id, "vendor": vendor.id, "vendor_name": vendor.name, "scope": case.scope,
         "covered": case.covered, "period": case.period.label, "period_kind": case.period.kind,
@@ -380,18 +410,19 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
             "broad_min": sla.fmt_minutes(bounds.total_seconds(case.broad)),
             "upper_min": sla.fmt_minutes(facts.upper_s),
             "customer_min": sla.fmt_minutes(facts.customer_s) if facts.customer_s is not None else None,
-            "unwatched_min": (sla.fmt_minutes(facts.customer_unwatched_s)
+            "unwatched_min": (sla.fmt_minutes(bounds.total_seconds(list(assessment.unwatched)))
                               if facts.customer_s is not None else None),
             "defensible_min": sla.fmt_minutes(decision.defensible_s),
-            "allowance_min": sla.fmt_minutes(decision.allowance_s),
+            # Where the SLA counts something else, no number of minutes is allowed or used up.
+            "allowance_min": sla.fmt_minutes(decision.allowance_s) if minutes else None,
             "commitment_pct": vendor.commitment,
-            "uptime_at_upper_pct": sla.fmt_pct(decision.uptime_at_upper),
-            "uptime_at_defensible_pct": sla.fmt_pct(decision.uptime_at_defensible),
+            "uptime_at_upper_pct": sla.fmt_pct(decision.uptime_at_upper) if minutes else None,
+            "uptime_at_defensible_pct": sla.fmt_pct(decision.uptime_at_defensible) if minutes else None,
             "credit_pct": decision.credit_pct,
         },
         "seconds": {"strict": facts.strict_s, "broad": facts.broad_s, "upper": facts.upper_s,
                     "customer": facts.customer_s,
-                    "allowance": decision.allowance_s.__floor__(), "period": case.period.seconds},
+                    "allowance": decision.allowance_s.__floor__() if minutes else None, "period": case.period.seconds},
         "plan": {"required": vendor.plan, "declared": facts.plan_declared},
         "deadline": iso(assessment.deadline) if assessment.deadline else None,
         "eligible_at": iso(assessment.eligible_at) if assessment.eligible_at else None,
@@ -400,10 +431,10 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         "coverage_note": clerk.coverage_note(assessment, vendor, coverage_start),
         "sla_url": vendor.sla_url, "quotes": quotes,
         "sla_text": {"source": clause.source, "url": clause.text_url, "sha256": clause.page_sha256},
-        "evidence_request": clerk.evidence_request(assessment, vendor, clause, coverage_start),
+        "evidence_request": clerk.evidence_request(assessment, vendor, clause, coverage_start, for_a_person),
         "evidence_help": evidence_help.build(assessment, vendor),
         "claim_draft": clerk.claim_draft(assessment, vendor, tenant.name, sample),
-        "before_filing": clerk.before_filing(assessment, vendor, model_on),
+        "before_filing": clerk.before_filing(assessment, vendor, model_on, blamed),
         "sample": sample,
         "customer_windows": _pairs(assessment.customer_windows),
         "unwatched_windows": _pairs(assessment.unwatched),
@@ -435,10 +466,18 @@ def trigger_name() -> str:
     return os.environ.get("GITHUB_EVENT_NAME", "local")
 
 
-def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOutcome],
-               views: list[dict[str, Any]], cases_text: str, run_id: str, stamp: str, state: State,
-               reader: Reader | None, book: ledger.Ledger) -> dict[str, Any]:
-    receipts = ledger.read(store.ledger_path)
+# The part of the summary that is worked out from the ledger itself once the last receipt is in.
+FROM_LEDGER = ("ledger", "runs", "runs_total")
+
+
+def summary_sha256(summary: dict[str, Any]) -> str:
+    """The hash the last receipt signs: everything in the summary that the ledger does not already say."""
+    return ledger.sha256_hex(ledger.canonical({key: value for key, value in ledger.plain(summary).items()
+                                               if key not in FROM_LEDGER}))
+
+
+def runs_in(receipts: list[ledger.Receipt]) -> list[dict[str, Any]]:
+    """One line for each finished run, for the page."""
     runs = []
     starts: dict[str, dict[str, Any]] = {}
     for receipt in receipts:
@@ -455,7 +494,12 @@ def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOut
                          "readings": inner.get("readings", 0),
                          "reading_failures": inner.get("reading_failures", 0),
                          "investigator_calls": inner.get("investigator_calls", 0)})
-    summary = {
+    return runs
+
+
+def summary_of(tenant: tenant_mod.Tenant, outcomes: list[VendorOutcome], views: list[dict[str, Any]],
+               run_id: str, stamp: str, reader: Reader | None) -> dict[str, Any]:
+    return {
         "generated_at": stamp, "run": run_id, "version": __version__,
         "tenant": {"name": tenant.name, "note": tenant.note, "sample_evidence": tenant.sample_evidence},
         "counts": {name: sum(1 for view in views if view["outcome"] == name) for name in gate.OUTCOMES},
@@ -467,11 +511,17 @@ def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOut
             "feed_error": o.feed_error[:200], "incidents_held": len(o.inputs.incidents), "skipped": o.skipped,
             "coverage_start": iso(o.inputs.coverage_start) if o.inputs.coverage_start else None,
         } for o in outcomes],
+        "model": reader.stats() if reader else {"enabled": False},
+    }
+
+
+def write_site(store: Store, summary: dict[str, Any], cases_text: str, book: ledger.Ledger) -> None:
+    receipts = ledger.read(store.ledger_path)
+    runs = runs_in(receipts)
+    summary |= {
         "ledger": {"receipts": len(receipts), "head": receipts[-1].hash if receipts else ledger.GENESIS,
                    "key_id": book.key_id, "public_key": book.public_b64},
-        "model": reader.stats() if reader else {"enabled": False},
         "runs_total": len(runs), "runs": runs[-72:],
     }
     write_json(store.site_dir / "summary.json", summary)
     write_text(store.site_dir / "cases.json", cases_text)
-    return summary

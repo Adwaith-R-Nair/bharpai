@@ -22,7 +22,7 @@ from .tenant import Subscription
 # Raise this by one whenever a change to the code can change a decision for the same inputs.
 # Every case is then decided and signed again on the next run, and `replay` says that an older
 # decision was made under older rules instead of calling it different.
-RULES = 3
+RULES = 4
 
 
 @dataclass(frozen=True)
@@ -96,7 +96,7 @@ def decision_body(assessment: cases.Assessment, inputs: Inputs) -> dict[str, Any
     body["rules"] = RULES
     body["registry_entry_sha256"] = vendor_sha256(inputs.vendor)
     body["readings"] = _readings_used(assessment.case, inputs)
-    body["unread"] = _unread_here(assessment.case, inputs)
+    body["unread"] = unread_here(assessment.case, inputs)
     return body
 
 
@@ -112,7 +112,7 @@ def _readings_used(case: cases.Case, inputs: Inputs) -> list[dict[str, Any]]:
             for c in case.contributions if c.incident.id in source]
 
 
-def _unread_here(case: cases.Case, inputs: Inputs) -> list[str]:
+def unread_here(case: cases.Case, inputs: Inputs) -> list[str]:
     flagged = {c.incident.id for c in case.counted if c.broad and c.incident.id in inputs.unread}
     return sorted(flagged | set(open_write_ups(inputs, case)))
 
@@ -140,5 +140,5 @@ def inputs_sha256(assessment: cases.Assessment, inputs: Inputs) -> str:
         "coverage_start": iso(inputs.coverage_start) if inputs.coverage_start else None,
         "trustworthy": inputs.trustworthy, "frozen": frozen(inputs),
         "incidents": sorted([incident.id, incident.content_hash] for incident in inputs.incidents),
-        "readings": _readings_used(assessment.case, inputs), "unread": _unread_here(assessment.case, inputs),
+        "readings": _readings_used(assessment.case, inputs), "unread": unread_here(assessment.case, inputs),
     }))

@@ -79,6 +79,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print("LEDGER BROKEN: the case file is not the one the last run signed", file=sys.stderr)
             return 1
         tied = "the case file matches its signed hash"
+    named = last.get("summary_sha256")
+    if named is not None:
+        from .run import runs_in, summary_sha256
+        shown = json.loads(summary.read_text(encoding="utf-8")) if summary.exists() else {}
+        runs = runs_in(receipts)
+        if summary_sha256(shown) != named or shown.get("runs_total") != len(runs) or shown.get("runs") != runs[-72:]:
+            print("LEDGER BROKEN: the summary is not the one the last run signed", file=sys.stderr)
+            return 1
+        tied += ", the summary matches its signed hash"
     tied += ", the state file matches its signed hash" if signed_state else ", the state file was not signed"
     print(f"ledger ok: {report.count} receipts, head {report.head[:16]}, keys {', '.join(report.keys) or 'none'}, {tied}")
     return 0
@@ -108,7 +117,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             # Readings and findings depend only on the vendor's text, so two buyers can share them.
             shared, known = Path(args.readings_from or args.data), {**trusted, ledger.key_id(own): own}
             reader = _reader(shared, Path(args.data), known)
-            investigate = casework.Casework(shared, known)
+            investigate = casework.Casework(shared, known, ledgers=(Path(args.data),))
         run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget,
                     investigate=investigate, call_gap_s=reader_mod.CALL_GAP_S, trusted_keys=trusted)
     except ledger.LedgerError as exc:
@@ -117,30 +126,35 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
-def _logs(tenant: str) -> list[Path]:
+def _logs(tenant: str) -> tuple[list[Path], list[tuple[str, str]]]:
     """The log files of the buyer named, or of every buyer profile under tenants/. A log is used
-    only when its hash is the one a decision was signed with."""
+    only when its hash is the one a decision was signed with. Also says whose logs these are, so
+    that one which was edited since is told apart from one that is not here."""
     from . import tenant as tenant_mod
     profiles = [Path(tenant)] if tenant else sorted(Path("tenants").glob("*.toml"))
-    found = [s.evidence for profile in profiles for s in tenant_mod.load(profile).subscriptions if s.evidence]
-    return [path for path in found if path.exists()]
+    buyers = [tenant_mod.load(profile) for profile in profiles]
+    found = [(s.evidence, (buyer.name, s.vendor)) for buyer in buyers for s in buyer.subscriptions
+             if s.evidence and s.evidence.exists()]
+    return [path for path, _whose in found], [whose for _path, whose in found]
 
 
 def cmd_replay(args: argparse.Namespace) -> int:
     from . import registry, replay
     data = Path(args.data)
+    logs, buyers = _logs(args.tenant)
     try:
         run_id, results = replay.replay(data, registry.load(), ledger.load_trusted(Path(args.keys)),
-                                        Path(args.readings_from or args.data), _logs(args.tenant))
+                                        Path(args.readings_from or args.data), logs, buyers)
     except ledger.LedgerError as exc:
         print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
         return 1
     print(replay.report(run_id, results))
     if any(result.status == replay.DIFFERS for result in results):
         return 1
-    if not any(result.status == replay.EXACT for result in results):
-        # Nothing was worked out again, so this must not look like a pass.
-        print("no decision could be replayed", file=sys.stderr)
+    missed = sum(result.status != replay.EXACT for result in results)
+    if missed or not results:
+        # A decision that was not worked out again must not look like a pass.
+        print(f"{missed or 'no'} decision{'s' if missed != 1 else ''} could not be replayed", file=sys.stderr)
         return 2
     return 0
 
