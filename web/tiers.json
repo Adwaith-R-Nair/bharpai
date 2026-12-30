@@ -64,6 +64,34 @@
      "quote": "tier_30"
     }
    ]
+  },
+  "github": {
+   "tiers": [
+    {
+     "lo": "99.5",
+     "hi": "99.9",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 5,
+     "quote": "tier_5"
+    },
+    {
+     "lo": "99.0",
+     "hi": "99.5",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "tier_10"
+    },
+    {
+     "lo": null,
+     "hi": "99.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 25,
+     "quote": "tier_25"
+    }
+   ]
   }
  }
 }
