@@ -95,14 +95,40 @@ function runWords(run) {
   return `${dayMonth(ms(run.ts))}, ${clock(ms(run.ts))} UTC, started by ${TRIGGER_WORDS[run.trigger] || "an unknown trigger"}. ${(run.duration_ms / 1000).toFixed(1)} s. ${plural(run.receipts, "receipt", "receipts")}. ${plural(run.decisions, "decision", "decisions")} updated.`;
 }
 
+function runsHeading(runs) {
+  // A row counts only while nothing else started a run in between, up to the last one.
+  const since = runs.findLastIndex((run) => !itself(run)) + 1;
+  const row = runs.length - since;
+  const own = runs.filter(itself);
+  if (row > 2) return `${row} runs in a row with nobody at the keyboard`;
+  if (!own.length) return `${plural(runs.length, "run", "runs")} so far`;
+  const from = ms(own[0].ts);
+  return `${plural(own.length, "self-started run", "self-started runs")} since ${clock(from)} UTC${dayMonth(from) === dayMonth(Date.now()) ? "" : ` on ${dayMonth(from)}`}`;
+}
+
+function openHood() {
+  $("hood-box").open = true;
+  renderRuns();
+}
+
+function renderHow() {
+  // The page says the model picks its own steps only when this run's cases carry such steps.
+  const worked = state.data.cases.flatMap((c) => (c.investigation && Array.isArray(c.investigation.goals) ? c.investigation.goals : [])).filter((goal) => Array.isArray(goal.steps) && goal.steps.length);
+  for (const el of document.querySelectorAll("[data-with]")) el.hidden = el.dataset.with !== (worked.length ? "investigator" : "reader");
+  const steps = worked.flatMap((goal) => goal.steps);
+  $("how-now").hidden = !steps.length;
+  $("how-now").textContent = steps.length ? `On the cases above: ${plural(worked.length, "question", "questions")}, ${plural(steps.length, "step", "steps")} chosen by the model, ${steps.filter((step) => step.ok === false).length} refused by code.` : "";
+}
+
 function renderRuns() {
   const { summary } = state.data;
   const { runs } = summary;
   if (!runs.length) return;
-  const own = runs.filter(itself).length;
-  $("runs-title").textContent = `It started itself ${own} of the last ${runs.length} times`;
+  $("runs-title").textContent = runsHeading(runs);
+  $("hood-line").textContent = `${runsHeading(runs)}. What each vendor promised. What the model cost.`;
   const host = $("runs");
   const width = host.clientWidth;
+  if (width < 200) return;      // folded away, so there is nothing to measure yet
   const phone = width < 700;
   const from = ms(runs[0].ts);
   const due = nextDue(summary);
@@ -161,7 +187,7 @@ function renderPromises() {
     h("tbody", null, rows.map(({ v, c }) => {
       const [words, tone] = wordingState(v);
       const bar = s("svg", { class: "allow-bar", width: 160, height: 14, "aria-hidden": "true" }, c ? s("rect", { x: 0, y: 1, height: 12, width: Math.max(2, (c.seconds.allowance / top) * 160) }) : null);
-      return h("tr", null, h("th", { scope: "row" }, button(v.name, () => { setStack([v.id]); goTo($("top")); }, { class: "link", title: `Show only ${v.name} on the board` })),
+      return h("tr", null, h("th", { scope: "row" }, button(v.name, () => { setStack([v.id]); goTo($("board-section")); }, { class: "link", title: `Show only ${v.name} on the board` })),
         h("td", { "data-label": "Promise", text: `${v.commitment_pct}% each ${v.period}` }),
         h("td", { "data-label": "Downtime allowed" }, bar, h("span", { class: "nowrap", text: c ? `${group(c.numbers.allowance_min)} min a ${v.period}` : "No case yet" })),
         h("td", { "data-label": "SLA wording", class: tone }, `${words}. `, safeLink(v.sla_url, "SLA")),

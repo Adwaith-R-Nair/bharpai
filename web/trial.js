@@ -43,8 +43,9 @@ function trialWords(c, account) {
   if (!met && account.raw.length) {
     out.push(intersectSpans(account.raw, caseSpans(c).read).length ? "Time the model read cannot carry a claim. Only the vendor's own flags can." : `None of your down time meets a window ${c.vendor_name} flagged.`);
   } else {
-    out.push(`${minutesOf(met)} minutes meet a window ${c.vendor_name} flagged. The allowance is ${group(c.numbers.allowance_min)}.`);
-    out.push(met > c.seconds.allowance ? "On minutes alone, this log is enough." : "On minutes alone, this log is not enough yet.");
+    const allowed = group(c.numbers.allowance_min);
+    out.push(met > c.seconds.allowance ? `${minutesOf(met)} minutes agree, past the ${allowed} allowed. On minutes alone, that is enough.`
+      : `${minutesOf(met)} minutes agree. It takes more than the ${allowed} allowed.`);
   }
   const inRead = intersectSpans(account.raw, caseSpans(c).read);
   if (met && inRead.length) out.push(`Another ${minutesOf(spanMs(inRead) / 1000)} meet only what the model read, and that cannot carry a claim.`);
@@ -154,13 +155,13 @@ function moneyWords(c, account, bill, tiers) {
   const signed = c.outcome === "CLAIM_READY" && !(account && account.trial);
   const seconds = account && !account.error ? (account.trial ? account.failing_s : c.seconds.customer || 0) : 0;
   const credit = signed ? c.numbers.credit_pct : creditFor(c, seconds, tiers)?.credit_pct ?? null;
-  if (!seconds) return "Mark when you were down, and the published credit row shows here.";
+  if (!seconds) return `${c.vendor_name}'s published credit for your downtime shows here.`;
   if (credit === null) {
     return seconds <= c.seconds.allowance ? "Inside the allowance, so no credit is owed."
       : `At ${uptimeText(c, seconds)} uptime, ${c.vendor_name}'s published table has no row. The vendor must say what applies.`;
   }
   const row = `${minutesOf(seconds)} minutes down is ${uptimeText(c, seconds)} uptime. ${c.vendor_name}'s table gives ${credit}%.`;
-  return bill ? `${row} ${credit}% of ${money(bill)} is ${money(bill * credit / 100)}.` : `${row} Type your bill to see the sum.`;
+  return bill ? `${row} ${credit}% of ${money(bill)} is ${money(bill * credit / 100)}. That is arithmetic, not an offer.` : `${row} Type your bill to see the sum.`;
 }
 
 // The most the visitor's own bills could bring back, one bill per vendor and period.

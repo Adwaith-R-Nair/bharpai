@@ -1,5 +1,4 @@
-// How the agent got here: this case's own signed receipts in order, and the investigator's
-// steps when the case carries them.
+// How the agent got here: this case's own signed receipts in order.
 "use strict";
 (globalThis.BHARPAI = globalThis.BHARPAI || {}).trail = "2.0";
 
@@ -69,61 +68,4 @@ function renderTrail(c) {
     unread.length ? h("p", { class: "small", text: `${plural(unread.length, "write-up was", "write-ups were")} also read by the model with no reading receipt in this buyer's ledger: ${unread.join("; ")}.` }) : null,
     before.length ? h("details", null, h("summary", { text: `Decided before: ${plural(before.length, "time", "times")}` }),
       h("ol", { class: "trail" }, before.map((r) => trailRow({ seq: r.seq, who: "code", text: `${OUTCOME_WORDS[r.body.outcome]}.`, ts: r.ts, run: r.run }, "")))) : null].filter(Boolean));
-}
-
-// ---------------------------------------------------------------- the investigator, when a case has one
-
-const TOOL_WORDS = {
-  list_updates: "Listed the vendor's updates", read_update: "Read one update", find_times: "Looked for clock times",
-  search_sla: "Searched the SLA", propose_window: "Proposed a time window", note_sentence: "Marked a sentence for a person", stop: "Stopped",
-};
-const shortText = (value) => {
-  const text = typeof value === "string" ? value : value === null || value === undefined ? "" : JSON.stringify(value);
-  return text.length > 220 ? `${text.slice(0, 220)} ...` : text;
-};
-
-const ABOUT_WORDS = {
-  defines_service: "Says what the SLA covers", may_cover: "May cover this", may_exclude: "May leave this out",
-  product: "Names the product", outside_cause: "Blames an outside cause", free_plan_only: "Speaks of a free plan only",
-  limited_audience: "Speaks of only some customers",
-};
-
-function investigationSteps(steps) {
-  // A quote says it best. Without one, the plain values, but not codes such as "may_cover".
-  const args = (step) => {
-    const given = step.args && typeof step.args === "object" ? step.args : { value: step.args };
-    if (given.quote || given.start_quote) return `“${shortText(given.quote || given.start_quote)}”`;
-    return Object.values(given).map(shortText).filter((text) => text && !text.includes("_")).join(", ");
-  };
-  const why = (step) => VETO_WORDS[step.refused] || VETO_WORDS[step.code] || shortText(step.result) || (typeof step.refused === "string" ? step.refused : "it was not allowed");
-  return h("ol", { class: "steps" }, steps.map((step) => {
-    const refused = Boolean(step.refused) || step.ok === false;
-    return h("li", { class: refused ? "refused" : "" }, h("strong", { text: TOOL_WORDS[step.tool] || String(step.tool || "Step") }),
-      args(step) ? h("span", { text: `: ${args(step)}` }) : null,
-      h("span", { class: "small", text: refused ? `Code refused this step: ${why(step)}.` : shortText(step.result) }));
-  }));
-}
-
-// Takes one goal: { goal: { kind, question, why }, steps, notes, stop, calls }, or several:
-// { goals: [{ question, why, steps, stop_text, replies }], notes }. What is missing is left out.
-// Every word in it came from a model or a vendor, so it is only ever set as text.
-function investigationPanel(found, c) {
-  if (!found || typeof found !== "object") return null;
-  const goals = Array.isArray(found.goals) ? found.goals : [{ ...(found.goal || {}), steps: found.steps, stop: found.stop, replies: found.calls }];
-  const notes = Array.isArray(found.notes) ? found.notes : [];
-  const one = (goal) => {
-    const steps = Array.isArray(goal.steps) ? goal.steps : [];
-    const stop = shortText(goal.stop_text || goal.stop);
-    return [goal.why ? h("p", { class: "small", text: `Why it looked: ${shortText(goal.why)}` }) : null, steps.length ? investigationSteps(steps) : null,
-      h("p", { class: "small", text: [stop ? `How it ended: ${stop.replace(/\.$/, "")}.` : "", goal.replies ? `${plural(goal.replies, "model reply", "model replies")}.` : "",
-        steps.length ? "The model chose these steps. Code checked each one." : ""].filter(Boolean).join(" ") })];
-  };
-  const title = (goal) => goal.question || "What the investigator looked into";
-  const source = (note) => (note.source === "sla" ? safeLink(note.url || c.sla_url, `${c.vendor_name}'s SLA`)
-    : safeLink(note.url || c.incidents.find((i) => i.id === note.source)?.url, c.incidents.find((i) => i.id === note.source)?.name || note.source || "Source"));
-  return h("section", { class: "investigation" }, h("h4", { text: goals.length > 1 ? "What it went and looked into" : title(goals[0] || {}) }),
-    goals.length > 1 ? goals.map((goal, i) => h("details", { open: i === 0 }, h("summary", { text: title(goal) }), one(goal))) : one(goals[0] || {}),
-    notes.length ? [h("h4", { text: "Sentences a person should read" }), notes.map((note) => h("figure", { class: "rests" }, h("blockquote", { text: `“${note.sentence || note.quote || ""}”` }),
-      h("figcaption", null, note.about ? `${ABOUT_WORDS[note.about] || note.about}. ` : "", source(note))))] : null,
-    h("p", { class: "small", text: "None of this can create a claim." }));
 }

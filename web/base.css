@@ -26,6 +26,9 @@
   --both-tint: #CDEBDC;
   --text: "Anek Latin", "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
   --code: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Below 17px the dot of the i closes up at weight 600 on a plain screen. So small labels use
+     this weight at full width, and 500 when they are set narrow. 17px and up may be bolder. */
+  --label: 550;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -50,7 +53,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nowrap { white-space: nowrap; }
 
 button, select, input, textarea { font: inherit; color: inherit; }
-button, .cta { font-size: 0.9375rem; line-height: 1.3; font-weight: 600; }
+button { font-size: 0.9375rem; line-height: 1.3; font-weight: var(--label); }
 button { min-height: 40px; padding: 0 16px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; cursor: pointer; }
 button:hover { background: var(--fog); }
 button.primary { background: var(--ink); color: var(--sheet); }
@@ -65,7 +68,7 @@ pre { padding: 16px; background: var(--fog); font: 400 0.875rem/1.55 var(--code)
 
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair); }
-thead th { font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+thead th { font-size: 0.9375rem; font-weight: var(--label); color: var(--ink-2); }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 :focus-visible { outline: 3px solid var(--vendor); outline-offset: 2px; }
@@ -92,7 +95,7 @@ h2:focus-visible { outline: none; }
 .vendor-ground .m-out { stroke: var(--on-blue-3); }
 .vendor-ground .m-strike { stroke: #fff; }
 
-.who-tag { display: inline-block; min-width: 46px; font-size: 0.9375rem; line-height: 1.35; font-weight: 600; font-stretch: 85%; color: var(--ink-2); }
+.who-tag { display: inline-block; min-width: 46px; font-size: 0.9375rem; line-height: 1.35; font-weight: 500; font-stretch: 85%; color: var(--ink-2); }
 .who-tag.model { color: var(--ink); text-decoration: underline dashed 1.5px var(--vendor); text-underline-offset: 4px; }
 
 details > summary { padding: 12px 0; font-weight: 600; cursor: pointer; }

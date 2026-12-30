@@ -49,11 +49,10 @@ function setBill(vendor, amount) {
   if (amount) state.bills[vendor] = amount; else delete state.bills[vendor];
   keepAddress();
   sayBills();
-  renderMoney();
+  stages.forEach(renderMoney);
   for (const input of document.querySelectorAll(`[data-bill="${CSS.escape(vendor)}"]`)) {
     if (document.activeElement !== input) input.value = amount ? String(amount) : "";
   }
-  if (desk.c && desk.c.vendor === vendor && $("bill") && document.activeElement !== $("bill")) $("bill").value = amount ? String(amount) : "";
 }
 
 function sayBills() {

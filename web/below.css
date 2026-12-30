@@ -4,8 +4,9 @@
 .how-steps li::before { content: ""; position: absolute; top: -7px; left: 0; width: 2px; height: 14px; background: var(--ink); }
 .how-steps h3::before { content: counter(how); margin-right: 8px; font-stretch: 80%; color: var(--ink-2); }
 .how-steps p { padding-top: 6px; font-size: 1rem; line-height: 1.45; }
-.how-steps .by { margin-top: auto; padding-top: 12px; font-size: 0.9375rem; color: var(--ink-2); }
-.how-steps .who-tag { min-width: 0; }
+.how-steps .by-model { border-top: 2px dashed var(--vendor); }
+.how-steps .by-model h3 { color: var(--vendor); }
+.how-now { padding-top: 28px; font-size: 1.25rem; font-weight: 600; }
 
 .receipts { padding-top: 96px; padding-bottom: 96px; scroll-margin-top: -56px; }
 .receipts > h2 { padding-bottom: 8px; }
@@ -16,8 +17,8 @@
 .receipt:hover .no { text-decoration: underline; text-underline-offset: 0.15em; }
 .receipt .no { font-size: 1.75rem; line-height: 1.1; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; }
 .receipt .kind { font-size: 1.0625rem; font-weight: 700; padding-bottom: 4px; }
-.receipt .says { font-weight: 700; }
-.receipt .own-note { color: var(--vendor); font-weight: 600; }
+.receipt .says { font-weight: var(--label); }
+.receipt .own-note { color: var(--vendor); font-weight: var(--label); }
 .receipt.changed .no, .receipt.changed .says { color: var(--fault); }
 .joint { flex: 0 0 72px; margin-right: 14px; }
 .joint svg { display: block; overflow: visible; }
@@ -100,22 +101,30 @@ section.model { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7
 .scout-fields q { display: block; padding-top: 2px; }
 .scout-fields .small { display: block; }
 
+.hood { border-block: 1px solid var(--hair); }
+.hood > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 18px 0; list-style: none; font-weight: 400; }
+.hood > summary::-webkit-details-marker { display: none; }
+.hood > summary h2 { padding: 0; }
+.hood > summary h2::before { content: "+"; display: inline-block; width: 1ch; margin-right: 12px; font-weight: 500; }
+.hood[open] > summary h2::before { content: "\2212"; }
+.hood > div { padding: 24px 0 32px; }
+
 .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; padding-top: 8px; font-size: 1.125rem; line-height: 1.4; }
 .limits li { padding-top: 12px; border-top: 1px solid var(--hair); }
 footer { display: grid; gap: 12px; padding-top: 96px; padding-bottom: 48px; font-size: 0.9375rem; color: var(--ink-2); }
 footer p { max-width: 80ch; }
-footer .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: var(--label); }
 
 @media (max-width: 1099px) {
   .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  section.model, .check { grid-template-columns: 1fr; }
+  section.model, .check { grid-template-columns: minmax(0, 1fr); }
   .check-note { min-height: 4em; }
   .scout-vendor summary { grid-template-columns: 20px 1fr auto; gap: 2px 16px; padding: 12px 0; }
   .scout-vendor summary > span { grid-column: 2 / -1; }
 }
 @media (max-width: 699px) {
   .how { padding-block: 48px; }
-  .how-steps, .limits, .scout-fields { grid-template-columns: 1fr; }
+  .how-steps, .limits, .scout-fields { grid-template-columns: minmax(0, 1fr); }
   .receipts { padding-top: 64px; padding-bottom: 64px; }
   .fog { padding-top: 64px; }
   .fog > section + section { padding-top: 64px; }
@@ -129,6 +138,6 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600;
   .receipt > .no { grid-column: 1; }
   .receipt > .kind { grid-column: 2; padding: 0; }
   .joint { flex: none; margin: 6px 0 14px; }
-  .check dl { grid-template-columns: 1fr; gap: 0; }
+  .check dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .check dd { padding-bottom: 8px; }
 }

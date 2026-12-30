@@ -2,7 +2,7 @@
 // This file loads the data, keeps the state and wires the parts together.
 "use strict";
 
-const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "desk", "trail", "check", "receipts", "board", "stack", "below"];
+const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "letter", "stage", "first", "desk", "investigation", "trail", "check", "receipts", "board", "stack", "below"];
 const VERSION = "2.0";
 const state = { data: null, sets: {}, buyers: [], buyer: "", outcome: "", stack: null, bills: {}, billsOpen: false,
   chosen: false, twins: new Set(), tiers: null, heldout: null };
@@ -27,7 +27,7 @@ function sayBroken(text) {
     if (el) { el.textContent = text; break; }
   }
   // Nothing that needs the data is left standing empty beside the message.
-  for (const id of ["desk", "receipts", "model", "runs-part", "promises-part", "how-read", "board-foot"]) {
+  for (const id of ["first", "desk", "receipts", "model", "hood", "how-read", "board-foot", "board-title"]) {
     const el = document.getElementById(id);
     if (el) el.hidden = true;
   }
@@ -167,14 +167,15 @@ function paintAll(wanted, options) {
   renderBoard();
   sayBoard();
   const cases = shownCases();
-  const first = state.data.cases.find((c) => c.id === wanted) || cases[0] || state.data.cases[0];
-  if (first) openCase(first.id, "quiet", options);
-  $("desk").hidden = !first;
+  const open = state.data.cases.find((c) => c.id === wanted) || firstCase(cases, Date.now()) || state.data.cases[0];
+  renderFirst();
+  if (open) openCase(open.id, "quiet", options);
+  $("desk").hidden = !open;
   renderRuns();
   renderPromises();
   renderModelFacts();
-  const open = shownCases().filter(isOpen);
-  $("all-deadlines").hidden = !open.length;
+  renderHow();
+  $("all-deadlines").hidden = !cases.some(isOpen);
 }
 
 function checkNow() {
@@ -228,7 +229,7 @@ function onResize() {
       height = window.innerHeight;
       stopReplay();
       renderBoard();
-      redraw({ quiet: true });
+      stages.forEach(redraw);
       renderChain();
       renderRuns();
     }, 120);
@@ -248,6 +249,8 @@ function onBack() {
     const id = buyerFrom(location.search);
     const { place, stack, bills } = readAddress(location.hash);
     const other = id !== state.buyer;
+    // A link to a part of this page is not a change of case.
+    if (!other && place && $(place)) return;
     if (other) {
       let data;
       try { data = await loadSet(id); } catch (err) { sayBroken(`That buyer's files did not load: ${err.message || err}.`); return; }
@@ -263,10 +266,19 @@ function onBack() {
     if (other) checkNow();
     if (!place) {
       const box = $("board").querySelector(".hit[tabindex='0']");
-      goTo($("top"));
+      goTo($("board-section"));
       box?.focus({ preventScroll: true });
     }
   });
+}
+
+function goToPart(place) {
+  // Older links still work: the parts they name may have moved into another one.
+  const id = { "reader-test": "model", top: "" }[place] ?? place;
+  const el = id && /^[a-z-]+$/.test(id) ? $(id) : null;
+  if (!el) return;
+  if (el.closest("#hood")) openHood();
+  goTo(el);
 }
 
 async function start() {
@@ -286,12 +298,14 @@ async function start() {
   try { state.tiers = await getJson("tiers.json"); } catch (err) { state.tiers = null; }
   await document.fonts?.ready;
   paintAll(place);
-  replay();
+  replayWhenSeen();
   if (state.chosen) goTo($("desk"));
-  else if (place && /^[a-z-]+$/.test(place) && $(place === "reader-test" ? "model" : place)) goTo($(place === "reader-test" ? "model" : place));
+  else goToPart(place);
   bindReceipts();
   $("board").addEventListener("keydown", boardKeys);
   $("replay").addEventListener("click", replay);
+  $("hood-box").addEventListener("toggle", renderRuns);
+  window.addEventListener("hashchange", () => goToPart(readAddress(location.hash).place));
   $("replay").hidden = still();
   $("case-pick").addEventListener("change", (event) => openCase(event.target.value, "step"));
   $("case-prev").addEventListener("click", () => stepCase(-1));
@@ -302,12 +316,14 @@ async function start() {
   setInterval(renderStatus, 30000);
   setInterval(lookForRun, 60000);
   await loadLedger(state.data);
+  // The signed decision can hold doubts that a trial letter must respect.
+  stages.forEach(redraw);
   renderTrail(desk.c);
   renderModelFacts();
   if (desk.c) chain.at = desk.c.receipt - 1;
   await checkNow();
   await Promise.all([loadHeldout().then(renderModelFacts), loadScout(), findTwins()]);
-  if (desk.c && state.twins.has(desk.c.id) && !desk.trial.spans.length && !desk.trial.text) openCase(desk.c.id, "quiet");
+  if (desk.c && state.twins.has(desk.c.id) && trialOf(desk.c) === NO_TRIAL) openCase(desk.c.id, "quiet");
 }
 
 start().catch((err) => sayBroken(`The page stopped: ${err.message || err}. Reload to try again.`));

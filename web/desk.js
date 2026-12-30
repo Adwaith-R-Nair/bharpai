@@ -3,16 +3,6 @@
 "use strict";
 (globalThis.BHARPAI = globalThis.BHARPAI || {}).desk = "2.0";
 
-const desk = { c: null, lay: null, trial: { spans: [], text: "" }, account: null, expanded: false, fuse: false, timer: 0 };
-
-const tiersOf = (vendor) => {
-  // Only while the vendor's own page still shows the rows: the last run looked for each one.
-  const table = state.tiers && state.tiers.vendors[vendor];
-  const seen = state.data.summary.vendors.find((v) => v.id === vendor);
-  if (!table || !seen || !seen.clause.ok) return null;
-  return table.tiers.every((tier) => seen.clause.found.includes(tier.quote)) ? table.tiers : null;
-};
-
 const isOpen = (c) => c.outcome !== "REFUSED" && c.deadline && ms(c.deadline) > Date.now();
 
 function deadlineEvent(c) {
@@ -38,79 +28,7 @@ function statusLine(c) {
   return h("p", { class: "desk-status" }, parts);
 }
 
-// ---------------------------------------------------------------- the drawing and its controls
-
-function redraw(options) {
-  const host = $("drawing");
-  if (!host || !desk.c) return;
-  const width = Math.floor(host.clientWidth);
-  if (width < 200) return;
-  const vendor = state.data.summary.vendors.find((v) => v.id === desk.c.vendor) || {};
-  const lay = layoutCase(desk.c, width, desk.expanded);
-  desk.lay = lay;
-  desk.account = readTrial(desk.c, lay.every, desk.trial);
-  const drawn = desk.account && !desk.account.error ? desk.account : null;
-  host.replaceChildren(drawCase(lay, drawn, {
-    covered: desk.c.history_complete ? 0 : ms(vendor.coverage_start || ""), invite: canTry(desk.c), fuse: desk.fuse }));
-  host.classList.toggle("can-try", canTry(desk.c));
-  host.dataset.trial = drawn ? "on" : "";
-  $("trial-back").hidden = !desk.account;
-  $("trial-tag").hidden = !drawn;
-  $("show-all").hidden = !lay.hidden;
-  $("show-all").textContent = `Show all ${lay.every.length} outages`;
-  if (!options || !options.quiet) sayResult();
-}
-
-function sayResult() {
-  // Spoken and shown a moment after the last change, so a drag does not chatter.
-  clearTimeout(desk.timer);
-  desk.timer = setTimeout(() => {
-    const out = $("trial-result");
-    const text = trialWords(desk.c, desk.account);
-    if (out.textContent !== text) out.textContent = text;
-    out.dataset.state = desk.account && desk.account.error ? "bad" : desk.account && desk.account.failing_s > desk.c.seconds.allowance ? "good" : "";
-    $("trial-note").hidden = !desk.account;
-    const box = $("log-input");
-    if (box && document.activeElement !== box) box.value = desk.account ? desk.account.text : "";
-    renderMoney();
-    renderSpanList();
-  }, 250);
-}
-
-function setSpans(spans) {
-  desk.trial = { spans, text: "" };
-  redraw();
-}
-
-function clearTrial() {
-  desk.trial = { spans: [], text: "" };
-  desk.fuse = false;
-  redraw();
-}
-
-function playExample() {
-  // The same drag a visitor would make, played once. The time marked is made up.
-  const [a, b] = exampleSpan(desk.c);
-  if (still()) { setSpans([[a, b]]); return; }
-  const started = performance.now();
-  const c = desk.c;
-  const step = (now) => {
-    if (desk.c !== c) return;
-    const t = Math.min(1, (now - started) / 900);
-    const eased = 1 - (1 - t) ** 3;
-    setSpans([[a, Math.max(a + MINUTE, Math.round((a + (b - a) * eased) / MINUTE) * MINUTE)]]);
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-function renderSpanList() {
-  const list = $("span-list");
-  if (!list) return;
-  list.replaceChildren(...desk.trial.spans.map(([a, b], i) => h("li", null,
-    `${weekday(a)}, ${clock(a)} to ${clock(b)}, ${plural(Math.round((b - a) / MINUTE), "minute", "minutes")} `,
-    button("Remove", () => setSpans(desk.trial.spans.filter((_, n) => n !== i)), { class: "link", "aria-label": `Remove ${clock(a)} to ${clock(b)}` }))));
-}
+// ---------------------------------------------------------------- typing and pasting a log
 
 function spanFields(c) {
   // The same thing as dragging, for a keyboard.
@@ -125,48 +43,26 @@ function spanFields(c) {
     const at = hm ? ms(`${day.value}T${hm[1].padStart(2, "0")}:${hm[2]}:00Z`) : NaN;
     const length = Math.round(Number(long.value));
     if (Number.isNaN(at) || !(length > 0 && length <= 1440)) { (Number.isNaN(at) ? from : long).focus(); return; }
-    setSpans(mergeSpans([...desk.trial.spans, [at, at + length * MINUTE]]));
+    setSpans(c, mergeSpans([...trialOf(c).spans, [at, at + length * MINUTE]]));
   };
   return h("div", { class: "fields" },
     h("label", null, "Down from", from), h("label", null, "on", day), h("label", null, "for", long, "minutes"), button("Add", add));
 }
 
 function logBox(c) {
-  const input = h("textarea", { id: "log-input", rows: "7", spellcheck: "false", "aria-label": "Your checks, one per line",
+  const input = h("textarea", { rows: "7", spellcheck: "false", "aria-label": "Your checks, one per line",
     placeholder: `2026-12-20T20:21:00Z,${TRIAL_TARGET},fail` });
-  input.addEventListener("input", () => { desk.trial = { spans: [], text: input.value.trim() ? input.value : "" }; redraw(); });
+  input.addEventListener("input", () => setTrial(c, { spans: [], text: input.value.trim() ? input.value : "" }));
+  desk.el.log = input;
   return h("details", { class: "paste" }, h("summary", { text: "Or paste a log" }),
     h("p", { class: "small", text: "One check per line: time, target, ok or fail. Time counts only between two failed checks in a row." }), input);
 }
 
 function tryPanel(c) {
+  desk.el.spans = h("ul", { class: "span-list" });
   return h("section", null, h("h3", { text: "Mark when you were down" }),
     h("p", { text: "Drag across your side of the clock above, or type it here. Times are UTC." }),
-    spanFields(c), h("ul", { id: "span-list", class: "span-list" }), logBox(c));
-}
-
-// ---------------------------------------------------------------- money
-
-function moneyPanel(c) {
-  if (c.outcome === "REFUSED" || countsRuns(c)) return null;
-  const formula = c.quotes.find((q) => q.key === "formula");
-  if (formula) {
-    return h("div", { class: "money" }, h("p", null, h("strong", { text: "No sum here. " }),
-      `${c.vendor_name} sets the credit by a formula: “${formula.text}”. The missing figure is the share of your own customers who were affected.`));
-  }
-  if (!tiersOf(c.vendor)) return null;
-  const input = h("input", { id: "bill", type: "text", inputmode: "decimal", autocomplete: "off", value: state.bills[c.vendor] ? String(state.bills[c.vendor]) : "", placeholder: "for example 2000" });
-  input.addEventListener("input", () => setBill(c.vendor, readBill(input.value)));
-  return h("div", { class: "money" },
-    h("label", { for: "bill", text: `Your ${c.vendor_name} bill for that ${c.period_kind}` }), input,
-    h("p", { id: "money-line" }), h("p", { class: "small", text: "Arithmetic on your number, in this browser. It is not an offer from anyone." }));
-}
-
-function renderMoney() {
-  const line = $("money-line");
-  if (!line) return;
-  const account = desk.account || signedAccount(caseSpans(desk.c));
-  line.textContent = moneyWords(desk.c, account, state.bills[desk.c.vendor] || 0, tiersOf(desk.c.vendor));
+    spanFields(c), desk.el.spans, logBox(c));
 }
 
 // ---------------------------------------------------------------- left column
@@ -180,45 +76,34 @@ function windowTable(windows) {
 }
 
 function evidenceHelp(help) {
-  // Optional, from the engine: how to get this vendor's own record of your runs.
+  // From the engine: how to get your own record of what happened.
   if (!help || typeof help !== "object") return null;
   const steps = Array.isArray(help.steps) ? help.steps : [];
   return h("div", { class: "help" }, h("h4", { text: help.title || "How to get the evidence" }),
+    help.command ? [h("pre", { class: "command", tabindex: "0", text: String(help.command) }), copyButton("Copy the command", String(help.command))] : null,
     steps.length ? h("ol", null, steps.map((step) => h("li", { text: String(step) }))) : null,
-    help.command ? [h("pre", { text: String(help.command) }), copyButton("Copy the command", String(help.command))] : null,
-    help.paste_format ? h("p", { class: "small", text: `Then paste lines like this: ${help.paste_format}` }) : null);
+    help.paste_format ? h("p", { class: "small", text: `One line looks like this: ${help.paste_format}` }) : null);
 }
 
 function bringPanel(c) {
-  const found = c.evidence_request.map((line) => [line, line.match(/^\s+(\S+Z) to (\S+Z)$/)]);
-  const windows = found.filter(([, m]) => m).map(([, m]) => [m[1], m[2]]);
-  const lines = found.filter(([line, m]) => !m && !/^(The period is still open|Earliest reading)/.test(line)).map(([line]) => plainTimes(line.trim()));
+  // The windows are listed in full from the case, not from the agent's shortened list.
+  const lines = c.evidence_request.filter((line) => !/^\s+\S+Z to \S+Z$|more windows listed in the case data|^The period is still open|^Earliest reading/.test(line)).map((line) => plainTimes(line.trim()));
   const at = lines.findIndex((line) => line.endsWith(":"));
+  const windows = at < 0 ? [] : c.reasons[0].code === "LOG_GAP" ? c.unwatched_windows : countsRuns(c) ? flaggedWindows(c) : caseSpans(c).all.map((pair) => pair.map(isoOf));
   const item = (line) => h("p", { text: line });
-  return h("section", null, h("h3", { text: "What to bring" }), evidenceHelp(c.evidence_help),
-    lines.slice(0, at + 1).map(item),
-    windows.length ? [windowTable(windows), copyButton("Copy the windows", windows.map(([a, b]) => `${a} to ${b}`).join("\n"))] : null,
-    lines.slice(at + 1).map(item));
-}
-
-function draftPanel(c) {
-  return h("section", null, h("h3", { text: "Draft claim" }), h("p", { text: "A person reads it and sends it. The agent never sends anything." }),
-    h("pre", { class: "draft", tabindex: "0", text: c.claim_draft }), copyButton("Copy the draft", c.claim_draft),
-    c.before_filing.length ? [h("h3", { text: "Before you file" }),
-      h("ul", { class: "ticks" }, c.before_filing.map((line) => h("li", null, h("label", null, h("input", { type: "checkbox" }), h("span", { text: line })))))] : null);
+  const list = windows.length ? [windowTable(windows), copyButton("Copy the windows", windows.map(([a, b]) => `${a} to ${b}`).join("\n"))] : null;
+  return h("section", null, h("h3", { text: "What to bring" }), lines.slice(0, at + 1).map(item),
+    windows.length > 7 ? h("details", null, h("summary", { text: `Show the ${windows.length} windows` }), list) : list,
+    lines.slice(at + 1).map(item), evidenceHelp(c.evidence_help));
 }
 
 // Where the last run found a sentence. An archived copy is never called the live page.
 function whereRead(c, quote) {
-  const { clause } = state.data.summary.vendors.find((v) => v.id === c.vendor) || {};
-  const place = clause && (clause.source === "archive" || clause.reason === "ARCHIVED") ? "an archived copy" : "the live page";
-  return quote.on_live_page ? `Read on ${place} in the last run` : `Not found on ${place} in the last run`;
+  if (quote.on_archived_copy) return "Read on an archived copy in the last run";
+  return quote.on_live_page ? "Read on the live page in the last run" : "Not found on the live page in the last run";
 }
 
-const slaLink = (c, label) => {
-  const { clause } = state.data.summary.vendors.find((v) => v.id === c.vendor) || {};
-  return safeLink((clause && clause.text_url) || c.sla_url, label);
-};
+const slaLink = (c, label) => safeLink((c.sla_text && c.sla_text.url) || c.sla_url, label);
 
 const QUOTE_FOR = { NOT_COVERED_SERVICE: "scope_exclusion", DEADLINE_PASSED: "deadline", PLAN_NOT_COVERED: "plan",
   BELOW_THRESHOLD: "commitment", CUSTOMER_EVIDENCE_BELOW_THRESHOLD: "commitment" };
@@ -238,12 +123,18 @@ function otherReasons(c) {
   return rest.length ? h("ul", { class: "also" }, rest.map((r) => h("li", { text: reasonText(r.code, c) }))) : null;
 }
 
+function readyPanel(c) {
+  const quote = c.quotes.find((q) => q.key.startsWith("tier")) || c.quotes.find((q) => q.key === "commitment");
+  return h("section", null, h("h3", { text: "What it rests on" }), h("p", { text: "A person reads the letter above and sends it. The agent never sends anything." }),
+    quote ? h("figure", { class: "rests" }, h("blockquote", { text: `“${quote.text}”` }), h("figcaption", null, `${whereRead(c, quote)}. `, slaLink(c, `Open ${c.vendor_name}'s SLA`))) : null);
+}
+
 // ---------------------------------------------------------------- closed by default
 
 function quotesDetails(c) {
   return h("details", null, h("summary", { text: `SLA sentences this rests on (${c.quotes.length})` }),
     c.quotes.length ? h("ul", { class: "quotes" }, c.quotes.map((q) => h("li", null, h("q", { text: q.text }),
-      h("span", { class: q.on_live_page ? "small" : "small fault", text: whereRead(c, q) }))))
+      h("span", { class: q.on_live_page || q.on_archived_copy ? "small" : "small fault", text: whereRead(c, q) }))))
       : h("p", { text: "None. No sentence from this SLA has been read and pinned, so every case for this vendor is refused." }),
     h("p", null, slaLink(c, `Open ${c.vendor_name}'s SLA`)));
 }
@@ -279,17 +170,20 @@ function incidentsDetails(c) {
 function numbersDetails(c) {
   const n = c.numbers;
   const row = (label, value) => [h("dt", { text: label }), h("dd", { text: value })];
+  // An SLA that counts runs has no use for minutes of uptime or an allowance in minutes.
+  const minutes = !countsRuns(c);
   return h("details", null, h("summary", { text: "Numbers the decision used" }), h("dl", { class: "facts" },
-    row("Uptime if every flagged and read minute counts", `${n.uptime_at_upper_pct}%`),
-    row("Uptime on what can be defended today", `${n.uptime_at_defensible_pct}%`),
-    row("Promise", `${n.commitment_pct}% each ${c.period_kind}, so ${group(n.allowance_min)} minutes allowed`),
+    minutes ? [row("Uptime if every flagged and read minute counts", `${n.uptime_at_upper_pct}%`),
+      row("Uptime on what can be defended today", `${n.uptime_at_defensible_pct}%`),
+      row("Promise", `${n.commitment_pct}% each ${c.period_kind}, so ${group(n.allowance_min)} minutes allowed`)]
+      : row("Promise", `${n.commitment_pct}% of your ${unitWords(c)} each ${c.period_kind}`),
     row("Major outage, any flag, with the write-up", `${group(n.strict_min)}, ${group(n.broad_min)} and ${group(n.upper_min)} minutes`),
     n.customer_min === null ? null : row("Log failing inside flags", `${group(n.customer_min)} minutes${c.sample ? ", from a sample log written by a script" : ""}`),
     row("Published credit", n.credit_pct === null ? "None yet" : `${n.credit_pct}% of the fee for the period`),
     row("Earliest last day to ask", c.deadline ? stamp(c.deadline) : "Not set"),
     row("Plan", `${c.plan.declared || "Not stated"}. The SLA is for ${c.plan.required}`),
     row("Period", c.period_open ? "Still open, totals can grow" : "Closed"),
-    row("History held", c.history_complete ? "Every incident in the period" : "Not the whole period"),
+    row("History held", c.history_complete ? "Every incident in the period" : c.coverage_note ? plainTimes(c.coverage_note) : "Not the whole period"),
     row("Signed outcome and codes", `${c.outcome}: ${c.reasons.map((r) => r.code).join(", ")}`),
     row("Case", c.id)));
 }
@@ -309,39 +203,45 @@ function twinButton(c) {
   return button("See this case with a sample log", () => switchBuyer(sample.id, c.id, true), { class: "primary" });
 }
 
+// What a trial says, kept next to the drawing it was made on.
+function tryResult(twin) {
+  const { el } = desk;
+  el.note = h("p", { class: "small", hidden: true, text: "A trial on this page. It is not signed, and nothing leaves your browser. The agent also checks coverage, plan, last day and the write-ups." });
+  return h("div", { class: "try-result" }, el.result, el.note, h("div", { class: "actions" }, twin, el.play, el.back));
+}
+
+function tryRow(c, result, left, right) {
+  return h("div", { class: "try" }, h("div", null, result, moneyPanel(desk), tryPanel(c), left), h("div", null, desk.el.letter, right));
+}
+
 function openDesk(c, options) {
-  const same = desk.c && desk.c.id === c.id && desk.c.sample === c.sample;
-  if (!same) { desk.trial = { spans: [], text: "" }; desk.expanded = false; }
+  const same = desk.c && trialKey(desk.c) === trialKey(c);
+  if (!same) desk.expanded = false;
   desk.c = c;
   desk.fuse = Boolean(options && options.fuse) && !still();
   const now = Date.now();
   const tries = canTry(c);
+  const el = stageParts(desk);
+  const twin = twinButton(c);
   $("case-mark").replaceChildren(mark(c.outcome, 40, "big"));
   $("case-title").textContent = `${c.vendor_name}, ${scopeName(c.scope)}`;
   $("case-sub").textContent = `${periodName(c)}, ${c.plan.required} plan, for a made-up buyer`;
+  const agent = investigationPanel(c.investigation, c);
+  const trail = h("section", null, h("h3", { text: "This case's own receipts" }), h("div", { id: "trail" }));
+  const about = c.outcome === "REFUSED" ? refusalPanel(c) : c.outcome === "CLAIM_READY" ? readyPanel(c) : bringPanel(c);
+  const columns = (left, right) => h("div", { class: "columns" }, h("div", { class: "left" }, left), h("div", { class: "right" }, right));
+  const twinRow = twin ? h("div", { class: "actions" }, twin) : null;
+  const parts = !tries ? [twinRow, agent, columns(about, trail)]
+    : !agent ? [tryRow(c, tryResult(twin), about, trail)]
+      // While it is open if the SLA covers this at all, a log is not the first thing missing.
+      : c.covered === null ? [tryResult(twin), agent, tryRow(c, null, about, trail)] : [tryRow(c, tryResult(twin)), agent, columns(about, trail)];
   const body = [
     sampleBand(c), statusLine(c), h("p", { class: "verdict", text: verdictText(c, now) }), otherReasons(c),
-    h("div", { class: "draw-wrap" },
-      h("p", { id: "trial-tag", class: "trial-tag", hidden: true, text: "Trial, not signed" }),
-      h("div", { id: "drawing", class: "draw" })),
-    button("", () => { desk.expanded = true; redraw(); }, { id: "show-all", hidden: true }),
-    h("div", { class: `under${tries ? "" : " bare"}` },
-      h("div", null,
-        h("p", { id: "trial-result", class: "result", "aria-live": "polite" }),
-        h("p", { id: "trial-note", class: "small", hidden: true, text: "This is a trial on this page. It is not signed, and nothing leaves your browser. The agent also checks coverage, plan, last day and the write-ups." }),
-        h("div", { class: "actions" }, twinButton(c), tries ? button("Play a made-up example", playExample) : null,
-          button(c.seconds.customer !== null ? "Back to the signed result" : "Clear the trial", clearTrial, { id: "trial-back", hidden: true }))),
-      moneyPanel(c)),
-    h("div", { class: "columns" },
-      h("div", { class: "left" },
-        c.outcome === "REFUSED" ? refusalPanel(c) : c.outcome === "CLAIM_READY" ? draftPanel(c) : bringPanel(c),
-        tries ? tryPanel(c) : null),
-      h("div", { class: "right" }, h("h3", { text: "How the agent got here" }), h("div", { id: "trail" }), investigationPanel(c.investigation, c))),
+    h("div", { class: "draw-wrap" }, el.tag, el.draw), el.all, ...parts,
     h("div", { class: "sources" }, quotesDetails(c), incidentsDetails(c), numbersDetails(c)),
   ];
   $("case-body").replaceChildren(...body.filter(Boolean));
-  if (tries) bindLane($("drawing"), () => ({ lay: desk.lay, spans: desk.trial.spans }), (spans) => setSpans(spans));
-  redraw({ quiet: false });
+  redraw(desk);
   desk.fuse = false;
   renderTrail(c);
 }

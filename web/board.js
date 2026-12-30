@@ -1,4 +1,4 @@
-// The first screen's board: every case on one real calendar, a row per vendor and product.
+// The board: every case on one real calendar, a row per vendor and product.
 "use strict";
 (globalThis.BHARPAI = globalThis.BHARPAI || {}).board = "2.0";
 
@@ -64,7 +64,7 @@ function boxButton(c, row, r, width) {
 
 function rowHeight(count, phone) {
   if (phone) return 26;
-  return Math.max(window.innerHeight < 760 ? 22 : 24, Math.min(40, Math.floor((window.innerHeight - 450) / count)));
+  return Math.max(window.innerHeight < 760 ? 22 : 24, Math.min(40, Math.floor((window.innerHeight - 330) / count)));
 }
 
 function renderBoard() {
@@ -142,10 +142,11 @@ function boardSummary() {
     const says = { REFUSED: "refused, each with a reason", EVIDENCE_REQUEST: "could still become a claim", CLAIM_READY: "ready for a person to read and send" }[state.outcome];
     return [some.length ? `${some.length} ${says}: ${tallyReasons(some)}.` : "None for the vendors you picked."];
   }
-  const over = cases.filter((c) => c.seconds.broad > c.seconds.allowance).length;
+  // Minutes the vendor flagged against minutes its SLA allows, the sum a status bot would do.
+  const over = cases.filter((c) => !countsRuns(c) && c.seconds.broad > c.seconds.allowance).length;
   const ready = of("CLAIM_READY").length;
-  return [`The vendors' own flags put ${over} of these ${cases.length} cases past the allowance. `,
-    ready ? `The agent can defend ${ready} today.` : "The agent can defend none of them yet, and says why for each."];
+  return [`${over} of these ${cases.length} look claimable from the vendors' own flags. `,
+    ready ? `${ready === 1 ? "One holds" : `${ready} hold`} up today. ` : "None is, yet. ", "Pick one to see why."];
 }
 
 function sayBoard(text) {
@@ -167,7 +168,16 @@ function renderFilters() {
   }));
 }
 
-// ---------------------------------------------------------------- the replay, once per load
+// ---------------------------------------------------------------- the replay, once per load, when the board is first seen
+
+function replayWhenSeen() {
+  const watch = new IntersectionObserver((seen) => {
+    if (!seen.some((entry) => entry.isIntersecting)) return;
+    watch.disconnect();
+    replay();
+  }, { threshold: 0.45 });
+  watch.observe($("board"));
+}
 
 function stopReplay() {
   if (!board.frame) return;

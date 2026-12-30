@@ -1,0 +1,111 @@
+// What the investigator did on this case: the question code set, the steps the model chose, and
+// what code answered to each one. Recorded steps only. Every word in here came from a model or a
+// vendor, so it is only ever set as text. The shape is the return value of _view in
+// src/bharpai/investigator.py. What is missing is left out.
+"use strict";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).investigation = "2.0";
+
+const shortText = (value, most = 220) => {
+  const text = typeof value === "string" ? value : value === null || value === undefined ? "" : JSON.stringify(value);
+  return text.length > most ? `${text.slice(0, most).trimEnd()} ...` : text;
+};
+
+const ABOUT_WORDS = {
+  defines_service: "says what the SLA covers", may_cover: "may cover this", may_exclude: "may leave this out",
+  product: "names the product", outside_cause: "blames an outside cause", free_plan_only: "speaks of free plans only",
+  limited_audience: "speaks of only some customers",
+};
+
+// Why code refused a step. The codes come from tools.py and reader.py.
+const STEP_REFUSED = {
+  TOOL_NOT_GRANTED: "that tool was not allowed for this question", INCIDENT_NOT_GRANTED: "that incident was outside this question",
+  REPEATED_ACTION: "it had already done exactly this", BAD_ARGS: "the request was not in the agreed form",
+  NO_SLA_TEXT: "the SLA page was not read in this run", QUOTE_TOO_SHORT: "the quote is too short to check",
+  QUOTE_NOT_IN_SOURCE: "those words are not in the text", NOT_A_SENTENCE: "that is not a whole sentence",
+  SERVICE_NOT_LISTED: "that product is not in the list", SERVICE_NOT_IN_QUOTE: "the quote does not name that product",
+  RESULTS_NOT_READ: "it tried to stop before reading its own results",
+};
+
+function stepWords(step) {
+  const args = step.args && typeof step.args === "object" ? step.args : {};
+  const quote = args.quote || args.start_quote;
+  return {
+    list_updates: () => ["Listed the vendor's updates"], read_update: () => ["Read one update in full"],
+    find_times: () => ["Looked for clock times"], search_sla: () => ["Searched the SLA for ", h("q", { text: shortText(args.words, 60) })],
+    propose_window: () => ["Proposed a time window: ", h("q", { text: shortText(quote, 150) })],
+    note_sentence: () => ["Marked a sentence: ", h("q", { text: shortText(quote, 150) })], stop: () => ["Stopped"],
+  }[step.tool]?.() || [shortText(step.tool) || "Step"];
+}
+
+function stepAnswer(step) {
+  if (step.ok === false) return `Refused: ${STEP_REFUSED[step.code] || VETO_WORDS[step.code] || shortText(step.result) || "not allowed"}.`;
+  if (step.tool === "note_sentence") return `Kept. The words are there. It ${ABOUT_WORDS[step.args && step.args.about] || "is for a person to read"}.`;
+  if (step.tool === "propose_window") return "Kept. The words and the times are there.";
+  if (step.tool === "stop") return "";
+  return upperFirst(shortText(step.result, 120)).replace(/^1 sentences match/, "1 sentence matches").replace(/([^.])$/, "$1.");
+}
+
+function stepRows(steps) {
+  const list = h("ol", { class: "steps" });
+  const row = (step) => h("li", { class: step.ok === false ? "refused" : "" }, h("p", { class: "did" }, stepWords(step)), h("p", { class: "got", text: stepAnswer(step) }));
+  const paint = (all) => {
+    const long = steps.length > 10 && !all;
+    const shown = long ? steps.slice(0, 8) : steps;
+    list.replaceChildren(...shown.map(row), ...(long ? [h("li", { class: "more" }, button(`Show ${steps.length - 8} more steps`, () => paint(true), { class: "link" }))] : []));
+  };
+  paint(false);
+  return list;
+}
+
+function goalTitle(goal, c) {
+  // Short words for the page. The agent's full question is kept as it was, one line down.
+  const about = c.incidents.find((i) => (goal.incidents || []).includes(i.id));
+  const name = about ? `“${about.name}”` : "this incident";
+  return { CHECK_SCOPE: `Does ${c.vendor_name}'s SLA cover ${scopeName(c.scope)}?`, PLACE_INCIDENT: `Which product was hit in ${name}?`,
+    READ_WRITEUP: `Does the write-up of ${name} hold more downtime?`, CHECK_CAUSE: `How could ${c.vendor_name} refuse this claim?` }[goal.kind] || shortText(goal.question) || "What it looked into";
+}
+
+function couldBecome(goal, c) {
+  // "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)" and so on, as the planner wrote them.
+  const found = (Array.isArray(goal.could_become) ? goal.could_become : []).map((text) => /^([A-Z_]+) \(([A-Z_]+)\)$/.exec(text)).filter((m) => m && OUTCOME_WORDS[m[1]]);
+  return found.map(([, outcome, code]) => h("li", null, mark(outcome, 16), h("span", null, h("strong", { text: `${OUTCOME_WORDS[outcome]}. ` }), reasonText(code, c))));
+}
+
+function askList(asks) {
+  // Lines that start with two spaces are quotes under the line before them.
+  const out = [];
+  for (const line of asks.map(String)) {
+    if (/^\s/.test(line)) out.push(h("blockquote", { text: `“${line.trim().replace(/^"|"$/g, "")}”` }));
+    else out.push(h("p", { text: line }));
+  }
+  return out;
+}
+
+function investigationPanel(found, c) {
+  if (!found || typeof found !== "object" || !Array.isArray(found.goals)) return null;
+  const goals = found.goals.filter((goal) => goal && typeof goal === "object");
+  const worked = goals.filter((goal) => Array.isArray(goal.steps) && goal.steps.length);
+  const byCode = goals.filter((goal) => goal.stop === "SETTLED_BY_CODE").length;
+  const waiting = goals.filter((goal) => goal.stop === "OUT_OF_BUDGET" && !worked.includes(goal)).length;
+  const asks = Array.isArray(found.asks) ? found.asks : [];
+  if (!worked.length && !byCode && !waiting && !asks.length) return null;
+  const main = worked[0] || goals.find((goal) => goal.kind !== "ASK_BUYER") || goals[0];
+  const could = main ? couldBecome(main, c) : [];
+  const refused = (goal) => goal.steps.filter((step) => step.ok === false).length;
+  const one = (goal) => [stepRows(goal.steps),
+    h("p", { class: "small", text: [`The model chose these ${goal.steps.length} steps. Code ran each one${refused(goal) ? ` and refused ${refused(goal)}` : " and refused none"}.`,
+      goal.stop_text ? shortText(goal.stop_text) : "", goal.played_back ? "Nothing had changed, so this run used the recorded answers again." : ""].filter(Boolean).join(" ") })];
+  return h("section", { class: "agent", "aria-labelledby": "agent-title" },
+    h("h3", { id: "agent-title", text: "What the agent went and checked" }),
+    h("div", { class: "agent-grid" },
+      h("div", { class: "agent-steps" },
+        worked.length ? worked.map((goal, i) => (worked.length > 1
+          ? h("details", { open: i === 0 }, h("summary", { text: goalTitle(goal, c) }), one(goal)) : [h("h4", { text: goalTitle(goal, c) }), one(goal)]))
+          : main ? h("h4", { text: goalTitle(main, c) }) : null,
+        byCode ? h("p", { class: "small", text: `${plural(byCode, "question was", "questions were")} answered by plain code, with no model.` }) : null,
+        waiting ? h("p", { class: "small", text: `${plural(waiting, "question waits", "questions wait")} for a later run. Each run may only call the model so many times.` }) : null),
+      h("div", { class: "agent-next" },
+        asks.length ? [h("h4", { text: "What a person should do next" }), askList(asks)] : null,
+        could.length ? [h("h4", { text: "What the answer could change" }), h("ul", { class: "could" }, could)] : null,
+        h("p", { class: "small", text: "Nothing the model finds can create a claim." }))));
+}

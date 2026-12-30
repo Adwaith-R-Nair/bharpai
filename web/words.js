@@ -15,7 +15,7 @@ const REASON_WORDS = {
   COVERAGE_UNKNOWN: "We cannot tell if the SLA covers this part. A person must confirm.",
   LOG_GAP: "The log was not watching for all of it. The missed time could matter.",
   NARRATIVE_ONLY_WINDOW: "The minutes that matter appear only in the write-up. A person must check them.",
-  BREACH_ONLY_AT_UPPER_BOUND: "It is only enough if degraded minutes count. Your logs decide.",
+  BREACH_ONLY_AT_UPPER_BOUND: "It is only enough if slow or partly broken minutes count. Your logs decide.",
   CUSTOMER_EVIDENCE_CONFIRMS: "The log and the vendor's flags agree, past the allowance.",
   ADMITTED_BREACH: "The vendor's major outage flags alone pass the allowance.",
   EXCLUSION_RISK: "The vendor blames a cause the SLA leaves out.",
@@ -43,6 +43,7 @@ const SHORT_WORDS = {
   DEADLINE_PASSED: "past the last day to ask", PLAN_NOT_COVERED: "for another plan",
   CUSTOMER_EVIDENCE_BELOW_THRESHOLD: "where the log shows too little",
   CUSTOMER_LOGS_REQUIRED: "waiting for your logs", COVERAGE_UNKNOWN: "where a person must confirm the SLA covers it",
+  BREACH_ONLY_AT_UPPER_BOUND: "where your logs decide if slow minutes count",
   LOG_GAP: "where the log was not watching", SLA_ARCHIVED: "resting on an archived SLA",
 };
 
@@ -71,9 +72,11 @@ const KIND_WORDS = {
   RUN_STARTED: "Run started", RUN_FINISHED: "Run finished", CLAUSE_CHECK: "SLA page checked",
   FEED: "Status page read", SNAPSHOT: "Incident copy kept", READING: "Write-up read",
   VETO: "Quote rejected", DECISION: "Decision", INVESTIGATION: "Investigated",
+  READING_FAILED: "Write-up not read", CASE_CLOSED: "Case closed",
 };
 
 function reasonText(code, c) {
+  if (code === "CUSTOMER_LOGS_REQUIRED" && c && countsRuns(c)) return `The SLA counts your own ${unitWords(c)}, not minutes. Only your records can show them.`;
   if (code === "PERIOD_OPEN" && c && c.period_kind === "quarter") return "The quarter is not over. Totals can still grow.";
   return REASON_WORDS[code] || `This code has no plain wording yet: ${code}.`;
 }
@@ -81,7 +84,10 @@ function reasonText(code, c) {
 const scopeName = (scope) => (scope === "Unattributed" ? "No product named" : scope);
 const logOwner = (c) => (c.sample ? "the sample log" : "your log");
 const upperFirst = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-const countsRuns = (c) => c.measured_in === "executions";
+// Some SLAs count something other than minutes. Then no minutes, ours or yours, can settle it.
+const countsRuns = (c) => Boolean(c.measured_in) && c.measured_in !== "minutes";
+const unitWords = (c) => ({ executions: "runs", transactions: "storage transactions" }[c.measured_in] || "own records");
+const countsText = (c) => `${c.vendor_name} counts your ${{ executions: "runs that gave no output within five minutes", transactions: "storage transactions that failed" }[c.measured_in] || "own records"}, not minutes.`;
 
 // What the vendor's own account comes to, in one sentence.
 function flaggedText(c) {
@@ -102,7 +108,7 @@ function verdictText(c, now) {
   const code = c.reasons.length ? c.reasons[0].code : "";
   const write = {
     CUSTOMER_LOGS_REQUIRED: () => (countsRuns(c)
-      ? `${flagged} But this SLA counts your own runs that did not start in time, not minutes. The flags only point to where to look.`
+      ? `${flagged} But minutes cannot settle this one. ${countsText(c)} These windows only show where to look.`
       : `${flagged} ${allow} It also asks for your own logs, and there are none yet.`),
     COVERAGE_UNKNOWN: () => `${flagged} ${allow} But we cannot tell if the SLA covers ${c.scope === "Unattributed" ? "it" : scopeName(c.scope)}. A person must confirm that first.`,
     LOG_GAP: () => `${flagged} ${upperFirst(logOwner(c))} was not watching for ${group(c.numbers.unwatched_min || "some")} of them. The agent will not call that uptime.`,
@@ -115,7 +121,7 @@ function verdictText(c, now) {
     DEADLINE_PASSED: () => `${flagged} ${allow} But the last day to ask was ${dayFull(ms(c.deadline))}, ${span(ms(c.deadline), now)} ago.`,
     PLAN_NOT_COVERED: () => `${flagged} But the SLA is for the ${c.plan.required} plan, and this buyer is on ${c.plan.declared}.`,
     CUSTOMER_EVIDENCE_BELOW_THRESHOLD: () => `${upperFirst(logOwner(c))} shows ${group(c.numbers.customer_min)} minutes inside ${v}'s flags. ${allow} That is not enough.`,
-    SLA_ARCHIVED: () => `${flagged} We read an archived copy of the SLA, because the live page did not load.${countsRuns(c) ? " It counts your own runs that did not start in time, not minutes, so the flags only point to where to look." : ` ${allow}`}`,
+    SLA_ARCHIVED: () => `${flagged} We read an archived copy of the SLA, because the live page did not load.${countsRuns(c) ? ` ${countsText(c)}` : ` ${allow}`}`,
   }[code];
   return write ? write() : `${flagged} ${allow} ${reasonText(code, c)}`;
 }

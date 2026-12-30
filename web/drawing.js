@@ -35,12 +35,16 @@ const DRAW_PHONE = { label: 0, lane: 56, axis: 30, head: 48, gap: 16, tight: 12,
 const PHONE_WIDTH = 640;
 const PHONE_PANELS = 4;
 
-function layoutCase(c, width, expanded) {
+// flagsOnly leaves out what only the model read, for the first screen. lane is the height of a
+// lane when there is less room than usual.
+function layoutCase(c, width, options) {
+  const { expanded, flagsOnly, lane } = options || {};
   const phone = width < PHONE_WIDTH;
-  const spans = caseSpans(c);
+  const whole = caseSpans(c);
+  const spans = flagsOnly && whole.flagged.length ? { ...whole, read: [], all: mergeSpans([...whole.flagged, ...whole.signed]) } : whole;
   const refused = c.outcome === "REFUSED" && !(spans.hasLog && c.reasons.some((r) => r.code.startsWith("CUSTOMER_")));
   const single = refused || countsRuns(c);   // no lane of yours: nothing measured in minutes to set against
-  const base = phone ? DRAW_PHONE : DRAW_WIDE;
+  const base = phone ? DRAW_PHONE : lane ? { ...DRAW_WIDE, lane } : DRAW_WIDE;
   const size = single ? { ...base, lane: Math.round(base.lane * 0.76), rowGap: 12 } : base;
   const every = panelsFor(spans.all);
   let panels = every;
@@ -145,20 +149,23 @@ function piecesOn(row, spans) {
   return out;
 }
 
-function drawVendorLane(lay, row, over) {
+function drawVendorLane(lay, row, over, forgiven) {
   const { spans, refused, size } = lay;
   const { top } = row;
   const out = [];
+  // White words cannot be read on the hatch, so none are put there.
+  const hatch = piecesOn(row, forgiven);
+  const onHatch = (from, to) => hatch.some((p) => p.x < to && p.x + p.w > from);
   for (const p of piecesOn(row, spans.flagged)) {
     out.push(s("rect", { class: refused ? "flag struck" : "flag", x: p.x, y: top, width: p.w, height: size.lane }));
     const label = fromTo(p.a, p.b);
-    if (p.w > 150 && !refused && !over.some(([a, b]) => a < p.b && b > p.a)) {
+    if (p.w > 150 && !refused && !onHatch(p.x + p.w - 90, p.x + p.w) && !over.some(([a, b]) => a < p.b && b > p.a)) {
       out.push(s("text", { class: "clock on-flag", x: p.x + p.w - 10, y: top + size.lane - 12, "text-anchor": "end", text: label }));
     }
   }
   for (const p of piecesOn(row, spans.major)) {
     out.push(s("rect", { class: "major", x: p.x, y: top - 3, width: p.w, height: 7 }));
-    if (p.w > 90) out.push(s("text", { class: "clock on-flag", x: p.x + 8, y: top + 22, text: "major outage" }));
+    if (p.w > 90 && !onHatch(p.x, p.x + 84)) out.push(s("text", { class: "clock on-flag", x: p.x + 8, y: top + 22, text: "major outage" }));
   }
   for (const p of piecesOn(row, spans.read)) {
     out.push(s("rect", { class: "read", x: p.x + 1, y: top + 1, width: Math.max(2, p.w - 2), height: size.lane - 1 }));
@@ -214,7 +221,7 @@ function drawAllowance(lay, counted) {
   if (tag) {
     return [s("text", { class: `callout${code === "CLAUSE_UNVERIFIED" ? " fault" : ""}`, x: first.x, y: rows[0].top - 11, text: tag })];
   }
-  if (countsRuns(c)) return [s("text", { class: "callout", x: first.x, y: rows[0].top - 11, text: "A pointer only: this SLA counts your runs, not minutes" })];
+  if (countsRuns(c)) return [s("text", { class: "callout", x: first.x, y: rows[0].top - 11, text: countsText(c).replace(", not minutes.", ".") + (lay.phone ? "" : " These windows only show where to look.") })];
   if (!counted.length) return [s("text", { class: "callout", x: first.x, y: rows[0].top - 11, text: `${group(c.numbers.allowance_min)} min allowed. The status page flagged nothing.` })];
   const { used, doneAt } = useAllowance(counted, c.seconds.allowance * 1000);
   const out = [];
@@ -298,7 +305,7 @@ function drawVerdictLabel(lay, account) {
   if (met.length && best.w > room + 20) { x = best.x + 14; on = " on"; } else if (right + room > lay.width) { x = left - 14; anchor = "end"; }
   if (anchor === "end" && x < room) return [];
   const y = row.yours + lay.size.lane / 2 - (lay.phone ? 6 : 8);
-  const when = met.length === 1 && !lay.phone ? s("text", { class: `clock agree${on}`, x, y: y + 38, "text-anchor": anchor, text: fromTo(best.a, best.b) }) : null;
+  const when = met.length === 1 && !lay.phone && lay.size.lane > 76 ? s("text", { class: `clock agree${on}`, x, y: y + 38, "text-anchor": anchor, text: fromTo(best.a, best.b) }) : null;
   return [when, s("text", { class: `sum${met.length ? " agree" : ""}${on}`, x, y: y + 2, "text-anchor": anchor, text: big }),
     s("text", { class: `clock${met.length ? " agree" : ""}${on}`, x, y: y + 21, "text-anchor": anchor, text: small })];
 }
@@ -337,7 +344,7 @@ function drawingLabel(lay, account) {
     + (windows.length > 6 ? ` and ${windows.length - 6} more` : "");
   const out = [spans.flagged.length ? `${c.vendor_name} flagged ${list(spans.flagged)}, ${group(c.numbers.broad_min)} minutes.` : `${c.vendor_name} flagged no minutes.`];
   if (spans.read.length) out.push(`A model read ${list(spans.read)} in the write-up.`);
-  out.push(`The SLA allows ${group(c.numbers.allowance_min)} minutes.`);
+  out.push(countsRuns(c) ? countsText(c) : `The SLA allows ${group(c.numbers.allowance_min)} minutes.`);
   if (!account) out.push("No log given.");
   else out.push(`${account.trial ? "Your trial" : upperFirst(logOwner(c))} meets the flags for ${minutesOf(spanMs(account.meet) / 1000)} minutes.`);
   out.push(`${OUTCOME_WORDS[c.outcome]}.`);
@@ -355,6 +362,7 @@ function drawCase(lay, trial, options) {
   const account = trial || signedAccount(spans);
   const over = account ? account.meet : [];
   const counted = over.length ? over : mergeSpans(spans.flagged);
+  const forgiven = countsRuns(c) ? [] : useAllowance(counted, c.seconds.allowance * 1000).used;
   const parts = [s("defs", null,
     s("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
       s("line", { class: "hatch", x1: 0, x2: 0, y1: 0, y2: 6 })),
@@ -365,7 +373,7 @@ function drawCase(lay, trial, options) {
   for (const row of rows) {
     parts.push(drawDates(row));
     if (!single) parts.push(drawYourLane(lay, row, account));
-    parts.push(drawVendorLane(lay, row, over), drawMeeting(lay, row, account, options.fuse), drawAxis(lay, row, over));
+    parts.push(drawVendorLane(lay, row, over, forgiven), drawMeeting(lay, row, account, options.fuse), drawAxis(lay, row, over));
     if (refused) {
       const y = row.top + lay.size.lane / 2;
       const last = row.panels[row.panels.length - 1];
