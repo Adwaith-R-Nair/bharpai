@@ -17,6 +17,7 @@ class Subscription:
     plan: str | None             # None: the buyer has not said
     uses: tuple[str, ...]        # scope names, or component names the registry does not map
     evidence: Path | None        # the buyer's own probe or request log, if they gave one
+    evidence_for: tuple[str, ...] = ()   # which of `uses` that log speaks for
 
 
 @dataclass(frozen=True)
@@ -49,7 +50,13 @@ def load(path: Path) -> Tenant:
             evidence = (path.parent / str(item["evidence"])).resolve()
             if path.parent.resolve() not in evidence.parents:
                 raise TenantError("evidence file must sit beside the tenant profile")
-        subscriptions.append(Subscription(vendor, plan, tuple(str(u) for u in uses), evidence))
+        evidence_for = item.get("evidence_for", [])
+        if not isinstance(evidence_for, list) or any(name not in uses for name in evidence_for):
+            raise TenantError("evidence_for must list names that are also in uses")
+        if (evidence is None) != (not evidence_for):
+            raise TenantError("give evidence and evidence_for together: a log must say what it measures")
+        subscriptions.append(Subscription(vendor, plan, tuple(str(u) for u in uses), evidence,
+                                          tuple(str(name) for name in evidence_for)))
     if not subscriptions:
         raise TenantError("tenant profile has no subscriptions")
     vendors = [s.vendor for s in subscriptions]

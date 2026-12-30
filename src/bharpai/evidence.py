@@ -5,9 +5,10 @@ Format, one line per check, oldest first:
     2026-12-20T20:21:00Z,https://shop.example/health,fail
     2026-12-20T20:22:00Z,https://shop.example/health,ok
 
-A failure interval runs from a failed check to the next check that passes. A
-gap in the log is never counted as downtime: if the next check is further away
-than `max_gap_s`, the interval stops at the failed check plus `max_gap_s`.
+A failure interval runs from a failed check to the next check. A gap in the log
+is never counted as downtime: if the next check is further away than
+`max_gap_s`, or there is no next check, that failed check adds nothing. One
+failed line on its own proves no minutes at all.
 
 A gap is never counted as uptime either. Time the log did not watch is reported
 as unwatched, and the gate will not refuse a claim on the strength of a log
@@ -60,25 +61,26 @@ def parse_log(text: str) -> tuple[Probe, ...]:
     return tuple(probes)
 
 
-def failure_intervals(probes: tuple[Probe, ...], max_gap_s: int = 300) -> list[Interval]:
+def _spans(probes: tuple[Probe, ...], max_gap_s: int, only_failed: bool) -> list[Interval]:
+    """From each check to the next one, when the next one is close enough to trust."""
     intervals: list[Interval] = []
     cap = timedelta(seconds=max_gap_s)
-    for index, probe in enumerate(probes):
-        if probe.ok:
+    for index, probe in enumerate(probes[:-1]):
+        nxt = probes[index + 1].at
+        if nxt - probe.at > cap or (only_failed and probe.ok):
             continue
-        nxt = probes[index + 1].at if index + 1 < len(probes) else probe.at + cap
-        intervals.append((probe.at, min(nxt, probe.at + cap)))
+        intervals.append((probe.at, nxt))
     return merge(intervals)
+
+
+def failure_intervals(probes: tuple[Probe, ...], max_gap_s: int = 300) -> list[Interval]:
+    """Downtime the log shows: from a failed check to the next check, never across a gap."""
+    return _spans(probes, max_gap_s, only_failed=True)
 
 
 def watched_intervals(probes: tuple[Probe, ...], max_gap_s: int = 300) -> list[Interval]:
     """The time the log actually watched: from each check to the next, never across a gap."""
-    intervals: list[Interval] = []
-    cap = timedelta(seconds=max_gap_s)
-    for index, probe in enumerate(probes):
-        nxt = probes[index + 1].at if index + 1 < len(probes) else probe.at + cap
-        intervals.append((probe.at, min(nxt, probe.at + cap)))
-    return merge(intervals)
+    return _spans(probes, max_gap_s, only_failed=False)
 
 
 def subtract(a: list[Interval], b: list[Interval]) -> list[Interval]:
