@@ -1,0 +1,44 @@
+{
+ "accepted": 2,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Impact to GitHub Enterprise Cloud with Data Residency has been mitigated.",
+  "cause": "vendor",
+  "cause_quote": "The contributing factor to this incident was a combination of under provisioned infrastructure and aggressive retries policies that combined saturated the system.",
+  "windows": [
+   {
+    "end_quote": "Actions recovered by 19:42 UTC",
+    "end_utc": "2026-12-02T19:42:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start.",
+    "start_utc": "2026-12-02T16:00:00Z"
+   },
+   {
+    "end_quote": "Actions recovered by 19:42 UTC",
+    "end_utc": "2026-12-02T19:42:00Z",
+    "service": "Webhooks",
+    "severity": "degraded",
+    "start_quote": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed.",
+    "start_utc": "2026-12-02T16:00:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "9cfcd22d6e5c2ea483644b3b8dba19329c65541b21f9366f4bc386b4b4601bda",
+ "format": 2,
+ "incident": "121bhnw0ptrb",
+ "incident_hash": "115eb931aa86605050265035e784b20a8f5d29e7fc8c10780cb9130ac51711c6",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Actions\",\n      \"start_utc\": \"2026-12-02T16:00:00Z\",\n      \"end_utc\": \"2026-12-02T19:42:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start.\",\n      \"end_quote\": \"Actions recovered by 19:42 UTC\"\n    },\n    {\n      \"service\": \"Webhooks\",\n      \"start_utc\": \"2026-12-02T16:00:00Z\",\n      \"end_utc\": \"2026-12-02T19:42:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed.\",\n      \"end_quote\": \"Actions recovered by 19:42 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"The contributing factor to this incident was a combination of under provisioned infrastructure and aggressive retries policies that combined saturated the system.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"Impact to GitHub Enterprise Cloud with Data Residency has been mitigated.\"\n}",
+ "receipt": {
+  "hash": "2ac874acdf61f226522bae11c5cab14f3330579ac9f2777b853c9dd8034bbb99",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":2,\"answer_sha256\":\"9cfcd22d6e5c2ea483644b3b8dba19329c65541b21f9366f4bc386b4b4601bda\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"115eb931aa86605050265035e784b20a8f5d29e7fc8c10780cb9130ac51711c6\",\"incident\":\"121bhnw0ptrb\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1362,\"prompt_sha256\":\"ca4c9377b03a47b55c63aec9b88185eaa71e6616354ab3c8ddbfaeb16af3e848\",\"prompt_version\":\"r2\",\"proposed\":2,\"tokens_in\":1908,\"tokens_out\":381,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T213816Z\",\"ts\":\"2026-12-30T21:38:16Z\"}",
+  "prev": "32e8678e631eb07846655b11fefcd5e1de441eee421ced9415fb0dfc6f9a6107",
+  "seq": 822,
+  "sig": "a7uMeRu37WSRfCjZfyOlnXlA2utXtTiRqigkGwzqk5sPXkF5qcxjnTf3fZNIXIDt8HQKMFnPJdKtfQSIBlQzAQ=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
