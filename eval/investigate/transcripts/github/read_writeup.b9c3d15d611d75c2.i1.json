@@ -1,0 +1,76 @@
+{
+ "goal": "READ_WRITEUP",
+ "incidents": [
+  "891rm8181xdf"
+ ],
+ "prompt_version": "i1",
+ "question": "In which time windows do GitHub's own sentences say customers were affected? Find every window that has a clock time for its start and for its end.",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "891rm8181xdf",
+      "tool": "list_updates",
+      "why": "I will list all updates for the incident to understand the timeline."
+     },
+     {
+      "incident": "891rm8181xdf",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all updates for the incident to inspect the vendor's sentences."
+     },
+     {
+      "incident": "891rm8181xdf",
+      "tool": "find_times",
+      "why": "I will find all clock times mentioned in the vendor's text for this incident."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1403,
+   "prompt_sha256": "4511f122cb8213feae9335b0f2f6e99d53f4df8dc1a2d325b9c41723b2a9add1",
+   "tokens_in": 707,
+   "tokens_out": 190
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "end_quote": "08:56",
+      "end_utc": "2026-11-18T08:56:00Z",
+      "incident": "891rm8181xdf",
+      "service": "Copilot AI Model Providers",
+      "severity": "degraded",
+      "start_quote": "08:29",
+      "start_utc": "2026-11-18T08:29:00Z",
+      "tool": "propose_window",
+      "why": "Propose the degradation window mentioned in the resolved update."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 3643,
+   "prompt_sha256": "532ea98116666d236cf3c3e260e8078d0315c3e6ab44759a1b8ae0f551b213d2",
+   "tokens_in": 1812,
+   "tokens_out": 170
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "I have successfully proposed the window found in the incident, and there are no other windows to find."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1861,
+   "prompt_sha256": "6838a082751e9b53b606164fd4468f8bf37e99de62ab7a0dbd35735cbc44b971",
+   "tokens_in": 1975,
+   "tokens_out": 52
+  }
+ ]
+}

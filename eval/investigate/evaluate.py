@@ -4,8 +4,9 @@
                                                           work on every goal; needs a key. Run it again
                                                           to go on after failed calls or a used-up budget.
                                                           A part is READER or the start of "KIND vendor/id"
-    python eval/investigate/evaluate.py score             play the stored replies back, compare with the
-                                                          labels, write report.json; no key, no network
+    python eval/investigate/evaluate.py score <file>      play the stored replies back, compare with the
+                                                          labels, write <file>; no key, no network. The
+                                                          first score is report.json and is never overwritten
 
 The labels, the rules in CORRECT.md and the prompt were committed before `run` was first used.
 A goal that is finished is never asked again, so there is one answer per goal and no choosing
@@ -163,13 +164,33 @@ def total(rows: list[dict]) -> dict:
     return {name: sum(row[name] for row in rows) for name in rows[0]} if rows else {}
 
 
-def score() -> None:
+def second_look(read: dict[str, list], windows: dict[str, set], cost: dict[str, dict], receipts: dict) -> dict:
+    """What run.py would do: the reader first, then the investigator only where the reader gave no
+    answer or left a clock time unused. Worked out from the same stored answers, not a new run."""
+    found, looked, calls, tokens = {}, [], 0, 0
+    for key in windows:
+        found[key] = pairs(read.get(key, []))
+        if key in read:
+            calls += receipts[key]["calls"] - receipts[key]["failed_calls"]
+            tokens += receipts[key]["tokens_in"] + receipts[key]["tokens_out"]
+        if key not in read or planner.times_left_over(INCIDENTS[key], read[key]):
+            looked.append(key)
+            found[key] = found[key] | windows[key]
+            calls += cost[key]["replies"]
+            tokens += cost[key]["tokens_in"] + cost[key]["tokens_out"]
+    return {"looked_at_again": looked, "replies": calls, "tokens": tokens, **window_score(found)}
+
+
+def score(name: str) -> None:
+    if (HERE / name).exists():
+        raise SystemExit(f"{name} already exists and is never overwritten; pass another file name")
+
     def no_model(_prompt, _schema):
         raise llm.LlmError("scoring never calls the model")
 
     counts, receipts = load("calls.json"), load("reader_receipts.json")
     windows: dict[str, set] = {}
-    rows, cost = [], {}
+    rows, cost, by_key = [], {}, {}
     for key, vendor_id, goal in goals():
         row = {"goal": goal.kind, "key": key}
         if goal.settled:
@@ -184,6 +205,7 @@ def score() -> None:
         cost.setdefault(goal.kind, []).append(used)
         if goal.kind == planner.READ_WRITEUP:
             windows[key] = pairs(done.windows)
+            by_key[key] = used
         row |= {"stop": done.stop, **used, "refusals": [[s.tool, s.code] for s in done.steps if not s.ok],
                 "names": sorted({n["service"] for n in done.notes if n["about"] == "product"}),
                 "doubts": sorted({n["about"] for n in done.notes if n["about"] in ("outside_cause", "free_plan_only")}),
@@ -191,7 +213,7 @@ def score() -> None:
                 "windows": sorted(windows.get(key, [])) if goal.kind == planner.READ_WRITEUP else []}
         rows.append(row)
 
-    read, read_cost, read_doubts = {}, [], {}
+    read, accepted, read_cost, read_doubts = {}, {}, [], {}
     for key in reader_keys():
         incident = INCIDENTS[key]
         one_shot = reader.GeminiReader(HERE / "reader_answers")
@@ -200,6 +222,7 @@ def score() -> None:
         reading = one_shot.read(VENDORS[incident.vendor], incident)
         read[key] = pairs(reading.accepted)
         if planner.could_hold_window(incident):
+            accepted[key] = reading.accepted
             read_cost.append({name: receipts[key][name] for name in ("calls", "failed_calls", "tokens_in", "tokens_out", "ms")}
                              | {"refused": len(reading.vetoes)})
         read_doubts[key] = {"third_party": reading.cause == "third_party", "free_plan_only": reading.audience_risk}
@@ -230,7 +253,8 @@ def score() -> None:
         "prompt_version": investigator.PROMPT_VERSION, "reader_prompt_version": reader.PROMPT_VERSION,
         "unfinished": [f"{r['goal']} {r['key']}" for r in rows if r["stop"] in ("OUT_OF_BUDGET", "MODEL_FAILED")],
         "windows": {"investigator": window_score(windows), "reader": window_score(read),
-                    "incidents_read_by_the_reader": len(read),
+                    "reader_gave_no_answer": [key for key in windows if key not in read],
+                    "reader_first_then_a_second_look": second_look(accepted, windows, by_key, receipts),
                     "settled_by_code": sum(1 for r in rows if r["goal"] == planner.READ_WRITEUP
                                            and r["stop"] == "SETTLED_BY_CODE")},
         "cost": {"investigator": {kind: total(items) for kind, items in cost.items()},
@@ -243,14 +267,14 @@ def score() -> None:
                   "settled_by_code": sum(1 for q in place if q["stop"] == "SETTLED_BY_CODE")},
         "cause": cause, "rows": rows,
     }
-    save("report.json", report)
+    save(name, report)
     print(json.dumps({k: v for k, v in report.items() if k != "rows"}, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["run"]:
         run(int(sys.argv[2]), sys.argv[3:])
-    elif sys.argv[1:] == ["score"]:
-        score()
+    elif sys.argv[1:2] == ["score"] and len(sys.argv) == 3:
+        score(sys.argv[2])
     else:
         raise SystemExit(__doc__)

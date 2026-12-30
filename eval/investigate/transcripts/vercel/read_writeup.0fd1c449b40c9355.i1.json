@@ -1,0 +1,59 @@
+{
+ "goal": "READ_WRITEUP",
+ "incidents": [
+  "1s8rqbswvwqc"
+ ],
+ "prompt_version": "i1",
+ "question": "In which time windows do Vercel's own sentences say customers were affected? Find every window that has a clock time for its start and for its end.",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "1s8rqbswvwqc",
+      "n": 0,
+      "tool": "read_update",
+      "why": "Read all updates to see the vendor's statements about the incident."
+     },
+     {
+      "incident": "1s8rqbswvwqc",
+      "tool": "find_times",
+      "why": "Find all clock times mentioned in the vendor text to identify potential outage windows."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1371,
+   "prompt_sha256": "157758df4f10b01af0c30d447b0ae222a0c3ea5a8a8afb77eea9e706c1332da5",
+   "tokens_in": 742,
+   "tokens_out": 122
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "end_quote": "and 19:18 UTC",
+      "end_utc": "2026-07-23T19:18:00Z",
+      "incident": "1s8rqbswvwqc",
+      "service": "Drains",
+      "severity": "unavailable",
+      "start_quote": "Between 19:12",
+      "start_utc": "2026-07-23T19:12:00Z",
+      "tool": "propose_window",
+      "why": "Propose the identified outage window for Drains based on the vendor update text."
+     },
+     {
+      "tool": "stop",
+      "why": "Stop the investigation as all windows have been found and proposed."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1488,
+   "prompt_sha256": "96187077c8d0c6b5cf2f8e3fbe618d680998a1d2d7f2d03e9bdd1aa97a96a753",
+   "tokens_in": 1061,
+   "tokens_out": 206
+  }
+ ]
+}

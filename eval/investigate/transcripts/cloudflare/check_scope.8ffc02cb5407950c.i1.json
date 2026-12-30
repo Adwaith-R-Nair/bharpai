@@ -1,0 +1,92 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"R2\" is inside the SLA?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for R2 in the SLA to see if the product is mentioned directly.",
+      "words": "R2"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the term 'Service' to find general definitions and service scopes.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for 'Covered' to find what services are covered under the SLA.",
+      "words": "Covered"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for 'Exclude' to find exclusions from the SLA.",
+      "words": "Exclude"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1185,
+   "prompt_sha256": "19eafd70d37533a551e3186b132b0e9f48e033c9d0fd2ab54f8110b372ca4e83",
+   "tokens_in": 556,
+   "tokens_out": 193
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "defines_service",
+      "quote": "\"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "service": "R2",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the definition of Service in the SLA to see how services are defined."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search for the term Included to find if products are explicitly included.",
+      "words": "Included"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search for the term Enterprise to check tier applicability.",
+      "words": "Enterprise"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1379,
+   "prompt_sha256": "5b6d6607a34ea6e3cd30147b12e13669cc232f8a2bfa47a7d892bdd4dc7a3493",
+   "tokens_in": 961,
+   "tokens_out": 216
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "may_cover",
+      "quote": "(If you are an Enterprise customer please refer to the Enterprise SLA provided to you in your Subscription Agreement, or contact your account manager.)",
+      "service": "R2",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the Enterprise SLA reference sentence to show where Enterprise services like R2 might be covered."
+     },
+     {
+      "tool": "stop",
+      "why": "I have found the relevant sentences defining the service and its scope, so I can now stop."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 2697,
+   "prompt_sha256": "2a38bf1464ac2e55e6c2f9fe459c5198e625b1a4a6e24030810e14449d82124c",
+   "tokens_in": 1187,
+   "tokens_out": 153
+  }
+ ]
+}
