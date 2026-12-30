@@ -68,7 +68,7 @@ A log used to count for every scope the buyer listed, and one failed line counte
 
 ## D-17 Billing-month deadlines: the earliest reading, per incident
 
-Cloudflare gives until the end of the billing month after the one the incident fell in. The agent does not know a buyer's billing day. It takes the earliest date the wording allows, one month after the incident began, and gives each incident its own date. An incident past its date drops out of the case's totals and out of the draft. The five-business-day notice clause is quoted on the draft as NOTICE_REQUIRED for a person to confirm; the agent cannot know whether notice was given.
+Cloudflare gives until the end of the billing month after the one the incident fell in. The agent does not know a buyer's billing day. It takes the earliest date the wording allows, one month after the incident began, and gives each incident its own date. An incident past its date drops out of the case's totals and out of the draft. The five-business-day notice clause is quoted on the checklist beside the draft as NOTICE_REQUIRED for a person to confirm; the agent cannot know whether notice was given.
 
 ## D-18 An incident out of sight is frozen at the moment it was last seen
 
@@ -77,3 +77,23 @@ Each run records when it last saw every incident in a feed. An incident that dro
 ## D-19 What verification covers
 
 Appending refuses a ledger that holds a receipt from a key it was not told to trust. An empty ledger fails verification. The run summary records the ledger's length and last hash, and `verify` and the page compare against it, which catches receipts cut off the end. The page fails closed on a public key it cannot load, and after checking the chain it checks that every outcome it shows is the one in the latest signed decision for that case.
+
+## D-20 A name from a reading gets no status windows
+
+D-14 kept a reading's windows out of the deadline and the totals. The second review found the name itself was a way in: a reading filed under "Unattributed" made the code compute status windows under that name, and for an incident with no listed components that was the whole span. Now status windows are computed only for names the feed itself gives. A name a reading adds carries the reading's own windows, which count toward the upper bound and nothing else.
+
+## D-21 Downtime is the time between two failed checks, and a log has one target
+
+The first rule counted from a failed check to the next check. A check that failed and then passed five minutes later earned five minutes, though the service may have come back at once. Now only the time between two failed checks in a row counts. This is the lower bound, which is the number a buyer can defend. A log that mixes targets is rejected whole. The page repeats the rule so a visitor can try a log, and a test runs both copies on the same made-up logs.
+
+## D-22 An answer that cannot clear a doubt holds the claim
+
+An empty answer, or an answer with no cause or audience field, says nothing, so it is treated as a failed call and asked again next run. If the model says an incident was limited to free plans, or was caused by a third party the SLA excludes, and its quote fails the check, the claim is held for a person. The model saw something and could not show where. The reader sends one request per unit of budget, and only a real call that worked clears the count of failures.
+
+## D-23 The page's case file is signed
+
+Each run hashes the case file it writes and puts the hash in the run's last receipt. `verify` and the page compare the file with it. A case removed from the page, or a changed draft, deadline or number, no longer matches. The decision receipt also records the hash of the buyer's log and the windows it confirmed, so a changed log is a new decision. Keys served beside a static page are still only as trustworthy as the page; the key id is committed in the repository for that reason.
+
+## D-24 A posting-time check was tried and removed
+
+A reading may not be later than the update it was quoted from: that rule stops a forecast being read as a fact. On the held-out answers it removed 3 correct windows of 28, because vendors backdate write-ups. It was taken out, and the limit is stated instead. A check that costs correct windows is not worth a hole that can only widen an upper bound.

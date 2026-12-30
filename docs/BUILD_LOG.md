@@ -29,3 +29,13 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 14:04 Page now fails closed on a bad key, a cut ledger and a forged case list. Checked in a browser with each.
 - 14:06 Surprise: re-scoring the held-out answers showed the new whole-word quote rule threw out one correct window. Fixed, test added, and the after-review numbers are labelled as not unseen.
 - 14:09 Review written into ATTACKS.md, decisions D-14 to D-19, README claims corrected.
+- 14:15 Dashboard shows measured run time, ledger size and model tokens, worked out from the ledger itself.
+- 14:20 Scale measured on made-up incidents in the real feed shape: 17,500 incidents validated, decided, signed and verified in 25 s on this laptop, 22.5 s of it disk sync. In `eval/bench.json`.
+- 14:25 Second outside review back. Surprise: Codex broke 11 of the 16 fixes. The worst was a third way for a reading to add flagged minutes, through the name "Unattributed".
+- 14:30 Gemini's usual model was out of free quota for the day; the lighter model's review found nothing that held up.
+- 14:38 Surprise: a new check against forecasts ("back by 15:00") threw out 3 correct held-out windows, because vendors backdate write-ups. Removed, and written down as a limit.
+- 14:40 Surprise: the made-up Vercel log failed after the vendor had written that errors had recovered. The flag was still up, so the minutes count, and the checklist now says so.
+- 14:45 Twenty-five holes fixed. 190 tests. 27 of the 28 new review tests fail on the code as it stood before; the other is a control. One test of mine sent a single request with a dummy key to the model host by mistake; rewritten so it cannot touch the network.
+- 14:50 The run now signs a hash of the case file, and `verify` and the page check it. Checked in a browser: a changed case file is caught.
+- 14:52 Log preview on the page: paste checks against a case and see what they count for. A test holds the page's rule equal to the agent's on 300 made-up logs.
+

@@ -62,7 +62,7 @@ Each has a test in `tests/test_review.py` unless another file is named.
 | 3 | One failed line in a buyer's log counted as five minutes, and a log counted for every scope the buyer listed | Codex | Time counts only between two checks; a log names the scopes it measures (D-16) |
 | 4 | "Free plan only" in a vendor write-up never reached the gate, and an outside cause vanished when the model call failed | Codex | AUDIENCE_RISK and WRITEUP_UNREAD hold the claim (D-15) |
 | 5 | An open incident kept growing while its feed was down or it had dropped off the feed | Codex | Frozen at the moment last seen (D-18) |
-| 6 | Cloudflare's deadline was read as calendar months, and its five-business-day notice clause was ignored | Codex | Earliest reading per incident; notice quoted on the draft (D-17) |
+| 6 | Cloudflare's deadline was read as calendar months, and its five-business-day notice clause was ignored | Codex | Earliest reading per incident; notice quoted on the checklist beside the draft (D-17) |
 | 7 | A window could run past the incident's resolution or into the future; a live run and a replay could differ by a second | Codex | Clipped at resolution and at now; whole seconds (D-18) |
 | 8 | At the exact deadline instant a claim was still ready | Codex | The deadline instant is too late (`gate.py`) |
 | 9 | The claim draft called a gap in the credit table a "formula" | Codex | Draft and headline say what the table lacks |
@@ -100,3 +100,75 @@ Each has a test in `tests/test_review.py` unless another file is named.
 ### What the fixes changed on real data
 
 Run before and after on the same 27 live cases for the example buyer: the same 27 cases, the same outcome and first reason for every one. Four Cloudflare deadlines moved earlier, from 1 Feb 2027 to dates between 5 and 16 Jan 2027. Totals moved by 7 seconds at most, from whole-second times. On the held-out reader test the stricter checks gave the same result row for row, after one mistake in them was caught and fixed (`eval/RESULTS.md`).
+
+## Round 3, Gate 3: break the fixes (30 Dec 2026)
+
+Codex CLI got a clean clone at commit `a680aaa`, with no keys in reach, the list of sixteen fixes above, and one brief: show that a fix does not hold, find new holes, and find anything the documents still overclaim. Gemini CLI got the same brief. Its usual model had run out of free daily quota, so it ran on the lighter `gemini-3.5-flash-lite`.
+
+Codex ran the 158 tests, reproduced both evaluation reports, and then broke 11 of the 16 fixes. The worst was again above the gate: a model reading filed under "Unattributed" could add ten flagged minutes to an incident whose feed listed no components.
+
+### Holes found and fixed
+
+Every one has a test in `tests/test_review3.py`, `tests/test_evidence.py` or `tests/test_logcheck.py`. Run against the code as it stood before the fixes, 27 of the 28 tests in `test_review3.py` fail. The other one is a control that must pass on both.
+
+| # | Hole | Fix |
+|---|---|---|
+| 1 | A reading filed under "Unattributed" made the code ask for status windows under that name, which returned the incident's whole span as flagged time. That could bring a passed deadline back | A name only a reading supplied gets no status windows at all (D-20) |
+| 2 | Two names that differ only in punctuation gave two cases one id, and the later decision replaced the earlier one | Ids are checked for clashes; a clashing unmapped name gets its own |
+| 3 | A log that mixed two targets read a failure on one and a pass on the other as downtime | One log watches one target; a mixed log is rejected whole (D-21) |
+| 4 | A check that failed one second before a flagged window and passed five minutes later earned 299 seconds inside it | Downtime is only the time between two failed checks in a row (D-21) |
+| 5 | An empty answer from the model cleared every doubt, where a failed call would have held the claim | An answer with a missing field is unusable and counts as a failed call (D-22) |
+| 6 | A "free plan only" answer whose quote failed the check was dropped, and the claim went through | A doubt the model raised and could not quote still holds the claim (D-22) |
+| 7 | An incident older than 75 days was never read, and the checklist still said the write-ups had been read | An incident a live case rests on is read however old it is |
+| 8 | A stored record with no last-seen time and no updates shrank to zero length | It is known up to its resolution |
+| 9 | An incident running over midnight at month end got a second, later deadline for the part in the new month | The deadline is dated from the incident's first flag, before any cut at a month boundary |
+| 10 | Two updates inside one second tied after times were cut to whole seconds and were read in the wrong order, turning 0.8 seconds of outage into ten minutes | Updates are ordered by the time as the vendor wrote it |
+| 11 | The page's check passed when every case was removed, or a draft or a deadline was changed | Each run's last receipt signs a hash of the case file; `verify` and the page both check it (D-23) |
+| 12 | `verify` accepted a longer ledger that did not contain the recorded head | The recorded head must sit in the chain at the recorded place |
+| 13 | Verifying an empty list of receipts passed | It fails |
+| 14 | A quote could stop at "4:05" and leave out the "PM" that followed | A quote that ends at a clock time is not whole when the text goes on with am, pm or a zone |
+| 15 | A quote naming 10 December anchored a window on 9 December | A quote that names a day holds the window to that day |
+| 16 | A time written in PST was used as UTC | A time written in a zone other than UTC is not used |
+| 17 | A proposed time of 15:40:00.999 passed the seconds check after rounding | A fraction of a second is a veto too |
+| 18 | In the registry, "0%" passed as a credit because it sits inside "10%", and a credit could pass as a tier bound | The credit must be the last percentage in its row and each bound one of those before it |
+| 19 | "30 days, 90 minutes" let a 90 day deadline load | The number must be a number of days |
+| 20 | A stored answer cleared the count of failed calls, so a fourth call went out after three failures | Only a real call that worked clears it |
+| 21 | One unit of reader budget could send three requests | The reader sends one request per unit and leaves the retry to the next run |
+| 22 | An unread incident already past its own deadline held back a live incident in the same case | Only incidents still in the totals can cast doubt |
+| 23 | The page said an expired incident was left out of the totals when every incident had expired and all were shown | The note is shown only while another incident is still live |
+| 24 | A log with the same total at other times changed the draft with no new receipt. The log itself was not tied to the decision | The decision records the log's hash and the confirmed windows |
+| 25 | The scoring script left an unread incident out of its minute totals, and its `checks` command stopped on a missing answer | Both fixed. All 41 incidents have an answer, so no reported number moved |
+
+### One fix tried, measured and taken out
+
+To stop "we expect to be back by 15:00" being read as an end time, a check refused any time later than the posting time of the update it was quoted from. Re-scoring the stored held-out answers showed it threw out 3 correct windows of 28, because vendors backdate a write-up to the start of the incident it describes. It was removed. The limit is stated in the README: such a sentence can only widen an upper bound.
+
+### Reviewer claims that were checked and left alone
+
+| Claim | From | What we found |
+|---|---|---|
+| An incident with impact "none" and a listed component still gives flagged minutes | Codex | Kept. 3 of the 41 held-out incidents have impact "none", and their titles describe errors, such as "Elevated Vercel KMS and Connect Errors". The flag only opens the door to the buyer's own log |
+| Five failed minutes are enough for a claim even with five minutes unwatched and an incomplete history | Codex | By design. Five failed minutes against a 4.4 minute allowance is a breach whatever the rest shows; more data can only add downtime. The checklist now says when the history is incomplete |
+| A stored Supabase window ends at 14:40 though the incident resolved at 04:30 | Codex | The incident is backfilled: the feed gives it a zero span and the write-up says "From 04:30 to 14:40 UTC". The window matches the label |
+| A claim stays ready while the feed is down | Codex | By design: it rests on hashed copies already held. The README's sentence was wrong and is corrected, and the checklist says when the feed could not be read |
+| The page trusts keys served beside it | Codex | True of any static page. The key id is committed in `keys/ledger.pub.json`, and `verify` in a terminal uses that file |
+| An incident that falls off the feed's latest page is scored as zero | Gemini | Not so. It is read back from the stored snapshot and frozen at the moment last seen (round 2, fix 5) |
+| The fetcher does not retry on HTTP 429 or 503 | Gemini | Not so. It retries on 429, 500, 502, 503 and 504 |
+| A log named for two scopes counts in both | Gemini | That is what the buyer declared. Each scope is its own claim |
+
+### What the sample data showed
+
+Codex pointed out that the made-up Vercel log failed between 20:25 and 20:50 on 20 December, while the vendor's write-up at 20:19 said error rates had recovered and it was monitoring. The vendor's flag stayed up until 23:29, so the minutes count, but a person filing should know. The checklist now says when minutes a claim rests on fall after a posted fix. The sample log was regenerated under the stricter log rule and still shows 25 minutes.
+
+### Overclaims removed
+
+- "It cannot move a deadline" was false until fixes 1 and 9.
+- "Missing data is never a yes" listed "feed down" among the things that never end ready. A claim that held copies support does stay. The README now says so.
+- "Each has a test" in round 2 was not true of the reader's stopping rule. It has one now.
+- "Notice quoted on the draft": the notice clause is on the checklist beside the draft.
+- "Minutes the status flags alone do not show" in the results was too narrow a name for the baseline. It is renamed.
+
+### Not done
+
+- Showing a stored veto on the page beside its raw answer, while the public run has no model key. The public run still reads no write-ups until the repository has a `GEMINI_API_KEY` secret.
+- A check that a claim's minutes do not come after a recovery the vendor stated in words. The checklist covers the "monitoring" status only.

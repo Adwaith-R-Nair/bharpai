@@ -7,7 +7,7 @@ Read `docs/PLAN.md`, `docs/DECISIONS.md` and `docs/RUBRIC.md` before changing be
 
 1. **The model never decides.** `gate`, `sla`, `bounds` and `ledger` must not import the model client. A test enforces it. (D-02)
 2. **No quote, no claim.** Every quote in a finding is string-matched against the fetched source text by code. (D-02)
-3. **Missing data is never a yes.** Unreadable, late or absent input ends as EVIDENCE_REQUEST or REFUSED, never CLAIM_READY. (D-02)
+3. **Missing data is never a yes.** Unreadable, late or absent input ends as EVIDENCE_REQUEST or REFUSED, never CLAIM_READY. A claim that hashed copies already support stays when a feed is down; nothing new is claimed from missing data. (D-02)
 4. **Default-deny network.** Only hosts in the registry, GET only, every call with a timeout. (D-05)
 5. **One signed receipt per decision.** The ledger is append-only and hash-chained; `verify` must pass in CI. (D-04)
 6. **Nothing is filed automatically.** A person approves; the agent never sends anything to a vendor. (D-02)
