@@ -160,13 +160,13 @@
    "eligible_at": "2026-12-07T16:12:55Z",
    "evidence_request": [
     "Your logs have no checks in these flagged windows (UTC). Export logs that cover them:",
-    "  2026-12-30T08:49:56Z to 2026-12-30T09:15:30Z",
+    "  2026-12-30T08:49:56Z to 2026-12-30T09:25:17Z",
     "You need more than 0.0 minutes of failures inside flagged windows for a claim to stand. So far your logs show 0.0.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 117,
-   "headline": "Your logs missed 25.5 of the 3760.6 minutes Cloudflare flagged. We will not call that uptime.",
+   "headline": "Your logs missed 35.3 of the 3770.3 minutes Cloudflare flagged. We will not call that uptime.",
    "history_complete": false,
    "id": "cloudflare/content-serving/2026-12",
    "incidents": [
@@ -395,10 +395,10 @@
      "broad": [
       [
        "2026-12-30T08:49:56Z",
-       "2026-12-30T09:15:30Z"
+       "2026-12-30T09:25:17Z"
       ]
      ],
-     "broad_min": "25.5",
+     "broad_min": "35.3",
      "components": [
       "Phoenix, United States - (PHX)"
      ],
@@ -421,16 +421,16 @@
    ],
    "numbers": {
     "allowance_min": "0.0",
-    "broad_min": "3760.6",
+    "broad_min": "3770.3",
     "commitment_pct": "100",
     "credit_pct": null,
     "customer_min": "0.0",
     "defensible_min": "0.0",
     "strict_min": "0.0",
-    "unwatched_min": "25.5",
-    "upper_min": "3760.6",
+    "unwatched_min": "35.3",
+    "upper_min": "3770.3",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "91.5757"
+    "uptime_at_upper_pct": "91.5538"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -484,22 +484,22 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 149,
+   "receipt": 156,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
     "allowance": 0,
-    "broad": 225636,
+    "broad": 226223,
     "customer": 0,
     "period": 2678400,
     "strict": 0,
-    "upper": 225636
+    "upper": 226223
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [
     [
      "2026-12-30T08:49:56Z",
-     "2026-12-30T09:15:30Z"
+     "2026-12-30T09:25:17Z"
     ]
    ],
    "vendor": "cloudflare",
@@ -2202,6 +2202,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T09:15:30Z",
- "run": "20261230T091530Z"
+ "generated_at": "2026-12-30T09:25:17Z",
+ "run": "20261230T092517Z"
 }

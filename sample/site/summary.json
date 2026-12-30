@@ -5,17 +5,17 @@
   "EVIDENCE_REQUEST": 1,
   "REFUSED": 10
  },
- "generated_at": "2026-12-30T09:15:30Z",
+ "generated_at": "2026-12-30T09:25:17Z",
  "ledger": {
-  "head": "090f09a845376a0f2113d2b7fd4c1f250deeda47019b5e5dc35fa8072619d3d3",
+  "head": "b8793151e2cd43918b101c4ba98738f233af5c5fc4c1495c28f883ee311a3aee",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 150
+  "receipts": 157
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T091530Z",
+ "run": "20261230T092517Z",
  "runs": [
   {
    "cases": 12,
@@ -86,9 +86,23 @@
    "trigger": "push",
    "ts": "2026-12-30T09:15:30Z",
    "vetoes": 0
+  },
+  {
+   "cases": 12,
+   "decisions": 1,
+   "duration_ms": 454,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 7,
+   "run": "20261230T092517Z",
+   "seq": 157,
+   "snapshots": 0,
+   "trigger": "push",
+   "ts": "2026-12-30T09:25:17Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 5,
+ "runs_total": 6,
  "tenant": {
   "name": "Sample buyer",
   "note": "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live.",
