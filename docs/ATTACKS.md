@@ -240,3 +240,17 @@ Re-scoring the reader's stored held-out answers gives the same table, row for ro
 
 - Old terms that a page keeps in a visible history section still count as being on the page.
 - A very long write-up could fail every model call. It then holds its case for a person.
+
+## Round 5: the live page, 30 Dec 2026
+
+A fresh Claude agent was given the live page, the repository and the judging criteria, and asked to be a tired judge. It checked the numbers in the README and found none false.
+
+| # | What it saw | Fix |
+|---|---|---|
+| 1 | The investigator had not made one call in public. The reader used every call first | A third of the calls is kept for the investigator |
+| 2 | "What to bring" listed a window the vendor only wrote about, and said failures there would make a claim stand | Flagged windows carry the claim. The others are listed apart, with what they are worth |
+| 3 | The export command for a ten day old outage came before the note that Vercel has likely deleted those logs | The warning comes first, and says when a window is too old |
+| 4 | "26 of these 31 look claimable. None is, yet", though 19 were refused | The line gives all three counts |
+| 5 | A scout draft said "8 of 8 terms kept" while its own objections named gaps | It says the terms passed the checks. The objections stay below |
+
+Half the model calls in that run failed with HTTP 429. That is the free tier's limit of 500 calls a day, used up by our own testing. The agent held those cases and asks again later.

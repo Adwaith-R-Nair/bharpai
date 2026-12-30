@@ -59,7 +59,7 @@ Three jobs are done by a model, because they are about reading prose: the **read
 
 **It reaches only what it must.** GET only, HTTPS only, only the hosts in the registry, every redirect checked again. The model sits at one fixed host. A test fails if any other module opens a connection.
 
-**It was attacked before it was submitted.** Three rounds of review, with models from three families, each given a clean copy of the code and asked to find what is wrong. The holes they found, the fixes and what was left alone are in [`docs/ATTACKS.md`](docs/ATTACKS.md).
+**It was attacked before it was submitted.** Five rounds: one on the idea, three on the code and one on the live page, with models from three families. Each was asked to find what is wrong. The holes they found, the fixes and what was left alone are in [`docs/ATTACKS.md`](docs/ATTACKS.md).
 
 ## The code
 

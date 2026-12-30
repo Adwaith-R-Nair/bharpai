@@ -120,7 +120,7 @@ GitHub's SLA counts Actions by runs that gave no output within five minutes, not
 
 ## D-28 An investigator that works inside a grant
 
-Code plans the questions, by asking the gate which unknown fact could change the outcome. For each one it issues a grant: which tools, which incidents, how many steps. The model picks its own steps, sees each result and goes on until it stops or a limit stops it. Code checks every action against the grant and every quote against the source. Findings can add a doubt or widen the upper bound, never make a case ready to file. The reader goes first; the investigator takes what it left unused, from the same 12 calls. A finding stays until the vendor edits that text, so a run without calls cannot drop a doubt.
+Code plans the questions, by asking the gate which unknown fact could change the outcome. For each one it issues a grant: which tools, which incidents, how many steps. The model picks its own steps, sees each result and goes on until it stops or a limit stops it. Code checks every action against the grant and every quote against the source. Findings can add a doubt or widen the upper bound, never make a case ready to file. The reader goes first, but a third of the run's 12 calls is kept for the investigator. In the first public run the reader used all 12 on a queue of write-ups and the investigator got none. A finding stays until the vendor edits that text, so a run without calls cannot drop a doubt.
 
 Looking for reasons against a ready claim is built but switched off, because it was not measured. On 20 development incidents the investigator found more windows than the one-shot reader and did no better than a fixed word search on scope questions (`eval/investigate/RESULTS.md`).
 
