@@ -269,6 +269,12 @@ class LlmTest(unittest.TestCase):
             with self.assertRaises(llm.LlmError):
                 llm.generate("x", {}, post=lambda *a: (200, envelope))
 
+    def test_a_reply_that_cannot_be_written_down_is_a_failed_call(self):
+        inner = json.dumps({"quote": "\ud800"})           # half a character, legal in JSON and nowhere else
+        envelope = json.dumps({"candidates": [{"content": {"parts": [{"text": inner}]}}]}).encode()
+        with mock.patch.dict(os.environ, {llm.KEY_ENV: "k"}), self.assertRaises(llm.LlmError):
+            llm.generate("x", {}, post=lambda *a: (200, envelope))
+
 
 if __name__ == "__main__":
     unittest.main()

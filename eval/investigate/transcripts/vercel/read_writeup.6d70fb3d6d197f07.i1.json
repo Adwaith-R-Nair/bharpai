@@ -1,0 +1,82 @@
+{
+ "goal": "READ_WRITEUP",
+ "incidents": [
+  "h6hy3ccgzzr8"
+ ],
+ "prompt_version": "i1",
+ "question": "In which time windows do Vercel's own sentences say customers were affected? Find every window that has a clock time for its start and for its end.",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "h6hy3ccgzzr8",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read all updates to see what the vendor states about customer impact."
+     },
+     {
+      "incident": "h6hy3ccgzzr8",
+      "tool": "find_times",
+      "why": "Find all clock times in the incident text to locate outage windows."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1706,
+   "prompt_sha256": "8bc138a577c84dc9072052265786fee71e9ea568a7eed720d8971db3f343e7ee",
+   "tokens_in": 745,
+   "tokens_out": 129
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "end_quote": "14:26",
+      "end_utc": "2026-12-29T14:26:00Z",
+      "incident": "h6hy3ccgzzr8",
+      "service": "Functions",
+      "severity": "degraded",
+      "start_quote": "12:27",
+      "start_utc": "2026-12-29T12:27:00Z",
+      "tool": "propose_window",
+      "why": "Propose the first affected window for Functions runtime logs from external drains based on the vendor update text."
+     },
+     {
+      "end_quote": "14:22",
+      "end_utc": "2026-12-29T14:22:00Z",
+      "incident": "h6hy3ccgzzr8",
+      "service": "UNKNOWN",
+      "severity": "degraded",
+      "start_quote": "12:35",
+      "start_utc": "2026-12-29T12:35:00Z",
+      "tool": "propose_window",
+      "why": "Propose the second affected window for AI Gateway events based on the vendor update text."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1658,
+   "prompt_sha256": "13132d2aa50bb07ff57bb8ce0bb008dede08195be24dea2a1164aa783f67a482",
+   "tokens_in": 1133,
+   "tokens_out": 333
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "I have found and proposed all available outage windows in the incident text."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1187,
+   "prompt_sha256": "6188912c90798cf88f42515d2b29014a40d5c6372b6fd2f5728f462958d60d5f",
+   "tokens_in": 1442,
+   "tokens_out": 46
+  }
+ ]
+}

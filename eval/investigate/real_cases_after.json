@@ -1,0 +1,738 @@
+{
+ "left_out": "held-out incidents",
+ "kinds": [
+  "CHECK_SCOPE",
+  "PLACE_INCIDENT",
+  "READ_WRITEUP",
+  "ASK_BUYER"
+ ],
+ "cases": [
+  {
+   "case": "cloudflare/r2/2026-12",
+   "outcome": "EVIDENCE_REQUEST",
+   "reasons": [
+    "COVERAGE_UNKNOWN",
+    "PERIOD_OPEN"
+   ],
+   "calls": 0,
+   "view": {
+    "goals": [
+     {
+      "kind": "CHECK_SCOPE",
+      "incidents": [],
+      "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"R2\" is inside the SLA?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "steps": [
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "R2"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search for R2 in the SLA to see if the product is mentioned directly."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Service"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "29 sentences match, the best 5 are shown",
+        "why": "Search for the term 'Service' to find general definitions and service scopes."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Covered"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search for 'Covered' to find what services are covered under the SLA."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Exclude"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "2 sentences match",
+        "why": "Search for 'Exclude' to find exclusions from the SLA."
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "sla",
+         "quote": "\"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+         "about": "defines_service",
+         "service": "R2"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: 2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, thr...",
+        "why": "I will note the definition of Service in the SLA to see how services are defined."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Included"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "I will search for the term Included to find if products are explicitly included."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Enterprise"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1 sentences match",
+        "why": "I will search for the term Enterprise to check tier applicability."
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "sla",
+         "quote": "(If you are an Enterprise customer please refer to the Enterprise SLA provided to you in your Subscription Agreement, or contact your account manager.)",
+         "about": "may_cover",
+         "service": "R2"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: 101 Townsend St, San Francisco, CA 94107 USA (If you are an Enterprise customer please refer to the Enterprise SLA pr...",
+        "why": "I will note the Enterprise SLA reference sentence to show where Enterprise services like R2 might be covered."
+       },
+       {
+        "tool": "stop",
+        "args": {},
+        "ok": true,
+        "code": "OK",
+        "result": "stopped",
+        "why": "I have found the relevant sentences defining the service and its scope, so I can now stop."
+       }
+      ],
+      "replies": 3,
+      "played_back": true,
+      "tokens": 3266,
+      "ms": 5261
+     }
+    ],
+    "notes": [
+     {
+      "source": "sla",
+      "about": "defines_service",
+      "quote": "\"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "sentence": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs."
+     },
+     {
+      "source": "sla",
+      "about": "may_cover",
+      "quote": "(If you are an Enterprise customer please refer to the Enterprise SLA provided to you in your Subscription Agreement, or contact your account manager.)",
+      "sentence": "101 Townsend St, San Francisco, CA 94107 USA (If you are an Enterprise customer please refer to the Enterprise SLA provided to you in your Subscription Agreement, or contact your account manager.) 1."
+     }
+    ],
+    "windows": [],
+    "asks": [
+     "To settle whether R2 is covered, read this on Cloudflare's SLA page:",
+     "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\"",
+     "  \"101 Townsend St, San Francisco, CA 94107 USA (If you are an Enterprise customer please refer to the Enterprise SLA provided to you in your Subscription Agreement, or contact your account manager.) 1.\""
+    ],
+    "refused": 0,
+    "outside_grant": 0
+   }
+  },
+  {
+   "case": "cloudflare/workers/2026-12",
+   "outcome": "EVIDENCE_REQUEST",
+   "reasons": [
+    "COVERAGE_UNKNOWN",
+    "PERIOD_OPEN"
+   ],
+   "calls": 0,
+   "view": {
+    "goals": [
+     {
+      "kind": "CHECK_SCOPE",
+      "incidents": [],
+      "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"Workers\" is inside the SLA?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "steps": [
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Workers"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search for the term Workers in the SLA to see if it is explicitly mentioned."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Services"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "29 sentences match, the best 5 are shown",
+        "why": "Search for service definition terms in the SLA."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Covered"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search for covered terms in the SLA."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Service"
+        },
+        "ok": false,
+        "code": "REPEATED_ACTION",
+        "result": "you already did this. The answer is above",
+        "why": "Search for the term Service to find general coverage definitions."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Business"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "5 sentences match",
+        "why": "Search for the term Business to find business plan specific definitions."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Plan"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "4 sentences match",
+        "why": "I will search for the word Plan to see plan definitions and exclusions."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Enterprise"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1 sentences match",
+        "why": "I will search for the word Enterprise to check if other tiers are mentioned."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "scope"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search for definition or scope terms to see how Workers might be referenced."
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "sla",
+         "quote": "2.3 \"Business Level\" is a specific service plan provided by Company.",
+         "about": "defines_service",
+         "service": "Business Level"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: 2.2 100% \"Affected Customer Ratio\" is calculated as follows: Affected Customer Ratio = (Unique visitors as measured b...",
+        "why": "I will note the sentence defining Business Level to help decide if Workers is covered."
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "sla",
+         "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+         "about": "defines_service",
+         "service": "Services"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: 2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Busi...",
+        "why": "I will note the sentence explaining what Customer refers to regarding Services."
+       },
+       {
+        "tool": "stop",
+        "args": {},
+        "ok": true,
+        "code": "OK",
+        "result": "stopped",
+        "why": "We have found the relevant definition sentences regarding the service level and are ready to stop."
+       }
+      ],
+      "replies": 6,
+      "played_back": true,
+      "tokens": 7799,
+      "ms": 20982
+     }
+    ],
+    "notes": [
+     {
+      "source": "sla",
+      "about": "defines_service",
+      "quote": "2.3 \"Business Level\" is a specific service plan provided by Company.",
+      "sentence": "2.2 100% \"Affected Customer Ratio\" is calculated as follows: Affected Customer Ratio = (Unique visitors as measured by IP address affected by Unscheduled Service Outage) ÷ Total unique visitors as measured by IP address 2.3 \"Business Level\" is a specific service plan provided by Company."
+     },
+     {
+      "source": "sla",
+      "about": "defines_service",
+      "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+      "sentence": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level."
+     },
+     {
+      "source": "sla",
+      "about": "defines_service",
+      "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "sentence": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "found_by": "code"
+     }
+    ],
+    "windows": [],
+    "asks": [
+     "To settle whether Workers is covered, read this on Cloudflare's SLA page:",
+     "  \"2.2 100% \"Affected Customer Ratio\" is calculated as follows: Affected Customer Ratio = (Unique visitors as measured by IP address affected by Unscheduled Service Outage) ÷ Total unique visitors as measured by IP address 2.3 \"Business Level\" is a specific service plan provided by Company.\"",
+     "  \"2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.\"",
+     "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\""
+    ],
+    "refused": 1,
+    "outside_grant": 0
+   }
+  },
+  {
+   "case": "cloudflare/unattributed/2026-12",
+   "outcome": "EVIDENCE_REQUEST",
+   "reasons": [
+    "COVERAGE_UNKNOWN",
+    "PERIOD_OPEN"
+   ],
+   "calls": 0,
+   "view": {
+    "goals": [
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "l5wiasj8yc5m"
+      ],
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "steps": [
+       {
+        "tool": "read_update",
+        "args": {
+         "incident": "l5wiasj8yc5m",
+         "n": 0
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "263 characters read",
+        "why": "Read all updates for incident l5wiasj8yc5m to find mentions of the affected product."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "R2"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search the SLA for R2 to see how the product is covered in the agreement."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "storage"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "no sentence",
+        "why": "Search the SLA for storage to find relevant storage service terms."
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "l5wiasj8yc5m",
+         "quote": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
+         "about": "product",
+         "service": "R2"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEU...",
+        "why": "I will note the product affected by the incident."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "object"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1 sentences match",
+        "why": "I will search the SLA for the term object to find relevant service definitions."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "data"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "3 sentences match",
+        "why": "I will search the SLA for the term data to find relevant coverage."
+       }
+      ],
+      "replies": 2,
+      "played_back": true,
+      "tokens": 2089,
+      "ms": 2842
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "v17wnpxzsg3p"
+      ],
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "k05f87xs977v"
+      ],
+      "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     }
+    ],
+    "notes": [
+     {
+      "source": "l5wiasj8yc5m",
+      "about": "product",
+      "quote": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
+      "sentence": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
+      "service": "R2",
+      "scope": null,
+      "covered": null
+     }
+    ],
+    "windows": [],
+    "asks": [
+     "\"Elevated R2 error rates in Europe\": the vendor's words name R2. Confirm that from:",
+     "  \"Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.\""
+    ],
+    "refused": 0,
+    "outside_grant": 0
+   }
+  },
+  {
+   "case": "supabase/unattributed/2026-12",
+   "outcome": "EVIDENCE_REQUEST",
+   "reasons": [
+    "COVERAGE_UNKNOWN",
+    "PERIOD_OPEN"
+   ],
+   "calls": 0,
+   "view": {
+    "goals": [
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "01MA1W338ZY39240D1MZ6A67RX"
+      ],
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "01MA2MY02WW2GZ7M24PQFCYJSC"
+      ],
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "settled": "The vendor's words for this incident name no product we know.",
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "01M8SDGTEFNA0KGTD36RK1MDB7"
+      ],
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "01MB2EZDZW7588ZHAX5BG3XRW3"
+      ],
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "settled": "The vendor's words for this incident name no product we know.",
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "01MADDZVT7FS53SH76SJTJAW3G"
+      ],
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "steps": [],
+      "replies": 0,
+      "played_back": false,
+      "tokens": 0,
+      "ms": 0
+     },
+     {
+      "kind": "PLACE_INCIDENT",
+      "incidents": [
+       "01MA32A38W24ZT8BXZY26A9QX0"
+      ],
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE).",
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "steps": [
+       {
+        "tool": "read_update",
+        "args": {
+         "incident": "01MA32A38W24ZT8BXZY26A9QX0",
+         "n": 0
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1043 characters read",
+        "why": "I will read all updates for the dashboard incident to see what product was affected."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "dashboard"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1 sentences match",
+        "why": "I will search the SLA for the term dashboard to find relevant service definition sentences."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "Studio"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1 sentences match",
+        "why": "I will search the SLA for the term studio to find relevant service definition sentences."
+       },
+       {
+        "tool": "search_sla",
+        "args": {
+         "words": "excluded"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "1 sentences match",
+        "why": "I will search the SLA for the term excluded to find limitations or exclusions."
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "01MA32A38W24ZT8BXZY26A9QX0",
+         "quote": "We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.",
+         "about": "product",
+         "service": "Studio"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to ac...",
+        "why": "Note the product affected by the dashboard outage"
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "sla",
+         "quote": "The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+         "about": "outside_cause"
+        },
+        "ok": false,
+        "code": "BAD_ARGS",
+        "result": "for the SLA, about is one of defines_service, may_cover, may_exclude. For words from an incident, source is the incident's id",
+        "why": "Note the outside cause sentence from the SLA"
+       },
+       {
+        "tool": "stop",
+        "args": {},
+        "ok": false,
+        "code": "RESULTS_NOT_READ",
+        "result": "results not read yet",
+        "why": "Stop since both required sentences have been noted"
+       },
+       {
+        "tool": "note_sentence",
+        "args": {
+         "source": "sla",
+         "quote": "The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+         "about": "may_exclude"
+        },
+        "ok": true,
+        "code": "OK",
+        "result": "kept: The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external v...",
+        "why": "Note the outside cause sentence from the SLA with the correct about value."
+       },
+       {
+        "tool": "stop",
+        "args": {},
+        "ok": true,
+        "code": "OK",
+        "result": "stopped",
+        "why": "We have successfully kept both required sentences, so we can now stop the investigation."
+       }
+      ],
+      "replies": 4,
+      "played_back": true,
+      "tokens": 5884,
+      "ms": 13998
+     }
+    ],
+    "notes": [
+     {
+      "source": "01MA32A38W24ZT8BXZY26A9QX0",
+      "about": "product",
+      "quote": "We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.",
+      "sentence": "We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.",
+      "service": "Studio",
+      "scope": "Studio",
+      "covered": true
+     },
+     {
+      "source": "sla",
+      "about": "may_exclude",
+      "quote": "The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+      "sentence": "The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers."
+     }
+    ],
+    "windows": [],
+    "asks": [
+     "\"Intermittent 526 errors when connecting to projects\": the vendor's words name no product we know. Ask Supabase which product it was.",
+     "\"Project availability issues in sa-east-1\": the vendor's words name no product we know. Ask Supabase which product it was.",
+     "\"Some users experiencing issues accessing the dashboard\": the vendor's words name Studio. Confirm that from:",
+     "  \"We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.\"",
+     "\"Some users experiencing issues accessing the dashboard\": then read this on Supabase's SLA page:",
+     "  \"The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.\""
+    ],
+    "refused": 2,
+    "outside_grant": 0
+   }
+  }
+ ]
+}

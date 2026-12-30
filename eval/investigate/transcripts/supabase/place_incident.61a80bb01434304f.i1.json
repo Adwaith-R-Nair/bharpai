@@ -1,0 +1,106 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01MA32A38W24ZT8BXZY26A9QX0"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MA32A38W24ZT8BXZY26A9QX0",
+      "n": 0,
+      "tool": "read_update",
+      "why": "I will read all updates for the dashboard incident to see what product was affected."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term dashboard to find relevant service definition sentences.",
+      "words": "dashboard"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term studio to find relevant service definition sentences.",
+      "words": "Studio"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term excluded to find limitations or exclusions.",
+      "words": "excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1725,
+   "prompt_sha256": "caa8a0482889bad73ea00a8d4863ba5ef82dca340c8b50985fc1b5d0b7b5d6f1",
+   "tokens_in": 726,
+   "tokens_out": 223
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.",
+      "service": "Studio",
+      "source": "01MA32A38W24ZT8BXZY26A9QX0",
+      "tool": "note_sentence",
+      "why": "Note the product affected by the dashboard outage"
+     },
+     {
+      "about": "outside_cause",
+      "quote": "The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the outside cause sentence from the SLA"
+     },
+     {
+      "tool": "stop",
+      "why": "Stop since both required sentences have been noted"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 9237,
+   "prompt_sha256": "6cf5c2d1cee21a495976c09ce4dcab0626c238e9c1a57b946733132c2b2ac4da",
+   "tokens_in": 1342,
+   "tokens_out": 248
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "may_exclude",
+      "quote": "The following categories of events are excluded from this SLA: Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the outside cause sentence from the SLA with the correct about value."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1709,
+   "prompt_sha256": "2fca600988b2d5d4b2724dc9741c5497aff82f8ce0e78c23466fcc7d8d798166",
+   "tokens_in": 1556,
+   "tokens_out": 114
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "We have successfully kept both required sentences, so we can now stop the investigation."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1327,
+   "prompt_sha256": "4b11f9e41ddc6139ff832715a332dcb8f5b1b5bdfff7ba5b0643355c28e718cf",
+   "tokens_in": 1627,
+   "tokens_out": 48
+  }
+ ]
+}

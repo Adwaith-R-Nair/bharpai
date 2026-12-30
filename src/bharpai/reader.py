@@ -42,6 +42,7 @@ from .registry import Vendor
 PROMPT_VERSION = "r2"
 STORED_FORMAT = 2        # 1 is the first format, which kept the parsed answer and not the text
 MAX_QUOTE = 240
+CALL_GAP_S = 4.2          # seconds between two calls, so the free tier's limit per minute is kept
 SLACK = timedelta(hours=36)
 MAX_WINDOW = timedelta(days=14)
 CAUSES = ("vendor", "third_party", "customer", "unstated")
@@ -415,7 +416,7 @@ class GeminiReader:
     keeps the answer as it was sent."""
 
     def __init__(self, cache_dir: Path, generate: Callable[..., llm.Reply] = _ask_once,
-                 min_interval_s: float = 4.2, sleep: Callable[[float], None] = time.sleep,
+                 min_interval_s: float = CALL_GAP_S, sleep: Callable[[float], None] = time.sleep,
                  trusted: dict[str, str] | None = None,
                  signed: Signed | None = None) -> None:
         self.cache_dir = cache_dir
@@ -536,4 +537,6 @@ class GeminiReader:
 
 def build(data_dir: Path, trusted: dict[str, str] | None = None,
           receipts: list[ledger.Receipt] | None = None) -> GeminiReader:
-    return GeminiReader(data_dir / "readings", trusted=trusted, signed=signed_answers(receipts or []))
+    """The reader for a run. The run's one budget keeps the gap between calls, so this does not."""
+    return GeminiReader(data_dir / "readings", min_interval_s=0, trusted=trusted,
+                        signed=signed_answers(receipts or []))

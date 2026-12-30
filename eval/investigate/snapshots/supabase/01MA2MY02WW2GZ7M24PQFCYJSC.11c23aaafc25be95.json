@@ -1,0 +1,48 @@
+{
+ "components": [],
+ "created_at": "2026-12-17T18:41:16Z",
+ "id": "01MA2MY02WW2GZ7M24PQFCYJSC",
+ "impact": "minor",
+ "name": "Intermittent 526 errors when connecting to projects",
+ "resolved_at": "2026-12-18T03:11:22Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-17T18:41:16Z",
+   "body": "Some users are seeing 526 errors when connecting to their projects. The errors are transient and usually clear within a few minutes. We are aware of the issue and are working on a fix.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-17T19:49:50Z",
+   "body": "We have identified a fix for the 526 errors some users are seeing when connecting to their projects. The team is working on rolling this out. We will post another update once it is in place.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-17T21:03:04Z",
+   "body": "The fix has been tested successfully, and we are beginning to roll it out across regions. We will post another update once the rollout is complete.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-18T00:10:37Z",
+   "body": "The fix is rolling out successfully across regions, and we are continuing the deployment. We expect the rollout to take a few more hours to complete. We will provide another update once it has been fully deployed.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-18T02:06:47Z",
+   "body": "The fix has been rolled out to all regions, and we are monitoring the situation now.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-18T03:11:22Z",
+   "body": "The issue has been resolved with the fix we have deployed.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

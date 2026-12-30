@@ -1,0 +1,74 @@
+{
+ "components": [
+  "Builds"
+ ],
+ "created_at": "2026-07-08T18:05:09Z",
+ "id": "lf0pm7scd74x",
+ "impact": "minor",
+ "name": "Delays Processing Builds",
+ "resolved_at": "2026-07-08T19:13:52Z",
+ "shortlink": "https://stspg.io/6p93bsts8r9y",
+ "updates": [
+  {
+   "at": "2026-07-08T18:05:09Z",
+   "body": "We've identified an issue where some customers may experience delays in builds starting and/or builds stuck in an initializing state. We are currently investigating this issue and will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-08T18:40:41Z",
+   "body": "We are seeing signs of recovery and the affected build queue has started to drain.\n\nSome customers may continue to experience delayed build starts or builds stuck in an initializing state while recovery continues. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-08T19:13:18Z",
+   "body": "Build queues have returned to normal levels, and build processing should be restored.\n\nWe are monitoring to ensure the service remains stable. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-08T19:13:42Z",
+   "body": "The issue affecting build queue processing has been resolved, and build queues have returned to normal. Builds are now processing as expected.\n\nWe are continuing our internal root cause analysis.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-08T19:13:52Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

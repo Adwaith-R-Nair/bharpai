@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Sandbox"
+ ],
+ "created_at": "2026-10-06T09:12:06Z",
+ "id": "xr8lx0kncx0g",
+ "impact": "minor",
+ "name": "Elevated Sandbox error rates in Paris (cdg1)",
+ "resolved_at": "2026-10-06T09:36:55Z",
+ "shortlink": "https://stspg.io/sgzd0v141vpk",
+ "updates": [
+  {
+   "at": "2026-10-06T09:12:06Z",
+   "body": "We've identified an issue where some customers may experience elevated error rates with Sandbox in Paris, France (cdg1). We are currently investigating this issue. We will share updates as they become available.",
+   "changes": [
+    {
+     "name": "Sandbox",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-06T09:27:59Z",
+   "body": "We are seeing signs of recovery in Sandbox in Paris, France (cdg1). We will share updates as they become available.",
+   "changes": [
+    {
+     "name": "Sandbox",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-10-06T09:31:56Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [
+    {
+     "name": "Sandbox",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-10-06T09:36:55Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Sandbox",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

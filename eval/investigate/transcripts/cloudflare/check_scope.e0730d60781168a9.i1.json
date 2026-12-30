@@ -1,0 +1,135 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"Workers\" is inside the SLA?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for the term Workers in the SLA to see if it is explicitly mentioned.",
+      "words": "Workers"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for service definition terms in the SLA.",
+      "words": "Services"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for covered terms in the SLA.",
+      "words": "Covered"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 6978,
+   "prompt_sha256": "e5a7c5dcb8c5795afea6c9a736f09008eb1bf6afbc94bf485eb00def2d86b819",
+   "tokens_in": 557,
+   "tokens_out": 136
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for the term Service to find general coverage definitions.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the term Business to find business plan specific definitions.",
+      "words": "Business"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 5700,
+   "prompt_sha256": "53f66fe7e7898a6e14cc1b3dce584abf0cfb64da59fd7dd9cec585adc46d88fb",
+   "tokens_in": 887,
+   "tokens_out": 95
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "I will search for the word Plan to see plan definitions and exclusions.",
+      "words": "Plan"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search for the word Enterprise to check if other tiers are mentioned.",
+      "words": "Enterprise"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1094,
+   "prompt_sha256": "59f56c25da4b9d8889fdf1a9f5e353e6ab7d625628d2e7a44ba7432cbf1482c7",
+   "tokens_in": 1149,
+   "tokens_out": 102
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for definition or scope terms to see how Workers might be referenced.",
+      "words": "scope"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1463,
+   "prompt_sha256": "d4badacb325162515645a708f681a9dbcb76a39921e21095d473c88898ec7f67",
+   "tokens_in": 1451,
+   "tokens_out": 56
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "defines_service",
+      "quote": "2.3 \"Business Level\" is a specific service plan provided by Company.",
+      "service": "Business Level",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the sentence defining Business Level to help decide if Workers is covered."
+     },
+     {
+      "about": "defines_service",
+      "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+      "service": "Services",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "I will note the sentence explaining what Customer refers to regarding Services."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1081,
+   "prompt_sha256": "45bb423a76f69eb2274de0eae4a511a9159462354ab17bbe817f93185afafc86",
+   "tokens_in": 1507,
+   "tokens_out": 190
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "We have found the relevant definition sentences regarding the service level and are ready to stop."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 4666,
+   "prompt_sha256": "786a90e7e4128350f2ac6d1e4f300d5f796a62dd22c65e363daca8dd0fb793ad",
+   "tokens_in": 1620,
+   "tokens_out": 49
+  }
+ ]
+}

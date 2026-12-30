@@ -1,0 +1,90 @@
+{
+ "supabase/01MA32A38W24ZT8BXZY26A9QX0": {
+  "from": "public run 20261230T153328Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 746,
+  "tokens_out": 55,
+  "ms": 702
+ },
+ "supabase/01MAE65WTDXSWXZQQA46GAQ68N": {
+  "from": "public run 20261230T153328Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 645,
+  "tokens_out": 223,
+  "ms": 1529
+ },
+ "vercel/h6hy3ccgzzr8": {
+  "from": "public run 20261230T151919Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 697,
+  "tokens_out": 186,
+  "ms": 4540
+ },
+ "vercel/qmwv4z7cdkq8": {
+  "from": "public run 20261230T151919Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 622,
+  "tokens_out": 169,
+  "ms": 5103
+ },
+ "cloudflare/ajr2y78eq34b": {
+  "from": "this test",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 575,
+  "tokens_out": 58,
+  "ms": 688
+ },
+ "github/891rm8181xdf": {
+  "from": "this test",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 975,
+  "tokens_out": 217,
+  "ms": 1580
+ },
+ "github/v78mpshn6902": {
+  "from": "this test",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 1102,
+  "tokens_out": 257,
+  "ms": 1832
+ },
+ "vercel/1s8rqbswvwqc": {
+  "from": "this test",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 682,
+  "tokens_out": 198,
+  "ms": 3817
+ },
+ "vercel/k6ykmr68s0b1": {
+  "from": "this test",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 640,
+  "tokens_out": 42,
+  "ms": 8171
+ },
+ "vercel/lf0pm7scd74x": {
+  "from": "this test",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 829,
+  "tokens_out": 45,
+  "ms": 1396
+ },
+ "github/hnf21m9jkl3c": {
+  "from": "this test",
+  "calls": 2,
+  "failed_calls": 1,
+  "tokens_in": 1231,
+  "tokens_out": 701,
+  "ms": 6908
+ }
+}

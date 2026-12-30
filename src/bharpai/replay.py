@@ -13,6 +13,11 @@ Where each input comes from:
                          so this step is taken from the receipt and not repeated
     model readings       stored answers, each checked against its signed hash and then put
                          through the code checks again
+    investigator's       stored files, one for each window, outside cause or free plan limit, each
+    findings             checked against the hash in its signed INVESTIGATION receipt. The quote and
+                         the window are then put through the code checks again. The sentences it kept
+                         from the SLA and its other notes change no decision. They are taken as
+                         signed, like the clause check, and are not looked at here
     the buyer            the RUN_STARTED receipt, and the buyer's log when it is at hand
     the time             the time on the decision's own receipt
 """
@@ -25,7 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
-from . import derive, evidence, feeds, ledger, reader
+from . import derive, evidence, feeds, findings, ledger, reader
 from .clauses import ClauseCheck
 from .feeds import Incident, parse_time
 from .registry import Vendor
@@ -90,6 +95,7 @@ class Archive:
         self._payloads = [(receipt.seq, receipt.body()) for receipt in receipts]
         self._trusted = trusted
         self._readings = readings / "readings"
+        self._shelf = findings.Shelf(readings / "findings", trusted)
         self._logs = {hashlib.sha256(raw).hexdigest(): raw for raw in (path.read_bytes() for path in logs)}
         self._snapshots: dict[tuple[str, str, str], Incident] = {}
 
@@ -134,6 +140,12 @@ class Archive:
         reading.ref = stored.ref
         return reading
 
+    def found(self, vendor: Vendor, incident: Incident, named: list[dict[str, Any]]) -> findings.Found:
+        try:
+            return findings.join(self._shelf.load(vendor, incident, item["sha256"]) for item in named)
+        except findings.FindingError as exc:
+            raise Mismatch(f"a finding about incident {incident.id}: {exc} (looked in {self._shelf.root})") from exc
+
     def log(self, digest: str) -> tuple[evidence.Probe, ...]:
         if digest not in self._logs:
             raise CannotReplay("rests on a buyer's log that is not here; name the buyer with --tenant")
@@ -150,16 +162,17 @@ def inputs_of(decided: Decided, archive: Archive, registry: dict[str, Vendor]) -
     vendor = registry.get(body["vendor"])
     if vendor is None or derive.vendor_sha256(vendor) != body["registry_entry_sha256"]:
         raise CannotReplay(f"too old: the registry entry for {body['vendor']} has changed since")
-    if any(ref["by"] != "reader" for ref in body["readings"]):
-        raise CannotReplay("rests on an investigator's finding, which this version cannot work out again")
     started = archive.receipt_of(decided, "RUN_STARTED")
     clause = archive.receipt_of(decided, "CLAUSE_CHECK", vendor.id)
     feed = archive.receipt_of(decided, "FEED", vendor.id)
     buyer = next(item for item in started["subscriptions"] if item["vendor"] == vendor.id)
     incidents = archive.incidents(vendor.id, decided.seq)
     by_id = {incident.id: incident for incident in incidents}
-    readings = {}
+    readings, found = {}, {}
     for ref in body["readings"]:
+        if ref["by"] == "investigator":
+            found[ref["incident"]] = archive.found(vendor, by_id[ref["incident"]], ref["found"])
+            continue
         named = {key: value for key, value in ref.items() if key not in ("incident", "by")}
         readings[ref["incident"]] = archive.reading(vendor, by_id[ref["incident"]], named)
     log_sha256 = body.get("log_sha256")
@@ -172,7 +185,7 @@ def inputs_of(decided: Decided, archive: Archive, registry: dict[str, Vendor]) -
         coverage_start=parse_time(feed["coverage_start"], "coverage_start") if feed["coverage_start"] else None,
         trustworthy=feed["ok"] and not feed["skipped"],
         probes=archive.log(log_sha256) if log_sha256 else None, log_sha256=log_sha256,
-        sample_evidence=started["sample_evidence"], readings=readings, unread=frozenset(body["unread"]))
+        sample_evidence=started["sample_evidence"], readings=readings, findings=found, unread=frozenset(body["unread"]))
 
 
 def compare(signed: dict[str, Any], again: dict[str, Any]) -> tuple[str, ...]:
