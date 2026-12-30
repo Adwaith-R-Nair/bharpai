@@ -213,6 +213,23 @@ def _ask_for_own_records(assessment: Assessment, vendor: Vendor) -> list[str]:
     return asks
 
 
+def _ask_for_logs(assessment: Assessment, vendor: Vendor) -> list[str]:
+    """Only a window the vendor flagged can carry a claim. One it only wrote about is asked for apart."""
+    case, asks = assessment.case, []
+    if case.broad:
+        asks.append(f"Export your request or probe logs for these windows (UTC), which {vendor.name} flagged:")
+        asks.extend("  " + line for line in _windows(case.broad))
+        asks.append(f"You need more than {sla.fmt_minutes(assessment.decision.allowance_s)} minutes of failures "
+                    "inside flagged windows for a claim to stand.")
+    written = evidence.subtract(case.upper, case.broad)
+    if written:
+        asks.append(f"Bring logs for these windows (UTC) {'too' if case.broad else 'if you have them'}. {vendor.name} "
+                    "wrote about them and did not flag them, so failures there count only if a person decides to "
+                    "rely on its words:")
+        asks.extend("  " + line for line in _windows(list(written)))
+    return asks
+
+
 def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck | None = None,
                      coverage_start: datetime | None = None, for_a_person: bool = False) -> list[str]:
     """Exactly what the buyer needs to bring. Empty unless the outcome is EVIDENCE_REQUEST.
@@ -249,11 +266,7 @@ def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck
     if "CUSTOMER_LOGS_REQUIRED" in reasons and not counts_minutes(assessment):
         asks.extend(_ask_for_own_records(assessment, vendor))
     elif "CUSTOMER_LOGS_REQUIRED" in reasons or "BREACH_ONLY_AT_UPPER_BOUND" in reasons:
-        asks.append("Export your request or probe logs for these windows (UTC). Only failures "
-                    "inside them can be counted:")
-        asks.extend("  " + line for line in _windows(assessment.case.upper))
-        asks.append(f"You need more than {sla.fmt_minutes(decision.allowance_s)} minutes of failures "
-                    "inside those windows for a claim to stand.")
+        asks.extend(_ask_for_logs(assessment, vendor))
     if "LOG_GAP" in reasons:
         asks.append("Your logs have no checks in these windows (UTC). Export logs that cover them:")
         asks.extend("  " + line for line in _windows(list(assessment.unwatched)))

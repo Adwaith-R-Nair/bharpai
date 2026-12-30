@@ -10,7 +10,7 @@ from contextlib import suppress
 from datetime import timedelta
 from unittest import mock
 
-from bharpai import cli, evidence, netpolicy, registry, replay, run
+from bharpai import cli, evidence, evidence_help, netpolicy, registry, replay, run
 from tests.helpers import at, feed_bytes, raw_incident
 from tests.test_casework import STOP, CaseworkHarness, place, quiet, windows_of
 from tests.test_registry_clauses import GOOD
@@ -137,6 +137,38 @@ class DecisionTest(ReplayHarness):
             self.assertEqual(cli.cmd_replay(args), 1)      # the log at hand is not the one that was signed
             (self.root / "probe.csv").unlink()
             self.assertEqual(cli.cmd_replay(args), 2)      # no log at hand, so nothing was worked out again
+
+
+class JudgeTest(CaseworkHarness):
+    """What a fresh reader of the live page found on 30 Dec."""
+
+    def test_a_long_queue_of_write_ups_leaves_calls_for_the_investigator(self):
+        # Ten write-ups to read and six calls. All six used to go to the reader, run after run.
+        self.world.incidents = [quiet(f"u{day}", day) for day in range(10, 20)] + [NOVEMBER]
+        self.assertGreater(self.go(budget=6), 0)
+        self.assertEqual(len(self.bodies("READING")), 4)
+
+    def test_only_flagged_windows_are_said_to_carry_a_claim(self):
+        self.vendors = registry.parse(WITH_LOGS)
+        flagged = {**api_outage("s1", 11), "name": TIMED}
+        self.answers = {TIMED: self.answers[TIMED]}
+        self.world.incidents = [NOVEMBER, flagged]
+        self.run_once()
+        asks = self.case()["evidence_request"]
+        needs = next(place for place, ask in enumerate(asks) if "inside flagged windows" in ask)
+        self.assertIn("  2026-12-11T10:00:00Z to 2026-12-11T11:00:00Z", asks[:needs])
+        self.assertNotIn("  2026-12-11T14:00:00Z to 2026-12-11T16:00:00Z", asks[:needs])
+        self.assertIn("  2026-12-11T14:00:00Z to 2026-12-11T16:00:00Z", asks[needs:])
+
+    def test_a_command_for_old_logs_says_first_that_they_are_likely_gone(self):
+        vendor = next(v for v in registry.load() if v.id == "vercel")
+        window = [(at("2026-12-20T20:19:00Z"), at("2026-12-20T23:29:00Z"))]
+        for now, first in (("2026-12-21T08:00:00Z", "Do this soon"), ("2026-12-30T08:00:00Z", "This is likely too late"),
+                           ("2027-02-15T08:00:00Z", "These windows are too old")):
+            assessment = mock.Mock()
+            assessment.case.broad, assessment.case.measured_in = window, "minutes"
+            assessment.decision.reasons, assessment.facts.now = ("CUSTOMER_LOGS_REQUIRED",), at(now)
+            self.assertTrue(evidence_help.build(assessment, vendor)["steps"][0].startswith(first), now)
 
 
 class RunsNotMinutesTest(ReplayHarness):

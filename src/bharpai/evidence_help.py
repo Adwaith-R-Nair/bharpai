@@ -81,16 +81,26 @@ def _format_steps() -> list[str]:
             "failed lines in a row that are at most 5 minutes apart."]
 
 
-def _vercel(windows: list[Interval]) -> dict[str, Any]:
+VERCEL_KEEPS = timedelta(days=3)       # Enterprise. Observability Plus keeps 30
+VERCEL_KEEPS_PLUS = timedelta(days=30)
+
+
+def _vercel(windows: list[Interval], assessment: Assessment) -> dict[str, Any]:
+    now = assessment.facts.now
+    late = "Do this soon. "
+    if all(end < now - VERCEL_KEEPS_PLUS for _start, end in windows):
+        late = "These windows are too old for this command. "
+    elif any(start < now - VERCEL_KEEPS for start, _end in windows):
+        late = "This is likely too late unless you have Observability Plus. "
     lines = [f"vercel logs requests --environment production --since {iso(start)} --until {iso(end)} "
              "--limit 10000 --json >> vercel-requests.jsonl" for start, end in windows]
     return {
         "title": "Export your request records from Vercel",
         "steps": [
+            f"{late}Vercel keeps runtime logs for 3 days on Enterprise, or 30 days with Observability "
+            f"Plus ({VERCEL_LIMITS}). For an older window, use logs you kept yourself or an outside monitor.",
             f"Run the command from your project's folder. Vercel describes it ({VERCEL_DOCS}). It returns at most "
             "10,000 records for one window and says when there are more.",
-            "Do this soon. Vercel keeps runtime logs for 3 days on Enterprise, or 30 days with Observability "
-            f"Plus ({VERCEL_LIMITS}). For an older window, use logs you kept yourself or an outside monitor.",
             *_format_steps()],
         "command": "\n".join(lines), "paste_format": LOG_FORMAT}
 
@@ -124,4 +134,6 @@ def build(assessment: Assessment, vendor: Vendor) -> dict[str, Any] | None:
     if case.measured_in != MINUTES:
         # Only GitHub Actions has a recipe. A log of up and down minutes would not measure the others.
         return _github_actions(assessment, windows) if (vendor.id, case.scope) == ("github", "Actions") else None
-    return {"vercel": _vercel, "supabase": _supabase}.get(vendor.id, _any_log)(windows)
+    if vendor.id == "vercel":
+        return _vercel(windows, assessment)
+    return (_supabase if vendor.id == "supabase" else _any_log)(windows)
