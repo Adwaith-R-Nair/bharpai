@@ -1,0 +1,23 @@
+[project]
+name = "bharpai"
+version = "0.1.0"
+description = "The SLA claim agent that refuses what it cannot defend."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+# One runtime dependency on purpose: Ed25519 signatures for the ledger.
+# Everything else is the Python standard library.
+dependencies = ["cryptography>=44,<47"]
+
+[project.scripts]
+bharpai = "bharpai.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bharpai = ["registry/*.toml"]
