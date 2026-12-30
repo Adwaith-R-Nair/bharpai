@@ -2,11 +2,14 @@
 
 import copy
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from bharpai import llm, netpolicy, registry, scout
+from bharpai import cli, llm, netpolicy, registry, scout
 from bharpai import scout_checks as checks
 from tests.test_boundaries import MODEL_MODULES, SRC, imports_of
 
@@ -296,6 +299,23 @@ class EdgesTest(unittest.TestCase):
         text = (SRC / "registry" / "vendors.toml").read_text(encoding="utf-8")
         with self.assertRaisesRegex(registry.RegistryError, "still marked proposed"):
             registry.parse(text.replace('id = "vercel"', 'id = "vercel"\nproposed = true'))
+
+    def test_a_vendor_that_is_live_is_not_also_waiting(self):
+        drafts = registry.parse((SRC / "registry" / "proposals.toml").read_text(encoding="utf-8"), allow_proposed=True)
+        self.assertFalse({vendor.id for vendor in registry.load()} & {vendor.id for vendor in drafts})
+
+    def test_the_command_line_hands_its_arguments_to_the_scout(self):
+        with mock.patch.object(scout, "main", return_value=7) as called, mock.patch.object(cli, "load_dotenv"):
+            self.assertEqual(cli.main(["scout", "--id", "acme"]), 7)
+        called.assert_called_once_with(["--id", "acme"])
+
+    def test_the_page_shows_the_stored_first_run_and_its_failures(self):
+        root = SRC.parent.parent
+        done = subprocess.run([sys.executable, "eval/scout/publish.py", "--check"], cwd=root)
+        self.assertEqual(done.returncode, 0, "run: python eval/scout/publish.py")
+        shown = json.loads((root / "web" / "scout.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(shown["vendors"]), 10)
+        self.assertGreater(sum(1 for v in shown["vendors"] for f in v["fields"] if f["state"] == "rejected"), 0)
 
 
 if __name__ == "__main__":
