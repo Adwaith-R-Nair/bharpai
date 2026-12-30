@@ -2,94 +2,86 @@
 
 **The SLA claim agent that refuses what it cannot defend.**
 
-Live dashboard: https://adwaith-r-nair.github.io/bharpai/
+Live: https://adwaith-r-nair.github.io/bharpai/
 
-When a cloud or SaaS vendor misses its uptime promise, you are owed a service credit. You only get it if you ask, with evidence, before a deadline. A status page alone does not settle it: the SLAs read here measure the buyer's own service, ask for the buyer's logs and carve out causes. "The vendor was down, so you are owed money" skips the hard part.
+When a cloud vendor misses its uptime promise, you are owed a service credit. You only get it if you ask, with evidence, before a deadline. "The vendor was down, so you are owed money" skips the hard part: the contract measures your own service, asks for your own logs and leaves causes out.
 
-Bharpai (Hindi: making good a loss) is an autonomous agent that does the careful version of that job. On every run, with nobody pressing anything, it:
-
-1. reads each vendor's public status feed and keeps a copy of every incident,
-2. fetches the vendor's SLA page again and checks that every sentence it relies on is still there, word for word,
-3. computes how much downtime the vendor itself admits, as a lower and an upper bound,
-4. has a model read the vendor's written updates for time windows the status flags missed, for a stated cause and for who was affected, and throws out every proposal whose quote is not in the text,
-5. lets plain code decide the outcome, and
-6. signs a receipt for every decision into an append-only ledger that anyone can verify, in the terminal or in the browser.
-
-Every case, one per vendor, product and billing period, ends one of three ways:
+Bharpai (Hindi: making good a loss) does the careful version of that job. Every half hour, with nobody pressing anything, it reads four vendors' public outage reports, checks them against the vendors' own SLA pages, looks into what is still open, and ends every case one of three ways:
 
 | Outcome | Meaning |
 |---|---|
-| **Ready to file** | The vendor's own status flags, and your logs where the SLA asks for them, put uptime below the commitment. A draft waits for a person. Nothing is sent. |
-| **Evidence needed** | A claim is possible but something is missing. The agent names exactly what: your logs for listed windows, your plan, a scope question for a person. |
-| **Refused** | The published rules do not support a claim, or the agent could not confirm the rules today. The reason code and the SLA sentence are shown. |
+| **Ready to file** | The vendor's own status flags, and your logs where the SLA asks for them, put uptime below the promise. A draft waits for a person. Nothing is sent. |
+| **Evidence needed** | A claim is possible and something is missing. The agent says exactly what: your logs for listed windows, your plan, or the sentence of the contract a person should read. |
+| **Refused** | The published rules do not support a claim, or the agent could not read them today. The reason and the SLA sentence are shown. |
 
 Built for the Zyrelyx Global AI Hackathon, 30 to 31 December 2026.
 
+## The agents, and who checks them
+
+```mermaid
+flowchart TD
+    P([A person names a vendor]) --> SC[Scout<br/>model: drafts the terms, with a quote for each]
+    SC --> SK{Code: is each quote<br/>on the page?}
+    SK -- refused, with the reason --> SC
+    SK --> AP([A person approves])
+    AP --> REG[(Registry<br/>terms tied to sentences)]
+
+    F[Fetcher<br/>code: allow-listed hosts only] --> CL{Code: are the SLA<br/>sentences still there?}
+    REG --> CL
+    F --> R[Reader<br/>model: finds time windows in the write-up]
+    R --> V{Code: words, clock time,<br/>day and zone in the text?}
+    V --> D
+    CL --> D[Gate<br/>plain code decides]
+    D -- open question + a grant --> I[Investigator<br/>model: picks its own steps]
+    I --> T{Code: inside the grant?<br/>quote in the source?}
+    T -- result or refusal --> I
+    T -- can add doubt, never a claim --> D
+    D --> L[(Signed ledger<br/>one receipt per decision)]
+    L --> RP[Replay<br/>code: decide it all again and compare]
+    L --> S[Static page<br/>checks every signature in your browser]
+```
+
+Three jobs are done by a model, because they are about reading prose: the **reader**, the **investigator** and the **scout**. Each one proposes, and code checks what it says against the source before anything uses it. Deciding, counting, dates and signing are plain code, because a wrong answer there costs a buyer a claim or sends a vendor a false one.
+
+**The investigator.** Code asks the gate which unknown fact could change a case, and turns each into a question with a grant: these tools, these incidents, this many steps. The model picks its own steps, sees each result and goes on until it stops or a limit stops it. An action outside the grant is refused, and the refusal is shown. What it finds is kept as exact quotes, so a buyer gets "read this sentence of the contract", not an opinion.
+
+**The scout.** What happens with vendor 50? A person gives one SLA address. The scout fills in the terms with a quote for each, takes code's refusals back and repairs them, then argues against its own draft. A rule our registry has no word for ends as "cannot express yet", not as a near fit. The live agent refuses a draft until a person has approved it.
+
 ## What makes it different
 
-**What the model reads can only add doubt.** The model reads the vendor's write-up and proposes time windows, a stated cause and who was affected. Code checks each one: the quoted words must sit inside one update of the vendor's text as whole words, the clock time must be written in the quote with its am or pm, in UTC and on the day the quote names, and the window must sit near the incident. What survives can widen the upper bound, which can turn a refusal into a question for a person. It can also hold a claim back: an outside cause the SLA excludes, an incident the vendor limits to free plans, or a write-up the reader failed to read. It cannot move a deadline, change what is covered, add to the minutes a claim rests on, or turn anything into "ready to file". A name that only a reading supplied gets no status windows at all. Two tests check this. One runs the gate over 622,080 combinations of facts (`tests/test_gate.py`). The other throws random model readings at whole cases under three deadline rules, more than 9,000 case checks, and requires the deadline, the coverage and the defensible minutes to stay exactly as code alone set them (`tests/test_review.py`).
+**What a model says can only add doubt.** It can widen the upper bound of the downtime, which can turn a refusal into a question. It can hold a claim back. It cannot create a claim, move a deadline or change what is covered. Tests check this over 622,080 combinations of facts at the gate (`tests/test_gate.py`), over random readings on whole cases (`tests/test_review.py`), and over random and hostile investigator findings (`tests/test_casework.py`).
 
-**Every number is tied to a sentence.** The registry (`src/bharpai/registry/vendors.toml`) holds each vendor's commitment, credit tiers and deadline next to the sentence it was copied from. The file will not load if a commitment, a credit percentage, a tier boundary or a deadline in days is not written in its own quote, in its place: the credit is the last percentage in its table row, and the deadline number must be a number of days. If the live SLA page stops containing a sentence, that vendor is quarantined and every case for it is refused.
+**Every decision can be worked out again.** `replay` takes the stored inputs of every decision in force, with no network and no model, decides again, and compares the outcome, the reasons and every number with the signed receipt. It runs after every live run.
 
-**Missing data is never a yes.** SLA page unreadable, plan unknown, component not mapped, a gap in the buyer's log, a write-up the reader could not read or answered without a checked quote: each has its own reason code, and none of them ends as "ready to file". When a vendor's feed is down, the agent decides from the hashed copies it already holds. A claim those copies support stays, with a line on its checklist, and nothing new is claimed. An incident that drops out of sight while still open is frozen at the moment it was last seen.
+**Every number is tied to a sentence.** The registry holds each promise, credit tier and deadline next to the sentence it came from, and will not load if the number is not in the sentence. Each run looks for every sentence on the live SLA page. If one is gone, every case for that vendor is refused.
 
-**It reaches only what it must.** Plain fetches go through a default-deny policy: GET only, HTTPS only, only the hosts in the registry, every redirect checked again, proxy settings in the environment ignored. The model is reached at one fixed host, and its key is never sent along a redirect. A test fails if any other module opens a connection.
+**Missing data is never a yes.** A page that does not load, an unknown plan, a gap in your log or a write-up the model could not read each has its own reason code, and none of them ends as ready to file.
 
-**The log is the product.** Each run appends signed, hash-chained receipts to the `ledger` branch. When a vendor edits an incident after the fact, both versions are kept and the case is decided again, with a receipt that points at the one it replaces. Each run's last receipt also carries a hash of the case file the page shows. The page checks every signature in your browser, then checks that the case file is the one that was signed, so a case taken off the page or a changed draft or deadline shows up.
+**It reaches only what it must.** GET only, HTTPS only, only the hosts in the registry, every redirect checked again. The model sits at one fixed host. A test fails if any other module opens a connection.
 
-**It was attacked before it was submitted, twice.** Two other model families were given a clean copy and asked to break it. They found 16 real holes, including two ways a model reading could still reach a claim. Then they were given the fixes and asked to break those, and found 25 more, including one more way a reading could add flagged minutes. Each one is fixed and kept as a test. The second round's tests were run against the old code to see them fail. One fix was tried, measured and taken out again. The list, with what was checked and left alone, is in [`docs/ATTACKS.md`](docs/ATTACKS.md).
+**It was attacked before it was submitted.** Two other model families were given a clean copy and asked to break it. The holes they found, the fixes and what was left alone are in [`docs/ATTACKS.md`](docs/ATTACKS.md).
 
-## How it works
+## The code
 
-```
- vendor status feed ──┐                              ┌─ SLA page (live)
-                      ▼                              ▼
-              feeds.py (validate)            clauses.py (quote check)
-                      │                              │
-                      ▼                              │
-        bounds.py: strict and broad downtime         │
-                      │                              │
-   reader.py: model proposes windows from prose      │
-              code vetoes or accepts each            │
-                      │                              │
-                      ▼                              ▼
-        cases.py: one case per vendor, product and period
-                      │
-                      ▼
-        gate.py: CLAIM_READY | EVIDENCE_REQUEST | REFUSED     (plain code, closed reason codes)
-                      │
-                      ▼
-        ledger.py: one Ed25519-signed receipt per decision, hash-chained
-                      │
-                      ▼
-        ledger branch (git)  ──►  static dashboard on GitHub Pages
-```
-
-Git is the database. GitHub Actions runs the agent, and each run arms a half-hour timer that starts the next one. GitHub Pages is the host. There is no server to keep alive, and the page a judge opens makes no model call.
+Git is the database, GitHub Actions runs the agent, and each run arms a half-hour timer that starts the next one. GitHub Pages is the host. There is no server to keep alive, and the page makes no model call.
 
 | File | Job |
 |---|---|
-| `src/bharpai/netpolicy.py` | Default-deny fetch: GET, HTTPS, allow-listed hosts, size and time limits |
-| `src/bharpai/feeds.py` | Parse and validate Statuspage incidents, hash each one |
-| `src/bharpai/registry/` | Vendor SLA terms pinned to quotes |
-| `src/bharpai/clauses.py` | Check the pinned quotes against the live SLA page |
-| `src/bharpai/bounds.py` | Strict and broad downtime per component, interval maths |
-| `src/bharpai/sla.py` | Periods, allowances, tiers and deadlines in exact fractions |
-| `src/bharpai/llm.py`, `reader.py` | The model call and the code checks on its answer |
-| `src/bharpai/evidence.py` | The buyer's own probe or request log |
-| `src/bharpai/cases.py`, `gate.py` | Build cases and decide them |
-| `src/bharpai/clerk.py` | Template text: evidence request and claim draft |
-| `src/bharpai/ledger.py` | Signed, hash-chained receipts and the verifier |
-| `src/bharpai/run.py`, `cli.py` | One unattended run, and the command line |
-| `web/` | The static dashboard, no build step, no external requests |
+| `netpolicy.py`, `feeds.py` | Default-deny fetch. Parse, validate and hash each incident |
+| `registry/`, `clauses.py` | Vendor terms pinned to quotes, checked against the live SLA page |
+| `bounds.py`, `sla.py` | Lower and upper downtime, allowances, tiers and deadlines in exact fractions |
+| `llm.py`, `reader.py`, `writeups.py` | The model call, the reader and the code checks on its answers |
+| `planner.py`, `tools.py`, `investigator.py`, `casework.py` | Questions, grants, the investigator's loop, and which case goes first |
+| `findings.py` | What the investigator found, signed and checked again on every use |
+| `evidence.py`, `evidence_help.py`, `actions_check.py` | Your own log, and how to get it |
+| `cases.py`, `gate.py`, `derive.py` | Build cases and decide them. Inputs in, decisions out, nothing else |
+| `ledger.py`, `store.py`, `replay.py` | Signed, hash-chained receipts, saved state, and deciding it all again |
+| `scout.py`, `scout_checks.py` | Draft a new vendor, and check the draft |
+| `clerk.py` | Evidence request and claim draft, from templates |
+| `run.py`, `cli.py` | One unattended run, and the command line |
+| `web/` | The page. No build step, no request to any other site |
 
-## Why one model step, and code for the rest
-
-A run has five roles, each with one contract. A fetcher may read only allow-listed hosts. A reader proposes time windows, a cause and an audience from the vendor's prose. An auditor checks every proposal against the vendor's own words. A gate decides. A clerk writes the evidence request or the draft from templates.
-
-Only the reader is a model. The other four are code on purpose. Their inputs are structured, their rules fit in a table, and a wrong answer either costs a buyer a claim or sends a vendor a false one. A second model in any of those seats would be a second thing to audit, and nothing measured here says it would decide better than a table that can be tested over every combination.
-
-Where a second model pass would earn its place is measured, not guessed. The four windows the reader missed on the held-out test are all second windows inside an incident where the first was found. A second read of such incidents, behind the same checks, is the next step. It is not built.
+All under `src/bharpai/` except `web/`. Why each choice was made is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Run it yourself
 
@@ -109,6 +101,9 @@ git fetch origin ledger
 git worktree add ../bharpai-ledger origin/ledger
 python3 -m bharpai verify --data ../bharpai-ledger/data --keys keys/ledger.pub.json
 
+#    Then work out every decision in force again, with no network and no model.
+python3 -m bharpai replay --data ../bharpai-ledger/data --keys keys/ledger.pub.json
+
 # 3. Your own run against the live vendors. This makes your own signing key first.
 python3 -m bharpai keygen --env .env --pub my-keys.json
 python3 -m bharpai run --data data --tenant tenants/example.toml --no-model
@@ -125,7 +120,13 @@ python3 -m http.server -d _site 8000
 
 To include the model step, put a Gemini API key in `.env` as `GEMINI_API_KEY` and drop `--no-model`. Without a key the agent still runs; it just reads no prose.
 
-To watch your own vendors, copy `tenants/example.toml`, list what you use, and point `evidence` at a log of `time,target,ok|fail` lines if you have one. Say which of the things you use that log measures with `evidence_for`. A log counts only for those, and only for the time between two failed checks in a row. One log watches one target. The dashboard lets you paste a few lines against any case and see what they would count for, in your browser.
+To watch your own vendors, copy `tenants/example.toml`, list what you use, and point `evidence` at a log of `time,target,ok|fail` lines if you have one. Say which of the things you use that log measures with `evidence_for`. A log counts only for those, and only for the time between two failed checks in a row. One log watches one target. The page lets you drag, type or paste when you were down against any case and see what it would count for, in your browser.
+
+To draft a new vendor (needs the Gemini key):
+
+```sh
+python3 -m bharpai scout --id acme --name Acme --sla-url https://acme.example/sla --status-host status.acme.example --out drafts
+```
 
 ## Status
 
@@ -134,21 +135,26 @@ This table is the only place that says what works. A row says "run" only after t
 | Part | State |
 |---|---|
 | Tests | run: `python3 -m unittest discover -s tests -t .` |
-| Unattended run, signing, ledger commit | run: GitHub Actions workflow `watch`, first run 30 Dec 2026 07:36 UTC. Runs start themselves: each one arms a 30 minute timer (`tick`) that starts the next. The first five runs started that way were at 10:57, 11:28, 11:59, 12:31 and 13:01 UTC on 30 Dec, all green, and their signed receipts say `timer`. GitHub's own schedule is also set and had started no run by then, which is why the timer exists (D-25) |
+| Unattended run, signing, ledger commit | run: GitHub Actions workflow `watch`, since 30 Dec 2026 07:36 UTC. Each run arms a 30 minute timer that starts the next. GitHub's own schedule is also set and is slow to start: its first run came at 15:33 UTC (D-25) |
 | Backstop for a lost timer | both timer scripts run against a stand-in for the GitHub CLI in 8 situations. The 90 minute backstop has not yet had to start a real run |
-| Ledger verification in CI and in the browser | run: every `watch` run, and on every page load |
-| Dashboard | run: live at the address above |
-| Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10) |
-| GitHub | quarantined: its SLA document address returned HTTP 500 on every try, so nothing is pinned and every GitHub case is refused |
-| Model reading of write-ups | run and scored on held-out incidents, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 calls per run and buyer. That run read 18 write-ups across both buyers, accepted 9 windows and refused 2. Three of its 21 calls failed with HTTP 503. No outcome changed. The dashboard also shows what code refused in the scored run, from the stored answers |
-| Buyer log path (ready to file) | run: the unattended run also decides for a second, made-up buyer (`tenants/sample.toml`) whose logs were written by `tenants/make_sample_logs.py`. Its one ready-to-file case is marked as sample data on the page, in the receipt and in the draft. No real buyer log has been through it |
-| Outside review | run twice: Codex CLI and Gemini CLI on a clean copy, 30 Dec 2026. Findings and fixes in `docs/ATTACKS.md`, tests in `tests/test_review.py` and `tests/test_review3.py` |
-| Log preview on the page | run: checked in a browser. `tests/test_logcheck.py` runs the page's rule and the agent's rule on 300 made-up logs and requires the same seconds (it needs Node.js and is skipped without it) |
+| Ledger check in CI and in the browser | run: every `watch` run, and on every page load |
+| Replay | run: on a copy of the live ledger, 31 of 31 and 12 of 12 decisions came out as signed |
+| Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10), GitHub (12) |
+| Reader | run and scored on incidents it had not seen, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 model calls per run and buyer |
+| Investigator | run and measured on 20 development incidents, see below. Run on real open cases on a copy of the live data. Its search for reasons against a ready claim is built but off, because it was not measured |
+| Scout | run on ten vendors it had not seen, see below. Its three first-run drafts and one later one are not in use. Its GitHub workflow has not been run |
+| Your log, to ready to file | run: a second, made-up buyer (`tenants/sample.toml`) has logs written by `tenants/make_sample_logs.py`. Its one ready case is marked as sample data on the page, in the receipt and in the draft. No real buyer's log has been through it |
+| `actions-check` for GitHub Actions | run on this repository's own runs. It is a screen for a person and never feeds a decision |
+| Trying a log on the page | run: checked in a browser. `tests/test_logcheck.py` runs the page's rule and the agent's rule on 300 made-up logs and requires the same seconds (needs Node.js, skipped without it) |
 | Filing a claim | not built, on purpose |
 
 ## Measured
 
-The model is used in one place: reading a vendor's write-up for time windows. That step was tested once on 41 incidents the prompt had never seen, against labels made by a different model family from a written spec. Split, labels and raw answers were each committed before scoring.
+Three model jobs, three tests. All are small, and all are written up with their failures.
+
+### Reader: time windows in a write-up
+
+Tested once on 41 incidents the prompt had never seen, against labels made by a different model family from a written spec. Split, labels and raw answers were each committed before scoring.
 
 | First run on held-out incidents, 30 Dec 2026 | |
 |---|---|
@@ -163,13 +169,35 @@ The code checks removed all 4 raw proposals that matched no label and removed no
 
 After each outside review the quote checks were made stricter. Re-scoring the same stored answers gives the same table, row for row, both times (`eval/report_after_review.json`, `eval/report_after_round3.json`). Those are not unseen numbers. Each re-score caught one mistake in a new check: a rule that threw out a correct window was fixed the first time, and one that threw out three was taken out the second time.
 
-The dashboard shows the five proposals the code refused in that run, each with the model's own quotes and the reason. A script builds that panel from the stored answers (`eval/run_eval.py refused`), and `tests/test_heldout_view.py` fails if the two drift apart.
+The page shows the five proposals the code refused in that run, each with the model's own quotes and the reason.
 
 This is a small test: one run, 32 labelled windows, a model as labeller. The method, every failure and the limits are in [`eval/RESULTS.md`](eval/RESULTS.md). To re-score it yourself with no key and no network:
 
 ```sh
 PYTHONPATH=src python3 eval/run_eval.py score eval mine.json
 ```
+
+### Investigator: does choosing its own steps help?
+
+| 20 development incidents, 30 Dec 2026 | Investigator | Compared with |
+|---|---|---|
+| Labelled windows found, on the 7 incidents both answered | 11 of 11 | the reader: 8 of 11 |
+| Tokens for those 7 | 27,514 | the reader: 7,905 |
+| Accepted windows with no label | 0 | the reader: 0 |
+| Questions about what the SLA covers, answered | 2 of 6 | a fixed word search: 6 of 6, with 42 of its 60 sentences wrong |
+
+So it earns its place on windows, where it finds the second outage inside a long write-up, and it is sent only where the reader failed or left a clock time unused. On scope questions it did not beat plain code, and code now adds the defining sentence itself. The labels were made before any model output, by the same model family that wrote the investigator. Method, failures and later changes: [`eval/investigate/RESULTS.md`](eval/investigate/RESULTS.md).
+
+### Scout: terms of a vendor it has never seen
+
+| First run on ten unseen SLA pages, 30 Dec 2026 | Terms |
+|---|---|
+| Right | 70 of 77 |
+| Wrong, stopped by code | 3 |
+| Right, refused by code | 2 |
+| Wrong, not stopped by code | 2, neither in a draft |
+
+Three vendors got a full draft (Atlassian, GitHub, Twilio), five have a rule our registry cannot express yet, and two ended with a term code still refused. GitHub's terms had also been pinned separately, and the two agree on the promise, the period, the tiers and the deadline, and differ on the plan's name. The labels were made by a model and not checked by a person. Every field: `eval/scout/report.json`, and on the page.
 
 ## Cost and scale
 
@@ -187,10 +215,10 @@ For the real unattended run, the live page works out the median run time and the
 
 ## What this does not do
 
-- It does not prove a breach. A status page is the vendor's own admission. It is a floor, not a measurement of your service.
+- It does not settle a claim. A status page is the vendor's own admission. It is a floor, not a measurement of your service.
 - It does not file anything. A person reads the draft and sends it.
 - It does not know your contract. It reads the vendor's public SLA. A negotiated agreement overrides it.
-- It does not turn credit percentages into money. It never sees your bill.
+- It does not know your bill. The page does arithmetic on a number you type, in your browser, and that is all.
 - It does not judge whether an incident "really" affected you. Where the SLA asks for your logs, it asks you for them.
 - Both buyers in the public run are made up. The first has no logs, so it cannot reach "ready to file" for a vendor whose SLA requires logs. That is what should happen. The second has logs written by a script, so its one ready case shows the path and nothing more.
 - It does not know your billing dates. Months are calendar months in UTC. Where an SLA counts in billing months (Cloudflare), the deadline shown is the earliest date that wording allows, one month after each incident began.
@@ -202,7 +230,10 @@ For the real unattended run, the live page works out the median run time and the
 - Times are kept to the whole second, so a window can be off by under a second at each end.
 - The signature chain shows that no receipt was changed or taken out of the middle. Receipts cut off the end are caught by the head the run summary records and by the history of the `ledger` branch, not by the chain alone.
 - Which status page components fall under an SLA's scope is the operator's reading, written down in the registry. Components the operator has not mapped end as "coverage unknown" for a person.
-- Each feed returns only its latest page of incidents. A period that starts before the oldest incident held is marked incomplete, and the agent will not say "no breach" for it.
+- Each feed returns only its latest page of incidents. A period that starts before the oldest incident held is marked incomplete, and the agent will not say that it fits the allowance.
+- GitHub counts Actions by runs that gave no output within five minutes, not by outage minutes. For Actions, the vendor's flags only show where to look in your own runs.
+- Replay takes two things from signed receipts and does not repeat them: the check of the SLA sentences, because vendors' pages are not stored, and the investigator's notes on SLA sentences, which change no decision.
+- The scout cannot check that something is absent, such as "no logs needed". Those terms are marked for a person.
 
 ## Other tools in this space
 
@@ -213,7 +244,8 @@ Complaya, Fintropy, SLA Witness, SLA Credit Watch, Uptime Audit and StackShare S
 - All code, prompts and assets in this repository were written inside the event window. Nothing was copied from another repository.
 - One third-party library: [cryptography](https://cryptography.io) (Apache 2.0 or BSD), for Ed25519. The unattended run uses the official GitHub Actions `checkout`, `setup-python`, `upload-pages-artifact` and `deploy-pages`.
 - Model: Google Gemini (`gemini-3.5-flash-lite`) through its public API.
-- Built with AI coding assistants. Claude Code wrote code under the owner's direction. Codex CLI and Gemini CLI were used as independent reviewers, and Codex produced the labels for the held-out evaluation. Every result in this repository comes from a command that was run.
+- Built with AI coding assistants. Claude Code wrote code under the owner's direction, with several agents working on separate branches. Codex CLI and Gemini CLI were used as independent reviewers. Codex produced the labels for the reader's test. Claude produced the labels for the investigator's and the scout's. Every result in this repository comes from a command that was run.
+- Typeface: Anek Latin by Ek Type, SIL Open Font License 1.1, file in `web/fonts`.
 - Data: public vendor status feeds and public SLA pages, fetched live and cited by address. The example buyer is made up and is labelled as such.
 
 ## Licence
