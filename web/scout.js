@@ -33,7 +33,7 @@ function termRow(f) {
   const value = f.name === "exclusions" || termState(f) === "cannot_express" || termState(f) === "not_on_page" ? "" : plain;
   const verdict = termVerdict(f);
   return h("li", null, termMark(f, 16), h("div", null, h("strong", { text: termName(f) }), value ? ` ${value}` : null,
-    f.quote ? h("q", { text: shortText(f.quote, 170) }) : null, verdict ? h("span", { class: `small${termState(f) === "rejected" ? " fault" : ""}`, text: verdict }) : null));
+    f.quote ? quoted(shortText(f.quote, 170)) : null, verdict ? h("span", { class: `small${termState(f) === "rejected" ? " fault" : ""}`, text: verdict }) : null));
 }
 
 // Is this vendor already one the live agent reads? The data says, not a list here.
@@ -70,7 +70,7 @@ function personPanel(v, kind) {
     : kind === "live" ? h("p", { text: liveWords(v, liveVendor(v)) })
       : h("p", { text: kind === "wordless" ? "The scout stops here. It does not bend the rule to fit. Someone must teach the registry this rule first." : "The scout stops here. A term that code refuses never reaches a draft." });
   return h("div", { class: "scout-person" }, h("h4", { text: kind === "drafted" ? "Left for a person" : kind === "live" ? "Where it stands" : "Why there is no draft" }), steps,
-    objections.map((o) => h("figure", { class: "rests" }, h("figcaption", { text: shortText(String(o.about || "").replace(/^([a-z_]+):/, (all, name) => `${TERM_WORDS[name] || upperFirst(name)}.`), 240) }), h("blockquote", { text: `“${shortText(o.quote, 260)}”` }))),
+    objections.map((o) => h("figure", { class: "rests" }, h("figcaption", { text: shortText(String(o.about || "").replace(/^([a-z_]+):/, (all, name) => `${TERM_WORDS[name] || upperFirst(name)}.`), 240) }), h("blockquote", { text: inMarks(shortText(o.quote, 260)) }))),
     kind === "drafted" && open.length ? h("p", { text: `Also to confirm: ${open.map((f) => termName(f).toLowerCase()).join(", ")}.` }) : null,
     h("p", { class: "small", text: v.refused ? `Code sent back ${plural(v.refused, "answer", "answers")} over ${plural(v.rounds, "round", "rounds")}.` : "Code sent nothing back." }),
     h("p", null, safeLink(v.sla_url, `Open ${v.name}'s SLA`)));
@@ -88,7 +88,7 @@ function renderScout(found) {
   const vendors = found.vendors.map((v) => ({ ...v, objections: Array.isArray(v.objections) ? v.objections : [] }));
   const t = found.totals || {};
   const drafts = vendors.filter((v) => v.outcome === "PROPOSED").length;
-  $("scout-lead").textContent = `${plural(t.vendors || vendors.length, "new SLA page", "new SLA pages")}. ${plural(drafts, "draft", "drafts")}. A person decides.`;
+  $("scout-lead").replaceChildren(...[`${plural(t.vendors || vendors.length, "new SLA page", "new SLA pages")}.`, `${plural(drafts, "draft", "drafts")}.`, "A person decides."].flatMap((words) => [h("span", { text: words }), " "]));
   $("scout-legend").replaceChildren(...Object.keys(MARK_WORDS).map((state) => h("li", null, termMark({ state }, 14), h("span", { text: MARK_WORDS[state] }))));
   $("scout-note").textContent = found.page_note || "";
   // The one that opens by itself: of the drafts, the one with the most left to settle.

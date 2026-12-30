@@ -24,6 +24,11 @@ function fillNode(el, props, children) {
 }
 
 const h = (tag, props, ...children) => fillNode(document.createElement(tag), props, children);
+
+// A vendor's sentence can carry its own quotation marks at either end. Ours are then left out, so none shows twice.
+const ownMarks = (text) => /^\s*["\u201c\u201d]|["\u201c\u201d]\s*$/.test(String(text));
+const inMarks = (text) => (ownMarks(text) ? String(text) : `\u201c${text}\u201d`);
+const quoted = (text) => h("q", { class: ownMarks(text) ? "own-marks" : null, text });
 const s = (tag, props, ...children) => fillNode(document.createElementNS(SVG_NS, tag), props, children);
 const $ = (id) => document.getElementById(id);
 const button = (text, onClick, props) => h("button", { type: "button", text, on: { click: onClick }, ...props });

@@ -96,12 +96,12 @@ function renderBoard() {
   }
   const rows = board.rows.map((row, r) => {
     const svg = s("svg", { width, height: tall, viewBox: `0 0 ${width} ${tall}`, "aria-hidden": "true" });
-    const gap = row.since > board.from ? boardX(Math.min(row.since, board.to), width) : 0;
+    // The dots mean "no history". They stop where the first case starts, even if its period began before the feed did.
+    const gap = row.since > board.from ? Math.min(boardX(Math.min(row.since, board.to), width), ...row.cases.map((c) => boardX(ms(c.period_start), width))) : 0;
     if (gap > 6) svg.append(s("rect", { class: "b-gap", x: 0, y: tall / 2 - 4, width: gap - 4, height: 8 }));
     svg.append(...row.cases.map((c) => boardBox(c, width, tall)));
     if (now > board.from && now < board.to) svg.append(s("line", { class: "b-today", x1: boardX(now, width), x2: boardX(now, width), y1: 0, y2: tall }));
-    const free = Math.min(gap, ...row.cases.map((c) => boardX(ms(c.period_start), width)));
-    const words = row.first && free > 190 ? h("span", { class: "gap-words", text: "Not in the feed we hold" }) : null;
+    const words = row.first && gap > 190 ? h("span", { class: "gap-words", text: "Not in the feed we hold" }) : null;
     return h("div", { class: `row${row.first ? " first" : ""}` }, h("div", { class: "row-name" }, h("strong", { text: row.first || phone ? row.name : "" }), h("span", { text: scopeName(row.scope) })),
       h("div", { class: "row-time" }, svg, words, row.cases.map((c) => boxButton(c, row, r, width))));
   });
@@ -202,14 +202,14 @@ function replay() {
   const line = $("board-line");
   const started = performance.now();
   host.classList.add("replaying");
-  line.textContent = `Replaying the run of ${clock(ms(state.data.summary.generated_at))} UTC. Every outage the vendors flagged.`;
+  line.textContent = `Playing the run of ${clock(ms(state.data.summary.generated_at))} UTC. Every outage the vendors flagged.`;
   const step = (now) => {
     const t = now - started;
     const judging = Math.min(1, Math.max(0, (t - 800) / 1500));
     host.style.setProperty("--sweep", String(t < 800 ? Math.min(1, t / 700) : judging));
     if (t >= 800 && !host.classList.contains("judging")) {
       host.classList.add("judging");
-      line.textContent = `Replaying the run of ${clock(ms(state.data.summary.generated_at))} UTC. Now each one meets its contract.`;
+      line.textContent = `Playing the run of ${clock(ms(state.data.summary.generated_at))} UTC. Now each one meets its contract.`;
     }
     const counts = {};
     for (const item of at) {

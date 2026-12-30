@@ -113,7 +113,7 @@ function refusalPanel(c) {
   const quote = c.quotes.find((q) => q.key === QUOTE_FOR[code]) || c.quotes.find((q) => q.key.includes("scope"));
   return h("section", null, h("h3", { text: "Why it said no" }),
     h("p", { text: `${reasonText(code, c)} ${REFUSAL_HELP[code] && REFUSAL_HELP[code] !== reasonText(code, c) ? REFUSAL_HELP[code] : ""}` }),
-    quote && code !== "CLAUSE_UNVERIFIED" ? h("figure", { class: "rests" }, h("blockquote", { text: `“${quote.text}”` }),
+    quote && code !== "CLAUSE_UNVERIFIED" ? h("figure", { class: "rests" }, h("blockquote", { text: inMarks(quote.text) }),
       h("figcaption", null, `${whereRead(c, quote)}. `, slaLink(c, `Open ${c.vendor_name}'s SLA`)))
       : h("p", null, "The agent holds no sentence from this SLA it can stand on. ", safeLink(c.sla_url, `Try ${c.vendor_name}'s SLA page yourself`)));
 }
@@ -126,14 +126,14 @@ function otherReasons(c) {
 function readyPanel(c) {
   const quote = c.quotes.find((q) => q.key.startsWith("tier")) || c.quotes.find((q) => q.key === "commitment");
   return h("section", null, h("h3", { text: "What it rests on" }), h("p", { text: "A person reads the letter and sends it. The agent never sends anything." }),
-    quote ? h("figure", { class: "rests" }, h("blockquote", { text: `“${quote.text}”` }), h("figcaption", null, `${whereRead(c, quote)}. `, slaLink(c, `Open ${c.vendor_name}'s SLA`))) : null);
+    quote ? h("figure", { class: "rests" }, h("blockquote", { text: inMarks(quote.text) }), h("figcaption", null, `${whereRead(c, quote)}. `, slaLink(c, `Open ${c.vendor_name}'s SLA`))) : null);
 }
 
 // ---------------------------------------------------------------- closed by default
 
 function quotesDetails(c) {
   return h("details", null, h("summary", { text: `SLA sentences this rests on (${c.quotes.length})` }),
-    c.quotes.length ? h("ul", { class: "quotes" }, c.quotes.map((q) => h("li", null, h("q", { text: q.text }),
+    c.quotes.length ? h("ul", { class: "quotes" }, c.quotes.map((q) => h("li", null, quoted(q.text),
       h("span", { class: q.on_live_page || q.on_archived_copy ? "small" : "small fault", text: whereRead(c, q) }))))
       : h("p", { text: "None. No sentence from this SLA has been read and pinned, so every case for this vendor is refused." }),
     h("p", null, slaLink(c, `Open ${c.vendor_name}'s SLA`)));
@@ -142,11 +142,11 @@ function quotesDetails(c) {
 function readingNotes(i) {
   const r = i.reading;
   if (!r) return [];
-  const out = r.windows.map((w) => h("p", { class: "quoted" }, h("q", { text: w.start_quote }), w.end_quote !== w.start_quote ? [" and ", h("q", { text: w.end_quote })] : null,
+  const out = r.windows.map((w) => h("p", { class: "quoted" }, quoted(w.start_quote), w.end_quote !== w.start_quote ? [" and ", quoted(w.end_quote)] : null,
     h("span", { class: "small", text: ` Read by the model as ${clock(ms(w.start))} to ${clock(ms(w.end))} UTC. The quote was checked by code.` })));
-  if (r.cause === "third_party") out.push(h("p", { class: "quoted" }, h("q", { text: r.cause_quote }), h("span", { class: "small", text: " The vendor blames an outside provider. Its SLA leaves those out." })));
+  if (r.cause === "third_party") out.push(h("p", { class: "quoted" }, quoted(r.cause_quote), h("span", { class: "small", text: " The vendor blames an outside provider. Its SLA leaves those out." })));
   if (r.audience !== "all" && r.audience_quote) {
-    out.push(h("p", { class: "quoted" }, h("q", { text: r.audience_quote }),
+    out.push(h("p", { class: "quoted" }, quoted(r.audience_quote),
       h("span", { class: "small", text: r.audience === "free_plan_only" ? " The vendor says this hit free plan projects only." : " The vendor says only some customers were affected." })));
   }
   if (r.vetoed) out.push(h("p", { class: "small", text: `Code threw out ${plural(r.vetoed, "window", "windows")} the model proposed here.` }));

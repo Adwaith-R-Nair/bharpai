@@ -31,9 +31,9 @@ function stepWords(step) {
   const quote = args.quote || args.start_quote;
   return {
     list_updates: () => ["Listed the vendor's updates"], read_update: () => ["Read one update in full"],
-    find_times: () => ["Looked for clock times"], search_sla: () => ["Searched the SLA for ", h("q", { text: shortText(args.words, 60) })],
-    propose_window: () => ["Proposed a time window: ", h("q", { text: shortText(quote, 150) })],
-    note_sentence: () => ["Marked a sentence: ", h("q", { text: shortText(quote, 150) })], stop: () => ["Stopped"],
+    find_times: () => ["Looked for clock times"], search_sla: () => ["Searched the SLA for ", quoted(shortText(args.words, 60))],
+    propose_window: () => ["Proposed a time window: ", quoted(shortText(quote, 150))],
+    note_sentence: () => ["Marked a sentence: ", quoted(shortText(quote, 150))], stop: () => ["Stopped"],
   }[step.tool]?.() || [shortText(step.tool) || "Step"];
 }
 
@@ -92,7 +92,7 @@ function askList(asks) {
   const groups = askGroups(asks);
   const host = h("div", { class: "asks" });
   const one = (group) => h("div", { class: "ask" }, group.name ? h("h5", { text: group.name }) : null,
-    group.lines.map((line) => (line.quote ? h("blockquote", { text: `“${shortText(line.quote, 320)}”` }) : h("p", { text: line.text }))));
+    group.lines.map((line) => (line.quote ? h("blockquote", { text: inMarks(shortText(line.quote, 320)) }) : h("p", { text: line.text }))));
   const paint = (all) => {
     const long = groups.length > 3 && !all;
     host.replaceChildren(...(long ? groups.slice(0, 2) : groups).map(one),

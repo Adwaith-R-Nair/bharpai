@@ -77,7 +77,11 @@ const KIND_WORDS = {
 
 function reasonText(code, c) {
   if (code === "CUSTOMER_LOGS_REQUIRED" && c && countsRuns(c)) return `The SLA counts your own ${unitWords(c)}, not minutes. Only your records can show them.`;
-  if (code === "PERIOD_OPEN" && c && c.period_kind === "quarter") return "The quarter is not over. Totals can still grow.";
+  if (code === "PERIOD_OPEN" && c) {
+    const kind = c.period_kind === "quarter" ? "quarter" : "month";
+    // The decision may be older than the reader's clock.
+    return c.period_end && ms(c.period_end) <= Date.now() ? `The ${kind} was not over at the last run. The next run decides on the full ${kind}.` : `The ${kind} is not over. Totals can still grow.`;
+  }
   return REASON_WORDS[code] || `This code has no plain wording yet: ${code}.`;
 }
 

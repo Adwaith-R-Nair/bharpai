@@ -59,7 +59,7 @@
       <p id="board-line" class="board-line"></p>
       <p class="board-actions"><button type="button" id="watch-agent" class="primary" hidden>Watch the agent work a case</button>
         <button type="button" id="all-deadlines" hidden>All open deadlines (.ics)</button>
-        <button type="button" id="replay" hidden>Replay</button></p>
+        <button type="button" id="replay" hidden>Play the months</button></p>
     </div>
   </section>
 </div>
@@ -92,6 +92,7 @@
   <section class="receipts wrap" id="receipts" aria-labelledby="receipts-title">
     <h2 id="receipts-title">Every decision leaves a signed receipt</h2>
     <p id="receipts-intro">Each one carries the fingerprint of the one before.</p>
+    <p class="receipts-again">After each run the agent works every decision in force out again from its stored inputs, with no model and no network, and compares it with the receipt.</p>
     <canvas id="overview" class="overview" height="48" tabindex="0" role="slider" aria-label="Move along the receipts" aria-valuemin="1" aria-valuenow="1"></canvas>
     <div id="chain" class="chain"></div>
     <pre id="raw-receipt" class="raw" tabindex="0" hidden></pre>

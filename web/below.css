@@ -81,6 +81,7 @@ section.model { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7
 .allow-bar { display: inline-block; margin-right: 12px; vertical-align: -2px; }
 .allow-bar rect { fill: var(--vendor); }
 
+.scout-lead span { white-space: nowrap; }
 .scout-lead { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); line-height: 1.2; font-weight: 600; text-wrap: balance; }
 .scout-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; align-items: start; }
 .scout-legend { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 20px; font-size: 0.9375rem; }
