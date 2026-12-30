@@ -61,3 +61,7 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 22:47 Upgrade tried on a fresh copy of the public ledger, 17:08 UTC: five runs, four of them with the model. 31 of 31 and 12 of 12 decisions replay. Google answered 503 and 429 to some calls, and the agent held those cases and caught up on the next run.
 - 22:53 Clean-clone run of the README passed, and the second version went live. First public run: 650 receipts verify, 31 of 31 and 12 of 12 decisions replay on GitHub's machine. A fresh clone from GitHub gives the same.
 - 23:03 A fresh agent judged the live page. Its five real findings are fixed (ATTACKS, round 5). The main one: the reader used every model call, so the investigator never ran in public. 446 tests.
+
+## 31 Dec 2026
+
+- 02:57 The investigator made its first public calls: 12 in three runs, on a Cloudflare Workers case. All eight watch runs since the last change passed. The daily model quota (500) held back the rest; it resets about 13:30. README now shows how to replay the sample buyer.

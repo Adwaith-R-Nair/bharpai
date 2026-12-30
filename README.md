@@ -103,6 +103,8 @@ python3 -m bharpai verify --data ../bharpai-ledger/data --keys keys/ledger.pub.j
 
 #    Then work out every decision in force again, with no network and no model.
 python3 -m bharpai replay --data ../bharpai-ledger/data --keys keys/ledger.pub.json
+#    The sample buyer shares the first buyer's stored readings, so say where they are.
+python3 -m bharpai replay --data ../bharpai-ledger/sample --readings-from ../bharpai-ledger/data --keys keys/ledger.pub.json
 
 # 3. Your own run against the live vendors. This makes your own signing key first.
 python3 -m bharpai keygen --env .env --pub my-keys.json
@@ -141,7 +143,7 @@ This table is the only place that says what works. A row says "run" only after t
 | Replay | run: after every `watch` run since 30 Dec 2026 17:23 UTC. In that first one, 31 of 31 and 12 of 12 decisions came out as signed. It ends with an error if one differs or could not be checked |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10), GitHub (12) |
 | Reader | run and scored on incidents it had not seen, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 model calls per run and buyer |
-| Investigator | run and measured on 20 development incidents, see below. Run on real open cases on a copy of the live data. Its search for reasons against a ready claim is built but off, because it was not measured |
+| Investigator | run and measured on 20 development incidents, see below. In the public run since 30 Dec 2026 19:09 UTC, with 12 calls on real open cases by 21:18 UTC. Most of its questions were still waiting then, because the free model quota for the day was used up. Its search for reasons against a ready claim is built but off, because it was not measured |
 | Scout | run on ten vendors it had not seen, see below. Its three first-run drafts and one later one are not in use. Its GitHub workflow has not been run |
 | Your log, to ready to file | run: a second, made-up buyer (`tenants/sample.toml`) has logs written by `tenants/make_sample_logs.py`. Its one ready case is marked as sample data on the page, in the receipt and in the draft. No real buyer's log has been through it |
 | `actions-check` for GitHub Actions | run on this repository's own runs. It is a screen for a person and never feeds a decision |
