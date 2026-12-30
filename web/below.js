@@ -116,7 +116,12 @@ function renderHow() {
   for (const el of document.querySelectorAll("[data-with]")) el.hidden = el.dataset.with !== (worked.length ? "investigator" : "reader");
   const steps = worked.flatMap((goal) => goal.steps);
   $("how-now").hidden = !steps.length;
-  $("how-now").textContent = steps.length ? `On the cases above: ${plural(worked.length, "question", "questions")}, ${plural(steps.length, "step", "steps")} chosen by the model, ${steps.filter((step) => step.ok === false).length} refused by code.` : "";
+  if (!steps.length) return;
+  // The case where the model did the most is the one to look at.
+  const count = (c) => (c.investigation && Array.isArray(c.investigation.goals) ? c.investigation.goals : []).reduce((sum, goal) => sum + (goal.steps || []).length, 0);
+  const most = [...state.data.cases].sort((a, b) => count(b) - count(a))[0];
+  $("how-now").replaceChildren(`In this run's cases: ${plural(worked.length, "question", "questions")}, ${plural(steps.length, "step", "steps")} chosen by the model, ${steps.filter((step) => step.ok === false).length} refused by code. `,
+    button(`See them on ${most.vendor_name}, ${scopeName(most.scope)}`, () => { openCase(most.id, "board"); const found = document.querySelector(".agent"); if (found) goTo(found); }, { class: "link" }));
 }
 
 function renderRuns() {

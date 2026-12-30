@@ -71,14 +71,34 @@ function couldBecome(goal, c) {
   return found.map(([, outcome, code]) => h("li", null, mark(outcome, 16), h("span", null, h("strong", { text: `${OUTCOME_WORDS[outcome]}. ` }), reasonText(code, c))));
 }
 
-function askList(asks) {
-  // Lines that start with two spaces are quotes under the line before them.
-  const out = [];
+function askGroups(asks) {
+  // One line of the list is `"incident name": what to do`, and lines that start with two spaces
+  // are quotes under the line before them. The same incident can come twice in a row.
+  const groups = [];
   for (const line of asks.map(String)) {
-    if (/^\s/.test(line)) out.push(h("blockquote", { text: `“${line.trim().replace(/^"|"$/g, "")}”` }));
-    else out.push(h("p", { text: line }));
+    const last = groups[groups.length - 1];
+    if (/^\s/.test(line)) { if (last) last.lines.push({ quote: line.trim().replace(/^"|"$/g, "") }); continue; }
+    const named = /^"(.+?)": (.+)$/s.exec(line);
+    const name = named ? named[1] : "";
+    const text = upperFirst(named ? named[2] : line);
+    if (last && name && last.name === name) last.lines.push({ text });
+    else groups.push({ name, lines: [{ text }] });
   }
-  return out;
+  return groups;
+}
+
+function askList(asks) {
+  const groups = askGroups(asks);
+  const host = h("div", { class: "asks" });
+  const one = (group) => h("div", { class: "ask" }, group.name ? h("h5", { text: group.name }) : null,
+    group.lines.map((line) => (line.quote ? h("blockquote", { text: `“${shortText(line.quote, 320)}”` }) : h("p", { text: line.text }))));
+  const paint = (all) => {
+    const long = groups.length > 3 && !all;
+    host.replaceChildren(...(long ? groups.slice(0, 2) : groups).map(one),
+      ...(long ? [button(`Show ${groups.length - 2} more`, () => paint(true), { class: "link" })] : []));
+  };
+  paint(false);
+  return host;
 }
 
 function investigationPanel(found, c) {
@@ -86,21 +106,26 @@ function investigationPanel(found, c) {
   const goals = found.goals.filter((goal) => goal && typeof goal === "object");
   const worked = goals.filter((goal) => Array.isArray(goal.steps) && goal.steps.length);
   const byCode = goals.filter((goal) => goal.stop === "SETTLED_BY_CODE").length;
-  const waiting = goals.filter((goal) => goal.stop === "OUT_OF_BUDGET" && !worked.includes(goal)).length;
+  const waiting = goals.filter((goal) => (goal.stop === "OUT_OF_BUDGET" || goal.stop === "MODEL_FAILED") && !worked.includes(goal)).length;
   const asks = Array.isArray(found.asks) ? found.asks : [];
   if (!worked.length && !byCode && !waiting && !asks.length) return null;
   const main = worked[0] || goals.find((goal) => goal.kind !== "ASK_BUYER") || goals[0];
   const could = main ? couldBecome(main, c) : [];
   const refused = (goal) => goal.steps.filter((step) => step.ok === false).length;
+  // Open the question where code said no most often: that is the part worth seeing.
+  const shown = [...worked].sort((a, b) => refused(b) - refused(a))[0];
+  const total = worked.reduce((sum, goal) => sum + goal.steps.length, 0);
+  const turned = worked.reduce((sum, goal) => sum + refused(goal), 0);
   const one = (goal) => [stepRows(goal.steps),
     h("p", { class: "small", text: [`The model chose these ${goal.steps.length} steps. Code ran each one${refused(goal) ? ` and refused ${refused(goal)}` : " and refused none"}.`,
       goal.stop_text ? shortText(goal.stop_text) : "", goal.played_back ? "Nothing had changed, so this run used the recorded answers again." : ""].filter(Boolean).join(" ") })];
   return h("section", { class: "agent", "aria-labelledby": "agent-title" },
     h("h3", { id: "agent-title", text: "What the agent went and checked" }),
+    worked.length > 1 ? h("p", { class: "agent-sum", text: `${worked.length} questions. ${total} steps chosen by the model. Code refused ${turned || "none"}.` }) : null,
     h("div", { class: "agent-grid" },
       h("div", { class: "agent-steps" },
-        worked.length ? worked.map((goal, i) => (worked.length > 1
-          ? h("details", { open: i === 0 }, h("summary", { text: goalTitle(goal, c) }), one(goal)) : [h("h4", { text: goalTitle(goal, c) }), one(goal)]))
+        worked.length ? worked.map((goal) => (worked.length > 1
+          ? h("details", { open: goal === shown }, h("summary", { text: goalTitle(goal, c) }), one(goal)) : [h("h4", { text: goalTitle(goal, c) }), one(goal)]))
           : main ? h("h4", { text: goalTitle(main, c) }) : null,
         byCode ? h("p", { class: "small", text: `${plural(byCode, "question was", "questions were")} answered by plain code, with no model.` }) : null,
         waiting ? h("p", { class: "small", text: `${plural(waiting, "question waits", "questions wait")} for a later run. Each run may only call the model so many times.` }) : null),

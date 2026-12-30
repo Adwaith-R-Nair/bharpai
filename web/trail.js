@@ -26,6 +26,12 @@ function trailFor(c, ledger) {
     else if (i.reading) unread.push(i.name);
     if (veto) add(veto, "code", `Turned down a window from “${i.name}”: ${VETO_WORDS[veto.body.code] || "it failed a check"}.`);
   }
+  const looked = until.findLast((r) => r.kind === "INVESTIGATION" && r.body.case === c.id);
+  if (looked) {
+    const goals = Array.isArray(looked.body.goals) ? looked.body.goals : [];
+    const sum = (field) => goals.reduce((total, goal) => total + (Number(goal[field]) || 0), 0);
+    add(looked, "model", `Looked into this case. ${plural(sum("steps"), "step", "steps")}. Code refused ${sum("refused") || "none"}.`);
+  }
   rows.sort((a, b) => a.seq - b.seq);
   add(decision, "code", `Decided: ${OUTCOME_WORDS[decision.body.outcome].toLowerCase()}. Signed.`);
   const before = until.filter((r) => r.kind === "DECISION" && r.body.case === c.id && r.seq < decision.seq);

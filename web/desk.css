@@ -57,6 +57,12 @@
 .steps .refused .got { color: var(--fault); }
 .agent-next h4:not(:first-child) { padding-top: 24px; }
 .agent-next blockquote { margin: 10px 0 14px; padding-left: 14px; border-left: 4px solid var(--vendor); line-height: 1.4; overflow-wrap: anywhere; }
+.agent-sum { padding-top: 4px; font-size: 1.125rem; }
+.agent-steps details > summary { font-weight: 600; }
+.ask + .ask { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.agent-steps details[open] { padding-bottom: 18px; }
+.ask h5 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.asks > button { margin-top: 12px; }
 .agent-next p + p { padding-top: 10px; }
 .could li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 5px 0; }
 .could .mark { margin-top: 4px; }
@@ -86,6 +92,9 @@
   .try .letter { order: -1; }
 }
 @media (max-width: 699px) {
+  .steps li { grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; }
+  .steps .got { grid-column: 2; }
+  .steps li.more { padding-left: 34px; }
   .desk { padding-top: 32px; padding-bottom: 64px; }
   .picker select { flex: 1 1 100%; min-width: 0; max-width: 100%; height: 44px; }
   .picker button { flex: 1; min-height: 44px; }
