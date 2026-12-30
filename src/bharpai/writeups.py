@@ -9,7 +9,7 @@ from typing import Any, Callable, Protocol
 from . import cases, gate
 from .derive import Inputs, assess
 from .feeds import Incident, iso, parse_time
-from .registry import Vendor
+from .registry import MINUTES, Vendor
 
 CHEAP_REFUSALS = ("NOT_COVERED_SERVICE", "CLAUSE_UNVERIFIED", "DEADLINE_PASSED", "PLAN_NOT_COVERED")
 READ_HORIZON_DAYS = 75   # older incidents are past every deadline in the registry
@@ -47,8 +47,8 @@ def wanted(inputs: Inputs, assessments: list[cases.Assessment]) -> list[Incident
     """The write-ups that could still matter to a case that is not already refused for good."""
     needed: dict[str, Incident] = {}      # a case still in play rests on this incident
     for assessment in assessments:
-        if assessment.decision.reasons[0] in CHEAP_REFUSALS:
-            continue
+        if assessment.decision.reasons[0] in CHEAP_REFUSALS or assessment.case.measured_in != MINUTES:
+            continue    # settled, or it waits for the buyer's own records whatever a write-up says
         needed.update({c.incident.id: c.incident for c in assessment.case.counted})
         if assessment.decision.outcome == gate.REFUSED:
             # Refused for want of minutes. Another incident's write-up may hold some.

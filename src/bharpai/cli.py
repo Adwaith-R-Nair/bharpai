@@ -1,4 +1,4 @@
-"""Command line: run, verify, replay, site, keygen."""
+"""Command line: run, verify, replay, actions-check, site, keygen."""
 
 from __future__ import annotations
 
@@ -143,6 +143,18 @@ def cmd_replay(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_actions_check(args: argparse.Namespace) -> int:
+    from . import actions_check, registry
+    github = next(vendor for vendor in registry.load() if vendor.id == "github")
+    try:
+        listing = actions_check.parse(Path(args.file).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, actions_check.ActionsFileError) as exc:
+        print(f"cannot read {args.file}: {exc}", file=sys.stderr)
+        return 1
+    print(actions_check.report(listing, github))
+    return 0
+
+
 def _copy_buyer(data: Path, keys: Path, dest: Path) -> dict[str, str]:
     """Copy one buyer's run data into the site and say who the buyer is."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -208,6 +220,11 @@ def main(argv: list[str] | None = None) -> int:
                           help="the data directory that holds the model readings, if it is another one")
     replay_p.add_argument("--keys", default="keys/ledger.pub.json")
     replay_p.set_defaults(func=cmd_replay)
+
+    actions_p = sub.add_parser("actions-check", help="screen your own GitHub Actions runs for late starts; "
+                                                     "a help for a person, never an input to a case")
+    actions_p.add_argument("file", help="the actions-runs.csv that the case's command wrote")
+    actions_p.set_defaults(func=cmd_actions_check)
 
     site_p = sub.add_parser("site", help="assemble the static dashboard with the latest run data")
     site_p.add_argument("--data", default="data")

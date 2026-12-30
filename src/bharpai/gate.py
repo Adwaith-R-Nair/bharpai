@@ -8,7 +8,8 @@ Three outcomes, from a closed list of reason codes:
 
 Safety property (tested over every combination): nothing that came through the
 model can turn another outcome into CLAIM_READY. The model can add doubt, never
-entitlement. A claim rests only on the vendor's structured status flags and, where
+entitlement. Nor can an SLA text read from an archive, or an outage flag for a service
+whose SLA does not count minutes. A claim rests only on the vendor's structured status flags and, where
 the SLA asks for them, the buyer's own logs inside those flagged windows.
 
 This module must never import the model client (see tests/test_boundaries.py).
@@ -21,6 +22,7 @@ from datetime import datetime
 from fractions import Fraction
 
 from . import sla
+from .registry import MINUTES
 from .sla import Period, Tier
 
 CLAIM_READY = "CLAIM_READY"
@@ -31,6 +33,7 @@ OUTCOMES = (CLAIM_READY, EVIDENCE_REQUEST, REFUSED)
 REASONS = {
     "NOT_COVERED_SERVICE": "The SLA text excludes this part of the product.",
     "CLAUSE_UNVERIFIED": "The SLA sentences we rely on could not be confirmed on the vendor's live page.",
+    "SLA_ARCHIVED": "The SLA text is an archived copy. The live page did not load.",
     "BELOW_THRESHOLD": "Even counting every minute the vendor admits, uptime stays within the commitment.",
     "INCOMPLETE_HISTORY": "We do not hold every incident for this period, so the total is not known.",
     "DEADLINE_PASSED": "The window to request this credit has closed.",
@@ -41,7 +44,7 @@ REASONS = {
     "CUSTOMER_EVIDENCE_CONFIRMS": "Your logs show failures inside windows the vendor admits, beyond the allowance.",
     "CUSTOMER_EVIDENCE_BELOW_THRESHOLD": "Your logs show less downtime than the allowance.",
     "LOG_GAP": "Your logs do not cover every window the vendor flagged. "
-               "The time they missed could still add up to a breach.",
+               "The time they missed could still pass the allowance.",
     "AUDIENCE_RISK": "The vendor's write-up says an incident in this case hit a plan or "
                      "group of customers that may not include you.",
     "WRITEUP_UNREAD": "The vendor's write-up for an incident that bears on this case could not be read "
@@ -49,9 +52,9 @@ REASONS = {
     "NOTICE_REQUIRED": "The SLA also sets a notice step with its own time limit. "
                        "Confirm you met it before filing.",
     "CUSTOMER_LOGS_REQUIRED": "The SLA says you must supply your own log files.",
-    "BREACH_ONLY_AT_UPPER_BOUND": "A breach exists only if degraded minutes count; your logs decide.",
+    "BREACH_ONLY_AT_UPPER_BOUND": "The allowance is passed only if degraded minutes count; your logs decide.",
     "EXCLUSION_RISK": "The vendor's own text points at a cause the SLA excludes.",
-    "NARRATIVE_ONLY_WINDOW": "A breach needs minutes that appear only in the vendor's write-up, "
+    "NARRATIVE_ONLY_WINDOW": "Passing the allowance takes minutes that appear only in the vendor's write-up, "
                              "not in its status flags. A person must check the quoted sentences.",
     "TIER_GAP": "The vendor's credit table has no row for this uptime.",
     "FORMULA_CREDIT": "The credit is set by a formula that needs your own traffic figures.",
@@ -87,6 +90,8 @@ class CaseFacts:
                                            # None: not worked out, so taken to be as writeup_unread
     customer_anywhere_s: int | None = None  # buyer failures anywhere in the period; None: not worked out
     notice_required: bool = False   # the registry pins a notice sentence for this vendor
+    clause_archived: bool = False   # the sentences were found on an archived copy, not on the live page
+    measured_in: str = MINUTES      # what this SLA adds up. The vendor's flags only ever give minutes
 
     def without_model(self) -> "CaseFacts":
         """The same case as if the model had said nothing."""
@@ -122,12 +127,16 @@ def decide(facts: CaseFacts) -> Decision:
     if min(numbers) < 0:
         raise ValueError("durations cannot be negative")
     period = facts.period
+    minutes_count = facts.measured_in == MINUTES
     broad_s = max(facts.broad_s, facts.strict_s)
     upper_s = max(facts.upper_s, broad_s)
     period_open = facts.now < period.end
     allowance = sla.allowance_seconds(period, facts.commitment)
     reach = 0
-    if facts.customer_s is not None:
+    if not minutes_count:
+        # No number of minutes, the vendor's or the buyer's, can be set against this SLA.
+        defensible = 0
+    elif facts.customer_s is not None:
         # The buyer's failures count only inside windows the vendor itself flagged.
         defensible = min(facts.customer_s, broad_s)
         reach = min(max(facts.customer_upper_s or 0, defensible), upper_s)
@@ -146,6 +155,10 @@ def decide(facts: CaseFacts) -> Decision:
 
     def done(outcome: str, *reasons: str, credit: int | None = None) -> Decision:
         codes = list(reasons)
+        if facts.clause_archived and "SLA_ARCHIVED" not in codes:
+            codes.append("SLA_ARCHIVED")
+        if outcome == CLAIM_READY and (facts.clause_archived or not minutes_count):
+            raise ValueError("a claim needs the live SLA text and an SLA that counts minutes")
         if period_open and (outcome != REFUSED or "BELOW_THRESHOLD" in codes):
             codes.append("PERIOD_OPEN")
         for code in codes:
@@ -159,7 +172,7 @@ def decide(facts: CaseFacts) -> Decision:
         return done(REFUSED, "NOT_COVERED_SERVICE")
     if not facts.clause_ok:
         return done(REFUSED, "CLAUSE_UNVERIFIED")
-    total_open = not sla.breaches(period, facts.commitment, upper_s)
+    total_open = minutes_count and not sla.breaches(period, facts.commitment, upper_s)
     if total_open and not could_add:
         if not facts.history_complete:
             return done(REFUSED, "INCOMPLETE_HISTORY")
@@ -176,6 +189,10 @@ def decide(facts: CaseFacts) -> Decision:
         return done(EVIDENCE_REQUEST, "COVERAGE_UNKNOWN")
     if facts.plan_declared is None:
         return done(EVIDENCE_REQUEST, "PLAN_UNKNOWN")
+    if not minutes_count:
+        # The flags say where to look. Few flagged minutes do not mean few failures, so this is
+        # never a refusal for want of minutes either.
+        return done(EVIDENCE_REQUEST, "CUSTOMER_LOGS_REQUIRED")
 
     if sla.breaches(period, facts.commitment, defensible):
         # Anything that casts doubt sends the case to a person. Doubt can only block.
@@ -186,6 +203,8 @@ def decide(facts: CaseFacts) -> Decision:
         if facts.writeup_unread:
             return done(EVIDENCE_REQUEST, "WRITEUP_UNREAD")
         basis = ["CUSTOMER_EVIDENCE_CONFIRMS" if facts.customer_s is not None else "ADMITTED_BREACH"]
+        if facts.clause_archived:
+            return done(EVIDENCE_REQUEST, "SLA_ARCHIVED", *basis)
         tail = ["NOTICE_REQUIRED"] if facts.notice_required else []
         if facts.credit_model == "formula":
             return done(CLAIM_READY, *basis, "FORMULA_CREDIT", *tail)

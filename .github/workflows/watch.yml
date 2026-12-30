@@ -102,6 +102,34 @@ jobs:
           git commit --quiet -m "run: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing new"
           git push --quiet origin ledger
 
+      # Every decision in force is worked out again from the stored inputs and compared with
+      # its signed receipt. This comes after the push and has its own time limit, so nothing
+      # it finds or does can cost a receipt. A difference turns the whole run red in the last
+      # step. "Nothing could be replayed" (exit 2) is a warning: the run above signs every
+      # decision again after an upgrade, so it should not happen, and it is not a difference.
+      - name: Work every decision out again
+        id: replay
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PYTHONPATH: src
+          BUYERS: ${{ steps.sample.outcome == 'success' && 'data sample' || 'data' }}
+        run: |
+          bad=0
+          for buyer in $BUYERS; do
+            code=0
+            python -m bharpai replay --data "_ledger/$buyer" --readings-from _ledger/data > replay.txt 2>&1 || code=$?
+            cat replay.txt
+            { echo "### Replay: $buyer (exit $code)"; echo '```'; cat replay.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            if [ "$code" -eq 2 ]; then
+              echo "::warning title=Replay::No decision for $buyer could be replayed. Nothing was checked."
+            elif [ "$code" -ne 0 ]; then
+              echo "::error title=Replay::A decision for $buyer did not come out as signed, or replay broke."
+              bad=1
+            fi
+          done
+          exit "$bad"
+
       - name: Assemble the static site
         env:
           PYTHONPATH: src
@@ -137,3 +165,10 @@ jobs:
             sleep 10
           done
           echo "could not arm the timer; the next push or scheduled run will"
+
+      # Last, so that the receipts, the page and the next run are all safe before this fails.
+      - name: Fail the run if a decision did not come out as signed
+        if: always() && steps.replay.outcome == 'failure'
+        run: |
+          echo "::error title=Replay::See the step 'Work every decision out again'. The ledger was committed as it is."
+          exit 1
