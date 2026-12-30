@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "a small number of Cloudflare Network Interconnect (CNI) connections in Phoenix",
+  "cause": "vendor",
+  "cause_quote": "hardware failure",
+  "windows": []
+ },
+ "incident": "0cff0oosv7m5",
+ "incident_hash": "d9de7ceea375b063f7dedeafbb45429c08972ff541d2150a0363fb781fabf4fa",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

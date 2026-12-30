@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "affecting parts of the Asia Pacific region",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "yjleq6nkou95",
+ "incident_hash": "1d7986efa5ab8de2d1569c1e510152f59a7dab02896feee71fcef61e97747333",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

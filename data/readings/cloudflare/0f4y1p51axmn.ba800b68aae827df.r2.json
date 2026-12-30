@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "affecting a subset of R2 custom domains",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "to 01:57 UTC on December 30",
+    "end_utc": "2026-12-30T01:57:00Z",
+    "service": "R2",
+    "severity": "unavailable",
+    "start_quote": "From 12:02 UTC on December 29",
+    "start_utc": "2026-12-29T12:02:00Z"
+   }
+  ]
+ },
+ "incident": "0f4y1p51axmn",
+ "incident_hash": "ba800b68aae827df751d520385f4943ef282d93c0910178b356a6a3e08380078",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

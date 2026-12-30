@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Some users",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "lvsvjh9pl9wm",
+ "incident_hash": "bf2020977c5d2b8c85be92a8d29f535e2fbb284c73f39e14ac62a6620a27fea7",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

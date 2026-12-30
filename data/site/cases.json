@@ -10,12 +10,13 @@
    "evidence_request": [
     "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
     "  2026-12-20T20:19:12Z to 2026-12-20T23:29:23Z",
+    "  2026-12-29T12:27:00Z to 2026-12-29T14:26:00Z",
     "You need more than 4.4 minutes of failures inside those windows for a claim to stand.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Vercel: 2027-01-19T20:23:39Z."
    ],
    "first_receipt": 158,
-   "headline": "Vercel admits up to 190.1 minutes against an allowance of 4.4. The SLA needs your own logs to turn that into a claim.",
+   "headline": "Vercel admits up to 309.1 minutes against an allowance of 4.4. The SLA needs your own logs to turn that into a claim.",
    "history_complete": true,
    "id": "vercel/content-serving/2026-12",
    "incidents": [
@@ -59,8 +60,59 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some users",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-20T20:19:12Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Functions"
+     ],
+     "end": "2026-12-29T17:49:21Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "1c278f701f10d1353666d018dcac09988d40ea7b75cecc3a37518b882632822c",
+     "id": "h6hy3ccgzzr8",
+     "impact": "none",
+     "link": "https://stspg.io/9ks1lyfkjtk8",
+     "name": "Partial delivery failures for external drains",
+     "narrative": [
+      [
+       "2026-12-29T12:27:00Z",
+       "2026-12-29T14:26:00Z"
+      ]
+     ],
+     "narrative_min": "119.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some Vercel Functions runtime logs from Washington (iad1)",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-29T14:26:00Z",
+        "end_quote": "between 12:27 and 14:26 UTC",
+        "proposed_service": "Functions",
+        "service": "Functions",
+        "severity": "unavailable",
+        "start": "2026-12-29T12:27:00Z",
+        "start_quote": "between 12:27 and 14:26 UTC"
+       }
+      ]
+     },
+     "start": "2026-12-29T17:49:21Z",
      "strict": [],
      "strict_min": "0.0"
     }
@@ -74,9 +126,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "190.1",
+    "upper_min": "309.1",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.5739"
+    "uptime_at_upper_pct": "99.3073"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -125,7 +177,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 158,
+   "receipt": 483,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -134,7 +186,7 @@
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 11411
+    "upper": 18551
    },
    "sla_url": "https://vercel.com/legal/sla",
    "unwatched_windows": [],
@@ -234,7 +286,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-24T02:15:52Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-24T02:15:52Z",
      "strict": [],
      "strict_min": "0.0"
@@ -305,7 +364,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 266,
+   "receipt": 484,
    "sample": false,
    "scope": "Workers",
    "seconds": {
@@ -384,10 +443,32 @@
      "impact": "minor",
      "link": "https://www.cloudflarestatus.com/incidents/l5wiasj8yc5m",
      "name": "Elevated R2 error rates in Europe",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-12-19T12:34:00Z",
+       "2026-12-19T19:01:00Z"
+      ]
+     ],
+     "narrative_min": "387.0",
      "own_deadline": "2027-01-19T00:34:00Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR)",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-19T19:01:00Z",
+        "end_quote": "to 19:01 UTC.",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "degraded",
+        "start": "2026-12-19T12:34:00Z",
+        "start_quote": "from 12:34"
+       }
+      ]
+     },
      "start": "2026-12-19T00:34:00Z",
      "strict": [],
      "strict_min": "0.0"
@@ -441,7 +522,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-27T21:22:27Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some users",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-27T21:22:27Z",
      "strict": [],
      "strict_min": "0.0"
@@ -512,7 +600,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 267,
+   "receipt": 485,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -726,10 +814,32 @@
      "impact": "minor",
      "link": "https://www.cloudflarestatus.com/incidents/0f4y1p51axmn",
      "name": "Errors on some R2 custom domains",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-12-29T12:02:00Z",
+       "2026-12-30T01:57:00Z"
+      ]
+     ],
+     "narrative_min": "835.0",
      "own_deadline": "2027-01-30T01:35:05Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "affecting a subset of R2 custom domains",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-30T01:57:00Z",
+        "end_quote": "to 01:57 UTC on December 30",
+        "proposed_service": "R2",
+        "service": "R2",
+        "severity": "unavailable",
+        "start": "2026-12-29T12:02:00Z",
+        "start_quote": "From 12:02 UTC on December 29"
+       }
+      ]
+     },
      "start": "2026-12-30T01:35:05Z",
      "strict": [],
      "strict_min": "0.0"
@@ -744,9 +854,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "296.1",
+    "upper_min": "1109.2",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.3365"
+    "uptime_at_upper_pct": "97.5151"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -800,7 +910,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 268,
+   "receipt": 486,
    "sample": false,
    "scope": "R2",
    "seconds": {
@@ -809,7 +919,7 @@
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 17769
+    "upper": 66554
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [],
@@ -1057,7 +1167,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-24T09:28:05Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-24T09:28:05Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1084,7 +1201,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-30T08:49:56Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "a small number of Cloudflare Network Interconnect (CNI) connections in Phoenix",
+      "cause": "vendor",
+      "cause_quote": "hardware failure",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-30T08:49:56Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1155,7 +1279,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 449,
+   "receipt": 487,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -1492,7 +1616,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 226,
+   "receipt": 489,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -1878,7 +2002,7 @@
      "text": "We could not map this component to the SLA's scope; a person must confirm."
     }
    ],
-   "receipt": 227,
+   "receipt": 490,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -3811,10 +3935,10 @@
      "broad": [
       [
        "2026-12-30T12:13:09Z",
-       "2026-12-30T15:04:33Z"
+       "2026-12-30T15:19:19Z"
       ]
      ],
-     "broad_min": "171.4",
+     "broad_min": "186.1",
      "components": [
       "Actions"
      ],
@@ -3837,16 +3961,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "942.3",
+    "broad_min": "957.1",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "216.4",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "942.3",
+    "upper_min": "957.1",
     "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.2886"
+    "uptime_at_upper_pct": "99.2775"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -3865,16 +3989,16 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 462,
+   "receipt": 488,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
-    "broad": 56541,
+    "broad": 57427,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 56541
+    "upper": 57427
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
@@ -5484,6 +5608,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T15:04:33Z",
- "run": "20261230T150433Z"
+ "generated_at": "2026-12-30T15:19:19Z",
+ "run": "20261230T151919Z"
 }

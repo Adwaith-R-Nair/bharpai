@@ -5,17 +5,24 @@
   "EVIDENCE_REQUEST": 7,
   "REFUSED": 20
  },
- "generated_at": "2026-12-30T15:04:33Z",
+ "generated_at": "2026-12-30T15:19:19Z",
  "ledger": {
-  "head": "1d0291a0a5b2527ec04f147e6bf35bf7d46e5d1e1a56cdaa2aa9d89929d89116",
+  "head": "ba54657a3b09d525cd35b6a67f14b6e4c93052d611cf5982a92f1e79d239cee3",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 463
+  "receipts": 491
  },
  "model": {
-  "enabled": false
+  "calls": 12,
+  "enabled": true,
+  "failures": 2,
+  "last_error": "model call failed: HTTP 503",
+  "name": "gemini-3.5-flash-lite",
+  "readings_total": 10,
+  "windows_accepted": 5,
+  "windows_vetoed": 0
  },
- "run": "20261230T150433Z",
+ "run": "20261230T151919Z",
  "runs": [
   {
    "cases": 24,
@@ -324,9 +331,23 @@
    "trigger": "timer",
    "ts": "2026-12-30T15:04:33Z",
    "vetoes": 0
+  },
+  {
+   "cases": 27,
+   "decisions": 8,
+   "duration_ms": 58793,
+   "reading_failures": 2,
+   "readings": 10,
+   "receipts": 28,
+   "run": "20261230T151919Z",
+   "seq": 491,
+   "snapshots": 0,
+   "trigger": "workflow_dispatch",
+   "ts": "2026-12-30T15:19:19Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 22,
+ "runs_total": 23,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",

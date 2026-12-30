@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Requests using a customer's own TypeSafe API key (BYOK) and requests to other providers were not affected by this issue.",
+  "cause": "vendor",
+  "cause_quote": "The issue was on Cloudflare's side",
+  "windows": [
+   {
+    "end_quote": "and 18:08 UTC on December 23, 2026, requests to TypeSafe Jev models through AI Gateway unified billing returned 503 errors.",
+    "end_utc": "2026-12-23T18:08:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "Between 17:38",
+    "start_utc": "2026-12-23T17:38:00Z"
+   }
+  ]
+ },
+ "incident": "k05f87xs977v",
+ "incident_hash": "0535f606cb1b8e95cae9e81d93319b97a0f6a856d605ea52da19708ebf2420cf",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

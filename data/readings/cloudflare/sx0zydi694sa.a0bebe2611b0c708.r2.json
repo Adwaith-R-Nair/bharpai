@@ -1,0 +1,25 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "subset of Cloudflare Network Interconnects in Paris, FR.",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "This incident has been resolved.",
+    "end_utc": "2026-12-07T18:06:01Z",
+    "service": "Network",
+    "severity": "degraded",
+    "start_quote": "Cloudflare is investigating performance issues on a subset of Cloudflare Network Interconnects in Paris, FR.",
+    "start_utc": "2026-12-07T16:12:55Z"
+   }
+  ]
+ },
+ "incident": "sx0zydi694sa",
+ "incident_hash": "a0bebe2611b0c7080395c0b56f99648c48b18daa692b6e774a85ba63f2eedf5e",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 1
+}

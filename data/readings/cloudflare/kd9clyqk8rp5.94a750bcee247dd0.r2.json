@@ -1,0 +1,25 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "a small share of requests may take 2–10 seconds to start responding.",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "We're deploying a fix starting Friday 18 December 2026 at 06:00 UTC.",
+    "end_utc": "2026-12-18T06:00:00Z",
+    "service": "CDN/Cache",
+    "severity": "degraded",
+    "start_quote": "We're deploying a fix starting Friday 18 December 2026 at 06:00 UTC.",
+    "start_utc": "2026-12-18T06:00:00Z"
+   }
+  ]
+ },
+ "incident": "kd9clyqk8rp5",
+ "incident_hash": "94a750bcee247dd094cc82e4200a24e4b44bbd860aa121c62223233dbeed8e4b",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 1
+}

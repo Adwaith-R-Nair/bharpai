@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for teams that previously had access to those images",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "and 13:56 UTC",
+    "end_utc": "2026-11-24T13:56:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "between 13:10",
+    "start_utc": "2026-11-24T13:10:00Z"
+   }
+  ]
+ },
+ "incident": "l0msz49j1f81",
+ "incident_hash": "b8592ddd505963d81418aeb1d44bff7a13dd35fce755a6260f2654930403a2a4",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}
