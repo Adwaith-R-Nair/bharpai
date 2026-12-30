@@ -1,0 +1,97 @@
+{
+ "what": "proposals the code checks refuse on the stored held-out answers, with the model's own quotes",
+ "made_by": "python eval/run_eval.py refused eval",
+ "sources": [
+  "eval/report.json",
+  "eval/checks.json",
+  "eval/answers",
+  "eval/labels.json"
+ ],
+ "first_run_date": "30 Dec 2026",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "first_run": {
+  "incidents": 41,
+  "labelled": 32,
+  "accepted": 28,
+  "matched": 28,
+  "vetoed": 5,
+  "exact_incidents": 38
+ },
+ "raw_proposals": {
+  "windows": 32,
+  "match_a_label": 28
+ },
+ "refused": [
+  {
+   "key": "cloudflare/228mnyxy3xlo",
+   "vendor_name": "Cloudflare",
+   "incident": "Magic Transit packet loss in S\u00e3o Paulo",
+   "link": "https://www.cloudflarestatus.com/incidents/228mnyxy3xlo",
+   "service": "UNKNOWN",
+   "start": "2026-12-16T10:20:00Z",
+   "end": "2026-12-16T18:12:19Z",
+   "start_quote": "Since approximately 10:20 UTC on December 16, affected customers may see intermittent packet loss",
+   "end_quote": "This incident has been resolved.",
+   "code": "TIME_NOT_IN_QUOTE",
+   "labelled": false,
+   "kept_from_another_proposal": false
+  },
+  {
+   "key": "cloudflare/opouehn312z5",
+   "vendor_name": "Cloudflare",
+   "incident": "Cloudflare Workers API Error",
+   "link": "https://www.cloudflarestatus.com/incidents/opouehn312z5",
+   "service": "Workers",
+   "start": "2026-12-15T18:34:23Z",
+   "end": "2026-12-15T18:47:31Z",
+   "start_quote": "Cloudflare identified an increased errors when interacting with Workers API and Workers configuration in the dashboard.",
+   "end_quote": "This incident has been resolved.",
+   "code": "TIME_NOT_IN_QUOTE",
+   "labelled": false,
+   "kept_from_another_proposal": false
+  },
+  {
+   "key": "github/121bhnw0ptrb",
+   "vendor_name": "GitHub",
+   "incident": "Incident with Webhooks and Actions",
+   "link": "https://stspg.io/1vhl5mtky7g3",
+   "service": "Webhooks",
+   "start": "2026-12-02T16:00:00Z",
+   "end": "2026-12-02T19:08:18Z",
+   "start_quote": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed.",
+   "end_quote": "Webhooks is operating normally.",
+   "code": "TIME_NOT_IN_QUOTE",
+   "labelled": false,
+   "kept_from_another_proposal": false
+  },
+  {
+   "key": "github/dvy0t3mvh1lg",
+   "vendor_name": "GitHub",
+   "incident": "Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
+   "link": "https://stspg.io/jdjlq5zjyl48",
+   "service": "Pages",
+   "start": "2026-11-11T20:05:00Z",
+   "end": "2026-11-11T21:02:00Z",
+   "start_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts... GitHub Pages builds were also delayed.",
+   "end_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts... GitHub Pages builds were also delayed.",
+   "code": "QUOTE_NOT_IN_SOURCE",
+   "labelled": true,
+   "kept_from_another_proposal": true
+  },
+  {
+   "key": "vercel/j0ll7yc1jscj",
+   "vendor_name": "Vercel",
+   "incident": "Increased Build failure rates",
+   "link": "https://stspg.io/7r7v7fr4bhbp",
+   "service": "Builds",
+   "start": "2026-07-10T21:05:00Z",
+   "end": "2026-07-10T23:28:43Z",
+   "start_quote": "beginning at 21:05 UTC.",
+   "end_quote": "2026-07-10T23:28:43Z resolved",
+   "code": "QUOTE_NOT_IN_SOURCE",
+   "labelled": false,
+   "kept_from_another_proposal": false
+  }
+ ]
+}

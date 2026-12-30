@@ -9,7 +9,7 @@ const OUTCOME_WORDS = {
   REFUSED: "Refused",
 };
 const state = { summary: null, cases: [], ledger: [], keys: {}, outcome: "", vendor: "", open: "",
-  base: "data", buyers: [], buyer: "" };
+  base: "data", buyers: [], buyer: "", heldout: null };
 
 // ---------------------------------------------------------------- small helpers
 
@@ -495,6 +495,78 @@ function openCase(id, userAction) {
   }
 }
 
+// ---------------------------------------------------------------- the reader test
+
+// Plain words for the reader's veto codes. The codes themselves come from reader.py.
+const VETO_WORDS = {
+  QUOTE_NOT_IN_SOURCE: "the quoted words are not in the vendor's text",
+  TIME_NOT_IN_QUOTE: "the clock time is not written in the quote",
+  DATE_NOT_IN_QUOTE: "the quote names a different day",
+  OUT_OF_RANGE: "the window falls outside the incident",
+  BAD_TIME: "the times could not be read, or the window runs backwards",
+  BAD_SHAPE: "the answer was not in the agreed shape",
+};
+
+// The stored answers of the held-out test, not this buyer's run. It is here so the checks
+// can be seen at work on real model output even when the public run has no model key.
+function openHeldout(userAction) {
+  const t = state.heldout;
+  if (!t) return;
+  state.open = "";
+  const f = t.first_run;
+  const file = $("file");
+  const parts = [
+    h("div", { class: "file-top" },
+      h("div", null,
+        h("h3", { text: "What code refused in the reader test" }),
+        h("p", { class: "sub", text: `First run on ${f.incidents} incidents the prompt had never seen, ${t.first_run_date}. ${t.model}, prompt ${t.prompt_version}` }))),
+    h("p", { class: "headline", text: `The model read ${f.incidents} vendor write-ups and proposed time windows. Code kept ${f.accepted} distinct windows and refused ${plural(t.refused.length, "proposal", "proposals")}. All ${f.matched} kept windows match a label made by a different model family, which labelled ${f.labelled} in all. The two agree exactly on ${f.exact_incidents} of the ${f.incidents} incidents.` }),
+    h("p", { class: "note", text: "This is the stored test, not the run for the buyer above. Nothing on this panel is typed by hand: a script builds it from the model's stored answers, and a test fails if the two drift apart." }),
+
+    h("h4", { text: `The ${plural(t.refused.length, "proposal", "proposals")} code refused` }),
+    t.refused.map((r) => h("blockquote", null,
+      h("p", { text: r.start_quote === r.end_quote ? `"${r.start_quote}"` : `"${r.start_quote}" ... "${r.end_quote}"` }),
+      h("footer", null, `${r.vendor_name}, `, safeLink(r.link, r.incident), `. The model proposed ${r.service}, ${r.start} to ${r.end}.`),
+      h("footer", { class: "missing" }, `Refused: ${VETO_WORDS[r.code] || "it failed a check"}.`, h("span", { class: "code", text: r.code })),
+      h("footer", null, !r.labelled ? "The labeller has no such window."
+        : r.kept_from_another_proposal ? "The labeller has these times. They were kept from another proposal whose quote checks out."
+        : "The labeller has this window, so this check cost a true reading."))),
+
+    h("h4", { text: "Why these checks" }),
+    h("p", { class: "note", text: "A time with seconds in it, or a quote with no clock time in it, means the model took the time from the feed's own timestamps and not from a sentence the vendor wrote. Code reads those timestamps itself. A proposal it cannot tie to the vendor's words adds nothing it can check, so it is dropped." }),
+    h("p", { class: "note", text: `Before the checks, ${t.raw_proposals.match_a_label} of the model's ${t.raw_proposals.windows} distinct proposals matched a label. After them, ${f.matched} of ${f.accepted} did.` }),
+
+    h("h4", { text: "Check it yourself" }),
+    h("p", { class: "note" }, "The stored answers, the labels and the scoring script are in the repository under eval. Re-scoring needs no key and no network. It is a small test: one run, and the labeller is a model. Method, every miss and the limits are in ",
+      safeLink("https://github.com/Adwaith-R-Nair/bharpai/blob/main/eval/RESULTS.md", "eval/RESULTS.md"), "."),
+  ];
+  file.replaceChildren(...parts.flat().filter((part) => part !== null && part !== false));
+  file.classList.remove("opened");
+  void file.offsetWidth;
+  file.classList.add("opened");
+  file.scrollTop = 0;
+  renderRows();
+  if (userAction) {
+    // The button sits above the case list, so the panel may be off screen on any width.
+    history.replaceState(null, "", "#reader-test");
+    file.scrollIntoView({ behavior: "smooth", block: "start" });
+    file.focus({ preventScroll: true });
+  }
+}
+
+async function loadHeldout() {
+  try {
+    state.heldout = await getJson("heldout.json");
+  } catch (err) {
+    return;          // an older site folder has no such file; the page works without it
+  }
+  const n = state.heldout.refused.length;
+  $("heldout-open").textContent = `Show the ${plural(n, "proposal", "proposals")} code refused in the reader test`;
+  $("heldout-open").addEventListener("click", () => openHeldout(true));
+  $("heldout-actions").hidden = false;
+  if (location.hash === "#reader-test") openHeldout(false);
+}
+
 // ---------------------------------------------------------------- vendors
 
 function renderVendors() {
@@ -564,12 +636,14 @@ async function start() {
   const wanted = decodeURIComponent(location.hash.slice(1));
   const first = state.cases.find((c) => c.id === wanted) || state.cases[0];
   if (first) openCase(first.id, false);
+  const heldout = loadHeldout();
 
   try {
     const reply = await fetch(`${state.base}/ledger.jsonl`, { cache: "no-store" });
     if (!reply.ok) throw new Error(`ledger.jsonl returned ${reply.status}`);
     const text = await reply.text();
     state.ledger = text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    await heldout;
     if (state.open) openCase(state.open, false);
     renderCost();
     await runVerification(state.ledger);

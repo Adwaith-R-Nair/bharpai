@@ -4,6 +4,7 @@
     python eval/run_eval.py read   <data dir>   run the reader once on the held-out incidents
     python eval/run_eval.py score  <data dir>   compare with the labels, write report.json
     python eval/run_eval.py checks <data dir>   what the code checks removed, write checks.json
+    python eval/run_eval.py refused <data dir>  every refused proposal with its quotes, for the page
 
 The split is fixed in split.json (see split.py). The reader's raw answers are kept
 in eval/answers/ so anyone can re-run the checks and the scoring without a model.
@@ -169,5 +170,73 @@ def checks(data: Path) -> None:
     print(json.dumps(out, indent=1))
 
 
+FIRST_RUN_DATE = "30 Dec 2026"
+PAGE_FILE = HERE.parent / "web" / "heldout.json"
+
+
+def refused_view(data: Path) -> dict:
+    """Every proposal the code checks refuse on the stored held-out answers, with the model's
+    own quotes. The dashboard shows this, so a visitor can see the checks at work on real
+    answers even when the public run has no model key. Nothing here is typed by hand."""
+    first = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
+    raw = json.loads((HERE / "checks.json").read_text(encoding="utf-8"))["model_raw"]
+    labels = {row["key"]: {(a, b) for a, b in row["windows"]}
+              for row in json.loads((HERE / "labels.json").read_text(encoding="utf-8"))["labels"]}
+    first_vetoes = {row["key"]: len(row["vetoes"]) for row in first["rows"]}
+    rd = reader.GeminiReader(HERE / "answers")
+    rows = []
+    for key in SPLIT["held_out_ids"]:
+        incident = load(data, key)
+        path = rd._path(incident)
+        if not path.exists():
+            continue
+        answer = json.loads(path.read_text(encoding="utf-8"))["answer"]
+        vendor = VENDORS[incident.vendor]
+        reading = reader.check(vendor, incident, answer)
+        if len(reading.vetoes) != first_vetoes.get(key, 0):
+            raise SystemExit(f"{key}: the checks now refuse {len(reading.vetoes)} proposals, "
+                             f"the first report recorded {first_vetoes.get(key, 0)}")
+        kept = {(w["start"], w["end"]) for w in reading.accepted}
+        items = [item for item in answer.get("windows") or [] if isinstance(item, dict)]
+        for veto in reading.vetoes:
+            # A window veto is labelled with the service and the two times as the model wrote them.
+            match = next((item for item in items if veto["detail"] ==
+                          f"{item.get('service', '')} {item.get('start_utc')} to {item.get('end_utc')}"), None)
+            if match is None:
+                raise SystemExit(f"{key}: a veto that is not about a window: {veto}")
+            items.remove(match)
+            try:
+                pair = (feeds.iso(feeds.parse_time(match.get("start_utc"), "start")),
+                        feeds.iso(feeds.parse_time(match.get("end_utc"), "end")))
+            except feeds.FeedError:
+                pair = None
+            rows.append({
+                "key": key, "vendor_name": vendor.name, "incident": incident.name, "link": incident.shortlink,
+                "service": str(match.get("service", "")),
+                "start": str(match.get("start_utc")), "end": str(match.get("end_utc")),
+                "start_quote": str(match.get("start_quote", "")), "end_quote": str(match.get("end_quote", "")),
+                "code": veto["code"],
+                "labelled": pair in labels.get(key, set()),
+                "kept_from_another_proposal": pair in kept,
+            })
+    return {
+        "what": "proposals the code checks refuse on the stored held-out answers, with the model's own quotes",
+        "made_by": "python eval/run_eval.py refused eval",
+        "sources": ["eval/report.json", "eval/checks.json", "eval/answers", "eval/labels.json"],
+        "first_run_date": FIRST_RUN_DATE, "model": first["model"], "prompt_version": first["prompt_version"],
+        "first_run": {name: first["totals"][name] for name in
+                      ("incidents", "labelled", "accepted", "matched", "vetoed", "exact_incidents")},
+        "raw_proposals": {"windows": raw["windows"], "match_a_label": raw["match_a_label"]},
+        "refused": rows,
+    }
+
+
+def refused(data: Path) -> None:
+    out = refused_view(data)
+    PAGE_FILE.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {PAGE_FILE.name}: {len(out['refused'])} refused proposals")
+
+
 if __name__ == "__main__":
-    {"bundle": bundle, "read": read, "score": score, "checks": checks}[sys.argv[1]](Path(sys.argv[2]))
+    {"bundle": bundle, "read": read, "score": score, "checks": checks,
+     "refused": refused}[sys.argv[1]](Path(sys.argv[2]))
