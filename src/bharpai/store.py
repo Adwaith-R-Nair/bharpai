@@ -20,6 +20,8 @@ class State:
     cases: dict[str, dict[str, Any]] = field(default_factory=dict)       # case id -> last decision
     runs: int = 0
     seen: dict[str, dict[str, str]] = field(default_factory=dict)        # vendor -> id -> last seen in feed
+    # vendor -> id -> {"hash", "count", "last"}: write-ups the reader asked about and got no answer
+    reading_failures: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
 
     @classmethod
     def from_json(cls, text: str) -> "State":

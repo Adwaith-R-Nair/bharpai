@@ -256,8 +256,8 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     # 2. The model reads the write-ups, only where one could still matter.
     if reader is not None:
         budget = Budget(reader_budget)
-        read = writeups.read_all(reader, [outcome.inputs for outcome in outcomes], budget, notes.counts,
-                                 notes.record, notes.veto)
+        read = writeups.read_all(reader, [outcome.inputs for outcome in outcomes], budget,
+                                 writeups.Failures(state.reading_failures), notes.counts, notes.record, notes.veto)
         for outcome, inputs in zip(outcomes, read):
             outcome.inputs = inputs
     # 3. Decide, from the inputs alone, and sign what changed.

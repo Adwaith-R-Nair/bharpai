@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any, Callable, Protocol
 
 from . import cases, gate
 from .derive import Inputs, assess
-from .feeds import Incident
+from .feeds import Incident, iso, parse_time
 from .registry import Vendor
 
 CHEAP_REFUSALS = ("NOT_COVERED_SERVICE", "CLAUSE_UNVERIFIED", "DEADLINE_PASSED", "PLAN_NOT_COVERED")
 READ_HORIZON_DAYS = 75   # older incidents are past every deadline in the registry
 GIVE_UP = 3              # failed model calls in a row before the run stops asking
+RETRY_FIRST = timedelta(minutes=20)   # doubles with each failure of the same write-up
+RETRY_MOST = timedelta(hours=3)       # short, because the fault is often the model's and not the write-up's
 
 
 class Reader(Protocol):
@@ -62,24 +64,66 @@ def wanted(inputs: Inputs, assessments: list[cases.Assessment]) -> list[Incident
     return [incident for incident in out.values() if incident.impact != "maintenance"]
 
 
-def read_all(reader: Reader, jobs: list[Inputs], budget: Budget, counts: dict[str, int],
+class Failures:
+    """Which write-ups the reader asked about and got no answer for, kept from run to run. One
+    that failed waits behind every one that did not, so it cannot starve them. An edited
+    write-up starts with a clean record."""
+
+    def __init__(self, kept: dict[str, dict[str, dict[str, Any]]]) -> None:
+        self._kept = kept
+
+    def _entry(self, incident: Incident) -> dict[str, Any] | None:
+        entry = self._kept.get(incident.vendor, {}).get(incident.id)
+        return entry if entry and entry["hash"] == incident.content_hash else None
+
+    def place(self, incident: Incident) -> tuple[int, str]:
+        """Sort key: never failed, then fewest failures, then the one asked about longest ago."""
+        entry = self._entry(incident)
+        return (entry["count"], entry["last"]) if entry else (0, "")
+
+    def next_try(self, incident: Incident) -> datetime | None:
+        entry = self._entry(incident)
+        if entry is None:
+            return None
+        wait = min(RETRY_FIRST * 2 ** min(entry["count"] - 1, 10), RETRY_MOST)
+        return parse_time(entry["last"], "last") + wait
+
+    def add(self, incident: Incident, now: datetime) -> int:
+        count = self.place(incident)[0] + 1
+        self._kept.setdefault(incident.vendor, {})[incident.id] = {
+            "hash": incident.content_hash, "count": count, "last": iso(now)}
+        return count
+
+    def clear(self, incident: Incident) -> None:
+        self._kept.get(incident.vendor, {}).pop(incident.id, None)
+
+
+def read_all(reader: Reader, jobs: list[Inputs], budget: Budget, failures: Failures, counts: dict[str, int],
              record: Callable[..., Any], veto: Callable[..., None]) -> list[Inputs]:
     """Read the write-ups that matter, for every vendor in one queue, and return the inputs with
     the readings added. A write-up that should have been read and was not is named in `unread`."""
     queue = [(place, incident) for place, inputs in enumerate(jobs) if inputs.clause.ok
              for incident in wanted(inputs, assess(inputs))]
     queue.sort(key=lambda item: item[1].created_at, reverse=True)
+    queue.sort(key=lambda item: failures.place(item[1]))
     readings: list[dict[str, Any]] = [{} for _ in jobs]
     unread: list[set[str]] = [set() for _ in jobs]
     for place, incident in queue:
-        vendor = jobs[place].vendor
-        if not reader.cached(incident) and not budget.open:
-            unread[place].add(incident.id)
-            continue
+        vendor, now = jobs[place].vendor, jobs[place].now
+        if not reader.cached(incident):
+            due = failures.next_try(incident)
+            if not budget.open or (due is not None and now < due):
+                unread[place].add(incident.id)
+                continue
         reading = reader.read(vendor, incident)
         if reading is None:
             budget.spend(worked=False)
             counts["reading_failures"] += 1
+            count = failures.add(incident, now)
+            record("READING_FAILED", {
+                "vendor": vendor.id, "incident": incident.id, "hash": incident.content_hash,
+                "error": str(getattr(reader, "last_error", ""))[:160] or "no answer",
+                "failures": count, "not_again_before": iso(failures.next_try(incident) or now)})
             unread[place].add(incident.id)
             continue
         if reading.unusable or reading.doubt_unchecked:
@@ -89,6 +133,7 @@ def read_all(reader: Reader, jobs: list[Inputs], budget: Budget, counts: dict[st
             # Only a real call that worked clears the count of failures. A stored answer says
             # nothing about whether the model can be reached now.
             budget.spend(worked=True)
+            failures.clear(incident)
             counts["readings"] += 1
             receipt = record("READING", reading.receipt)
             if reading.seal is not None:
