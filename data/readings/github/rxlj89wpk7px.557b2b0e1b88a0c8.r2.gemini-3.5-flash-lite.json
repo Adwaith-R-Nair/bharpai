@@ -1,0 +1,60 @@
+{
+ "accepted": 4,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some users",
+  "cause": "vendor",
+  "cause_quote": "This was caused by a bug in our process for replacing control-plane servers in one of our compute clusters.",
+  "windows": [
+   {
+    "end_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs",
+    "end_utc": "2026-11-03T13:51:00Z",
+    "service": "API Requests",
+    "severity": "degraded",
+    "start_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs",
+    "start_utc": "2026-11-03T12:34:00Z"
+   },
+   {
+    "end_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests",
+    "end_utc": "2026-11-03T13:51:00Z",
+    "service": "Pull Requests",
+    "severity": "degraded",
+    "start_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests",
+    "start_utc": "2026-11-03T12:34:00Z"
+   },
+   {
+    "end_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues",
+    "end_utc": "2026-11-03T13:51:00Z",
+    "service": "Issues",
+    "severity": "degraded",
+    "start_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues",
+    "start_utc": "2026-11-03T12:34:00Z"
+   },
+   {
+    "end_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues, and GitHub Copilot",
+    "end_utc": "2026-11-03T13:51:00Z",
+    "service": "Copilot",
+    "severity": "degraded",
+    "start_quote": "between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues, and GitHub Copilot",
+    "start_utc": "2026-11-03T12:34:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "c679078b1ea88e6fca402de17c397fa62bbb329ce90ca18d7022dd6b244be94a",
+ "format": 2,
+ "incident": "rxlj89wpk7px",
+ "incident_hash": "557b2b0e1b88a0c8ee16def1d56682ff4818f0dae1083c3b01f0726f4b796227",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"API Requests\",\n      \"start_utc\": \"2026-11-03T12:34:00Z\",\n      \"end_utc\": \"2026-11-03T13:51:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs\",\n      \"end_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs\"\n    },\n    {\n      \"service\": \"Pull Requests\",\n      \"start_utc\": \"2026-11-03T12:34:00Z\",\n      \"end_utc\": \"2026-11-03T13:51:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests\",\n      \"end_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests\"\n    },\n    {\n      \"service\": \"Issues\",\n      \"start_utc\": \"2026-11-03T12:34:00Z\",\n      \"end_utc\": \"2026-11-03T13:51:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues\",\n      \"end_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues\"\n    },\n    {\n      \"service\": \"Copilot\",\n      \"start_utc\": \"2026-11-03T12:34:00Z\",\n      \"end_utc\": \"2026-11-03T13:51:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues, and GitHub Copilot\",\n      \"end_quote\": \"between 12:34 and 13:51 UTC, some users experienced authentication failures and errors with the REST and GraphQL APIs, pull requests, Issues, and GitHub Copilot\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"This was caused by a bug in our process for replacing control-plane servers in one of our compute clusters.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some users\"\n}",
+ "receipt": {
+  "hash": "92bc728f87ef5b8b8fc4ea0d3c8d552c795990c15cf3d1fb0fc589d34fd19164",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":4,\"answer_sha256\":\"c679078b1ea88e6fca402de17c397fa62bbb329ce90ca18d7022dd6b244be94a\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"557b2b0e1b88a0c8ee16def1d56682ff4818f0dae1083c3b01f0726f4b796227\",\"incident\":\"rxlj89wpk7px\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":8563,\"prompt_sha256\":\"9fbc02065035d6eeb64ba083c5165cbad2c35b0e82a6a3277f75286c26a2f156\",\"prompt_version\":\"r2\",\"proposed\":4,\"tokens_in\":949,\"tokens_out\":736,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T211755Z\",\"ts\":\"2026-12-30T21:17:55Z\"}",
+  "prev": "12ca38ada39b098d51b81115f103045dfebd894f3653d9f648723d1211aece42",
+  "seq": 804,
+  "sig": "5ZwRAfMpkLi5Z8DIfjFh6JCd/xraafj7yyvoB7flGcWGr8r7zX/C4soLdDgXS7UuZnLn0O+1N+zFjakq6pyqBg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

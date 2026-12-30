@@ -1,0 +1,72 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"Workers\" is inside the SLA?",
+ "stop": "MODEL_FAILED",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for the service name Workers to see if it is explicitly mentioned.",
+      "words": "Workers"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for terms defining the covered services.",
+      "words": "Services"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for terms regarding what is excluded or covered.",
+      "words": "Excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 4180,
+   "prompt_sha256": "e5a7c5dcb8c5795afea6c9a736f09008eb1bf6afbc94bf485eb00def2d86b819",
+   "tokens_in": 557,
+   "tokens_out": 140
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for the term Service to see more definitions of the covered service.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the term Enterprise to check if Workers is covered under Enterprise plans.",
+      "words": "Enterprise"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 5760,
+   "prompt_sha256": "78ea382b2d0e4b154a4596ba5d72a8c69383da71dce168880ec81b89adbac298",
+   "tokens_in": 909,
+   "tokens_out": 102
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for more exclusion terms to see if Workers is mentioned there.",
+      "words": "Exclusions"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 7545,
+   "prompt_sha256": "0cd1c4cd9a262d3d034462a7be4e14d80b1c2f33acab17aeb33b1971af779861",
+   "tokens_in": 1037,
+   "tokens_out": 56
+  }
+ ]
+}

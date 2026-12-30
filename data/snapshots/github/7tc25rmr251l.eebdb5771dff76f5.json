@@ -1,0 +1,50 @@
+{
+ "components": [
+  "Actions"
+ ],
+ "created_at": "2026-12-30T20:05:27Z",
+ "id": "7tc25rmr251l",
+ "impact": "minor",
+ "name": "Run start delays for Actions runners",
+ "resolved_at": null,
+ "shortlink": "https://stspg.io/8nth7qgx66br",
+ "updates": [
+  {
+   "at": "2026-12-30T20:05:28Z",
+   "body": "We are investigating reports of degraded performance for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T20:10:16Z",
+   "body": "We are investigating reports of run start delays for self-hosted and larger runners for Actions. We have applied a mitigation and are investigating opportunities to accelerate recovery.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T20:53:41Z",
+   "body": "We are investigating similar impact to standard runners along with self-hosted and larger runners.<br /><br />Delayed runner assignments are caused by a backlog of runner update events awaiting processing. Part of the mitigation of the Actions incident earlier today increased volume of runner update events. The consumers of those events were unable to keep up with the increased event production rate until the source of the increased event production was disabled at 19:36 UTC. Consumers are slowly catching up while we continue to evaluate options to accelerate event processing for faster full mitigation.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  }
+ ],
+ "vendor": "github"
+}
