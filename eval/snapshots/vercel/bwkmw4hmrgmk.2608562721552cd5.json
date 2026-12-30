@@ -1,0 +1,74 @@
+{
+ "components": [
+  "Builds"
+ ],
+ "created_at": "2026-09-18T20:32:36Z",
+ "id": "bwkmw4hmrgmk",
+ "impact": "major",
+ "name": "Elevated Errors Triggering Deployments",
+ "resolved_at": "2026-09-18T21:22:27Z",
+ "shortlink": "https://stspg.io/6c79t86c2xrr",
+ "updates": [
+  {
+   "at": "2026-09-18T20:32:37Z",
+   "body": "We are currently investigating an issue causing increased errors triggering deployments. We'll provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-09-18T20:56:18Z",
+   "body": "We are continuing to investigate an issue causing elevated errors triggering deployments. We'll provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-09-18T21:07:13Z",
+   "body": "The issue has been identified and a fix is being implemented.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-09-18T21:13:28Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-09-18T21:22:27Z",
+   "body": "The issue causing elevated errors triggering deployments has been resolved. \n\nExisting deployments and traffic are unaffected and no action is required.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

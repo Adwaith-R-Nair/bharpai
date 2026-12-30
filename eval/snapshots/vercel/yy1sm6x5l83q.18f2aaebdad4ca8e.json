@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Builds"
+ ],
+ "created_at": "2026-09-28T13:44:29Z",
+ "id": "yy1sm6x5l83q",
+ "impact": "minor",
+ "name": "Build failures and 500 errors for functions using Edge runtime",
+ "resolved_at": "2026-09-28T14:11:29Z",
+ "shortlink": "https://stspg.io/p633qkgvpdsy",
+ "updates": [
+  {
+   "at": "2026-09-28T13:44:30Z",
+   "body": "A small number of customers who built or deployed functions using Edge runtime between 13:01 and 13:11 UTC experienced elevated rates of build failures due to unexpected error. Some builds succeeded but resulted in 500 errors from functions using Edge runtime. Re-deploy functions using Edge runtime to accelerate remediation.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-09-28T14:11:29Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

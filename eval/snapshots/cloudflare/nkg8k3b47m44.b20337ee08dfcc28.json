@@ -1,0 +1,32 @@
+{
+ "components": [
+  "R2"
+ ],
+ "created_at": "2026-12-05T21:28:34Z",
+ "id": "nkg8k3b47m44",
+ "impact": "minor",
+ "name": "Elevated R2 errors for buckets in Western North America",
+ "resolved_at": "2026-12-05T22:13:57Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/nkg8k3b47m44",
+ "updates": [
+  {
+   "at": "2026-12-05T21:28:34Z",
+   "body": "We are investigating an issue where requests to R2 buckets in Western North America may experience elevated error rates.",
+   "changes": [
+    {
+     "name": "R2",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-05T22:13:57Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

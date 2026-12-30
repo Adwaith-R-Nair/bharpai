@@ -1,0 +1,50 @@
+{
+ "components": [
+  "Workflow"
+ ],
+ "created_at": "2026-07-01T16:57:02Z",
+ "id": "kndhly1hl696",
+ "impact": "minor",
+ "name": "Increase in Workflow runs stuck in pending, failed",
+ "resolved_at": "2026-07-01T18:30:29Z",
+ "shortlink": "https://stspg.io/q6nb60k20jgd",
+ "updates": [
+  {
+   "at": "2026-07-01T16:57:03Z",
+   "body": "We've identified an issue where some workflow runs created between June 30 at 22:24 UTC and July 1 at 16:08 UTC may be stuck in a pending state or have reached a failed state. \n\nNew workflow runs are not impacted. We are working on a fix for runs stuck in a pending state and will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Workflow",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-01T17:49:13Z",
+   "body": "We are continuing to work on recovering affected workflow runs that may be stuck in a pending state or have reached a failed state. \n\nNew workflow runs are not impacted.",
+   "changes": [
+    {
+     "name": "Workflow",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-01T18:30:29Z",
+   "body": "The issue affecting workflow runs getting stuck in a pending or failed state has been resolved. New workflow runs after the impact period are unaffected.\n\nAffected workflow runs have been recovered where possible. Runs that could be resumed safely were resumed and runs that could not be resumed safely were transitioned to a cancelled state.",
+   "changes": [
+    {
+     "name": "Workflow",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

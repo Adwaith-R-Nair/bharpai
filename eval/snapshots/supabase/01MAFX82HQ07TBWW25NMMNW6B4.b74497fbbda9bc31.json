@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-12-21T04:30:00Z",
+ "id": "01MAFX82HQ07TBWW25NMMNW6B4",
+ "impact": "minor",
+ "name": "Errors while connecting to projects in eu-west-1 on 21 December",
+ "resolved_at": "2026-12-21T04:30:00Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-21T04:30:00Z",
+   "body": "> From 04:30 to 14:40 UTC on 21 December, some Free Plan projects in the eu-west-1 region where suspended when idle and failed to wake on connecting to these projects. \n> \n> These errors were due to a transient issue in a component of our infrastructure in that region. This issue has since been resolved, and have taken steps to ensure that the issue does not recur. We apologize for any inconvenience.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

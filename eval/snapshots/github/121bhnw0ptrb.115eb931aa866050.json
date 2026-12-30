@@ -1,0 +1,421 @@
+{
+ "components": [
+  "Webhooks",
+  "Issues",
+  "Pull Requests",
+  "Actions"
+ ],
+ "created_at": "2026-12-02T16:26:01Z",
+ "id": "121bhnw0ptrb",
+ "impact": "critical",
+ "name": "Incident with Webhooks and Actions",
+ "resolved_at": "2026-12-02T20:51:24Z",
+ "shortlink": "https://stspg.io/1vhl5mtky7g3",
+ "updates": [
+  {
+   "at": "2026-12-02T16:26:01Z",
+   "body": "We are investigating reports of degraded performance for Actions and Webhooks",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T16:29:48Z",
+   "body": "We are investigating delays with Webhooks and Actions workflows.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T16:34:26Z",
+   "body": "Actions is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T16:50:17Z",
+   "body": "Actions is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T16:55:35Z",
+   "body": "Issues is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T17:02:06Z",
+   "body": "We are experiencing degraded performance for GitHub Actions and Notifications, and delays for webhooks, code scanning, Projects, and fine-grained personal access token creation. Some Actions workflow runs may be delayed or fail to start. We have identified a database-related cause and are working on mitigation. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T17:38:15Z",
+   "body": "We are deploying a fix for delays affecting GitHub Actions, webhooks, Notifications, Issues, Projects and personal access token creation. Some Actions workflow runs may still be delayed or fail to start, and search results in Issues and Projects may be out of date. Impact to GitHub Enterprise Cloud with Data Residency has been mitigated. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T17:42:06Z",
+   "body": "Pull Requests is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T18:13:04Z",
+   "body": "We are adding capacity to address the underlying cause of delays affecting GitHub Actions, Notifications, webhooks, Issues, Projects, pull requests and Slack integration. Some background work has been temporarily paused to prevent loss and will be processed once service recovers, so you may see delays before it catches up. Some Actions workflow runs may still be delayed or fail to start. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T18:23:31Z",
+   "body": "We identified a cascading failure that caused delays across GitHub Actions, Notifications, webhooks, Issues, Projects, pull requests and Slack integration, and we have applied a mitigation. We are gradually allowing traffic back and are seeing recovery. Paused background work will be processed as service recovers, so some delays may continue while it catches up. We will share an estimated time to resolution as soon as we have one.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T18:48:04Z",
+   "body": "Webhook deliveries have recovered. We are continuing to recover GitHub Actions and Notifications, and some lower-priority Actions processing remains temporarily paused to speed up recovery, so some workflow runs may be delayed. Issues, Projects, pull requests and dashboards may show delayed updates while background work catches up. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T19:08:18Z",
+   "body": "Webhooks is operating normally.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T19:12:37Z",
+   "body": "The degradation affecting Actions, Issues and Pull Requests has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-02T19:25:31Z",
+   "body": "Most affected services have recovered, including GitHub Actions, webhooks, code scanning, Issues, Projects, pull requests and dashboards. Notifications are still impacted and we are actively working on recovery. Some workflow-triggering events, including push and pull request events, were not processed during the incident and cannot be replayed automatically. Customers may need to repeat the triggering action by pushing a new commit, updating the pull request, or manually re-running the workflow where applicable. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T19:52:27Z",
+   "body": "GitHub Actions has fully recovered, and most other affected services are recovering. Notifications are still delayed, and we are gradually restoring notification processing. Some workflow-triggering events from earlier in the incident were not processed and may need to be repeated by pushing a new commit, updating the pull request, or re-running the workflow. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T20:31:19Z",
+   "body": "Notifications are now recovering and we are processing the backlog of delayed notifications. Other affected services, including GitHub Actions, have recovered. Some workflow-triggering events from earlier in the incident were not processed and may need to be repeated by pushing a new commit, updating the pull request, or re-running the workflow. We will provide another update within 30 minutes.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-02T20:51:24Z",
+   "body": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed. Actions recovered by 19:42 UTC, and notification delivery recovered shortly after 23:00 UTC. Some push and pull request events expired before Actions could process them and could not be replayed. If an expected workflow never started, you’ll need to trigger it again.<br /><br />Connections to an internal service that helps manage database load failed. Automatic retries added load, and background jobs backed up. The incident was mitigated by limiting inbound connections to the service, scaling up underlying infrastructure, and slowing or pausing background jobs to help the system catch up. The contributing factor to this incident was a combination of under provisioned infrastructure and aggressive retries policies that combined saturated the system.<br />To prevent reoccurrence, we’re adopting more resilient retry mechanisms, improving monitoring to detect this pattern sooner, and improving self-healing capabilities in the platform.<br />",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

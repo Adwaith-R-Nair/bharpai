@@ -1,0 +1,24 @@
+{
+ "components": [],
+ "created_at": "2026-11-12T14:48:12Z",
+ "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
+ "impact": "minor",
+ "name": "Storage request degradation in eu-west-1",
+ "resolved_at": "2026-11-12T14:56:11Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-11-12T14:48:12Z",
+   "body": "Between 14:14-14:18 UTC and 14:25-14:29, Storage requests may have been slow or aborted in the eu-west-1 region. This issue has been resolved and we do not expect recurrence. We are monitoring the region.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-12T14:56:11Z",
+   "body": "We have mitigated the issue with the Storage service and we have not observed any further issues during our monitoring period. We consider this incident to be resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

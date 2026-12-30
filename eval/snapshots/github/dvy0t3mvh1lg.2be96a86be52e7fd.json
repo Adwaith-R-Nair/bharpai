@@ -1,0 +1,247 @@
+{
+ "components": [
+  "Webhooks",
+  "Actions",
+  "Pages",
+  "Copilot"
+ ],
+ "created_at": "2026-11-11T20:48:12Z",
+ "id": "dvy0t3mvh1lg",
+ "impact": "critical",
+ "name": "Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
+ "resolved_at": "2026-11-11T21:21:39Z",
+ "shortlink": "https://stspg.io/jdjlq5zjyl48",
+ "updates": [
+  {
+   "at": "2026-11-11T20:48:12Z",
+   "body": "We are investigating reports of degraded availability for Pages",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-11T20:48:25Z",
+   "body": "Actions is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-11T20:48:46Z",
+   "body": "Webhooks is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-11T20:56:26Z",
+   "body": "Pages is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "major_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-11T20:56:49Z",
+   "body": "We’re investigating issues impacting multiple GitHub products including Actions, Pages, and Copilot products.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-11T20:57:40Z",
+   "body": "Copilot is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Copilot",
+     "new": "major_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-11T21:07:24Z",
+   "body": "The degradation affecting Actions, Copilot, Pages and Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "major_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "major_outage"
+    },
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "major_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-11T21:07:26Z",
+   "body": "We’re seeing recovery across all services and continuing to monitor. The backlog of Actions jobs are being processed. We’ll update when we see full recovery.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-11T21:21:32Z",
+   "body": "The backlog of Actions jobs has been fully processed. We’re observing full recovery across all impacted services.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-11T21:21:39Z",
+   "body": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features, including Code Review. GitHub Pages builds were also delayed.<br /><br />Nearly all GitHub Actions runs triggered between 20:18 and 20:55 UTC were delayed or failed, leaving approximately 3.4 million partially created runs that are being canceled. No GitHub Pages deployments completed during the incident. In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded; those deliveries reached their destinations but remain unavailable to view or redeliver. Between approximately 20:20 and 21:00 UTC, Copilot code review on github.com completed 87% fewer reviews than normal and some other Copilot features were also unavailable.<br /><br />The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services. Per Cosmos’s RCA, a configuration change to the Central US gateways exposed a latent race condition under a specific high-load traffic pattern, causing gateway crashes and health-probe failures. Cosmos mitigated by rolling back the change. Service health recovered around 21:02 UTC, and the queued Actions backlog finished processing by 21:21 UTC.<br /><br />Our follow-up work focuses on validating regional database failover across affected services and developing tested recovery procedures. We are also improving recovery tools to quickly clear stuck Actions checks and runs after incidents so they do not remain uncancelable or block pull request merges.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Copilot",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

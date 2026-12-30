@@ -1,0 +1,30 @@
+{
+ "components": [],
+ "created_at": "2026-12-16T16:20:39Z",
+ "id": "228mnyxy3xlo",
+ "impact": "minor",
+ "name": "Magic Transit packet loss in São Paulo",
+ "resolved_at": "2026-12-16T18:12:19Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/228mnyxy3xlo",
+ "updates": [
+  {
+   "at": "2026-12-16T16:20:39Z",
+   "body": "Cloudflare has identified an issue affecting Magic Transit customers with Advanced TCP Protection enabled whose traffic is served from our São Paulo, Brazil (GRU) data centers. Since approximately 10:20 UTC on December 16, affected customers may see intermittent packet loss, TCP connection timeouts and increased latency for traffic passing through this location. Traffic in other locations is not affected.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-16T16:51:10Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-16T18:12:19Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

@@ -1,0 +1,54 @@
+{
+ "components": [],
+ "created_at": "2026-12-27T17:09:16Z",
+ "id": "01MAW7MQ44VZY83863VYA4Y06N",
+ "impact": "minor",
+ "name": "Customer Login Issues",
+ "resolved_at": "2026-12-27T19:02:30Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-27T17:09:16Z",
+   "body": "Some customers are unable to login using SAML. We are investigating",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-27T17:18:33Z",
+   "body": "We have identified the cause of the issues and are working on a fix.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-27T17:55:23Z",
+   "body": "A fix has been developed and is being reviewed for deployment.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-27T18:26:39Z",
+   "body": "We are deploying a fix now.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-27T18:31:51Z",
+   "body": "The fix has been implemented and login capabilities are recovering. We will monitor to ensure that all degraded login issues resolve.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-27T18:39:01Z",
+   "body": "Login problems are now resolved. We will continue to monitor.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-27T19:02:30Z",
+   "body": "Login is working as expected.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

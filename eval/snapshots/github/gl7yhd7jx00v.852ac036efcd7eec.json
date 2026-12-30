@@ -1,0 +1,74 @@
+{
+ "components": [
+  "Webhooks"
+ ],
+ "created_at": "2026-11-12T18:43:13Z",
+ "id": "gl7yhd7jx00v",
+ "impact": "minor",
+ "name": "Incident with Webhooks API",
+ "resolved_at": "2026-11-12T19:33:54Z",
+ "shortlink": "https://stspg.io/ns57pv7lmynl",
+ "updates": [
+  {
+   "at": "2026-11-12T18:43:13Z",
+   "body": "We are investigating reports of degraded performance for Webhooks",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T18:52:18Z",
+   "body": "Webhooks API is experiencing timeouts and errors impacting about 1% of customer traffic. We are working through possible mitigation strategies.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T19:20:08Z",
+   "body": "Webhooks API has traffic has recovered. We will continue to monitor for stability.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-12T19:20:14Z",
+   "body": "The degradation affecting Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-12T19:33:54Z",
+   "body": "On November 12, 2026, between 17:59 UTC and 19:05 UTC, the GitHub Webhooks API experienced elevated latency and timeouts. During this time, about 1.23% of Webhooks API requests were slower than normal or timed out, peaking at about 3.63% of requests for a short period. 0.14% of webhook API requests failed during the incident. Webhook deliveries were unaffected. We traced the slow responses to elevated latency in an upstream database service that the Webhooks API depends on. Latency returned to normal at 19:05 UTC, and we continued to monitor until we resolved the incident at 19:33 UTC. We are working with our database provider to understand the cause and are improving our playbooks to detect degradations more quickly.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

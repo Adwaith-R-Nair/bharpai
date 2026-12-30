@@ -1,0 +1,1167 @@
+{
+ "components": [
+  "Git Operations",
+  "Webhooks",
+  "API Requests",
+  "Issues",
+  "Pull Requests",
+  "Actions",
+  "Packages",
+  "Pages"
+ ],
+ "created_at": "2026-11-25T15:55:19Z",
+ "id": "qn8mfv6q5hlx",
+ "impact": "critical",
+ "name": "Investigating degraded experiences across GitHub products",
+ "resolved_at": "2026-11-25T16:52:16Z",
+ "shortlink": "https://stspg.io/5qj9j0p5g4cr",
+ "updates": [
+  {
+   "at": "2026-11-25T15:55:19Z",
+   "body": "We are investigating reports of degraded performance for Actions and Webhooks",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T15:56:50Z",
+   "body": "Pull Requests is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T15:57:42Z",
+   "body": "Pages is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T15:58:08Z",
+   "body": "Issues is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T15:58:49Z",
+   "body": "Issues is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:05:03Z",
+   "body": "Git Operations is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:05:17Z",
+   "body": "Pull Requests is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:07:28Z",
+   "body": "Actions is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:07:50Z",
+   "body": "Issues is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:08:13Z",
+   "body": "Packages is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:08:45Z",
+   "body": "Git Operations is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:10:04Z",
+   "body": "Pull Requests is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:11:14Z",
+   "body": "Pages is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:14:11Z",
+   "body": "We are investigating increased failures due to high database load and are working on mitigations to reduce load and restore service.",
+   "changes": [
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:21:25Z",
+   "body": "API Requests is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Git Operations",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:25:34Z",
+   "body": "The degradation affecting Git Operations has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:25:42Z",
+   "body": "We’ve updated our database load distribution and are starting to see recovery. We are continuing to monitor.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:28:29Z",
+   "body": "The degradation affecting Pages has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "major_outage",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:28:37Z",
+   "body": "Issues is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "major_outage"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:31:10Z",
+   "body": "Pull Requests is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:32:46Z",
+   "body": "The degradation affecting Issues has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:33:37Z",
+   "body": "The degradation affecting API Requests has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-25T16:36:44Z",
+   "body": "The degradation affecting Actions, Packages, Pull Requests and Webhooks has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Packages",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-25T16:44:15Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Packages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-25T16:45:50Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Packages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-25T16:47:14Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Packages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-25T16:48:10Z",
+   "body": "The degradation has been mitigated. We are monitoring to ensure stability.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Packages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-25T16:52:16Z",
+   "body": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded. Customers encountered errors or delays using Git operations over SSH, Issues, Pull Requests, Actions, Webhooks, and the GitHub API. Between 15:43 and 16:21 UTC, server errors averaged 3.92% of web application requests, peaking at 17.3%. API errors averaged 2.09% and peaked at 4.4% during that same interval.<br /><br />A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy. The proxy remained saturated after the database resumed processing, causing requests to fail or time out.<br /><br />We paused background work to reduce load, then initiated a failover to another database primary at 16:19 UTC. This cleared the connection backlog, and services recovered progressively through 16:36 UTC.<br /><br />We have shortened database connection-wait timeouts and reduced connection retry limits to help prevent similar backlogs. We are also strengthening background-write throttling and improving incident response procedures to identify and mitigate similar issues more quickly.",
+   "changes": [
+    {
+     "name": "API Requests",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Issues",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Git Operations",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Webhooks",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Packages",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

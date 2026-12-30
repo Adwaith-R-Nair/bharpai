@@ -1,0 +1,48 @@
+{
+ "components": [],
+ "created_at": "2026-12-01T21:27:08Z",
+ "id": "r2ffm5ty5sfc",
+ "impact": "major",
+ "name": "Increased latency for GitHub notifications",
+ "resolved_at": "2026-12-01T23:12:41Z",
+ "shortlink": "https://stspg.io/y5qt5d0rtsxh",
+ "updates": [
+  {
+   "at": "2026-12-01T21:27:08Z",
+   "body": "We are investigating reports of impacted performance for some GitHub services.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T21:30:12Z",
+   "body": "We’re investigating increased latency affecting GitHub notifications. We’ll share updates as we learn more.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T22:07:58Z",
+   "body": "We’re continuing to investigate increased latency affecting GitHub notifications. Updates will be provided as we learn more.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T22:51:24Z",
+   "body": "We identified the source of increased GitHub notifications latency and are implementing a mitigation. We will provide another update as more progress is available.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T23:12:34Z",
+   "body": "The issue causing increased latency for GitHub notifications has been resolved, and service has returned to normal.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-01T23:12:41Z",
+   "body": "On December 1, 2026, between 19:45 and 23:15 UTC, notifications on GitHub were delayed. At the peak, the median delivery delay was about 44 minutes. During the worst part of the incident, about 24% of notifications were delivered within 10 minutes. The delays happened because a database cluster that stores notification subscription data ran out of available connections after a configuration change to our database throttling system. We rolled back the configuration change and added worker capacity, and all delayed notifications were delivered by 23:15 UTC. We are reducing database contention in notification subscription processing and improving how we validate database throttling changes in order to detect this condition earlier.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

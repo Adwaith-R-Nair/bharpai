@@ -3,6 +3,7 @@
     python eval/run_eval.py bundle <data dir>   write the logs for the labeller
     python eval/run_eval.py read   <data dir>   run the reader once on the held-out incidents
     python eval/run_eval.py score  <data dir>   compare with the labels, write report.json
+    python eval/run_eval.py checks <data dir>   what the code checks removed, write checks.json
 
 The split is fixed in split.json (see split.py). The reader's raw answers are kept
 in eval/answers/ so anyone can re-run the checks and the scoring without a model.
@@ -99,6 +100,9 @@ def score(data: Path) -> None:
         "rows": rows,
     }
     out = HERE / (sys.argv[3] if len(sys.argv) > 3 else "report.json")
+    if out.exists():
+        # The first score is the one that counts. A later run must name a new file.
+        raise SystemExit(f"{out.name} already exists and is never overwritten; pass another file name")
     out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "rows"}, indent=1))
     for row in rows:
@@ -106,5 +110,47 @@ def score(data: Path) -> None:
             print("DIFF", row["key"], "| unsupported", row["unsupported"], "| missed", row["missed"])
 
 
+def checks(data: Path) -> None:
+    """What the code checks changed: the model's raw proposals against what survived them."""
+    labels = {row["key"]: {(a, b) for a, b in row["windows"]}
+              for row in json.loads((HERE / "labels.json").read_text(encoding="utf-8"))["labels"]}
+    rd = reader.GeminiReader(HERE / "answers")
+    raw_total = raw_match = kept_total = kept_match = unreadable = 0
+    blocked = []
+    for key in SPLIT["held_out_ids"]:
+        incident = load(data, key)
+        path = rd._path(incident)
+        answer = json.loads(path.read_text(encoding="utf-8"))["answer"]
+        want = labels.get(key, set())
+        raw = set()
+        for item in answer.get("windows") or []:
+            try:
+                start = feeds.parse_time(item.get("start_utc"), "start")
+                end = feeds.parse_time(item.get("end_utc"), "end")
+            except feeds.FeedError:
+                unreadable += 1
+                continue
+            raw.add((feeds.iso(start), feeds.iso(end)))
+        kept = {(w["start"], w["end"]) for w in reader.check(VENDORS[incident.vendor], incident, answer).accepted}
+        raw_total += len(raw)
+        raw_match += len(raw & want)
+        kept_total += len(kept)
+        kept_match += len(kept & want)
+        for pair in sorted(raw - kept):
+            blocked.append({"key": key, "window": list(pair), "labelled": pair in want})
+    out = {
+        "what": "distinct start and end pairs, before and after the code checks, on the held-out answers",
+        "model_raw": {"windows": raw_total, "match_a_label": raw_match,
+                      "pct": round(100 * raw_match / raw_total, 1) if raw_total else None},
+        "after_checks": {"windows": kept_total, "match_a_label": kept_match,
+                         "pct": round(100 * kept_match / kept_total, 1) if kept_total else None},
+        "unreadable_times": unreadable,
+        "blocked_by_checks": blocked,
+        "blocked_that_were_labelled": sum(1 for row in blocked if row["labelled"]),
+    }
+    (HERE / "checks.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"bundle": bundle, "read": read, "score": score}[sys.argv[1]](Path(sys.argv[2]))
+    {"bundle": bundle, "read": read, "score": score, "checks": checks}[sys.argv[1]](Path(sys.argv[2]))

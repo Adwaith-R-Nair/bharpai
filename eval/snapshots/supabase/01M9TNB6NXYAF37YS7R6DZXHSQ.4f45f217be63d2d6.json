@@ -1,0 +1,36 @@
+{
+ "components": [],
+ "created_at": "2026-12-14T16:14:34Z",
+ "id": "01M9TNB6NXYAF37YS7R6DZXHSQ",
+ "impact": "minor",
+ "name": "Logs and Metrics Issues",
+ "resolved_at": "2026-12-14T17:31:43Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-14T16:14:34Z",
+   "body": "Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there. We are investigating.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-14T16:25:23Z",
+   "body": "We have identified the cause of the problem and implementing a fix.",
+   "changes": [],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-14T16:59:04Z",
+   "body": "Logs ingestion and metrics have returned to normal. We will continue to monitor.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-14T17:31:43Z",
+   "body": "All logs and metrics operations have returned to normal.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}
