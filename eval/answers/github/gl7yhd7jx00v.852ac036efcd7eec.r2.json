@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "about 1.23% of Webhooks API requests were slower than normal or timed out",
+  "cause": "third_party",
+  "cause_quote": "elevated latency in an upstream database service that the Webhooks API depends on.",
+  "windows": [
+   {
+    "end_quote": "Latency returned to normal at 19:05 UTC",
+    "end_utc": "2026-11-12T19:05:00Z",
+    "service": "Webhooks",
+    "severity": "degraded",
+    "start_quote": "between 17:59 UTC and 19:05 UTC, the GitHub Webhooks API experienced elevated latency and timeouts",
+    "start_utc": "2026-11-12T17:59:00Z"
+   }
+  ]
+ },
+ "incident": "gl7yhd7jx00v",
+ "incident_hash": "852ac036efcd7eec86f9b95ba78d9210df8aa0b395ac740a23472a9ff2185d7f",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

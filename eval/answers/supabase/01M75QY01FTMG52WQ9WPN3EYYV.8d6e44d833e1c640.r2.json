@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "third_party",
+  "cause_quote": "along with our upstream provider.",
+  "windows": []
+ },
+ "incident": "01M75QY01FTMG52WQ9WPN3EYYV",
+ "incident_hash": "8d6e44d833e1c640e59053467eb37be697617e07692c7455f1aa74db1c041ae3",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

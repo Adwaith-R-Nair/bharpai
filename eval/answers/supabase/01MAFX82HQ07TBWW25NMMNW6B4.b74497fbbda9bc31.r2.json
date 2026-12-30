@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "free_plan_only",
+  "audience_quote": "some Free Plan projects",
+  "cause": "vendor",
+  "cause_quote": "due to a transient issue in a component of our infrastructure in that region",
+  "windows": [
+   {
+    "end_quote": "From 04:30 to 14:40 UTC on 21 December, some Free Plan projects",
+    "end_utc": "2026-12-21T14:40:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "From 04:30 to 14:40 UTC on 21 December, some Free Plan projects",
+    "start_utc": "2026-12-21T04:30:00Z"
+   }
+  ]
+ },
+ "incident": "01MAFX82HQ07TBWW25NMMNW6B4",
+ "incident_hash": "b74497fbbda9bc31063723f21027f42b221bdc29115dd38b34bd408fa6f80d14",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

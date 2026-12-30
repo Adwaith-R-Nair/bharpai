@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Customers using Vercel KMS, Connect, Passport, or the Snowflake V0 Integration",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "j6cdljvmf2wf",
+ "incident_hash": "793d958fa23d422d322f5fe71c7de799fb19251f921393ee2d8f07e6fc8cbd3f",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

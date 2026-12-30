@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Users may have seen an increase in HTTP errors.",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "and 11:00 UTC",
+    "end_utc": "2026-12-13T11:00:00Z",
+    "service": "Network",
+    "severity": "degraded",
+    "start_quote": "between 10:56",
+    "start_utc": "2026-12-13T10:56:00Z"
+   }
+  ]
+ },
+ "incident": "21nr44vfl9we",
+ "incident_hash": "f111ea4c5cd6c254f873705ea8d116b257d8c450c9c5594d1c9a0f26229d61db",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

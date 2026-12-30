@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "This occurred between 12:12 and 14:12 UTC.",
+    "end_utc": "2026-12-09T14:12:00Z",
+    "service": "Los Angeles, United States - (LAX)",
+    "severity": "degraded",
+    "start_quote": "This occurred between 12:12 and 14:12 UTC.",
+    "start_utc": "2026-12-09T12:12:00Z"
+   }
+  ]
+ },
+ "incident": "t434k4xonhkg",
+ "incident_hash": "bf2325dc3511a61b7ccd290c2862208daa3201ba357e90b07594671fd7eb786c",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

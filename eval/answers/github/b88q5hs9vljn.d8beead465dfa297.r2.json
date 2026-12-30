@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "A brief network disruption in one of our regions overloaded the internal DNS service in several of our application clusters.",
+  "windows": [
+   {
+    "end_quote": "Service recovered automatically by 15:51 UTC.",
+    "end_utc": "2026-12-10T15:51:00Z",
+    "service": "API Requests",
+    "severity": "degraded",
+    "start_quote": "between 15:47 and 15:51 UTC",
+    "start_utc": "2026-12-10T15:47:00Z"
+   }
+  ]
+ },
+ "incident": "b88q5hs9vljn",
+ "incident_hash": "d8beead465dfa29731b609aab9404eae3d44ce9c860e1ab992b207de5ab4d9b5",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

@@ -1,0 +1,25 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some customers may experience failed Builds",
+  "cause": "vendor",
+  "cause_quote": "A rollback is in progress to mitigate this issue.",
+  "windows": [
+   {
+    "end_quote": "2026-07-10T23:28:43Z resolved",
+    "end_utc": "2026-07-10T23:28:43Z",
+    "service": "Builds",
+    "severity": "unavailable",
+    "start_quote": "beginning at 21:05 UTC.",
+    "start_utc": "2026-07-10T21:05:00Z"
+   }
+  ]
+ },
+ "incident": "j0ll7yc1jscj",
+ "incident_hash": "a96a207eb3f737ceff6753a3112932600d4557eb2ce107a5d790b2a733c641e5",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 1
+}

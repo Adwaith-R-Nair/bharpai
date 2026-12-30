@@ -1,0 +1,81 @@
+{
+ "accepted": 7,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "third_party",
+  "cause_quote": "The disruption was caused by an Azure Cosmos DB regional outage affecting database accounts used by these services.",
+  "windows": [
+   {
+    "end_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts",
+    "end_utc": "2026-11-11T21:02:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts",
+    "start_utc": "2026-11-11T20:05:00Z"
+   },
+   {
+    "end_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays",
+    "end_utc": "2026-11-11T21:02:00Z",
+    "service": "Webhooks",
+    "severity": "degraded",
+    "start_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays",
+    "start_utc": "2026-11-11T20:05:00Z"
+   },
+   {
+    "end_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests",
+    "end_utc": "2026-11-11T21:02:00Z",
+    "service": "API Requests",
+    "severity": "degraded",
+    "start_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests",
+    "start_utc": "2026-11-11T20:05:00Z"
+   },
+   {
+    "end_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features",
+    "end_utc": "2026-11-11T21:02:00Z",
+    "service": "Copilot",
+    "severity": "unavailable",
+    "start_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts, webhook errors and delivery delays, slower GitHub Apps API requests, and reduced availability of Copilot features",
+    "start_utc": "2026-11-11T20:05:00Z"
+   },
+   {
+    "end_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts... GitHub Pages builds were also delayed.",
+    "end_utc": "2026-11-11T21:02:00Z",
+    "service": "Pages",
+    "severity": "degraded",
+    "start_quote": "On November 11, 2026, from 20:05 to 21:02 UTC, customers experienced delayed or failed Actions workflow starts... GitHub Pages builds were also delayed.",
+    "start_utc": "2026-11-11T20:05:00Z"
+   },
+   {
+    "end_quote": "Nearly all GitHub Actions runs triggered between 20:18 and 20:55 UTC were delayed or failed",
+    "end_utc": "2026-11-11T20:55:00Z",
+    "service": "Actions",
+    "severity": "unavailable",
+    "start_quote": "Nearly all GitHub Actions runs triggered between 20:18 and 20:55 UTC were delayed or failed",
+    "start_utc": "2026-11-11T20:18:00Z"
+   },
+   {
+    "end_quote": "In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded",
+    "end_utc": "2026-11-11T20:50:00Z",
+    "service": "Webhooks",
+    "severity": "unavailable",
+    "start_quote": "In the Central US data residency stamp, between 20:06 and 20:50 UTC, about 63% of webhook API requests failed and 27% of deliveries were not recorded",
+    "start_utc": "2026-11-11T20:06:00Z"
+   },
+   {
+    "end_quote": "Between approximately 20:20 and 21:00 UTC, Copilot code review on github.com completed 87% fewer reviews than normal and some other Copilot features were also unavailable.",
+    "end_utc": "2026-11-11T21:00:00Z",
+    "service": "Copilot",
+    "severity": "unavailable",
+    "start_quote": "Between approximately 20:20 and 21:00 UTC, Copilot code review on github.com completed 87% fewer reviews than normal and some other Copilot features were also unavailable.",
+    "start_utc": "2026-11-11T20:20:00Z"
+   }
+  ]
+ },
+ "incident": "dvy0t3mvh1lg",
+ "incident_hash": "2be96a86be52e7fd3e198ffa1ce6bb92f25ed784acbabe7c948681a1e8b356bf",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 1
+}

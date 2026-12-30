@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some customers",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "03:04 UTC",
+    "end_utc": "2026-12-23T03:04:00Z",
+    "service": "CDN/Cache",
+    "severity": "degraded",
+    "start_quote": "Between 02:22",
+    "start_utc": "2026-12-23T02:22:00Z"
+   }
+  ]
+ },
+ "incident": "hbkppuwxmyjw",
+ "incident_hash": "8a3aac2c4544452821d8d780665e62f30226bd87264766cb1eac4424cd3f1ef0",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

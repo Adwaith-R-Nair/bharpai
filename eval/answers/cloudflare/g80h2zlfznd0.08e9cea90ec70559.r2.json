@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Customers using the Dashboard",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "g80h2zlfznd0",
+ "incident_hash": "08e9cea90ec705590e0ae36223ea63c1d85b43a42b98bf85cc6a10d0f412a118",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some workflow runs",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "and July 1 at 16:08 UTC may be stuck in a pending state or have reached a failed state.",
+    "end_utc": "2026-07-01T16:08:00Z",
+    "service": "Workflow",
+    "severity": "unavailable",
+    "start_quote": "workflow runs created between June 30 at 22:24 UTC",
+    "start_utc": "2026-06-30T22:24:00Z"
+   }
+  ]
+ },
+ "incident": "kndhly1hl696",
+ "incident_hash": "641553d5b29ac0c4bb15d576b7314b29901486de34e5ef15b320e7ac8c3b3b18",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

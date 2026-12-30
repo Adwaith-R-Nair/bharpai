@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "01M8TV6JPZPD1B5X3C7F9CG8YY",
+ "incident_hash": "6ca495f3fa2a7184cccafc83d43eee961b3a1772c55c8fa001e49676e763eda8",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "workflows on self-hosted runners were unaffected.",
+  "cause": "third_party",
+  "cause_quote": "Disruption with some GitHub services due to Docker outage",
+  "windows": [
+   {
+    "end_quote": "image pull failure rates returned to normal by 21:22 UTC.",
+    "end_utc": "2026-12-16T21:22:00Z",
+    "service": "Actions",
+    "severity": "unavailable",
+    "start_quote": "from approximately 20:16 to 21:22 UTC, Docker operations on GitHub-hosted runners failed at an elevated rate",
+    "start_utc": "2026-12-16T20:16:00Z"
+   }
+  ]
+ },
+ "incident": "d3qyz0m9fr1n",
+ "incident_hash": "0cf65cbee2605690ca3ebe0b7682cffedf96c9da5acbb5f850926b56608076eb",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

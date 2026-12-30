@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "5% of workflow runs failed",
+  "cause": "vendor",
+  "cause_quote": "A node within one of our Redis clusters responsible for orchestrating workflow runs became unresponsive",
+  "windows": [
+   {
+    "end_quote": "between 03:01 UTC and 03:32 UTC",
+    "end_utc": "2026-11-29T03:32:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "between 03:01 UTC and 03:32 UTC",
+    "start_utc": "2026-11-29T03:01:00Z"
+   }
+  ]
+ },
+ "incident": "0fj57jwq889s",
+ "incident_hash": "e9ac5f09c8d8c84c2df500fa54d25e2e51956c0cf5600284d8b3caf369f3ed94",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

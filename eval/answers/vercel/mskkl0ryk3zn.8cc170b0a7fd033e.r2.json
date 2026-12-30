@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "A subset of deployments created under the Hobby plan teams",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "Jul 17, 2026 14:10 UTC",
+    "end_utc": "2026-07-17T14:10:00Z",
+    "service": "Functions",
+    "severity": "unavailable",
+    "start_quote": "Jul 17, 2026 10:18",
+    "start_utc": "2026-07-17T10:18:00Z"
+   }
+  ]
+ },
+ "incident": "mskkl0ryk3zn",
+ "incident_hash": "8cc170b0a7fd033e7805c8450c64bf82be6bebe855750c5e491cdbab25c1af2b",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

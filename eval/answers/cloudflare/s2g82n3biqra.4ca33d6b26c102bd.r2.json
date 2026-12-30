@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "congestion",
+  "windows": [
+   {
+    "end_quote": "-07:43 UTC",
+    "end_utc": "2026-12-08T07:43:00Z",
+    "service": "Auckland, New Zealand - (AKL)",
+    "severity": "degraded",
+    "start_quote": "Between 07:16",
+    "start_utc": "2026-12-08T07:16:00Z"
+   }
+  ]
+ },
+ "incident": "s2g82n3biqra",
+ "incident_hash": "4ca33d6b26c102bd8c9574b5de0cf6cdbbf597fc1020da1f5442ea4d4fca610f",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

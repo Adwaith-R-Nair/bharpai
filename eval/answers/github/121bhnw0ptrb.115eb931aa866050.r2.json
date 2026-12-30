@@ -1,0 +1,33 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "The contributing factor to this incident was a combination of under provisioned infrastructure and aggressive retries policies that combined saturated the system.",
+  "windows": [
+   {
+    "end_quote": "Actions recovered by 19:42 UTC",
+    "end_utc": "2026-12-02T19:42:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start.",
+    "start_utc": "2026-12-02T16:00:00Z"
+   },
+   {
+    "end_quote": "Webhooks is operating normally.",
+    "end_utc": "2026-12-02T19:08:18Z",
+    "service": "Webhooks",
+    "severity": "degraded",
+    "start_quote": "On December 2, 2026, starting around 16:00 UTC, GitHub Actions workflows were delayed or did not start. Webhook delivery, notifications, search updates, code scanning results, and Projects automations were also delayed.",
+    "start_utc": "2026-12-02T16:00:00Z"
+   }
+  ]
+ },
+ "incident": "121bhnw0ptrb",
+ "incident_hash": "115eb931aa86605050265035e784b20a8f5d29e7fc8c10780cb9130ac51711c6",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 1
+}

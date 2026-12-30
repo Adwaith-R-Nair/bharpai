@@ -1,0 +1,33 @@
+{
+ "accepted": 2,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "an average of 26% of webhook deliveries were delayed",
+  "cause": "vendor",
+  "cause_quote": "The incident was caused by a degraded host that had slowed one of the cluster's Kafka brokers since November 7.",
+  "windows": [
+   {
+    "end_quote": "the backlog cleared by 11:40 UTC.",
+    "end_utc": "2026-11-09T11:40:00Z",
+    "service": "Webhooks",
+    "severity": "degraded",
+    "start_quote": "from 09:23 to 11:40 UTC, one of our job queue clusters was degraded, delaying webhook deliveries",
+    "start_utc": "2026-11-09T09:23:00Z"
+   },
+   {
+    "end_quote": "the backlog cleared by 11:40 UTC.",
+    "end_utc": "2026-11-09T11:40:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "from 09:23 to 11:40 UTC, one of our job queue clusters was degraded, delaying webhook deliveries, Actions workflow runs",
+    "start_utc": "2026-11-09T09:23:00Z"
+   }
+  ]
+ },
+ "incident": "xxb3l2bm76dr",
+ "incident_hash": "0b5baccc7f7e713169bf894dbc14be4154b6ab9480d544ab6743a0bfd0a21d96",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "github",
+ "vetoed": 0
+}

@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for projects in ap-southeast-1",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "01M9TNB6NXYAF37YS7R6DZXHSQ",
+ "incident_hash": "4f45f217be63d2d66a4e4749ae9f434a9151c11b2db8c127892e67e5b37aa46d",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}
