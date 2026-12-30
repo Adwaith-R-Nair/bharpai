@@ -1,0 +1,66 @@
+{
+ "goal": "CHECK_SCOPE",
+ "incidents": [],
+ "prompt_version": "i1",
+ "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"R2\" is inside the SLA?",
+ "stop": "MODEL_FAILED",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for the term R2 in the SLA to see if it is mentioned directly.",
+      "words": "R2"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the word Covered in the SLA to locate service definitions.",
+      "words": "Covered"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the word Services in the SLA to find service definitions.",
+      "words": "Services"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for the word Excluded in the SLA to check for exclusions.",
+      "words": "Excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1022,
+   "prompt_sha256": "19eafd70d37533a551e3186b132b0e9f48e033c9d0fd2ab54f8110b372ca4e83",
+   "tokens_in": 556,
+   "tokens_out": 115
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for storage to see if R2 or object storage is mentioned in the SLA.",
+      "words": "storage"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for object to find object storage references.",
+      "words": "object"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for product to see if specific products are listed.",
+      "words": "product"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1038,
+   "prompt_sha256": "042d7627dd446b06fddc22f302e44c7bdcbd34ec9292ba13af0454c0a2ca47fc",
+   "tokens_in": 951,
+   "tokens_out": 139
+  }
+ ]
+}

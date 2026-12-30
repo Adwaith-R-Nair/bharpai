@@ -5,25 +5,25 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 19
  },
- "generated_at": "2026-12-30T22:10:16Z",
+ "generated_at": "2026-12-30T22:42:18Z",
  "ledger": {
-  "head": "6a7298b31e0d19344ddac6fc3ebf4f7ae323f72cd1685539927233359e668d5a",
+  "head": "7dd61e6dce5fd6e421dcedd31c25298446865b26ddea56edcfd53f1fc105e67b",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 847
+  "receipts": 862
  },
  "model": {
-  "calls": 2,
+  "calls": 0,
   "enabled": true,
-  "failures": 1,
-  "last_error": "model call failed: HTTP 429",
+  "failures": 0,
+  "last_error": "",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
   "readings_total": 75,
   "windows_accepted": 59,
   "windows_vetoed": 17
  },
- "run": "20261230T221016Z",
+ "run": "20261230T224218Z",
  "runs": [
   {
    "cases": 24,
@@ -609,9 +609,24 @@
    "trigger": "timer",
    "ts": "2026-12-30T22:10:16Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 1,
+   "duration_ms": 95500,
+   "investigator_calls": 9,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 15,
+   "run": "20261230T224218Z",
+   "seq": 862,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2026-12-30T22:42:18Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 39,
+ "runs_total": 40,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -634,7 +649,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
+    "page_sha256": "7405d9d1e2aafc57deacee6f0bb2b1edd334edf29c193a3d9502c6db6e3cb67b",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -704,7 +719,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "de23edc5251128baee3ab4a2f0cd67c928ce051683da25197d2b89525a503b76",
+    "page_sha256": "2ec4119dc2bcce549f20b3cde534d2a286c4d8fddd840430b24bca06b39dee8d",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
@@ -740,7 +755,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "918f342aa61ed76982461a9d99b619cadc9f67a2dde5e9bd8e88fb9c38ce7a67",
+    "page_sha256": "4c5f1418809e97e5383043363a52b3ac6c6ef362dece8f5c4633fedc6eaf5806",
     "reason": "OK",
     "source": "live",
     "text_url": "https://supabase.com/sla",

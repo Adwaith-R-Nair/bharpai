@@ -67,6 +67,22 @@
    "prompt_sha256": "0cd1c4cd9a262d3d034462a7be4e14d80b1c2f33acab17aeb33b1971af779861",
    "tokens_in": 1037,
    "tokens_out": 56
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for the word Exclusions to find excluded services or conditions in the SLA.",
+      "words": "Exclusions"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1628,
+   "prompt_sha256": "83432fb9d3cfb450360dd37a59225cfc20f27f5331ee7d85d96d7a162600d82b",
+   "tokens_in": 1091,
+   "tokens_out": 59
   }
  ]
 }
