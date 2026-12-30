@@ -1,0 +1,372 @@
+// Bharpai dashboard. Static: reads files the scheduled run committed, calls nothing else.
+// Everything from a vendor feed is untrusted text, so it only ever reaches the page
+// through textContent. No innerHTML anywhere in this file.
+"use strict";
+
+const OUTCOME_WORDS = {
+  CLAIM_READY: "Ready to file",
+  EVIDENCE_REQUEST: "Evidence needed",
+  REFUSED: "Refused",
+};
+const state = { summary: null, cases: [], ledger: [], keys: {}, outcome: "", vendor: "", open: "" };
+
+// ---------------------------------------------------------------- small helpers
+
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === "class") el.className = value;
+    else if (key === "text") el.textContent = value;
+    else if (key === "on") for (const [name, fn] of Object.entries(value)) el.addEventListener(name, fn);
+    else el.setAttribute(key, value === true ? "" : String(value));
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return el;
+}
+
+function safeLink(url, label) {
+  // Feed links are untrusted. Only plain https links become anchors.
+  if (typeof url === "string" && url.startsWith("https://")) {
+    return h("a", { href: url, rel: "noopener noreferrer" }, label);
+  }
+  return document.createTextNode(label);
+}
+
+const $ = (id) => document.getElementById(id);
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function utc(isoText, withDate = true) {
+  if (!isoText) return "";
+  const d = new Date(isoText);
+  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+  return withDate ? `${day}, ${time} UTC` : `${time} UTC`;
+}
+
+function ago(isoText) {
+  const minutes = Math.round((Date.now() - new Date(isoText).getTime()) / 60000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${plural(minutes, "minute", "minutes")} ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `${plural(hours, "hour", "hours")} ago`;
+  return `${Math.round(hours / 24)} days ago`;
+}
+
+const minutesText = (value) => `${value} min`;
+
+// ---------------------------------------------------------------- ledger verification
+
+const hex = (buffer) => Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, "0")).join("");
+const fromHex = (text) => new Uint8Array(text.match(/../g).map((pair) => parseInt(pair, 16)));
+const fromB64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+
+async function verifyLedger(receipts, trusted) {
+  // Same rule as `python -m bharpai verify`: hash = sha256(prev + "\n" + payload),
+  // signature = Ed25519 over the 32 raw hash bytes, every receipt linked to the one before.
+  const encoder = new TextEncoder();
+  let signatures = true;
+  const keys = {};
+  try {
+    for (const [id, publicKey] of Object.entries(trusted)) {
+      keys[id] = await crypto.subtle.importKey("raw", fromB64(publicKey), { name: "Ed25519" }, false, ["verify"]);
+    }
+  } catch (err) {
+    signatures = false;
+  }
+  let prev = "0".repeat(64);
+  for (let i = 0; i < receipts.length; i += 1) {
+    const r = receipts[i];
+    if (r.seq !== i + 1) return { ok: false, at: i + 1, why: "the sequence number is wrong" };
+    if (r.prev !== prev) return { ok: false, at: i + 1, why: "it does not link to the receipt before it" };
+    const digest = hex(await crypto.subtle.digest("SHA-256", encoder.encode(`${r.prev}\n${r.payload}`)));
+    if (digest !== r.hash) return { ok: false, at: i + 1, why: "its contents do not match its hash" };
+    if (signatures) {
+      const key = keys[r.key];
+      if (!key) return { ok: false, at: i + 1, why: "it is signed by a key this project does not publish" };
+      const good = await crypto.subtle.verify({ name: "Ed25519" }, key, fromB64(r.sig), fromHex(r.hash));
+      if (!good) return { ok: false, at: i + 1, why: "its signature is not valid" };
+    }
+    prev = r.hash;
+  }
+  return { ok: true, count: receipts.length, signatures, head: prev };
+}
+
+async function runVerification(receipts, note) {
+  const status = $("verify-status");
+  status.dataset.state = "";
+  status.textContent = "Checking the ledger in your browser.";
+  const started = performance.now();
+  const result = await verifyLedger(receipts, state.keys);
+  const ms = Math.round(performance.now() - started);
+  if (result.ok) {
+    status.dataset.state = "ok";
+    status.textContent = result.signatures
+      ? `All ${result.count} receipts link up and carry a valid Ed25519 signature. Checked in your browser in ${ms} ms.`
+      : `All ${result.count} receipts link up. Your browser cannot check Ed25519 signatures, so run the verify command for those.`;
+  } else {
+    status.dataset.state = "bad";
+    status.textContent = `${note || "Ledger broken."} Receipt ${result.at} fails: ${result.why}.`;
+  }
+}
+
+function tamperDemo() {
+  // Works on a copy in memory. The published ledger is not touched.
+  const decisions = state.ledger.map((r, i) => [r, i]).filter(([r]) => r.payload.includes('"kind":"DECISION"'));
+  if (!decisions.length) return;
+  const [target, index] = decisions[Math.floor(decisions.length / 2)];
+  const copy = state.ledger.map((r) => ({ ...r }));
+  copy[index].payload = target.payload.replace('"outcome":"REFUSED"', '"outcome":"CLAIM_READY"')
+    .replace('"outcome":"EVIDENCE_REQUEST"', '"outcome":"CLAIM_READY"');
+  if (copy[index].payload === target.payload) copy[index].payload = target.payload.replace("1", "2");
+  runVerification(copy, `Changed receipt ${index + 1} in memory to read CLAIM_READY.`);
+}
+
+// ---------------------------------------------------------------- top of page
+
+function renderSentence() {
+  const { summary } = state;
+  const counts = summary.counts;
+  const incidents = summary.vendors.reduce((sum, v) => sum + v.incidents_held, 0);
+  const pick = (outcome, words) => h("button", {
+    type: "button", "data-outcome": outcome, "aria-pressed": String(state.outcome === outcome),
+    title: "Show only these cases",
+    on: { click: () => { state.outcome = state.outcome === outcome ? "" : outcome; renderSentence(); renderRows(); } },
+  }, h("span", { text: words }));
+  const sentence = $("sentence");
+  sentence.replaceChildren(
+    `The last run read ${incidents} incidents from ${plural(summary.vendors.length, "vendor", "vendors")}. It `,
+    pick("REFUSED", `refused ${plural(counts.REFUSED, "case", "cases")}`), ", ",
+    pick("EVIDENCE_REQUEST", `asked for evidence on ${counts.EVIDENCE_REQUEST}`), " and found ",
+    pick("CLAIM_READY", `${counts.CLAIM_READY} ready to file`), ".",
+  );
+  $("who").textContent = `Buyer profile: ${summary.tenant.name}. ${summary.tenant.note}`;
+}
+
+function renderProof() {
+  const { summary } = state;
+  const late = Date.now() - new Date(summary.generated_at).getTime() > 3 * 3600 * 1000;
+  $("last-run").textContent = `${ago(summary.generated_at)}, at ${utc(summary.generated_at)}. `
+    + `${plural(summary.runs_total, "run", "runs")} so far, none started by a person pressing a button here.`
+    + (late ? " The schedule is running late." : "");
+  const ticks = $("ticks");
+  const peak = Math.max(...summary.runs.map((run) => run.receipts), 1);
+  ticks.replaceChildren(...summary.runs.map((run) => {
+    const tick = h("i", { title: `${utc(run.ts)}: ${run.receipts} receipts, ${run.decisions} decisions changed`,
+      class: run.decisions ? "changed" : "" });
+    tick.style.height = `${Math.max(14, Math.round(100 * Math.sqrt(run.receipts / peak)))}%`;
+    return tick;
+  }));
+  const model = summary.model || {};
+  $("model-status").textContent = model.enabled
+    ? `${model.name} read ${model.readings_total} incident write-ups and proposed time windows. Code accepted ${model.windows_accepted} and vetoed ${model.windows_vetoed}. It cannot create a claim.`
+    : "This run used no model. Outcomes come from code alone. When a model is on, it only reads vendor write-ups and proposes time windows, and it cannot create a claim.";
+}
+
+// ---------------------------------------------------------------- register
+
+function visibleCases() {
+  return state.cases.filter((c) => (!state.outcome || c.outcome === state.outcome)
+    && (!state.vendor || c.vendor === state.vendor));
+}
+
+function renderRows() {
+  const rows = $("rows");
+  const list = visibleCases();
+  $("empty").hidden = list.length > 0;
+  rows.replaceChildren(...list.map((c) => h("li", null,
+    h("button", {
+      type: "button", class: "row", "data-outcome": c.outcome,
+      "aria-current": String(c.id === state.open),
+      on: { click: () => openCase(c.id, true) },
+    },
+    h("span", { class: "pip", title: OUTCOME_WORDS[c.outcome] }),
+    h("span", { class: "title", text: `${c.vendor_name}, ${c.scope}` }),
+    h("span", { class: "period", text: c.period }),
+    h("span", { class: "why", text: `${OUTCOME_WORDS[c.outcome]}: ${c.reasons[0].text}` })))));
+}
+
+// ---------------------------------------------------------------- the case file
+
+function gauge(c) {
+  const s = c.seconds;
+  const broad = s.broad;
+  const scale = Math.max(s.upper, s.allowance * 1.6, 60);
+  const pct = (seconds) => `${Math.min(100, (100 * seconds) / scale).toFixed(2)}%`;
+  const bar = (cls, seconds) => {
+    const el = h("div", { class: `bar ${cls}` });
+    el.style.width = pct(seconds);
+    return el;
+  };
+  const allow = h("div", { class: "allow", "data-label": `SLA allows ${c.numbers.allowance_min} min` });
+  allow.style.left = pct(s.allowance);
+  const box = h("div", { class: "gauge", role: "img",
+    "aria-label": `The SLA allows ${c.numbers.allowance_min} minutes. The vendor flagged ${c.numbers.strict_min} minutes as a major outage and ${c.numbers.broad_min} minutes as anything but operational.` },
+  s.upper > broad ? bar("narrative", s.upper) : null,
+  bar("upper", broad), bar("strict", s.strict),
+  s.customer !== null ? bar("customer", s.customer) : null, allow);
+  const entry = (key, label, value) => h("div", null, h("span", { class: `key ${key}` }),
+    h("dt", { text: label }), h("dd", { text: value }));
+  const legend = h("dl", { class: "legend" },
+    entry("k-allow", `Allowed at ${c.numbers.commitment_pct}% per ${c.period_kind}`, minutesText(c.numbers.allowance_min)),
+    entry("k-strict", "Vendor flagged as major outage", minutesText(c.numbers.strict_min)),
+    entry("k-upper", "Vendor flagged as anything but operational", minutesText(c.numbers.broad_min)),
+    s.upper > broad ? entry("k-narrative", "Adding windows from the vendor's write-up", minutesText(c.numbers.upper_min)) : null,
+    s.customer !== null ? entry("k-customer", "Your log shows failing, inside flagged windows", minutesText(c.numbers.customer_min)) : null);
+  return h("div", { class: "measure" }, h("div", { class: "gauge-wrap" }, box), legend);
+}
+
+function decisionTrail(caseId) {
+  const items = [];
+  for (const receipt of state.ledger) {
+    if (!receipt.payload.includes('"kind":"DECISION"')) continue;
+    const payload = JSON.parse(receipt.payload);
+    if (payload.body.case !== caseId) continue;
+    const was = payload.body.was ? `${OUTCOME_WORDS[payload.body.was]} became ` : "";
+    items.push(h("li", null,
+      h("details", null,
+        h("summary", { text: `Receipt ${receipt.seq}, ${utc(payload.ts)}: ${was}${OUTCOME_WORDS[payload.body.outcome]}` }),
+        h("pre", { text: JSON.stringify({ seq: receipt.seq, prev: receipt.prev, hash: receipt.hash, key: receipt.key, sig: receipt.sig, payload }, null, 1) }))));
+  }
+  return items;
+}
+
+function openCase(id, userAction) {
+  const c = state.cases.find((item) => item.id === id);
+  if (!c) return;
+  state.open = id;
+  const file = $("file");
+  const n = c.numbers;
+  const parts = [
+    h("div", { class: "file-top" },
+      h("div", null,
+        h("h3", { text: `${c.vendor_name}: ${c.scope}` }),
+        h("p", { class: "sub", text: `${c.period}, ${c.plan.required} plan, case ${c.id}` })),
+      h("div", { class: "stamp", "data-outcome": c.outcome, text: OUTCOME_WORDS[c.outcome] })),
+    c.sample ? h("p", { class: "sample-flag", text: "Sample data: the customer log in this case is made-up test input." }) : null,
+    h("p", { class: "headline", text: c.headline }),
+    gauge(c),
+
+    h("h4", { text: "Why" }),
+    h("ul", null, c.reasons.map((r) => h("li", null, r.text, h("span", { class: "code", text: r.code })))),
+  ];
+
+  if (c.evidence_request.length) {
+    parts.push(h("h4", { text: "What to bring" }),
+      h("ul", null, c.evidence_request.map((line) => h("li", { class: line.startsWith("  ") ? "window" : "", text: line.trim() }))));
+  }
+  if (c.claim_draft) {
+    parts.push(h("h4", { text: "Draft claim, for a person to review and send" }), h("pre", { text: c.claim_draft }));
+  }
+
+  parts.push(h("h4", { text: "SLA sentences this rests on" }),
+    c.quotes.length ? c.quotes.map((q) => h("blockquote", null,
+      h("p", { text: `"${q.text}"` }),
+      h("footer", { class: q.on_live_page ? "" : "missing" },
+        q.on_live_page ? "Found word for word on the live page in the last run. " : "Not found on the live page in the last run. ",
+        safeLink(c.sla_url, "Open the SLA"))))
+      : h("p", { text: "No sentence from this vendor's SLA has been read and pinned, so nothing here rests on it and every case is refused." }));
+
+  parts.push(h("h4", { text: "Facts the gate used" }),
+    h("dl", { class: "facts" },
+      h("dt", { text: "Availability if every admitted minute counts" }), h("dd", { text: `${n.uptime_at_upper_pct}%` }),
+      h("dt", { text: "Availability on what can be defended today" }), h("dd", { text: `${n.uptime_at_defensible_pct}%` }),
+      h("dt", { text: "Published credit" }), h("dd", { text: n.credit_pct === null ? "None yet" : `${n.credit_pct}% of the fee for the period` }),
+      h("dt", { text: "Earliest deadline to notify" }), h("dd", { text: c.deadline ? utc(c.deadline) : "Not set" }),
+      h("dt", { text: "Plan you declared" }), h("dd", { text: c.plan.declared || "Not stated" }),
+      h("dt", { text: "Period" }), h("dd", { text: c.period_open ? "Still open, totals can grow" : "Closed" }),
+      h("dt", { text: "History held" }), h("dd", { text: c.history_complete ? "Every incident in the period" : "Not the whole period yet" })));
+
+  parts.push(h("h4", { text: `Status page incidents counted (${c.incidents.length})` }),
+    h("table", null,
+      h("thead", null, h("tr", null, h("th", { text: "Incident" }), h("th", { class: "num", text: "Major outage" }), h("th", { class: "num", text: "Not operational" }))),
+      h("tbody", null, c.incidents.map((i) => h("tr", null,
+        h("td", null, safeLink(i.link, i.name),
+          h("span", { class: "small", text: `${utc(i.start)}${i.end ? "" : ", still open"}. ${i.components.slice(0, 4).join(", ")}${i.components.length > 4 ? ` and ${i.components.length - 4} more` : ""}${i.has_timeline ? "" : ". No component timeline, whole span counted as upper bound only"}` })),
+        h("td", { class: "num", text: minutesText(i.strict_min) }),
+        h("td", { class: "num", text: minutesText(i.broad_min) }))))));
+
+  const trail = decisionTrail(c.id);
+  parts.push(h("h4", { text: "Signed receipts for this case" }),
+    trail.length ? h("ol", { class: "trail" }, trail) : h("p", { text: "The ledger has not loaded." }));
+
+  file.replaceChildren(...parts.flat().filter((part) => part !== null && part !== false));
+  file.classList.remove("opened");
+  void file.offsetWidth;
+  file.classList.add("opened");
+  file.scrollTop = 0;
+  renderRows();
+  if (userAction) {
+    history.replaceState(null, "", `#${encodeURIComponent(id)}`);
+    if (window.matchMedia("(max-width: 60rem)").matches) file.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+// ---------------------------------------------------------------- vendors
+
+function renderVendors() {
+  $("vendor-list").replaceChildren(...state.summary.vendors.map((v) => {
+    const clause = v.clause;
+    const total = clause.found.length + clause.missing.length;
+    let line = `All ${total} pinned sentences are on the live SLA page.`;
+    if (clause.reason === "UNPINNED") line = "No SLA sentence pinned yet. Every case is refused until one is.";
+    if (clause.reason === "FETCH_FAILED") line = "The SLA page could not be read in the last run. Every case is refused.";
+    if (clause.reason === "QUOTE_MISSING") line = `${clause.missing.length} of ${total} pinned sentences are gone from the live page. Quarantined.`;
+    return h("div", { class: "vendor" },
+      h("h3", { text: v.name }),
+      h("p", { class: `state${clause.ok ? "" : " bad"}`, text: line }),
+      h("p", null, `${v.plan} plan, ${v.commitment_pct}% per ${v.period}. `, safeLink(v.sla_url, "SLA page")),
+      h("p", { text: v.feed_ok ? `Feed read from ${v.status_host}. ${v.incidents_held} incidents held${v.coverage_start && !v.coverage_start.startsWith("1970") ? `, complete since ${utc(v.coverage_start)}` : ""}.`
+        : `Feed could not be read: ${v.feed_error}` }));
+  }));
+  const select = $("vendor-filter");
+  for (const v of state.summary.vendors) select.append(h("option", { value: v.id, text: v.name }));
+  select.addEventListener("change", () => { state.vendor = select.value; renderRows(); });
+}
+
+// ---------------------------------------------------------------- start
+
+async function getJson(path) {
+  const reply = await fetch(path, { cache: "no-store" });
+  if (!reply.ok) throw new Error(`${path} returned ${reply.status}`);
+  return reply.json();
+}
+
+async function start() {
+  try {
+    const [summary, cases, keys] = await Promise.all([
+      getJson("data/summary.json"), getJson("data/cases.json"), getJson("data/keys.json")]);
+    state.summary = summary;
+    state.cases = cases.cases;
+    for (const key of keys.keys) state.keys[key.id] = key.public;
+  } catch (err) {
+    $("sentence").textContent = "The run data could not be loaded. Serve this folder over HTTP and check that the data folder is beside it.";
+    $("verify-status").textContent = String(err.message || err);
+    return;
+  }
+  renderSentence();
+  renderProof();
+  renderVendors();
+  renderRows();
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  const first = state.cases.find((c) => c.id === wanted) || state.cases[0];
+  if (first) openCase(first.id, false);
+
+  try {
+    const reply = await fetch("data/ledger.jsonl", { cache: "no-store" });
+    const text = await reply.text();
+    state.ledger = text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    if (state.open) openCase(state.open, false);
+    await runVerification(state.ledger);
+  } catch (err) {
+    $("verify-status").dataset.state = "bad";
+    $("verify-status").textContent = `The ledger could not be read: ${err.message || err}`;
+  }
+  $("verify-again").addEventListener("click", () => runVerification(state.ledger));
+  $("tamper").addEventListener("click", tamperDemo);
+}
+
+start();

@@ -3,15 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bharpai</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Bharpai watches your vendors' status pages and decides whether an SLA credit claim can be defended. It refuses what it cannot defend.">
+<title>Bharpai: the SLA claim agent that refuses what it cannot defend</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Bharpai</h1>
-<p>The SLA claim agent that refuses what it cannot defend. The dashboard is being built. Raw data from the latest unattended run:</p>
-<ul>
-<li><a href="data/summary.json">summary.json</a></li>
-<li><a href="data/cases.json">cases.json</a></li>
-<li><a href="data/ledger.jsonl">ledger.jsonl</a></li>
-</ul>
+
+<header class="masthead">
+  <div class="wordmark">
+    <span class="name">Bharpai</span>
+    <span class="gloss">Hindi, <i>bharpāī</i>: making good a loss</span>
+  </div>
+  <nav class="mast-links" aria-label="Project">
+    <a href="https://github.com/Adwaith-R-Nair/bharpai">Source</a>
+    <a href="https://github.com/Adwaith-R-Nair/bharpai#how-it-works">How it works</a>
+    <a href="https://github.com/Adwaith-R-Nair/bharpai/tree/ledger/data">Raw ledger</a>
+  </nav>
+</header>
+
+<main>
+  <section class="report" aria-live="polite">
+    <p class="what">An agent that reads your vendors' status pages against their published SLAs and tells you
+      which service credits you can defend, which need your logs, and which to drop.</p>
+    <p class="sentence" id="sentence">Reading the latest run.</p>
+    <p class="who" id="who"></p>
+  </section>
+
+  <section class="proof" aria-label="Proof that this runs unattended">
+    <div class="proof-item">
+      <h2>Last unattended run</h2>
+      <p id="last-run">.</p>
+      <div class="ticks" id="ticks" role="img" aria-label="Recent runs"></div>
+    </div>
+    <div class="proof-item">
+      <h2>Receipts</h2>
+      <p id="verify-status">Checking the ledger in your browser.</p>
+      <p class="proof-actions">
+        <button type="button" id="verify-again">Check again</button>
+        <button type="button" id="tamper">Alter one receipt and check</button>
+      </p>
+    </div>
+    <div class="proof-item">
+      <h2>Where the model sits</h2>
+      <p id="model-status">.</p>
+    </div>
+  </section>
+
+  <section class="docket">
+    <div class="register">
+      <div class="register-head">
+        <h2>Cases</h2>
+        <label class="vendor-pick">Vendor
+          <select id="vendor-filter"><option value="">All</option></select>
+        </label>
+      </div>
+      <ol class="rows" id="rows"></ol>
+      <p class="empty" id="empty" hidden>No case matches. Clear the filter in the sentence above.</p>
+    </div>
+    <article class="file" id="file" tabindex="-1" aria-live="polite">
+      <p class="file-empty">Pick a case to open its file.</p>
+    </article>
+  </section>
+
+  <section class="vendors">
+    <h2>Vendors watched</h2>
+    <p class="lede">Every number the agent uses is tied to a sentence copied from the vendor's own SLA page.
+      On each run it fetches the page again. If a sentence is gone, that vendor is quarantined and every case for it is refused.</p>
+    <div class="vendor-list" id="vendor-list"></div>
+  </section>
+
+  <section class="limits">
+    <h2>What this does not do</h2>
+    <ul>
+      <li>It does not file anything. A person reads the draft and sends it.</li>
+      <li>It does not say a vendor "breached". A status page is the vendor's own admission, which is a floor, not a measurement of your service.</li>
+      <li>It does not turn credit percentages into money. It never sees your bill.</li>
+      <li>It does not let the model decide. The model reads text and proposes time windows. Code checks every quote and picks every outcome.</li>
+      <li>The buyer on this page is an example profile with no logs. Vendor data is real and read live.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the Zyrelyx Global AI Hackathon, December 2026, by Adwaith R Nair. MIT licence.
+    The page is static. It reads three files the scheduled run committed and makes no other request.</p>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
