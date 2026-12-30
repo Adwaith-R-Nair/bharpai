@@ -1,1 +1,4 @@
 cryptography==46.0.5
+# What cryptography itself needs. Pinned, because it runs beside the signing key.
+cffi==2.1.1
+pycparser==3.12
