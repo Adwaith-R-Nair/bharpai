@@ -1,0 +1,68 @@
+{
+ "components": [
+  "Durable Objects",
+  "Artifacts",
+  "AI Search",
+  "Containers",
+  "D1",
+  "Workers Assets",
+  "Workflows"
+ ],
+ "created_at": "2026-12-09T00:27:26Z",
+ "id": "iobqz9kw2ahz",
+ "impact": "minor",
+ "name": "Increased Errors for Durable Objects and Downstream Services in Paris datacenter",
+ "resolved_at": "2026-12-09T00:48:45Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/iobqz9kw2ahz",
+ "updates": [
+  {
+   "at": "2026-12-09T00:27:26Z",
+   "body": "Cloudflare is investigating issues causing an increase of errors for Durable Objects and downstream services in Paris datacenter (CDG). We are working to analyze and mitigate this problem. \n\nMore updates to follow shortly.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-09T00:48:45Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "AI Search",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Containers",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "D1",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Durable Objects",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Workers Assets",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Workflows",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Artifacts",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

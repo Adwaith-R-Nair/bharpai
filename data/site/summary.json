@@ -5,17 +5,17 @@
   "EVIDENCE_REQUEST": 7,
   "REFUSED": 20
  },
- "generated_at": "2026-12-30T08:41:17Z",
+ "generated_at": "2026-12-30T09:15:28Z",
  "ledger": {
-  "head": "9b6789753a0cb1c2c4df2fd27f56d8f9aa3499e252692f83278b0c980f98a358",
+  "head": "723e2562087bc1d2b75e349defaaafb45f3a507353bb042d69aa8252112f11db",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 304
+  "receipts": 318
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T084117Z",
+ "run": "20261230T091528Z",
  "runs": [
   {
    "cases": 24,
@@ -142,9 +142,23 @@
    "trigger": "push",
    "ts": "2026-12-30T08:41:17Z",
    "vetoes": 0
+  },
+  {
+   "cases": 27,
+   "decisions": 1,
+   "duration_ms": 1736,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 14,
+   "run": "20261230T091528Z",
+   "seq": 318,
+   "snapshots": 3,
+   "trigger": "push",
+   "ts": "2026-12-30T09:15:28Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 9,
+ "runs_total": 10,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -206,7 +220,7 @@
    "feed_error": "",
    "feed_ok": true,
    "id": "cloudflare",
-   "incidents_held": 50,
+   "incidents_held": 51,
    "name": "Cloudflare",
    "period": "month",
    "plan": "Business",

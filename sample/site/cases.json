@@ -5,6 +5,7 @@
     "Check the listed windows against your own records. The agent has not seen your contract.",
     "The agent did not read the vendor's write-ups in this run. Read them for causes the SLA excludes and for who was affected.",
     "The SLA excludes some causes: \"excluding any outages caused by the failure of any third-party vendor\".",
+    "Some of these minutes fall after Vercel posted that a fix was in place and it was monitoring. Its status flags still showed a problem then, but expect those minutes to be questioned.",
     "The period is still open. If more downtime is flagged the numbers will change."
    ],
    "claim_draft": "SAMPLE: the customer log behind this draft is made-up test data.\nDRAFT. Nothing has been sent. A person must review and send this.\n\nTo: Vercel support\nSubject: Service credit request, Content serving, 2026-12\n\nWe are a customer on the Enterprise plan (Sample buyer). Under your SLA (https://vercel.com/legal/sla) you commit to 99.99% availability per month.\nFor 2026-12 our records show 25.0 minutes of unavailability for Content serving, inside windows your own status page reports. The allowance at 99.99% is 4.4 minutes.\nThat is an availability of 99.9439%.\nYour published table gives a credit of 10% for that level.\n\nWindows (UTC), each inside an incident on your status page:\n  2026-12-20T20:25:00Z to 2026-12-20T20:50:00Z\n\nStatus page incidents relied on:\n  Elevated CDN request and function errors (https://stspg.io/hpyv3rdptmv5)\n\nOur log files for these windows are attached.",
@@ -134,7 +135,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 106,
+   "receipt": 145,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -153,132 +154,19 @@
   {
    "before_filing": [],
    "claim_draft": "",
-   "covered": false,
-   "customer_windows": [],
-   "deadline": "2027-01-14T17:24:31Z",
-   "eligible_at": "2026-12-15T17:24:31Z",
-   "evidence_request": [],
-   "first_receipt": 107,
-   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
-   "history_complete": true,
-   "id": "vercel/build-and-control-plane/2026-12",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-12-15T17:20:04Z",
-       "2026-12-15T19:30:15Z"
-      ]
-     ],
-     "broad_min": "130.1",
-     "components": [
-      "Dashboard",
-      "API"
-     ],
-     "end": "2026-12-15T19:30:15Z",
-     "expired": false,
-     "has_timeline": true,
-     "hash": "5dc11d6305b40962d1d0a1524aab5b58eec91c5a07e8c5ddb832f72ede72b733",
-     "id": "k7gbhq72cbbr",
-     "impact": "major",
-     "link": "https://stspg.io/zmk08z76blrl",
-     "name": "Errors sending notifications",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": null,
-     "start": "2026-12-15T17:20:04Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "numbers": {
-    "allowance_min": "4.4",
-    "broad_min": "130.1",
-    "commitment_pct": "99.99",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "130.1",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.7083"
-   },
-   "outcome": "REFUSED",
-   "period": "2026-12",
-   "period_end": "2027-01-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": true,
-   "period_start": "2026-12-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_live_page": true,
-     "text": "available 99.99% of the time"
-    },
-    {
-     "key": "period",
-     "on_live_page": true,
-     "text": "during an applicable calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_live_page": true,
-     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
-    },
-    {
-     "key": "evidence",
-     "on_live_page": true,
-     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
-    },
-    {
-     "key": "scope_exclusion",
-     "on_live_page": true,
-     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_live_page": true,
-     "text": "excluding any outages caused by the failure of any third-party vendor"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "NOT_COVERED_SERVICE",
-     "text": "The SLA text excludes this part of the product."
-    }
-   ],
-   "receipt": 107,
-   "sample": false,
-   "scope": "Build and control plane",
-   "seconds": {
-    "allowance": 267,
-    "broad": 7811,
-    "customer": null,
-    "period": 2678400,
-    "strict": 0,
-    "upper": 7811
-   },
-   "sla_url": "https://vercel.com/legal/sla",
-   "unwatched_windows": [],
-   "vendor": "vercel",
-   "vendor_name": "Vercel"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-07T16:12:55Z",
    "eligible_at": "2026-12-07T16:12:55Z",
-   "evidence_request": [],
+   "evidence_request": [
+    "Your logs have no checks in these flagged windows (UTC). Export logs that cover them:",
+    "  2026-12-30T08:49:56Z to 2026-12-30T09:15:30Z",
+    "You need more than 0.0 minutes of failures inside flagged windows for a claim to stand. So far your logs show 0.0.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
+   ],
    "first_receipt": 117,
-   "headline": "Your logs watched every window the vendor flagged and show 0.0 minutes of failures, against an allowance of 0.0. No claim.",
+   "headline": "Your logs missed 25.5 of the 3760.6 minutes Cloudflare flagged. We will not call that uptime.",
    "history_complete": false,
    "id": "cloudflare/content-serving/2026-12",
    "incidents": [
@@ -502,22 +390,49 @@
      "start": "2026-12-24T09:28:05Z",
      "strict": [],
      "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-30T08:49:56Z",
+       "2026-12-30T09:15:30Z"
+      ]
+     ],
+     "broad_min": "25.5",
+     "components": [
+      "Phoenix, United States - (PHX)"
+     ],
+     "end": null,
+     "expired": false,
+     "has_timeline": true,
+     "hash": "4535b87ea727e1dd10a8aa31caa0b7f10e8cb1ce0d238499a9aff1f04af03620",
+     "id": "0cff0oosv7m5",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/0cff0oosv7m5",
+     "name": "Network Interconnect issues in Phoenix",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-30T08:49:56Z",
+     "reading": null,
+     "start": "2026-12-30T08:49:56Z",
+     "strict": [],
+     "strict_min": "0.0"
     }
    ],
    "numbers": {
     "allowance_min": "0.0",
-    "broad_min": "3735.0",
+    "broad_min": "3760.6",
     "commitment_pct": "100",
     "credit_pct": null,
     "customer_min": "0.0",
     "defensible_min": "0.0",
     "strict_min": "0.0",
-    "unwatched_min": "0.0",
-    "upper_min": "3735.0",
+    "unwatched_min": "25.5",
+    "upper_min": "3760.6",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "91.6329"
+    "uptime_at_upper_pct": "91.5757"
    },
-   "outcome": "REFUSED",
+   "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
@@ -561,25 +476,153 @@
    ],
    "reasons": [
     {
-     "code": "CUSTOMER_EVIDENCE_BELOW_THRESHOLD",
-     "text": "Your logs show less downtime than the allowance."
+     "code": "LOG_GAP",
+     "text": "Your logs do not cover every window the vendor flagged. The time they missed could still add up to a breach."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 117,
+   "receipt": 149,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
     "allowance": 0,
-    "broad": 224102,
+    "broad": 225636,
     "customer": 0,
     "period": 2678400,
     "strict": 0,
-    "upper": 224102
+    "upper": 225636
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
-   "unwatched_windows": [],
+   "unwatched_windows": [
+    [
+     "2026-12-30T08:49:56Z",
+     "2026-12-30T09:15:30Z"
+    ]
+   ],
    "vendor": "cloudflare",
    "vendor_name": "Cloudflare"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2027-01-14T17:24:31Z",
+   "eligible_at": "2026-12-15T17:24:31Z",
+   "evidence_request": [],
+   "first_receipt": 107,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-15T17:20:04Z",
+       "2026-12-15T19:30:15Z"
+      ]
+     ],
+     "broad_min": "130.1",
+     "components": [
+      "Dashboard",
+      "API"
+     ],
+     "end": "2026-12-15T19:30:15Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "5dc11d6305b40962d1d0a1524aab5b58eec91c5a07e8c5ddb832f72ede72b733",
+     "id": "k7gbhq72cbbr",
+     "impact": "major",
+     "link": "https://stspg.io/zmk08z76blrl",
+     "name": "Errors sending notifications",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-12-15T17:20:04Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "130.1",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "130.1",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.7083"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 107,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 7811,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 7811
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
   },
   {
    "before_filing": [],
@@ -824,7 +867,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 109,
+   "receipt": 146,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -1317,7 +1360,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 112,
+   "receipt": 147,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -1693,7 +1736,7 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 114,
+   "receipt": 148,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -2159,6 +2202,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T08:41:19Z",
- "run": "20261230T084119Z"
+ "generated_at": "2026-12-30T09:15:30Z",
+ "run": "20261230T091530Z"
 }

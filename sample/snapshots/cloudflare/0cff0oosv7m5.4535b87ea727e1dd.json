@@ -1,0 +1,26 @@
+{
+ "components": [
+  "Phoenix, United States - (PHX)"
+ ],
+ "created_at": "2026-12-30T08:49:56Z",
+ "id": "0cff0oosv7m5",
+ "impact": "minor",
+ "name": "Network Interconnect issues in Phoenix",
+ "resolved_at": null,
+ "shortlink": "https://www.cloudflarestatus.com/incidents/0cff0oosv7m5",
+ "updates": [
+  {
+   "at": "2026-12-30T08:49:56Z",
+   "body": "We have identified a hardware failure affecting a small number of Cloudflare Network Interconnect (CNI) connections in Phoenix.",
+   "changes": [
+    {
+     "name": "Phoenix, United States - (PHX)",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  }
+ ],
+ "vendor": "cloudflare"
+}
