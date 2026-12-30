@@ -49,10 +49,12 @@ def same(name: str, value, want, page: str) -> bool:
         if name == "tiers":
             return {tier_key(t) for t in value} == {tier_key(t) for t in want}
         if name == "exclusions":      # every quote must come from the part of the page the label marks
-            spans = [(page.index(a), page.index(b) + len(b)) for a, b in want]
+            spans = [(page.index(a), page.index(b, page.index(a)) + len(b)) for a, b in want]
             places = [(on_page(q, page), len(q)) for q in value]
             return bool(value) == bool(want) and all(
                 any(a <= at and at + size <= b for a, b in spans) for at, size in places)
+        if isinstance(want, dict) and "any_of" in want:
+            return value in want["any_of"]
         return value == want
     except Exception:                 # a value that cannot even be read is not the label
         return False
