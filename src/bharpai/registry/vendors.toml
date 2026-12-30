@@ -120,7 +120,7 @@ plan = "Business"
 period = "month"
 commitment = "100"
 credit_model = "formula"
-deadline_rule = "end_of_month_after_incident"
+deadline_rule = "billing_month_after_incident"
 deadline_days = 0
 customer_logs_required = true
 

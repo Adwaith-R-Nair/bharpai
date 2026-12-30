@@ -12,9 +12,9 @@ from fractions import Fraction
 
 PERIODS = ("month", "quarter")
 DEADLINE_RULES = (
-    "days_after_period_end",        # counted from the end of the month or quarter
-    "days_after_eligibility",       # counted from the moment downtime first passes the allowance
-    "end_of_month_after_incident",  # end of the calendar month after the incident's month
+    "days_after_period_end",         # N days after the measurement period ends
+    "days_after_eligibility",        # N days after downtime first passes the allowance
+    "billing_month_after_incident",  # end of the billing month after the incident's billing month
 )
 
 
@@ -147,17 +147,27 @@ def fmt_minutes(seconds: Fraction | int) -> str:
     return f"{whole // 10}.{whole % 10}"
 
 
+def add_month(moment: datetime) -> datetime:
+    """The same day and time one month later, or the last day of that month if it is shorter."""
+    year, month = _next_month(moment.year, moment.month)
+    after_y, after_m = _next_month(year, month)
+    last_day = (_utc(after_y, after_m) - timedelta(days=1)).day
+    return moment.replace(year=year, month=month, day=min(moment.day, last_day))
+
+
 def deadline(rule: str, days: int, period: Period, eligible_at: datetime | None,
-             last_incident_end: datetime | None) -> datetime | None:
+             incident_start: datetime | None) -> datetime | None:
     """Last moment to ask for the credit, in UTC, under a closed set of rules.
-    None means the rule needs a fact we do not have, which the gate treats as no deadline yet."""
+    None means the rule needs a fact we do not have, which the gate treats as no deadline yet.
+
+    billing_month_after_incident: the SLA gives until the end of the billing month after the
+    one the incident fell in. We do not know the buyer's billing day, so we take the earliest
+    date that wording allows: one month after the incident began. Each incident has its own date.
+    """
     if rule == "days_after_period_end":
         return period.end + timedelta(days=days)
     if rule == "days_after_eligibility":
         return eligible_at + timedelta(days=days) if eligible_at else None
-    if rule == "end_of_month_after_incident":
-        if last_incident_end is None:
-            return None
-        this_month = period_of("month", last_incident_end)
-        return period_of("month", this_month.end).end
+    if rule == "billing_month_after_incident":
+        return add_month(incident_start) if incident_start else None
     raise SlaError(f"unknown deadline rule: {rule!r}")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import tomllib
 from dataclasses import dataclass
 from fnmatch import fnmatchcase
@@ -137,9 +138,14 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
         tier_quote = _need(tier, "quote", str, where)
         if tier_quote not in keys:
             raise RegistryError(f"{where}: tier points at missing quote {tier_quote!r}")
+        tier_text = next(q.text for q in quotes if q.key == tier_quote)
         credit_text = f"{tier['credit_pct']}%"
-        if credit_text not in next(q.text for q in quotes if q.key == tier_quote):
+        if credit_text not in tier_text:
             raise RegistryError(f"{where}: tier credit {credit_text} is not in its quote")
+        written = {pct(number) for number in re.findall(r"\d+(?:\.\d+)?", tier_text)}
+        for bound in ("lo", "hi"):
+            if bound in tier and pct(tier[bound]) not in written:
+                raise RegistryError(f"{where}: tier bound {tier[bound]} is not in its quote")
         tier_quotes.append(tier_quote)
     scopes = tuple(
         Scope(_need(s, "name", str, where), _need(s, "covered", bool, where),
@@ -160,6 +166,14 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
             raise RegistryError(f"{where}: commitment {commitment} is not in its quote")
         if credit_model == "tiers" and not tiers:
             raise RegistryError(f"{where}: tiers model needs tiers")
+        deadline_text = next(q.text for q in quotes if q.key == "deadline")
+        days = _need(raw, "deadline_days", int, where)
+        if rule == "billing_month_after_incident":
+            if days != 0 or "billing month" not in deadline_text:
+                raise RegistryError(f"{where}: the billing month rule needs deadline_days = 0 "
+                                    "and a quote that says billing month")
+        elif not re.search(rf"(?<![\d.]){days}(?![\d.])", deadline_text):
+            raise RegistryError(f"{where}: deadline of {days} days is not in its quote")
     return Vendor(
         id=vendor_id, name=_need(raw, "name", str, where),
         status_host=_need(raw, "status_host", str, where).lower(), sla_url=sla_url,

@@ -70,8 +70,12 @@ class SlaTest(unittest.TestCase):
         self.assertEqual(sla.deadline("days_after_eligibility", 30, DEC, at("2026-12-20T20:23:39Z"), None),
                          at("2027-01-19T20:23:39Z"))
         self.assertIsNone(sla.deadline("days_after_eligibility", 30, DEC, None, None))
-        self.assertEqual(sla.deadline("end_of_month_after_incident", 0, DEC, None, at("2026-12-20T00:00:00Z")),
-                         at("2027-02-01T00:00:00Z"))
+        # Billing month rule, earliest reading: one month after the incident began.
+        self.assertEqual(sla.deadline("billing_month_after_incident", 0, DEC, None, at("2026-12-20T09:30:00Z")),
+                         at("2027-01-20T09:30:00Z"))
+        self.assertEqual(sla.add_month(at("2027-01-31T12:00:00Z")), at("2027-02-28T12:00:00Z"))
+        self.assertEqual(sla.add_month(at("2026-12-31T23:59:59Z")), at("2027-01-31T23:59:59Z"))
+        self.assertIsNone(sla.deadline("billing_month_after_incident", 0, DEC, None, None))
         with self.assertRaises(sla.SlaError):
             sla.deadline("whenever", 1, DEC, None, None)
 
