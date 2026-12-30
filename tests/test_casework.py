@@ -233,7 +233,7 @@ class OrderTest(CaseworkHarness):
 
         def spy(jobs, _budget, _notes, _stalled):
             kept.extend(jobs)
-            return [({}, {}) for _ in jobs]
+            return [({}, {}, frozenset()) for _ in jobs]
         self.run_once(with_model=False, investigate=spy)
         return kept, [found.case.id for _place, found in casework.queue(kept, stalled or {})]
 
@@ -273,7 +273,8 @@ class FailureTest(CaseworkHarness):
         self.script = {"u1": [first, None, None, None, second]}
         self.assertEqual(self.go(), 4)
         self.assertEqual(self.cases()["acme/unattributed/2026-12"]["investigation"]["goals"][0]["stop"], "MODEL_FAILED")
-        self.assertEqual(list(self.state()["stalled"]), ["acme/unattributed/2026-12"])
+        self.assertEqual(sorted(self.state()["stalled"]),
+                         ["acme/unattributed/2026-12", "acme/unattributed/2026-12#place_incident:u1"])
         self.assert_exact("EVIDENCE_REQUEST")
         self.assertEqual(self.go(), 1)                                   # turn 1 is not asked again
         self.assertIn("THIS IS TURN 2", self.prompts[-1])
@@ -472,7 +473,7 @@ class OnlyDoubtTest(CaseworkHarness):
         ready = moved = 0
         self.world.incidents = [NOVEMBER, quiet("u1", 12)]
         jobs = []
-        self.run_once(with_model=False, investigate=lambda given, *_: jobs.extend(given) or [({}, {}) for _ in given])
+        self.run_once(with_model=False, investigate=lambda given, *_: jobs.extend(given) or [({}, {}, frozenset()) for _ in given])
         base = jobs[0][0]
         per_incident = vendor_from(PER_INCIDENT)
         for _ in range(1500):
@@ -523,7 +524,7 @@ class OnlyDoubtTest(CaseworkHarness):
             self.assertEqual(any(case["outcome"] == gate.CLAIM_READY for case in plain.values()), bool(seed % 2))
             self.data = self.root / f"hostile{seed}"
             self.run_once(with_model=False, investigate=lambda jobs, *_: [
-                ({incident.id: Hostile(rng, incident) for incident in inputs.incidents}, {}) for inputs, _ in jobs])
+                ({incident.id: Hostile(rng, incident) for incident in inputs.incidents}, {}, frozenset()) for inputs, _ in jobs])
             ledger.verify_file(self.data / "ledger.jsonl", self.trusted)
             for case_id, case in self.cases().items():
                 if case["outcome"] == gate.CLAIM_READY:
@@ -536,7 +537,7 @@ class OnlyDoubtTest(CaseworkHarness):
         self.go(with_model=False)
         self.assert_exact("CLAIM_READY")
         doubt = findings.Found(exclusion_risk=True, ref={"found": []})
-        self.run_once(with_model=False, investigate=lambda jobs, *_: [({"q10": doubt}, {}) for _ in jobs])
+        self.run_once(with_model=False, investigate=lambda jobs, *_: [({"q10": doubt}, {}, frozenset()) for _ in jobs])
         self.assertEqual(self.first_reason()[0], "EVIDENCE_REQUEST")
 
 
