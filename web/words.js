@@ -20,7 +20,7 @@ const REASON_WORDS = {
   ADMITTED_BREACH: "The vendor's major outage flags alone pass the allowance.",
   EXCLUSION_RISK: "The vendor blames a cause the SLA leaves out.",
   AUDIENCE_RISK: "The write-up says it hit a group that may not include you.",
-  WRITEUP_UNREAD: "The write-up could not be read this run.",
+  WRITEUP_UNREAD: "The write-up was not read, or a doubt in it could not be checked.",
   PLAN_UNKNOWN: "Tell us your plan.",
   PERIOD_OPEN: "The month is not over. Totals can still grow.",
   TIER_GAP: "The vendor's credit table has no row for this uptime.",
@@ -115,7 +115,7 @@ function verdictText(c, now) {
       ? `${flagged} But minutes cannot settle this one. ${countsText(c)} These windows only show where to look.`
       : `${flagged} ${allow} It also asks for your own logs, and there are none yet.`),
     COVERAGE_UNKNOWN: () => `${flagged} ${allow} But we cannot tell if the SLA covers ${c.scope === "Unattributed" ? "it" : scopeName(c.scope)}. A person must confirm that first.`,
-    LOG_GAP: () => `${flagged} ${upperFirst(logOwner(c))} was not watching for ${group(c.numbers.unwatched_min || "some")} of them. The agent will not call that uptime.`,
+    LOG_GAP: () => `${flagged} ${upperFirst(logOwner(c))} was not watching for ${group(c.numbers.unwatched_min || "some")} minutes that matter here. The agent will not call that uptime.`,
     CUSTOMER_EVIDENCE_CONFIRMS: () => `${upperFirst(logOwner(c))} and ${v}'s flags agree on ${group(c.numbers.defensible_min)} minutes. ${allow} A person reads the draft and sends it.`,
     ADMITTED_BREACH: () => `${v}'s major outage flags alone come to ${group(c.numbers.strict_min)} minutes. ${allow} A person reads the draft and sends it.`,
     NOT_COVERED_SERVICE: () => `${flagged} But its SLA does not cover ${scopeName(c.scope)}, so there is nothing to claim.`,

@@ -151,8 +151,10 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
                 if not contribution.broad and not contribution.narrative:
                     continue
                 if vendor.deadline_rule == PER_INCIDENT and contribution.broad:
-                    # Dated from the vendor's own flags. A window the model read cannot move it.
-                    own = sla.deadline(vendor.deadline_rule, vendor.deadline_days, period, None, first_flag)
+                    # Dated from when the incident began or was first flagged, whichever is earlier.
+                    # A window the model read cannot move it.
+                    began = min(incident.created_at, first_flag) if first_flag else incident.created_at
+                    own = sla.deadline(vendor.deadline_rule, vendor.deadline_days, period, None, began)
                     contribution = replace(contribution, own_deadline=own, expired=now >= own)
                 bucket = grouped.setdefault((scope_name, mapped, period.label), {
                     "scope": entry["scope"], "period": period, "items": []})
@@ -221,7 +223,7 @@ class Assessment:
     eligible_at: datetime | None
     deadline: datetime | None
     customer_windows: tuple[Interval, ...]
-    unwatched: tuple[Interval, ...] = ()     # flagged windows the buyer's log did not watch
+    unwatched: tuple[Interval, ...] = ()     # the windows a LOG_GAP is about, else the flagged ones not watched
 
     def receipt_body(self, clause: ClauseCheck) -> dict[str, object]:
         """What the DECISION receipt records. Everything needed to recompute the outcome."""
@@ -247,10 +249,15 @@ class Assessment:
                            **({"expired": True} if c.expired else {})}
                           for c in case.contributions],
             **({"customer_unwatched_s": facts.customer_unwatched_s,
+                "customer_unwatched_upper_s": facts.customer_unwatched_upper_s,
+                "customer_dark_s": facts.customer_dark_s,
                 "customer_anywhere_s": facts.customer_anywhere_s,
                 "customer_windows": [[iso(a), iso(b)] for a, b in self.customer_windows]}
                if facts.customer_s is not None else {}),
             **self.decision.to_body(),
+            # An SLA that counts something else has no allowance in minutes and no uptime from them.
+            **({} if facts.measured_in == MINUTES else
+               {"allowance_min": None, "uptime_at_defensible_pct": None, "uptime_at_upper_pct": None}),
         }
 
 
@@ -284,6 +291,8 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
     customer_anywhere_s: int | None = None
     customer_windows: tuple[Interval, ...] = ()
     unwatched: tuple[Interval, ...] = ()
+    unwatched_upper: tuple[Interval, ...] = ()
+    dark_s = 0
     if probes is not None and counts_minutes and case.scope in subscription.evidence_for:
         in_period = bounds.clip(evidence.failure_intervals(probes), case.period.start, case.period.end)
         # Entitlement counts failures inside the vendor's status flags only.
@@ -291,7 +300,10 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         customer_s = bounds.total_seconds(list(customer_windows))
         customer_anywhere_s = bounds.total_seconds(in_period)
         customer_upper_s = bounds.total_seconds(evidence.intersect(in_period, upper))
-        unwatched = tuple(evidence.subtract(case.broad, evidence.watched_intervals(probes)))
+        watched = evidence.watched_intervals(probes)
+        unwatched = tuple(evidence.subtract(case.broad, watched))
+        unwatched_upper = tuple(evidence.subtract(upper, watched))
+        dark_s = bounds.total_seconds(evidence.subtract([(case.period.start, case.period.end)], watched))
     facts = gate.CaseFacts(
         covered=case.covered, clause_ok=clause.ok, commitment=vendor.commitment, period=case.period,
         credit_model=vendor.credit_model, tiers=vendor.tiers,
@@ -301,8 +313,13 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         history_complete=case.history_complete, deadline=deadline, now=now,
         exclusion_risk=exclusion_risk,
         customer_unwatched_s=bounds.total_seconds(list(unwatched)),
+        customer_unwatched_upper_s=bounds.total_seconds(list(unwatched_upper)), customer_dark_s=dark_s,
         audience_risk=audience_risk, writeup_unread=writeup_unread,
         unread_could_add=unread_could_add, customer_anywhere_s=customer_anywhere_s,
         notice_required=vendor.quote("notice") is not None,
         clause_archived=clause.archived, measured_in=case.measured_in)
-    return Assessment(case, facts, gate.decide(facts), eligible_at, deadline, customer_windows, unwatched)
+    decision = gate.decide(facts)
+    if decision.reasons[0] == "LOG_GAP" and not sla.breaches(
+            case.period, vendor.commitment, min(decision.defensible_s + facts.customer_unwatched_s, broad_s)):
+        unwatched = unwatched_upper      # the time that matters is time the vendor only wrote about
+    return Assessment(case, facts, decision, eligible_at, deadline, customer_windows, unwatched)

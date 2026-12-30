@@ -101,18 +101,18 @@ def headline(assessment: Assessment, vendor: Vendor) -> str:
                 f"{_minutes(assessment.facts.customer_s or 0)} minutes of failures, "
                 f"against an allowance of {allowance}. No claim.")
     if first == "LOG_GAP":
-        return (f"Your logs missed {_minutes(assessment.facts.customer_unwatched_s)} of the "
-                f"{_minutes(assessment.facts.broad_s)} minutes {vendor.name} flagged. "
+        return (f"Your logs were not watching for {_minutes(bounds.total_seconds(list(assessment.unwatched)))} "
+                f"minutes that {vendor.name} flagged or wrote about. "
                 "We will not call that uptime.")
     if first == "AUDIENCE_RISK":
         return (f"{vendor.name}'s own account says an incident here hit free-plan customers. "
                 "Check that it reached you before filing.")
     if first == "WRITEUP_UNREAD" and not sla.breaches(case.period, vendor.commitment, decision.defensible_s):
         return ("What we have counted does not support a claim. A vendor write-up that could add minutes "
-                "has not been read yet, so this is not a refusal.")
+                "is not settled, so this is not a refusal.")
     if first == "WRITEUP_UNREAD":
-        return ("The numbers support a claim, but the vendor's write-up could not be read this run. "
-                "Held until it is read.")
+        return ("The numbers support a claim, but the vendor's write-up is not settled. "
+                "Held until it is.")
     if decision.outcome == gate.CLAIM_READY:
         return (f"Defensible claim: {_minutes(decision.defensible_s)} minutes of downtime against "
                 f"an allowance of {allowance}. {_credit_line(decision)} Waiting for your approval.")
@@ -154,8 +154,10 @@ def _after_fix(assessment: Assessment) -> bool:
     return False
 
 
-def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool) -> list[str]:
-    """What a person must still check. Empty unless the outcome is CLAIM_READY."""
+def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool,
+                  outside_causes: tuple[str, ...] = ()) -> list[str]:
+    """What a person must still check. Empty unless the outcome is CLAIM_READY. `outside_causes`
+    are the vendor's own words, for incidents of this case, that blame someone else."""
     decision = assessment.decision
     if decision.outcome != gate.CLAIM_READY:
         return []
@@ -164,7 +166,11 @@ def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool) -> lis
     if notice is not None:
         checks.append(f'The SLA also asks for notice: "{notice.text}". Confirm you gave it in time.')
     exclusion = vendor.quote("cause_exclusion")
-    if model_on:
+    if outside_causes:
+        checks.append(f"{vendor.name}'s write-up blames someone else: " + " ".join(f'"{q}"' for q in outside_causes)
+                      + ("" if exclusion is not None else " The agent holds no SLA sentence that leaves this out.")
+                      + " Check the SLA for that before you file.")
+    elif model_on:
         checks.append("The agent read the vendor's write-ups for these incidents and found no stated "
                       "outside cause and no free-plan-only audience. Read them yourself as well.")
     else:
@@ -207,8 +213,9 @@ def _ask_for_own_records(assessment: Assessment, vendor: Vendor) -> list[str]:
 
 
 def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck | None = None,
-                     coverage_start: datetime | None = None) -> list[str]:
-    """Exactly what the buyer needs to bring. Empty unless the outcome is EVIDENCE_REQUEST."""
+                     coverage_start: datetime | None = None, for_a_person: bool = False) -> list[str]:
+    """Exactly what the buyer needs to bring. Empty unless the outcome is EVIDENCE_REQUEST.
+    `for_a_person`: a write-up was read, a doubt in it could not be checked, and no later run will ask again."""
     decision = assessment.decision
     if decision.outcome != gate.EVIDENCE_REQUEST:
         return []
@@ -227,7 +234,11 @@ def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck
     if "AUDIENCE_RISK" in reasons:
         asks.append("The vendor's write-up says an incident here affected free-plan customers. "
                     "Confirm from your own records that it reached your plan.")
-    if "WRITEUP_UNREAD" in reasons:
+    if "WRITEUP_UNREAD" in reasons and for_a_person:
+        asks.append("Read the vendor's write-up yourself, from the incident links below. The agent read it and "
+                    "could not match a doubt about it to the vendor's exact words. It asks again only if the "
+                    "vendor edits the text.")
+    elif "WRITEUP_UNREAD" in reasons:
         asks.append("Nothing is needed from you yet. The agent will read the vendor's write-up on a "
                     "later run. You can also read it yourself from the incident links below.")
     if "SLA_ARCHIVED" in reasons:
@@ -243,7 +254,7 @@ def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck
         asks.append(f"You need more than {sla.fmt_minutes(decision.allowance_s)} minutes of failures "
                     "inside those windows for a claim to stand.")
     if "LOG_GAP" in reasons:
-        asks.append("Your logs have no checks in these flagged windows (UTC). Export logs that cover them:")
+        asks.append("Your logs have no checks in these windows (UTC). Export logs that cover them:")
         asks.extend("  " + line for line in _windows(list(assessment.unwatched)))
         asks.append(f"You need more than {sla.fmt_minutes(decision.allowance_s)} minutes of failures "
                     "inside flagged windows for a claim to stand. So far your logs show "
@@ -267,6 +278,10 @@ def claim_draft(assessment: Assessment, vendor: Vendor, tenant_name: str, sample
     decision, case = assessment.decision, assessment.case
     if decision.outcome != gate.CLAIM_READY:
         return ""
+    minutes = f"{_minutes(decision.defensible_s)} minutes of unavailability for {case.scope}"
+    measured = f"For {case.period.label} our records show {minutes}, inside windows your own status page reports." \
+        if assessment.facts.customer_s is not None else \
+        f"For {case.period.label} your own status page reports {minutes}."      # the buyer gave no records
     lines = []
     if sample:
         lines.append("SAMPLE: the customer log behind this draft is made-up test data.")
@@ -278,9 +293,7 @@ def claim_draft(assessment: Assessment, vendor: Vendor, tenant_name: str, sample
         "",
         f"We are a customer on the {vendor.plan} plan ({tenant_name}). Under your SLA ({vendor.sla_url}) "
         f"you commit to {vendor.commitment}% availability per {case.period.kind}.",
-        f"For {case.period.label} our records show {_minutes(decision.defensible_s)} minutes of "
-        f"unavailability for {case.scope}, inside windows your own status page reports. "
-        f"The allowance at {vendor.commitment}% is {sla.fmt_minutes(decision.allowance_s)} minutes.",
+        f"{measured} The allowance at {vendor.commitment}% is {sla.fmt_minutes(decision.allowance_s)} minutes.",
         f"That is an availability of {sla.fmt_pct(decision.uptime_at_defensible)}%.",
     ]
     if decision.credit_pct is not None:

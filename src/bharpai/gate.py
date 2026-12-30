@@ -43,12 +43,12 @@ REASONS = {
     "ADMITTED_BREACH": "The vendor's own major-outage flags alone exceed the allowance.",
     "CUSTOMER_EVIDENCE_CONFIRMS": "Your logs show failures inside windows the vendor admits, beyond the allowance.",
     "CUSTOMER_EVIDENCE_BELOW_THRESHOLD": "Your logs show less downtime than the allowance.",
-    "LOG_GAP": "Your logs do not cover every window the vendor flagged. "
+    "LOG_GAP": "Your logs do not cover every window the vendor flagged or wrote about. "
                "The time they missed could still pass the allowance.",
     "AUDIENCE_RISK": "The vendor's write-up says an incident in this case hit a plan or "
                      "group of customers that may not include you.",
-    "WRITEUP_UNREAD": "The vendor's write-up for an incident that bears on this case could not be read "
-                      "this run, so its stated cause, audience and times are unchecked.",
+    "WRITEUP_UNREAD": "The vendor's write-up for an incident that bears on this case was not read, "
+                      "or a doubt in it could not be checked.",
     "NOTICE_REQUIRED": "The SLA also sets a notice step with its own time limit. "
                        "Confirm you met it before filing.",
     "CUSTOMER_LOGS_REQUIRED": "The SLA says you must supply your own log files.",
@@ -84,6 +84,8 @@ class CaseFacts:
     now: datetime
     exclusion_risk: bool = False    # (model) a verified quote blames an excluded cause
     customer_unwatched_s: int = 0   # flagged seconds the buyer's log did not watch
+    customer_unwatched_upper_s: int = 0    # (model) the same for flagged or narrative windows
+    customer_dark_s: int = 0        # seconds of the whole period the buyer's log did not watch
     audience_risk: bool = False     # (model) a verified quote limits the incident to another audience
     writeup_unread: bool = False    # the reader is on and failed to read an incident in this case
     unread_could_add: bool | None = None   # an unread write-up could add minutes to this case;
@@ -96,6 +98,7 @@ class CaseFacts:
     def without_model(self) -> "CaseFacts":
         """The same case as if the model had said nothing."""
         return replace(self, upper_s=self.broad_s, customer_upper_s=self.customer_s,
+                       customer_unwatched_upper_s=self.customer_unwatched_s,
                        exclusion_risk=False, audience_risk=False)
 
 
@@ -123,7 +126,8 @@ class Decision:
 
 def decide(facts: CaseFacts) -> Decision:
     numbers = (facts.strict_s, facts.broad_s, facts.upper_s, facts.customer_s or 0,
-               facts.customer_upper_s or 0, facts.customer_unwatched_s, facts.customer_anywhere_s or 0)
+               facts.customer_upper_s or 0, facts.customer_unwatched_s, facts.customer_anywhere_s or 0,
+               facts.customer_unwatched_upper_s, facts.customer_dark_s)
     if min(numbers) < 0:
         raise ValueError("durations cannot be negative")
     period = facts.period
@@ -149,9 +153,10 @@ def decide(facts: CaseFacts) -> Decision:
     # A write-up nobody has read can hold minutes nobody has counted. A refusal that rests on a
     # total is then an open question. One that rests on scope, wording, plan or date is not.
     could_add = facts.writeup_unread if facts.unread_could_add is None else facts.unread_could_add
-    # Even then, minutes the vendor wrote about help the buyer only where the buyer's log failed.
+    # Even then, minutes the vendor wrote about help the buyer only where the buyer's log failed, or
+    # where it was not looking.
     log_could_reach = facts.customer_s is None or facts.customer_anywhere_s is None \
-        or sla.breaches(period, facts.commitment, max(facts.customer_anywhere_s, reach))
+        or sla.breaches(period, facts.commitment, max(facts.customer_anywhere_s, reach) + facts.customer_dark_s)
 
     def done(outcome: str, *reasons: str, credit: int | None = None) -> Decision:
         codes = list(reasons)
@@ -219,6 +224,8 @@ def decide(facts: CaseFacts) -> Decision:
             return done(EVIDENCE_REQUEST, "LOG_GAP")
         if sla.breaches(period, facts.commitment, reach):
             return done(EVIDENCE_REQUEST, "NARRATIVE_ONLY_WINDOW")
+        if sla.breaches(period, facts.commitment, min(reach + facts.customer_unwatched_upper_s, upper_s)):
+            return done(EVIDENCE_REQUEST, "LOG_GAP")
         if could_add and log_could_reach:
             return done(EVIDENCE_REQUEST, "WRITEUP_UNREAD")
         return done(REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")

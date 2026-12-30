@@ -182,7 +182,7 @@ function wordingState(v) {
 
 function renderPromises() {
   const { summary, cases } = state.data;
-  const newest = (v) => cases.filter((c) => c.vendor === v.id).sort((a, b) => ms(b.period_start) - ms(a.period_start))[0];
+  const newest = (v) => cases.filter((c) => c.vendor === v.id && !countsRuns(c)).sort((a, b) => ms(b.period_start) - ms(a.period_start))[0];
   const rows = summary.vendors.map((v) => ({ v, c: newest(v) }));
   const top = Math.max(1, ...rows.map(({ c }) => (c ? c.seconds.allowance : 0)));
   $("promises").replaceChildren(h("thead", null, h("tr", null, ["Vendor", "Promise", "Downtime allowed", "SLA wording", "Status page"].map((t) => h("th", { scope: "col", text: t })))),

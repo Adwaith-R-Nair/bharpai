@@ -60,7 +60,9 @@ function trialReason(c, account, doubts) {
   }
   if (over(Math.min(met + account.unwatched_s, c.seconds.broad))) return "LOG_GAP";
   if (over(reach)) return "NARRATIVE_ONLY_WINDOW";
-  if (doubts.couldAdd && over(Math.max(spanSeconds(intersectSpans(account.raw, period)), reach))) return "WRITEUP_UNREAD";
+  const all = spanSeconds(mergeSpans([...spans.flagged, ...spans.read]));
+  if (over(Math.min(reach + account.unwatched_all_s, all))) return "LOG_GAP";
+  if (doubts.couldAdd && over(Math.max(spanSeconds(intersectSpans(account.raw, period)), reach) + account.dark_s)) return "WRITEUP_UNREAD";
   return "CUSTOMER_EVIDENCE_BELOW_THRESHOLD";
 }
 
@@ -130,7 +132,7 @@ function letterMissing(c, account, reason) {
     AUDIENCE_RISK: () => `No letter yet. The minutes are enough, but ${c.vendor_name} says this hit free plans. Check that it reached you.`,
     WRITEUP_UNREAD: () => `No letter yet. ${c.vendor_name}'s write-up has not been read, and it could change the answer.`,
     SLA_ARCHIVED: () => `No letter yet. The SLA text is an archived copy. Check it against ${c.vendor_name}'s live page first.`,
-    LOG_GAP: () => `No letter yet. This log was not watching for ${minutesOf(account.unwatched_s)} of the flagged minutes.`,
+    LOG_GAP: () => `No letter yet. This log was not watching for ${minutesOf(account.unwatched_s || account.unwatched_all_s)} minutes that matter here.`,
     NARRATIVE_ONLY_WINDOW: () => "No letter yet. The missing minutes are only in the write-up, where a model read them. A person must check them first.",
     CUSTOMER_EVIDENCE_BELOW_THRESHOLD: () => `No letter. It needs ${c.seconds.allowance ? `more than ${need}` : "some minutes"} inside ${c.vendor_name}'s flags. This log shows ${minutesOf(account.failing_s)}.`,
   }[reason]?.() || `No letter. ${reasonText(reason, c)}`;

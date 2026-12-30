@@ -16,7 +16,9 @@ function readTrial(c, panels, trial) {
   const { probes } = parseLog(text);
   const watched = logSpans(probes, false);
   const windows = toMs(flagged);
-  return { trial: true, text, checks: result.checks, failing_s: result.failing_s, unwatched_s: result.unwatched_s,
+  const both = mergeSpans([...windows, ...caseSpans(c).read]);
+  const period = [[ms(c.period_start), ms(c.period_end)]];
+  return { trial: true, unwatched_all_s: spanSeconds(subtractSpans(both, watched)), dark_s: spanSeconds(subtractSpans(period, watched)), text, checks: result.checks, failing_s: result.failing_s, unwatched_s: result.unwatched_s,
     raw: logSpans(probes, true), meet: toMs(result.failing), watched, missed: subtractSpans(windows, watched) };
 }
 
