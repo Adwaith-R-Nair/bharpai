@@ -20,7 +20,7 @@
 .columns .left p + p, .columns .left table + p, .columns .left button + p { padding-top: 10px; }
 .windows { max-width: 460px; margin: 12px 0; font-variant-numeric: tabular-nums; }
 .windows th, .windows td { padding-block: 7px; }
-.help { margin: 20px 0; padding-left: 16px; border-left: 4px solid var(--yours); }
+.help { overflow-wrap: anywhere; margin: 20px 0; padding-left: 16px; border-left: 4px solid var(--yours); }
 .help ol { padding: 6px 0 10px 1.3em; list-style: decimal; }
 .help pre { margin-bottom: 8px; }
 .help .command { max-height: 220px; overflow: auto; white-space: pre; overflow-wrap: normal; }
@@ -80,6 +80,10 @@
   .desk-head { grid-template-columns: auto minmax(0, 1fr); }
   .picker { grid-column: 1 / -1; }
   .columns, .try, .agent-grid { grid-template-columns: minmax(0, 1fr); }
+  /* In one column the letter comes straight after what the trial says. */
+  .try > div { display: contents; }
+  .try .try-result { order: -2; }
+  .try .letter { order: -1; }
 }
 @media (max-width: 699px) {
   .desk { padding-top: 32px; padding-bottom: 64px; }

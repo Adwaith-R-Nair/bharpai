@@ -43,9 +43,10 @@ function trialWords(c, account) {
   if (!met && account.raw.length) {
     out.push(intersectSpans(account.raw, caseSpans(c).read).length ? "Time the model read cannot carry a claim. Only the vendor's own flags can." : `None of your down time meets a window ${c.vendor_name} flagged.`);
   } else {
-    const allowed = group(c.numbers.allowance_min);
-    out.push(met > c.seconds.allowance ? `${minutesOf(met)} minutes agree, past the ${allowed} allowed. On minutes alone, that is enough.`
-      : `${minutesOf(met)} minutes agree. It takes more than the ${allowed} allowed.`);
+    const allowed = `the ${group(c.numbers.allowance_min)} allowed`;
+    if (!c.seconds.allowance && met) out.push(`${minutesOf(met)} minutes agree, and this SLA allows none. On minutes alone, that is enough.`);
+    else if (met > c.seconds.allowance) out.push(`${minutesOf(met)} minutes agree, past ${allowed}. On minutes alone, that is enough.`);
+    else out.push(`${minutesOf(met)} minutes agree. It takes more than ${allowed}.`);
   }
   const inRead = intersectSpans(account.raw, caseSpans(c).read);
   if (met && inRead.length) out.push(`Another ${minutesOf(spanMs(inRead) / 1000)} meet only what the model read, and that cannot carry a claim.`);

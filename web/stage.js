@@ -71,6 +71,7 @@ function sayResult(stage) {
 // What the first screen says before anyone has tried anything.
 function restingWords(c) {
   if (c.outcome === "CLAIM_READY") return `${upperFirst(logOwner(c))} and ${c.vendor_name}'s flags agree on ${group(c.numbers.defensible_min)} minutes. The SLA allows ${group(c.numbers.allowance_min)}.`;
+  if (canTry(c) && !c.seconds.allowance) return "Were you down too? Any minute where both sides agree counts.";
   return canTry(c) ? `Were you down too? It takes more than ${group(c.numbers.allowance_min)} minutes where both sides agree.` : reasonText(c.reasons[0]?.code, c);
 }
 

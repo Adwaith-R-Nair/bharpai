@@ -33,6 +33,7 @@ function caseSpans(c) {
 const DRAW_WIDE = { label: 156, lane: 88, axis: 34, head: 48, gap: 52, tight: 18, rowGap: 34, strip: 84 };
 const DRAW_PHONE = { label: 0, lane: 56, axis: 30, head: 48, gap: 16, tight: 12, rowGap: 18, strip: 58 };
 const PHONE_WIDTH = 640;
+const FIRST_PANELS = 3;   // the first screen has room for one row
 const PHONE_PANELS = 4;
 
 // flagsOnly leaves out what only the model read, for the first screen. lane is the height of a
@@ -48,8 +49,9 @@ function layoutCase(c, width, options) {
   const size = single ? { ...base, lane: Math.round(base.lane * 0.76), rowGap: 12 } : base;
   const every = panelsFor(spans.all);
   let panels = every;
-  if (phone && !expanded && every.length > PHONE_PANELS) {
-    const longest = [...every].sort((a, b) => (b.to - b.from) - (a.to - a.from)).slice(0, PHONE_PANELS);
+  const most = flagsOnly ? FIRST_PANELS : phone && !expanded ? PHONE_PANELS : every.length;
+  if (every.length > most) {
+    const longest = [...every].sort((a, b) => (b.to - b.from) - (a.to - a.from)).slice(0, most);
     panels = every.filter((panel) => longest.includes(panel));
   }
   const gap = panels.length > 5 ? size.tight : size.gap;
@@ -221,7 +223,7 @@ function drawAllowance(lay, counted) {
   if (tag) {
     return [s("text", { class: `callout${code === "CLAUSE_UNVERIFIED" ? " fault" : ""}`, x: first.x, y: rows[0].top - 11, text: tag })];
   }
-  if (countsRuns(c)) return [s("text", { class: "callout", x: first.x, y: rows[0].top - 11, text: countsText(c).replace(", not minutes.", ".") + (lay.phone ? "" : " These windows only show where to look.") })];
+  if (countsRuns(c)) return [s("text", { class: "callout", x: first.x, y: rows[0].top - 11, text: lay.phone ? `${c.vendor_name} counts your runs, not minutes` : `${countsText(c).replace(", not minutes.", ".")} These windows only show where to look.` })];
   if (!counted.length) return [s("text", { class: "callout", x: first.x, y: rows[0].top - 11, text: `${group(c.numbers.allowance_min)} min allowed. The status page flagged nothing.` })];
   const { used, doneAt } = useAllowance(counted, c.seconds.allowance * 1000);
   const out = [];
@@ -317,7 +319,7 @@ function drawLabels(lay, account) {
   const readMs = spanMs(spans.read);
   const yours = !account ? "No log yet" : `${minutesOf(spanMs(account.raw) / 1000)} min`;
   const who = c.sample && account && !account.trial ? "Sample log says" : "You say";
-  const failing = account && account.trial ? "down, on trial" : "failing, inside flags";
+  const failing = account && account.trial ? "down, on trial" : lay.phone ? "failing" : "failing, inside flags";
   if (phone) {
     const bottom = rows[rows.length - 1].bottom + 22;
     return [

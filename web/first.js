@@ -15,10 +15,12 @@ function firstFacts(c) {
   // "On 20 Dec Vercel flagged 190.1 minutes. Its SLA allows 4.4. It also wants to see your own logs."
   const flagged = caseSpans(c).flagged;
   const days = [...new Set(flagged.flat().map(dayMonth))];
-  const when = days.length === 1 ? ` on ${part(flagged[0][0], { day: "numeric", month: "long" })}` : days.length ? ` in ${periodName(c)}` : "";
+  const when = days.length === 1 ? ` on ${part(flagged[0][0], { day: "numeric", month: "long" })}` : days.length ? ` in ${periodName(c).replace(/ \d{4}$/, "")}` : "";
   if (!flagged.length || c.outcome === "REFUSED") return verdictText(c, Date.now());
   const rest = c.reasons[0].code === "CUSTOMER_LOGS_REQUIRED" && !countsRuns(c) ? " It also asks for your own logs." : c.outcome === "CLAIM_READY" ? ` ${upperFirst(logOwner(c))} agrees with ${group(c.numbers.defensible_min)} of them.` : "";
-  return `${c.vendor_name} flagged ${group(c.numbers.broad_min)} minutes${when}. ${countsRuns(c) ? countsText(c) : allowText(c)}${rest}`;
+  const outages = panelsFor(flagged).length;
+  const drawn = outages > FIRST_PANELS ? ` Drawn: the ${FIRST_PANELS} longest of ${outages}.` : "";
+  return `${c.vendor_name} flagged ${group(c.numbers.broad_min)} minutes${when}. ${countsRuns(c) ? countsText(c) : allowText(c)}${rest}${drawn}`;
 }
 
 function renderFirst() {
@@ -32,7 +34,7 @@ function renderFirst() {
   const total = state.data.cases.length;
   host.replaceChildren(
     h("div", { class: "live-head" }, h("h2", { text: `${c.vendor_name}, ${scopeName(c.scope)}` }), h("p", { class: "live-facts", text: firstFacts(c) }),
-      h("p", { class: "made-up", text: c.sample ? "Real outage. Made-up buyer, and a script wrote the log." : "Real outage. Made-up buyer." })),
+      h("p", { class: "made-up", text: c.sample ? "Real outage. Made-up buyer, scripted log." : "Real outage. Made-up buyer." })),
     h("div", { class: "draw-wrap" }, el.tag, el.draw),
     h("div", { class: "live-under" }, h("div", null, el.result, h("div", { class: "actions" }, el.play,
       button(`See all ${total} cases`, () => { goTo($("board-section")); $("board").querySelector(".hit[tabindex='0']")?.focus({ preventScroll: true }); }), el.back)), moneyPanel(first)),

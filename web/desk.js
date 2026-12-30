@@ -125,7 +125,7 @@ function otherReasons(c) {
 
 function readyPanel(c) {
   const quote = c.quotes.find((q) => q.key.startsWith("tier")) || c.quotes.find((q) => q.key === "commitment");
-  return h("section", null, h("h3", { text: "What it rests on" }), h("p", { text: "A person reads the letter above and sends it. The agent never sends anything." }),
+  return h("section", null, h("h3", { text: "What it rests on" }), h("p", { text: "A person reads the letter and sends it. The agent never sends anything." }),
     quote ? h("figure", { class: "rests" }, h("blockquote", { text: `“${quote.text}”` }), h("figcaption", null, `${whereRead(c, quote)}. `, slaLink(c, `Open ${c.vendor_name}'s SLA`))) : null);
 }
 

@@ -132,7 +132,7 @@ function letterMissing(c, account, reason) {
     SLA_ARCHIVED: () => `No letter yet. The SLA text is an archived copy. Check it against ${c.vendor_name}'s live page first.`,
     LOG_GAP: () => `No letter yet. This log was not watching for ${minutesOf(account.unwatched_s)} of the flagged minutes.`,
     NARRATIVE_ONLY_WINDOW: () => "No letter yet. The missing minutes are only in the write-up, where a model read them. A person must check them first.",
-    CUSTOMER_EVIDENCE_BELOW_THRESHOLD: () => `No letter. It needs more than ${need} inside ${c.vendor_name}'s flags. This log shows ${minutesOf(account.failing_s)}.`,
+    CUSTOMER_EVIDENCE_BELOW_THRESHOLD: () => `No letter. It needs ${c.seconds.allowance ? `more than ${need}` : "some minutes"} inside ${c.vendor_name}'s flags. This log shows ${minutesOf(account.failing_s)}.`,
   }[reason]?.() || `No letter. ${reasonText(reason, c)}`;
 }
 
