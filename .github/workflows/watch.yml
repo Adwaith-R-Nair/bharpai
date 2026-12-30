@@ -66,19 +66,35 @@ jobs:
           PYTHONPATH: src
         run: python -m bharpai verify --data _ledger/data --keys keys/ledger.pub.json
 
+      # A second buyer whose logs were written by a script, to show the path a
+      # buyer with logs takes. It has its own ledger. If this run or its check
+      # fails, the first buyer is still published and this one is left out.
+      - name: Run the agent for the sample buyer
+        id: sample
+        continue-on-error: true
+        env:
+          LEDGER_SIGNING_KEY: ${{ secrets.LEDGER_SIGNING_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONPATH: src
+        run: |
+          python -m bharpai run --data _ledger/sample --tenant tenants/sample.toml --readings-from _ledger/data
+          python -m bharpai verify --data _ledger/sample --keys keys/ledger.pub.json
+
       - name: Commit the receipts
         run: |
           cd _ledger
           git config user.name "bharpai-agent"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
+          if [ -d sample ]; then git add sample; fi
           git commit --quiet -m "run: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing new"
           git push --quiet origin ledger
 
       - name: Assemble the static site
         env:
           PYTHONPATH: src
-        run: python -m bharpai site --data _ledger/data --out _site
+          SAMPLE: ${{ steps.sample.outcome == 'success' && '--extra sample=_ledger/sample' || '' }}
+        run: python -m bharpai site --data _ledger/data --out _site $SAMPLE
 
       - uses: actions/upload-pages-artifact@v3
         with:
