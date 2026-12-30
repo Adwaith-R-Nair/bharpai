@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for affected users",
+  "cause": "vendor",
+  "cause_quote": "This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions",
+  "windows": [
+   {
+    "end_quote": "Error rates returned to normal by 00:28 UTC.",
+    "end_utc": "2026-11-26T00:28:00Z",
+    "service": "Git Operations",
+    "severity": "degraded",
+    "start_quote": "On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded.",
+    "start_utc": "2026-11-25T21:30:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "c9f334b94c6bb5566e12e09fb3d13ae7dc3ff1fb7a2103e5dc6d8ef7ac8653c7",
+ "format": 2,
+ "incident": "m0wvf9pt3l0l",
+ "incident_hash": "e6c2e98f1ec72b45847ff206569f1954c64eea1f5b8a9e7313f098f413ca4fa1",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Git Operations\",\n      \"start_utc\": \"2026-11-25T21:30:00Z\",\n      \"end_utc\": \"2026-11-26T00:28:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded.\",\n      \"end_quote\": \"Error rates returned to normal by 00:28 UTC.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"for affected users\"\n}",
+ "receipt": {
+  "hash": "a9c1a90747e8a236b9c7da63b8aacb26393d3a676da20dde9cee55b20cf9d537",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"c9f334b94c6bb5566e12e09fb3d13ae7dc3ff1fb7a2103e5dc6d8ef7ac8653c7\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"e6c2e98f1ec72b45847ff206569f1954c64eea1f5b8a9e7313f098f413ca4fa1\",\"incident\":\"m0wvf9pt3l0l\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":6904,\"prompt_sha256\":\"85c404ee421cab72ee50ae2c7f90faf34feeab4d2af6711700fe32e100252fcb\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":969,\"tokens_out\":231,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T190956Z\",\"ts\":\"2026-12-30T19:09:56Z\"}",
+  "prev": "76c197283591b01eadacc09a4afd76b94e18bdbbf0c4b47824b7480d34be9354",
+  "seq": 721,
+  "sig": "xsyukcpcXsecwZp8KQWQDPy4+pATN9T3TnrWgo5iRkIKI3x2sUU08YfsAeMK+P6Rj5zNgNjvGHT5LRexK7kiBg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

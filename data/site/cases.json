@@ -3305,6 +3305,7 @@
     "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
     "Bring logs for these windows (UTC) too. GitHub wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-11-10T15:00:00Z to 2026-11-10T16:10:52Z",
+    "  2026-11-25T15:43:00Z to 2026-11-25T15:56:50Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -3468,10 +3469,32 @@
      "impact": "critical",
      "link": "https://stspg.io/5qj9j0p5g4cr",
      "name": "Investigating degraded experiences across GitHub products",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-25T15:43:00Z",
+       "2026-11-25T16:36:00Z"
+      ]
+     ],
+     "narrative_min": "53.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy.",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-25T16:36:00Z",
+        "end_quote": "services recovered progressively through 16:36 UTC.",
+        "proposed_service": "Pull Requests",
+        "service": "Pull Requests",
+        "severity": "degraded",
+        "start": "2026-11-25T15:43:00Z",
+        "start_quote": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded."
+       }
+      ]
+     },
      "start": "2026-11-25T15:55:19Z",
      "strict": [
       [
@@ -3530,7 +3553,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "An update to tools on our database servers was redeployed several times in a short period.",
+      "vetoed": 5,
+      "windows": []
+     },
      "start": "2026-12-10T17:16:56Z",
      "strict": [
       [
@@ -3552,9 +3582,9 @@
     "defensible_min": "76.5",
     "strict_min": "76.5",
     "unwatched_min": null,
-    "upper_min": "764.0",
+    "upper_min": "777.8",
     "uptime_at_defensible_pct": "99.9422",
-    "uptime_at_upper_pct": "99.4232"
+    "uptime_at_upper_pct": "99.4128"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
@@ -3614,7 +3644,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 683,
+   "receipt": 726,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
@@ -3623,10 +3653,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 4590,
-    "upper": 45842
+    "upper": 46672
    },
    "sla_text": {
-    "sha256": "2472e79379ecaac50edb4bb940c0244a5053efb833e07c793fef46f487392a18",
+    "sha256": "763f773a02c4c67591fdf4b789ec2f404ca2b85fd4302f1e451e15eaf86d8e51",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3663,6 +3693,9 @@
     "  2026-12-02T16:55:35Z to 2026-12-02T19:12:37Z",
     "  2026-12-10T17:20:05Z to 2026-12-10T17:28:16Z",
     "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
+    "Bring logs for these windows (UTC) too. GitHub wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
+    "  2026-11-25T15:43:00Z to 2026-11-25T15:58:08Z",
+    "  2026-11-25T16:32:46Z to 2026-11-25T16:36:00Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -3772,10 +3805,32 @@
      "impact": "critical",
      "link": "https://stspg.io/5qj9j0p5g4cr",
      "name": "Investigating degraded experiences across GitHub products",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-25T15:43:00Z",
+       "2026-11-25T16:36:00Z"
+      ]
+     ],
+     "narrative_min": "53.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy.",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-25T16:36:00Z",
+        "end_quote": "services recovered progressively through 16:36 UTC.",
+        "proposed_service": "Issues",
+        "service": "Issues",
+        "severity": "degraded",
+        "start": "2026-11-25T15:43:00Z",
+        "start_quote": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded."
+       }
+      ]
+     },
      "start": "2026-11-25T15:55:19Z",
      "strict": [
       [
@@ -3838,7 +3893,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "An update to tools on our database servers was redeployed several times in a short period.",
+      "vetoed": 5,
+      "windows": []
+     },
      "start": "2026-12-10T17:16:56Z",
      "strict": [
       [
@@ -3860,9 +3922,9 @@
     "defensible_min": "27.9",
     "strict_min": "27.9",
     "unwatched_min": null,
-    "upper_min": "289.9",
+    "upper_min": "308.2",
     "uptime_at_defensible_pct": "99.9789",
-    "uptime_at_upper_pct": "99.7811"
+    "uptime_at_upper_pct": "99.7673"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
@@ -3922,7 +3984,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 666,
+   "receipt": 727,
    "sample": false,
    "scope": "Issues",
    "seconds": {
@@ -3931,10 +3993,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 1677,
-    "upper": 17394
+    "upper": 18496
    },
    "sla_text": {
-    "sha256": "2472e79379ecaac50edb4bb940c0244a5053efb833e07c793fef46f487392a18",
+    "sha256": "763f773a02c4c67591fdf4b789ec2f404ca2b85fd4302f1e451e15eaf86d8e51",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3968,6 +4030,10 @@
     "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
     "  2026-11-25T16:05:03Z to 2026-11-25T16:25:34Z",
     "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
+    "Bring logs for these windows (UTC) too. GitHub wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
+    "  2026-11-25T15:43:00Z to 2026-11-25T16:05:03Z",
+    "  2026-11-25T16:25:34Z to 2026-11-25T16:36:00Z",
+    "  2026-11-25T21:30:00Z to 2026-11-26T00:28:00Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -4050,11 +4116,77 @@
      "impact": "critical",
      "link": "https://stspg.io/5qj9j0p5g4cr",
      "name": "Investigating degraded experiences across GitHub products",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-25T15:43:00Z",
+       "2026-11-25T16:36:00Z"
+      ]
+     ],
+     "narrative_min": "53.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy.",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-25T16:36:00Z",
+        "end_quote": "services recovered progressively through 16:36 UTC.",
+        "proposed_service": "Git Operations",
+        "service": "Git Operations",
+        "severity": "degraded",
+        "start": "2026-11-25T15:43:00Z",
+        "start_quote": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded."
+       }
+      ]
+     },
      "start": "2026-11-25T15:55:19Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Git Operations"
+     ],
+     "end": "2026-11-26T00:43:01Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "e6c2e98f1ec72b45847ff206569f1954c64eea1f5b8a9e7313f098f413ca4fa1",
+     "id": "m0wvf9pt3l0l",
+     "impact": "minor",
+     "link": "https://stspg.io/ywpzwl4yl621",
+     "name": "LFS degradation for some customers",
+     "narrative": [
+      [
+       "2026-11-25T21:30:00Z",
+       "2026-11-26T00:28:00Z"
+      ]
+     ],
+     "narrative_min": "178.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for affected users",
+      "cause": "vendor",
+      "cause_quote": "This was due to a large volume of automated, unauthenticated traffic that overwhelmed the Git LFS servers in one of our regions",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-26T00:28:00Z",
+        "end_quote": "Error rates returned to normal by 00:28 UTC.",
+        "proposed_service": "Git Operations",
+        "service": "Git Operations",
+        "severity": "degraded",
+        "start": "2026-11-25T21:30:00Z",
+        "start_quote": "On November 25, 2026, between 21:30 UTC and 00:28 UTC, Git Large File Storage (LFS) operations on github.com were degraded."
+       }
+      ]
+     },
+     "start": "2026-11-25T23:06:54Z",
      "strict": [],
      "strict_min": "0.0"
     }
@@ -4070,9 +4202,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "221.6",
+    "upper_min": "432.1",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.8326"
+    "uptime_at_upper_pct": "99.6737"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
@@ -4132,7 +4264,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 684,
+   "receipt": 728,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
@@ -4141,10 +4273,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 0,
-    "upper": 13300
+    "upper": 25929
    },
    "sla_text": {
-    "sha256": "2472e79379ecaac50edb4bb940c0244a5053efb833e07c793fef46f487392a18",
+    "sha256": "763f773a02c4c67591fdf4b789ec2f404ca2b85fd4302f1e451e15eaf86d8e51",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4558,10 +4690,32 @@
      "impact": "critical",
      "link": "https://stspg.io/5qj9j0p5g4cr",
      "name": "Investigating degraded experiences across GitHub products",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-25T15:43:00Z",
+       "2026-11-25T16:36:00Z"
+      ]
+     ],
+     "narrative_min": "53.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "A brief database write stall caused requests to accumulate and overwhelmed a database connection proxy.",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-25T16:36:00Z",
+        "end_quote": "services recovered progressively through 16:36 UTC.",
+        "proposed_service": "Actions",
+        "service": "Actions",
+        "severity": "degraded",
+        "start": "2026-11-25T15:43:00Z",
+        "start_quote": "On November 25, 2026, between 15:43 and 16:36 UTC, several GitHub services were degraded."
+       }
+      ]
+     },
      "start": "2026-11-25T15:55:19Z",
      "strict": [],
      "strict_min": "0.0"
@@ -4706,8 +4860,59 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "An update to tools on our database servers was redeployed several times in a short period.",
+      "vetoed": 5,
+      "windows": []
+     },
      "start": "2026-12-10T17:16:56Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Actions"
+     ],
+     "end": "2026-12-16T21:48:33Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "0cf65cbee2605690ca3ebe0b7682cffedf96c9da5acbb5f850926b56608076eb",
+     "id": "d3qyz0m9fr1n",
+     "impact": "minor",
+     "link": "https://stspg.io/hg6l0hwynzn8",
+     "name": "Disruption with some GitHub services due to Docker outage",
+     "narrative": [
+      [
+       "2026-12-16T20:16:00Z",
+       "2026-12-16T21:22:00Z"
+      ]
+     ],
+     "narrative_min": "66.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "workflows on self-hosted runners were unaffected",
+      "cause": "third_party",
+      "cause_quote": "Docker outage",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-16T21:22:00Z",
+        "end_quote": "from approximately 20:16 to 21:22 UTC",
+        "proposed_service": "Actions",
+        "service": "Actions",
+        "severity": "unavailable",
+        "start": "2026-12-16T20:16:00Z",
+        "start_quote": "from approximately 20:16 to 21:22 UTC"
+       }
+      ]
+     },
+     "start": "2026-12-16T21:05:45Z",
      "strict": [],
      "strict_min": "0.0"
     },
@@ -4750,7 +4955,7 @@
     "defensible_min": "0.0",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "1120.6",
+    "upper_min": "1198.9",
     "uptime_at_defensible_pct": null,
     "uptime_at_upper_pct": null
    },
@@ -4806,7 +5011,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 685,
+   "receipt": 729,
    "sample": false,
    "scope": "Actions",
    "seconds": {
@@ -4815,10 +5020,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 67239
+    "upper": 71938
    },
    "sla_text": {
-    "sha256": "2472e79379ecaac50edb4bb940c0244a5053efb833e07c793fef46f487392a18",
+    "sha256": "763f773a02c4c67591fdf4b789ec2f404ca2b85fd4302f1e451e15eaf86d8e51",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -7909,6 +8114,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T18:38:35Z",
- "run": "20261230T183835Z"
+ "generated_at": "2026-12-30T19:09:56Z",
+ "run": "20261230T190956Z"
 }

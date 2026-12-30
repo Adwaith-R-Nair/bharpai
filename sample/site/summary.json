@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 1,
   "REFUSED": 10
  },
- "generated_at": "2026-12-30T18:39:18Z",
+ "generated_at": "2026-12-30T19:11:22Z",
  "ledger": {
-  "head": "511f9cd86ecf2c3d7b27342bc7272e2b26f71f817b168e7701e8fa2aca5c1d98",
+  "head": "c0fcf2a2ab5231dab195b7bde573f35bcb3ac65287e932a0c28aa6c438ca5ebf",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 320
+  "receipts": 326
  },
  "model": {
   "calls": 0,
@@ -19,11 +19,11 @@
   "last_error": "",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
-  "readings_total": 62,
-  "windows_accepted": 33,
-  "windows_vetoed": 6
+  "readings_total": 67,
+  "windows_accepted": 43,
+  "windows_vetoed": 11
  },
- "run": "20261230T183918Z",
+ "run": "20261230T191122Z",
  "runs": [
   {
    "cases": 12,
@@ -429,9 +429,24 @@
    "trigger": "timer",
    "ts": "2026-12-30T18:39:18Z",
    "vetoes": 0
+  },
+  {
+   "cases": 12,
+   "decisions": 0,
+   "duration_ms": 1127,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 6,
+   "run": "20261230T191122Z",
+   "seq": 326,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-30T19:11:22Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 27,
+ "runs_total": 28,
  "tenant": {
   "name": "Sample buyer",
   "note": "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live.",

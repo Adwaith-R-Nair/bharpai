@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "after a configuration change to our database throttling system.",
+  "windows": [
+   {
+    "end_quote": "all delayed notifications were delivered by 23:15 UTC.",
+    "end_utc": "2026-12-01T23:15:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "On December 1, 2026, between 19:45 and 23:15 UTC, notifications on GitHub were delayed.",
+    "start_utc": "2026-12-01T19:45:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "30d68644c2279c5af4cc19a9c982d5fa7b78e9bf37d70b0db689a9268d67ccb9",
+ "format": 2,
+ "incident": "r2ffm5ty5sfc",
+ "incident_hash": "3e32c469d34f919f7d218a7f1b33fc273725e8771ab9dad91f7dddac62b0b68b",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-12-01T19:45:00Z\",\n      \"end_utc\": \"2026-12-01T23:15:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On December 1, 2026, between 19:45 and 23:15 UTC, notifications on GitHub were delayed.\",\n      \"end_quote\": \"all delayed notifications were delivered by 23:15 UTC.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"after a configuration change to our database throttling system.\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "ccf5a0e8200edbc960c858e4fc336af1365a4675e85e49fe2b558bb39cadee88",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"30d68644c2279c5af4cc19a9c982d5fa7b78e9bf37d70b0db689a9268d67ccb9\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"3e32c469d34f919f7d218a7f1b33fc273725e8771ab9dad91f7dddac62b0b68b\",\"incident\":\"r2ffm5ty5sfc\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1424,\"prompt_sha256\":\"0d2542016656bfe8f84ca01f4409a1258c592071dd2f55085ae8beaf068d53b7\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":883,\"tokens_out\":198,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T190956Z\",\"ts\":\"2026-12-30T19:09:56Z\"}",
+  "prev": "d40d1440380131d88980e846557a2cd7fdd9884956f3dd804fb496c9f3f63e38",
+  "seq": 719,
+  "sig": "jSYt+UDKB96Vv4C9lzlVKg1VISE48rBYqwP5DJXAjmxC7Qw9h4/NhTQ2DmlrMBQgCYIRBI+ikT0aj7n/nS44Dg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

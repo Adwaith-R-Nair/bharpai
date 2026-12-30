@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "workflows on self-hosted runners were unaffected",
+  "cause": "third_party",
+  "cause_quote": "Docker outage",
+  "windows": [
+   {
+    "end_quote": "from approximately 20:16 to 21:22 UTC",
+    "end_utc": "2026-12-16T21:22:00Z",
+    "service": "Actions",
+    "severity": "unavailable",
+    "start_quote": "from approximately 20:16 to 21:22 UTC",
+    "start_utc": "2026-12-16T20:16:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "99361cfe8c97e67b94b155bb5f6154d4224dbe52a8b988d1ac99f1a10be94579",
+ "format": 2,
+ "incident": "d3qyz0m9fr1n",
+ "incident_hash": "0cf65cbee2605690ca3ebe0b7682cffedf96c9da5acbb5f850926b56608076eb",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Actions\",\n      \"start_utc\": \"2026-12-16T20:16:00Z\",\n      \"end_utc\": \"2026-12-16T21:22:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"from approximately 20:16 to 21:22 UTC\",\n      \"end_quote\": \"from approximately 20:16 to 21:22 UTC\"\n    }\n  ],\n  \"cause\": \"third_party\",\n  \"cause_quote\": \"Docker outage\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"workflows on self-hosted runners were unaffected\"\n}",
+ "receipt": {
+  "hash": "8282ca359a72672ba8d15940412efac1976460989f374e32793ba4b2f70176cf",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"99361cfe8c97e67b94b155bb5f6154d4224dbe52a8b988d1ac99f1a10be94579\",\"audience\":\"subset\",\"cause\":\"third_party\",\"hash\":\"0cf65cbee2605690ca3ebe0b7682cffedf96c9da5acbb5f850926b56608076eb\",\"incident\":\"d3qyz0m9fr1n\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":993,\"prompt_sha256\":\"f8d5bff74931dadd5df79856bb688b13bee558afd63031b1ba9c9f5360d26261\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":843,\"tokens_out\":188,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T190956Z\",\"ts\":\"2026-12-30T19:09:56Z\"}",
+  "prev": "5969505f0a7fcbc043eef9e51301b28965f3c36f35d4afdf20f8fdbf4a847a0a",
+  "seq": 711,
+  "sig": "W+UsuXKwEGPxwXEiEbVKhQhX5EEt3mbpLaA1h98yPPU2+FSxkpb9Foo5eF6X41nUWwiK0BLHCCwck7Ie1F3SAA=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
