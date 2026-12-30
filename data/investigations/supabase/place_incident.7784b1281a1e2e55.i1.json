@@ -1,0 +1,44 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01M7KTJ9JF2ZX7934BENS430HX"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "MODEL_FAILED",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01M7KTJ9JF2ZX7934BENS430HX",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all updates for incident 01M7KTJ9JF2ZX7934BENS430HX to identify the affected product."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for mentions of Studio to see if the product is covered.",
+      "words": "Studio"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term project to see how the service is defined.",
+      "words": "project"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term database to see if database services are covered.",
+      "words": "database"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 4038,
+   "prompt_sha256": "84caae09888501ad89048e2a5e1b84ab2146f97059506dd73a035aa8078f7eb2",
+   "tokens_in": 728,
+   "tokens_out": 252
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "accepted": 4,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Some users may see failed requests or slow responses.",
+  "cause": "vendor",
+  "cause_quote": "This incident was caused by a bug in our database failover automation during planned maintenance.",
+  "windows": [
+   {
+    "end_quote": "between 23:21 and approximately 23:26 UTC",
+    "end_utc": "2026-11-05T23:26:00Z",
+    "service": "Git Operations",
+    "severity": "unavailable",
+    "start_quote": "between 23:21 and approximately 23:26 UTC",
+    "start_utc": "2026-11-05T23:21:00Z"
+   },
+   {
+    "end_quote": "between 23:21 and approximately 23:26 UTC",
+    "end_utc": "2026-11-05T23:26:00Z",
+    "service": "Issues",
+    "severity": "unavailable",
+    "start_quote": "between 23:21 and approximately 23:26 UTC",
+    "start_utc": "2026-11-05T23:21:00Z"
+   },
+   {
+    "end_quote": "between 23:21 and approximately 23:26 UTC",
+    "end_utc": "2026-11-05T23:26:00Z",
+    "service": "Actions",
+    "severity": "unavailable",
+    "start_quote": "between 23:21 and approximately 23:26 UTC",
+    "start_utc": "2026-11-05T23:21:00Z"
+   },
+   {
+    "end_quote": "between 23:21 and approximately 23:26 UTC",
+    "end_utc": "2026-11-05T23:26:00Z",
+    "service": "API Requests",
+    "severity": "unavailable",
+    "start_quote": "between 23:21 and approximately 23:26 UTC",
+    "start_utc": "2026-11-05T23:21:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "5e96ae1fefa3f55ce01d5d63e1ac1897fcfd32841d70b1d012f8d93b9b604135",
+ "format": 2,
+ "incident": "pfbmpxxfq1cy",
+ "incident_hash": "e9bb737265447a9b3c9a6c2c2ad640a87bcfa78ab5dbd3e71bbeeabdbb78ab9e",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Git Operations\",\n      \"start_utc\": \"2026-11-05T23:21:00Z\",\n      \"end_utc\": \"2026-11-05T23:26:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 23:21 and approximately 23:26 UTC\",\n      \"end_quote\": \"between 23:21 and approximately 23:26 UTC\"\n    },\n    {\n      \"service\": \"Issues\",\n      \"start_utc\": \"2026-11-05T23:21:00Z\",\n      \"end_utc\": \"2026-11-05T23:26:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 23:21 and approximately 23:26 UTC\",\n      \"end_quote\": \"between 23:21 and approximately 23:26 UTC\"\n    },\n    {\n      \"service\": \"Actions\",\n      \"start_utc\": \"2026-11-05T23:21:00Z\",\n      \"end_utc\": \"2026-11-05T23:26:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 23:21 and approximately 23:26 UTC\",\n      \"end_quote\": \"between 23:21 and approximately 23:26 UTC\"\n    },\n    {\n      \"service\": \"API Requests\",\n      \"start_utc\": \"2026-11-05T23:21:00Z\",\n      \"end_utc\": \"2026-11-05T23:26:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 23:21 and approximately 23:26 UTC\",\n      \"end_quote\": \"between 23:21 and approximately 23:26 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"This incident was caused by a bug in our database failover automation during planned maintenance.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"Some users may see failed requests or slow responses.\"\n}",
+ "receipt": {
+  "hash": "0d3404fd8f6476bd817ee552a887ff710052ad0049557f57db81e7a6133e89db",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":4,\"answer_sha256\":\"5e96ae1fefa3f55ce01d5d63e1ac1897fcfd32841d70b1d012f8d93b9b604135\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"e9bb737265447a9b3c9a6c2c2ad640a87bcfa78ab5dbd3e71bbeeabdbb78ab9e\",\"incident\":\"pfbmpxxfq1cy\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1632,\"prompt_sha256\":\"5f6627f9d617417c9bb02a180d6fdceac1796de711e4209b5f90af3fcfbe741c\",\"prompt_version\":\"r2\",\"proposed\":4,\"tokens_in\":1054,\"tokens_out\":593,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T221016Z\",\"ts\":\"2026-12-30T22:10:16Z\"}",
+  "prev": "765948e05975ea2bccaae8d70532d9d71b6fdc3e1526bd84728643055834922e",
+  "seq": 840,
+  "sig": "61WXowgxj+H3Jo1zL1WxBMdAsgJ+iZi09/KyPKD7uJf83fAfrHkzePyJCM0FrghRVhUkL9nkFBLptKuN56/HDQ=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
