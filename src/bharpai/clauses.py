@@ -21,7 +21,8 @@ from .registry import Vendor
 
 LIVE, ARCHIVE = "live", "archive"
 
-_DROP = re.compile(r"<(script|style|noscript|svg|template)\b.*?</\1\s*>", re.S | re.I)
+# A comment is not on the page either: an old sentence is often left in one.
+_DROP = re.compile(r"<!--.*?(?:-->|\Z)|<(script|style|noscript|svg|template)\b.*?</\1\s*>", re.S | re.I)
 _TAG = re.compile(r"<[^>]+>")
 _SPACE = re.compile(r"\s+")
 

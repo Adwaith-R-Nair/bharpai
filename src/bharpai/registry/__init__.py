@@ -197,7 +197,8 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
             if required not in keys:
                 raise RegistryError(f"{where}: needs a {required!r} quote or unpinned = true")
         commitment_quote = next(q for q in quotes if q.key == "commitment")
-        if commitment not in commitment_quote.text:
+        written = [pct(number) for number in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*%", commitment_quote.text)]
+        if pct(commitment) not in written:         # a whole number: "99.9" is not what "99.99%" says
             raise RegistryError(f"{where}: commitment {commitment} is not in its quote")
         if credit_model == "tiers" and not tiers:
             raise RegistryError(f"{where}: tiers model needs tiers")

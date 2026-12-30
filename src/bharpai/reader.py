@@ -115,6 +115,9 @@ def vendor_parts(incident: Incident) -> list[str]:
 OTHER_ZONES = ("PST", "PDT", "PT", "MST", "MDT", "MT", "CST", "CDT", "CT", "EST", "EDT", "ET",
                "BST", "CET", "CEST", "EET", "EEST", "IST", "JST", "KST", "SGT", "HKT", "AEST", "AEDT")
 _ZONE = "(?:" + "|".join(OTHER_ZONES) + ")"
+# "UTC+2", "GMT-8", "14:05+02:00". A minus before a full clock time is only an offset when it can be one:
+# in "14:05 UTC-14:35 UTC" it joins two times.
+_OFFSET = re.compile(r"\s*\(?(?:(?:UTC|GMT)\s?)?\+\s?\d|\s*\(?(?:UTC|GMT)\s?[-\u2212](?:0?\d|1[0-2])(?::(?:00|30|45))?(?![\d:])", re.I)
 _MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 _MONTH = "(" + "|".join(_MONTHS) + ")[a-z]*"
 
@@ -127,7 +130,7 @@ def _anchored(moment: datetime, quote: str) -> bool:
         hour, minute, half = int(match.group(1)), int(match.group(2)), (match.group(3) or "").lower()
         if minute != moment.minute:
             continue
-        if re.match(r"\s*\(?" + _ZONE + r"\b", quote[match.end():]):
+        if re.match(r"\s*\(?" + _ZONE + r"\b", quote[match.end():]) or _OFFSET.match(quote, match.end()):
             continue
         if not half:
             if hour == moment.hour:
