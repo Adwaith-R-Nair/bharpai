@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "users in ap-northeast-2",
+  "cause": "third_party",
+  "cause_quote": "our upstream network partner",
+  "windows": [
+   {
+    "end_quote": "06:20 UTC projects in ap-northeast-2 encountered 4xx/5xx http errors",
+    "end_utc": "2026-11-17T06:20:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "Between 04:56 UTC",
+    "start_utc": "2026-11-17T04:56:00Z"
+   }
+  ]
+ },
+ "incident": "01M7M28VB7RPQ89T93T9T1SBZ2",
+ "incident_hash": "133de1e7b7c5529f1d6b2a10c16526c3c8f8fff1c1b009be56f12e7e8614383f",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

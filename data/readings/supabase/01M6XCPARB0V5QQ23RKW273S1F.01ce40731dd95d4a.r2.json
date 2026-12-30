@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for some users",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "and 09:52 GMT",
+    "end_utc": "2026-11-08T09:52:00Z",
+    "service": "Pooler",
+    "severity": "unavailable",
+    "start_quote": "between 09:42",
+    "start_utc": "2026-11-08T09:42:00Z"
+   }
+  ]
+ },
+ "incident": "01M6XCPARB0V5QQ23RKW273S1F",
+ "incident_hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

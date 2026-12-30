@@ -1,0 +1,33 @@
+{
+ "accepted": 2,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "Between 14:14-14:18 UTC",
+    "end_utc": "2026-11-12T14:18:00Z",
+    "service": "Storage",
+    "severity": "degraded",
+    "start_quote": "Between 14:14-14:18 UTC",
+    "start_utc": "2026-11-12T14:14:00Z"
+   },
+   {
+    "end_quote": "and 14:25-14:29",
+    "end_utc": "2026-11-12T14:29:00Z",
+    "service": "Storage",
+    "severity": "degraded",
+    "start_quote": "and 14:25-14:29",
+    "start_utc": "2026-11-12T14:25:00Z"
+   }
+  ]
+ },
+ "incident": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
+ "incident_hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

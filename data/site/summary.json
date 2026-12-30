@@ -1,28 +1,28 @@
 {
- "cases": 29,
+ "cases": 31,
  "counts": {
   "CLAIM_READY": 0,
   "EVIDENCE_REQUEST": 8,
-  "REFUSED": 21
+  "REFUSED": 23
  },
- "generated_at": "2026-12-30T16:05:07Z",
+ "generated_at": "2026-12-30T16:36:41Z",
  "ledger": {
-  "head": "53137cbf1b373e14bb7f9c8632d47ca7f19160828119bae33d6dc0863f8127ed",
+  "head": "d2a2fff1c82b67ccafb45b4d0370915eeb478d63cf3cc534a02ba70fe4ecfc3e",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 563
+  "receipts": 586
  },
  "model": {
-  "calls": 12,
+  "calls": 6,
   "enabled": true,
-  "failures": 3,
-  "last_error": "model call failed: HTTP 503",
+  "failures": 0,
+  "last_error": "",
   "name": "gemini-3.5-flash-lite",
-  "readings_total": 46,
-  "windows_accepted": 16,
-  "windows_vetoed": 5
+  "readings_total": 52,
+  "windows_accepted": 20,
+  "windows_vetoed": 6
  },
- "run": "20261230T160507Z",
+ "run": "20261230T163641Z",
  "runs": [
   {
    "cases": 24,
@@ -387,9 +387,23 @@
    "trigger": "timer",
    "ts": "2026-12-30T16:05:07Z",
    "vetoes": 2
+  },
+  {
+   "cases": 31,
+   "decisions": 5,
+   "duration_ms": 35669,
+   "reading_failures": 0,
+   "readings": 6,
+   "receipts": 23,
+   "run": "20261230T163641Z",
+   "seq": 586,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2026-12-30T16:36:41Z",
+   "vetoes": 1
   }
  ],
- "runs_total": 26,
+ "runs_total": 27,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
