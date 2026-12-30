@@ -65,7 +65,7 @@ Built for the Zyrelyx Global AI Hackathon, 30 to 31 December 2026.
         ledger branch (git)  ──►  static dashboard on GitHub Pages
 ```
 
-Git is the database. GitHub Actions is the scheduler. GitHub Pages is the host. There is no server to keep alive, and the page a judge opens makes no model call.
+Git is the database. GitHub Actions runs the agent, and each run arms a half-hour timer that starts the next one. GitHub Pages is the host. There is no server to keep alive, and the page a judge opens makes no model call.
 
 | File | Job |
 |---|---|
@@ -134,13 +134,14 @@ This table is the only place that says what works. A row says "run" only after t
 | Part | State |
 |---|---|
 | Tests | run: `python3 -m unittest discover -s tests -t .` |
-| Unattended run, signing, ledger commit | run: GitHub Actions workflow `watch`, first run 30 Dec 2026 07:36 UTC. The schedule is minutes 7 and 37 of every hour. Every run so far was started by a push; the first run started by the schedule has not been seen yet |
+| Unattended run, signing, ledger commit | run: GitHub Actions workflow `watch`, first run 30 Dec 2026 07:36 UTC. Runs start themselves: each one arms a 30 minute timer (`tick`) that starts the next. The first five runs started that way were at 10:57, 11:28, 11:59, 12:31 and 13:01 UTC on 30 Dec, all green, and their signed receipts say `timer`. GitHub's own schedule is also set and had started no run by then, which is why the timer exists (D-25) |
+| Backstop for a lost timer | both timer scripts run against a stand-in for the GitHub CLI in 8 situations. The 90 minute backstop has not yet had to start a real run |
 | Ledger verification in CI and in the browser | run: every `watch` run, and on every page load |
 | Dashboard | run: live at the address above |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10) |
 | GitHub | quarantined: its SLA document address returned HTTP 500 on every try, so nothing is pinned and every GitHub case is refused |
-| Model reading of write-ups | run locally and scored, see below. In the scheduled run it is on only once the repository has a `GEMINI_API_KEY` secret; the dashboard says which. The dashboard also shows what code refused in the scored run, from the stored answers |
-| Buyer log path (ready to file) | run: the scheduled run also decides for a second, made-up buyer (`tenants/sample.toml`) whose logs were written by `tenants/make_sample_logs.py`. Its one ready-to-file case is marked as sample data on the page, in the receipt and in the draft. No real buyer log has been through it |
+| Model reading of write-ups | run locally and scored, see below. In the unattended run it is on only once the repository has a `GEMINI_API_KEY` secret; the dashboard says which. The dashboard also shows what code refused in the scored run, from the stored answers |
+| Buyer log path (ready to file) | run: the unattended run also decides for a second, made-up buyer (`tenants/sample.toml`) whose logs were written by `tenants/make_sample_logs.py`. Its one ready-to-file case is marked as sample data on the page, in the receipt and in the draft. No real buyer log has been through it |
 | Outside review | run twice: Codex CLI and Gemini CLI on a clean copy, 30 Dec 2026. Findings and fixes in `docs/ATTACKS.md`, tests in `tests/test_review.py` and `tests/test_review3.py` |
 | Log preview on the page | run: checked in a browser. `tests/test_logcheck.py` runs the page's rule and the agent's rule on 300 made-up logs and requires the same seconds (it needs Node.js and is skipped without it) |
 | Filing a claim | not built, on purpose |
@@ -182,7 +183,7 @@ Measured on one laptop with `PYTHONPATH=src python3 eval/bench.py`, which feeds 
 
 Almost all of the time at the largest size is the disk sync after every receipt, which is the price of never losing a signed decision. That cost is paid once per incident: a later run signs only what changed.
 
-For the real scheduled run, the live page works out the median run time and the size of the ledger from the ledger itself, so those figures are always current. Hosting is GitHub Actions and GitHub Pages on a public repository. The model is called once per new or edited write-up, at most 12 times a run, and each call's token count is in its signed receipt.
+For the real unattended run, the live page works out the median run time and the size of the ledger from the ledger itself, so those figures are always current. Hosting is GitHub Actions and GitHub Pages on a public repository. The model is called once per new or edited write-up, at most 12 times a run, and each call's token count is in its signed receipt.
 
 ## What this does not do
 
@@ -210,7 +211,7 @@ Complaya, Fintropy, SLA Witness, SLA Credit Watch, Uptime Audit and StackShare S
 ## Credits and disclosure
 
 - All code, prompts and assets in this repository were written inside the event window. Nothing was copied from another repository.
-- One third-party library: [cryptography](https://cryptography.io) (Apache 2.0 or BSD), for Ed25519. The scheduled run uses the official GitHub Actions `checkout`, `setup-python`, `upload-pages-artifact` and `deploy-pages`.
+- One third-party library: [cryptography](https://cryptography.io) (Apache 2.0 or BSD), for Ed25519. The unattended run uses the official GitHub Actions `checkout`, `setup-python`, `upload-pages-artifact` and `deploy-pages`.
 - Model: Google Gemini (`gemini-3.5-flash-lite`) through its public API.
 - Built with AI coding assistants. Claude Code wrote code under the owner's direction. Codex CLI and Gemini CLI were used as independent reviewers, and Codex produced the labels for the held-out evaluation. Every result in this repository comes from a command that was run.
 - Data: public vendor status feeds and public SLA pages, fetched live and cited by address. The example buyer is made up and is labelled as such.

@@ -40,3 +40,6 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 14:41 Log preview on the page: paste checks against a case and see what they count for. A test holds the page's rule equal to the agent's on 300 made-up logs.
 - 14:47 Clean-clone dry run of every README step at the new commit passed, with no keys in the environment.
 - 14:54 The page now shows the five proposals code refused in the held-out run, with the model's own quotes. Built by a script from the stored answers; a test fails if the page file drifts. 194 tests.
+- 15:51 Surprise: GitHub's schedule had started no run in five slots. Each run now arms a timer that starts the next one (D-25).
+- 18:58 The laptop was off for part of the afternoon. The agent was not: five timer-started runs from 16:27 to 18:31, all green and signed.
+- 19:10 Backstop timer added. Its first draft would have piled up runs during a long outage; it now also checks whether any run has begun. 203 tests.

@@ -97,3 +97,8 @@ Each run hashes the case file it writes and puts the hash in the run's last rece
 ## D-24 A posting-time check was tried and removed
 
 A reading may not be later than the update it was quoted from: that rule stops a forecast being read as a fact. On the held-out answers it removed 3 correct windows of 28, because vendors backdate write-ups. It was taken out, and the limit is stated instead. A check that costs correct windows is not worth a hole that can only widen an upper bound.
+
+## D-25 The run arms its own timer
+
+GitHub's schedule did not start one run in this repository's first three hours. Five slots went by while GitHub reported Actions as healthy, and other new repositories report the same on GitHub's community forum. An agent that runs only when someone pushes is not unattended. So the last step of every `watch` run starts the `tick` workflow. Its `next` job sits behind a 30 minute wait timer on a deployment environment, which holds no runner, and then starts the next run. A newer timer replaces an older one. A guard stops the two workflows chasing each other if the wait timer is ever missing. A second job, `backstop`, waits 90 minutes and starts a run only if none has succeeded in the last 45 and none has begun in the last 25, so one lost timer cannot stop the agent for good and a long outage cannot pile up runs. The two environments and their wait times are repository settings, not files, so a fork has to create them. The schedule stays as one more starter. Each run's signed first receipt names what started it: `timer`, `schedule`, `push` or `workflow_dispatch`.
+
