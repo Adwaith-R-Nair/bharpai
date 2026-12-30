@@ -169,7 +169,9 @@ def parse_incident(vendor: str, raw: Any) -> Incident:
         components=components, updates=tuple(updates), content_hash="",
     )
     if draft.resolved_at and draft.resolved_at < draft.created_at:
-        raise FeedError("resolved before it started")
+        # A backfilled record: posted after the fact, its feed times carry no duration.
+        # Keep it with a zero span. Only its written account can say when it happened.
+        draft = Incident(**{**draft.__dict__, "created_at": draft.resolved_at})
     return Incident(**{**draft.__dict__, "content_hash": _record_hash(draft.to_record())})
 
 

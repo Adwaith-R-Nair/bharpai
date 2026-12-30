@@ -21,6 +21,7 @@ from fractions import Fraction
 
 from .feeds import Incident
 
+UNATTRIBUTED = "Unattributed"   # the feed names no component for this incident
 STRICT = frozenset({"major_outage"})
 BROAD = frozenset({"degraded_performance", "partial_outage", "major_outage"})
 
@@ -79,7 +80,7 @@ def component_names(incident: Incident) -> tuple[str, ...]:
         for change in update.changes:
             if change.name not in names:
                 names.append(change.name)
-    return tuple(names)
+    return tuple(names) or (UNATTRIBUTED,)
 
 
 def windows_for(incident: Incident, component: str, now: datetime) -> ComponentWindows:
@@ -91,6 +92,10 @@ def windows_for(incident: Incident, component: str, now: datetime) -> ComponentW
         for change in update.changes:
             if change.name == component:
                 points.append((update.at, change.new))
+    if component == UNATTRIBUTED and not incident.components and incident.impact != "maintenance":
+        # The feed says something was wrong for this long, and does not say what.
+        span = merge([(incident.created_at, end_of_incident)])
+        return ComponentWindows(component, (), tuple(span), False, open_ended)
     if not points:
         # No per-component timeline. The feed still admits the incident touched
         # this component, so the whole span is the broad bound and strict is zero.

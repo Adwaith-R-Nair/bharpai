@@ -54,6 +54,13 @@ class FeedTest(unittest.TestCase):
         incident = feeds.parse_incident("v", raw)
         self.assertEqual(incident.created_at, at("2026-12-17T16:00:00Z"))
 
+    def test_record_resolved_before_it_was_posted_is_kept_with_zero_span(self):
+        raw = raw_incident(created="2026-12-27T10:06:00Z", resolved="2026-12-27T06:59:00Z", components=(),
+                           updates=[("2026-12-27T10:06:00Z", "resolved", "From 06:59 UTC to 07:23 UTC.", [])])
+        incident = feeds.parse_incident("v", raw)
+        self.assertEqual(incident.created_at, incident.resolved_at)
+        self.assertFalse(incident.has_timeline)
+
     def test_grouped_component_name_maps_to_the_plain_one(self):
         raw = raw_incident(components=("SIN1 - Singapore",), updates=[
             ("2026-12-10T10:00:00Z", "investigating", "x",
