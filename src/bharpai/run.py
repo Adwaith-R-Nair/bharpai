@@ -109,7 +109,11 @@ def _check_clause(vendor: registry_mod.Vendor, policy: netpolicy.Policy, fetch: 
         if page is None and vendor.archive_url:
             page, second = _fetch_text(vendor.archive_url, policy, fetch, notes)
             source, error = clauses.ARCHIVE, f"{error}; archived copy: {second}" if second else error
-    clause = clauses.check(vendor, page.body if page else None, page.sha256 if page else None, error, source)
+        elif page is not None and page.final_url == vendor.archive_url:
+            # The vendor's address sent us to the old copy. That is an archived text, not a live one.
+            source, error = clauses.ARCHIVE, "the live address redirects to the archived copy"
+    clause = clauses.check(vendor, page.body if page else None, page.sha256 if page else None, error, source,
+                           page.final_url if page else "")
     notes.record("CLAUSE_CHECK", {**clause.to_body(), "url": vendor.sla_url})
     return clause, clauses.page_text(page.body) if page else ""
 

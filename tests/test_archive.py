@@ -113,6 +113,7 @@ class ArchiveRunTest(ReplayHarness):
         super().setUp()
         self.vendors = registry.parse(ARCHIVED)
         self.pages = {LIVE_URL: SLA_PAGE, COPY: b"<i>an archive banner</i>" + SLA_PAGE}
+        self.moved = {}
         self.asked = []
         feed = self.world.fetch
 
@@ -124,7 +125,7 @@ class ArchiveRunTest(ReplayHarness):
             body = self.pages[url]
             if body is None:
                 raise netpolicy.FetchFailed("HTTP 500 from there")
-            return netpolicy.Fetched(url, url, 200, "text/html", body, ledger.sha256_hex(body.decode()), 1, 1)
+            return netpolicy.Fetched(url, self.moved.get(url, url), 200, "text/html", body, ledger.sha256_hex(body.decode()), 1, 1)
         self.world.fetch = fetch
 
     def signed(self, kind):
@@ -139,6 +140,23 @@ class ArchiveRunTest(ReplayHarness):
         self.assertEqual((self.signed("CLAUSE_CHECK")["source"], self.signed("DECISION")["clause_url"]),
                          ("live", LIVE_URL))
         self.assertEqual(self.case()["sla_text"]["source"], "live")
+
+    def test_a_live_address_that_leads_to_the_old_copy_is_not_a_live_text(self):
+        self.moved[LIVE_URL] = COPY
+        self.run_once()
+        self.assertEqual(self.first_reason(), ("EVIDENCE_REQUEST", "SLA_ARCHIVED"))
+        self.assertEqual((self.signed("CLAUSE_CHECK")["source"], self.signed("DECISION")["clause_url"]),
+                         ("archive", COPY))
+        self.assert_exact("EVIDENCE_REQUEST")
+
+    def test_the_receipt_names_the_address_the_text_came_from(self):
+        self.moved[LIVE_URL] = "https://acme.example/legal/sla"
+        self.run_once()
+        check = self.signed("CLAUSE_CHECK")
+        self.assertEqual((check["url"], check["text_url"], check["source"]),
+                         (LIVE_URL, "https://acme.example/legal/sla", "live"))
+        self.assertEqual(self.first_reason(), ("CLAIM_READY", "ADMITTED_BREACH"))
+        self.assert_exact("CLAIM_READY")
 
     def test_a_live_page_that_lost_a_sentence_is_not_rescued_by_the_archive(self):
         self.pages[LIVE_URL] = SLA_PAGE.replace(b"30 days", b"10 days")

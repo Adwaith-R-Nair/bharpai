@@ -68,8 +68,9 @@ class ClauseCheck:
 
 
 def check(vendor: Vendor, body: bytes | None, page_sha256: str | None, error: str = "",
-          source: str = LIVE) -> ClauseCheck:
-    """`error` says why the live page did not load, also when `body` is the archived copy."""
+          source: str = LIVE, read_at: str = "") -> ClauseCheck:
+    """`error` says why the live page did not load, also when `body` is the archived copy.
+    `read_at` is where the text really came from, after any redirect."""
     if vendor.unpinned or not vendor.quotes:
         return ClauseCheck(vendor.id, False, "UNPINNED", page_sha256, (), (),
                            "no sentence from the SLA has been read and pinned")
@@ -79,7 +80,7 @@ def check(vendor: Vendor, body: bytes | None, page_sha256: str | None, error: st
     text = page_text(body)
     found = tuple(q.key for q in vendor.quotes if normalise(q.text) in text)
     missing = tuple(q.key for q in vendor.quotes if q.key not in found)
-    used = {"source": source, "text_url": vendor.archive_url if source == ARCHIVE else vendor.sla_url}
+    used = {"source": source, "text_url": read_at or (vendor.archive_url if source == ARCHIVE else vendor.sla_url)}
     where = "archived copy" if source == ARCHIVE else "live page"
     if missing:
         return ClauseCheck(vendor.id, False, "QUOTE_MISSING", page_sha256, found, missing,
