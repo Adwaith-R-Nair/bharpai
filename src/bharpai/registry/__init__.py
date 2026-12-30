@@ -12,6 +12,11 @@ from urllib.parse import urlsplit
 from ..sla import DEADLINE_RULES, PERIODS, Tier, pct
 
 CREDIT_MODELS = ("tiers", "formula")
+ARCHIVE_HOST = "web.archive.org"
+# What the SLA adds up for a service. The status page only ever gives minutes, so for anything
+# else its flags show where to look and the buyer's own records are the only measure.
+MINUTES = "minutes"
+MEASURES = (MINUTES, "executions", "transactions")
 
 
 class RegistryError(Exception):
@@ -33,6 +38,8 @@ class Scope:
     patterns: tuple[str, ...]
     quote: str | None
     aliases: tuple[str, ...] = ()   # other words the vendor uses for this scope's product
+    measured_in: str = MINUTES
+    measure_quote: str | None = None   # the sentence that says so
 
     def matches(self, component: str) -> bool:
         return component in self.components or any(fnmatchcase(component, p) for p in self.patterns)
@@ -56,6 +63,7 @@ class Vendor:
     tier_quotes: tuple[str, ...]
     quotes: tuple[Quote, ...]
     scopes: tuple[Scope, ...]
+    archive_url: str | None = None   # one stored copy of the SLA page, for when the live page does not load
 
     @property
     def feed_url(self) -> str:
@@ -95,6 +103,30 @@ def _need(table: dict, key: str, kind: type, where: str):  # type: ignore[type-a
     if not isinstance(value, kind) or isinstance(value, bool) != (kind is bool):
         raise RegistryError(f"{where}: {key} must be {kind.__name__}")
     return value
+
+
+def _archive_url(raw: dict, sla_url: str, where: str) -> str | None:  # type: ignore[type-arg]
+    """One dated copy of this vendor's own SLA page, and nothing else on the archive."""
+    if "archive_url" not in raw:
+        return None
+    url = _need(raw, "archive_url", str, where)
+    if not re.fullmatch(rf"https://{re.escape(ARCHIVE_HOST)}/web/\d{{14}}/{re.escape(sla_url)}", url):
+        raise RegistryError(f"{where}: archive_url must be a dated copy of sla_url on {ARCHIVE_HOST}")
+    return url
+
+
+def _check_measure(scope: Scope, keys: list[str], deadline_rule: str, where: str) -> None:
+    if scope.measured_in not in MEASURES:
+        raise RegistryError(f"{where}: unknown measure {scope.measured_in!r}")
+    if scope.measure_quote is not None and scope.measure_quote not in keys:
+        raise RegistryError(f"{where}: scope points at missing quote {scope.measure_quote!r}")
+    if scope.measured_in != MINUTES:
+        if scope.measure_quote is None:
+            raise RegistryError(f"{where}: {scope.name} is not measured in minutes, so it needs a measure_quote")
+        if deadline_rule == "days_after_eligibility":
+            # That deadline runs from the minute the allowance was used up. There is no such minute here.
+            raise RegistryError(f"{where}: {scope.name} is not measured in minutes, so its deadline "
+                                "cannot run from the minute of eligibility")
 
 
 def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
@@ -152,12 +184,13 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
     scopes = tuple(
         Scope(_need(s, "name", str, where), _need(s, "covered", bool, where),
               tuple(s.get("components", ())), tuple(s.get("patterns", ())), s.get("quote"),
-              tuple(s.get("aliases", ())))
+              tuple(s.get("aliases", ())), s.get("measured_in", MINUTES), s.get("measure_quote"))
         for s in raw.get("scope", [])
     )
     for scope in scopes:
         if scope.quote is not None and scope.quote not in keys:
             raise RegistryError(f"{where}: scope points at missing quote {scope.quote!r}")
+        _check_measure(scope, keys, rule, where)
     unpinned = bool(raw.get("unpinned", False))
     if not unpinned:
         for required in ("commitment", "deadline"):
@@ -185,7 +218,7 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
         deadline_days=_need(raw, "deadline_days", int, where),
         customer_logs_required=_need(raw, "customer_logs_required", bool, where),
         unpinned=unpinned, tiers=tuple(tiers), tier_quotes=tuple(tier_quotes),
-        quotes=quotes, scopes=scopes,
+        quotes=quotes, scopes=scopes, archive_url=_archive_url(raw, sla_url, where),
     )
 
 
@@ -213,3 +246,8 @@ def allowed_hosts(vendors: tuple[Vendor, ...]) -> frozenset[str]:
     for vendor in vendors:
         hosts |= vendor.hosts
     return frozenset(hosts)
+
+
+def allowed_urls(vendors: tuple[Vendor, ...]) -> frozenset[str]:
+    """Single addresses on hosts the agent may not otherwise reach."""
+    return frozenset(vendor.archive_url for vendor in vendors if vendor.archive_url)
