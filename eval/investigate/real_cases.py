@@ -1,11 +1,12 @@
 """Run the investigator on the public run's real open cases and keep what it hands over.
 
-    python eval/investigate/real_cases.py <data dir> <max calls>
+    python eval/investigate/real_cases.py <data dir> <max calls> <file>
 
 This is a trial, not a score: there are no labels. The data dir is a copy of `data/` on the
 ledger branch. The 41 held-out incidents, and any newer incident the same hash rule would hold
 out, are taken away first, so the minutes here are lower than on the public page. Writes
-real_cases.json.
+<file>. With 0 calls it plays the stored replies back.
+real_cases.json is the first trial and is never overwritten.
 """
 
 import json
@@ -17,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "eval")]
 
-from bharpai import cases, clauses, feeds, investigator, planner, registry, tenant  # noqa: E402
+from bharpai import cases, clauses, feeds, investigator, registry, tenant  # noqa: E402
 from split import held_out  # noqa: E402
 
 NOW = datetime(2026, 12, 30, 16, 0, tzinfo=timezone.utc)
@@ -25,7 +26,9 @@ WANTED = ("cloudflare/r2/2026-12", "cloudflare/workers/2026-12", "cloudflare/una
           "supabase/unattributed/2026-12")
 
 
-def main(data: Path, limit: int) -> None:
+def main(data: Path, limit: int, name: str) -> None:
+    if (HERE / name).exists():
+        raise SystemExit(f"{name} already exists; pass another file name")
     state = json.loads((data / "state.json").read_text(encoding="utf-8"))
     profile = tenant.load(ROOT / "tenants" / "example.toml")
     budget = investigator.Budget(limit)
@@ -53,11 +56,11 @@ def main(data: Path, limit: int) -> None:
                   "calls", result.calls, flush=True)
             for line in result.view["asks"]:
                 print("   ", line)
-    (HERE / "real_cases.json").write_text(json.dumps(
-        {"left_out": "held-out incidents", "kinds": list(planner.KINDS), "cases": out}, indent=1, ensure_ascii=False)
+    (HERE / name).write_text(json.dumps(
+        {"left_out": "held-out incidents", "kinds": list(investigator.DEFAULT_KINDS), "cases": out}, indent=1, ensure_ascii=False)
         + "\n", encoding="utf-8")
     print("calls made:", budget.spent)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), int(sys.argv[2]))
+    main(Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3])
