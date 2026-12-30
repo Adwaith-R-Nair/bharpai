@@ -234,7 +234,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     policy = netpolicy.Policy(registry_mod.allowed_hosts(tuple(vendors.values())))
     store = Store(data_dir)
     book = ledger.Ledger(store.ledger_path, ledger.load_private_key(), trusted_keys)
-    state = store.load_state()
+    state = store.load_state(ledger.signed_state(ledger.read(store.ledger_path)))
     run_id, stamp = now.strftime("%Y%m%dT%H%M%SZ"), iso(now)
     notes = Notes(book, stamp, run_id)
 
@@ -279,8 +279,9 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     notes.record("RUN_FINISHED", {**counts, "receipts": counts["receipts"] + 1, "cases": len(views),
                                   "outcomes": tally, "duration_ms": int((time.monotonic() - started) * 1000),
                                   "model": reader.stats() if reader else None,
-                                  "cases_sha256": hashlib.sha256(cases_text.encode("utf-8")).hexdigest()})
-    store.save_state(state)
+                                  "cases_sha256": hashlib.sha256(cases_text.encode("utf-8")).hexdigest(),
+                                  "state_sha256": store.prepare_state(state)})
+    store.commit_state()
     summary = write_site(store, tenant, outcomes, views, cases_text, run_id, stamp, state, reader, book)
     log(f"run {run_id}: {len(views)} cases {tally}, {counts['receipts']} receipts, "
         f"{counts['snapshots']} snapshots, {counts['readings']} model readings")

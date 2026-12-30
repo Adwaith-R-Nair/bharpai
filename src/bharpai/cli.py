@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from . import __version__, ledger
+from .store import Store
 
 ENV_NAMES = (ledger.SIGNING_KEY_ENV, "GEMINI_API_KEY", "BHARPAI_MODEL")
 
@@ -63,7 +64,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 1
     # The last run signed a hash of the case file the page shows. Check the file is that one.
     cases = data / "site" / "cases.json"
-    last = ledger.read(data / "ledger.jsonl")[-1].body()["body"]
+    receipts = ledger.read(data / "ledger.jsonl")
+    signed_state = ledger.signed_state(receipts)
+    try:
+        Store(data).check_state(signed_state)
+    except ledger.LedgerError as exc:
+        print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
+        return 1
+    last = receipts[-1].body()["body"]
     signed = last.get("cases_sha256")
     tied = "the case file was not signed by this run"
     if signed is not None:
@@ -71,6 +79,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print("LEDGER BROKEN: the case file is not the one the last run signed", file=sys.stderr)
             return 1
         tied = "the case file matches its signed hash"
+    tied += ", the state file matches its signed hash" if signed_state else ", the state file was not signed"
     print(f"ledger ok: {report.count} receipts, head {report.head[:16]}, keys {', '.join(report.keys) or 'none'}, {tied}")
     return 0
 

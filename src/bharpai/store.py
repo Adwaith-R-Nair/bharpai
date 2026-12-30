@@ -35,15 +35,38 @@ class Store:
         self.root = root
         self.ledger_path = root / "ledger.jsonl"
         self.state_path = root / "state.json"
+        self._next_state = root / "state.json.next"
         self.site_dir = root / "site"
 
-    def load_state(self) -> State:
+    def load_state(self, signed: str | None = None) -> State:
+        """`signed` is the hash the last finished run signed for this file, or None for a run
+        from before that was done. A state file that does not match it is never used."""
+        if signed is not None and self._next_state.exists() and file_sha256(self._next_state) == signed:
+            # The last run signed its receipt and stopped before it could put the file in place.
+            os.replace(self._next_state, self.state_path)
+        self.check_state(signed)
         if not self.state_path.exists():
             return State()
         return State.from_json(self.state_path.read_text(encoding="utf-8"))
 
-    def save_state(self, state: State) -> None:
-        write_json(self.state_path, asdict(state))
+    def check_state(self, signed: str | None) -> None:
+        if signed is None:
+            return
+        if not self.state_path.exists():
+            raise ledger.LedgerError("state.json is missing, and the last run signed a hash of it. "
+                                     "Put back the file that run wrote")
+        if file_sha256(self.state_path) != signed:
+            raise ledger.LedgerError("state.json is not the file the last run signed. "
+                                     "Put back the file that run wrote")
+
+    def prepare_state(self, state: State) -> str:
+        """Write the new state beside the old one and return its hash, for the last receipt."""
+        write_json(self._next_state, asdict(state))
+        return file_sha256(self._next_state)
+
+    def commit_state(self) -> None:
+        """Put the prepared state in place, once the receipt that names its hash is on disk."""
+        os.replace(self._next_state, self.state_path)
 
     def snapshot_path(self, vendor: str, incident_id: str, content_hash: str) -> Path:
         return self.root / "snapshots" / vendor / f"{incident_id}.{content_hash[:16]}.json"

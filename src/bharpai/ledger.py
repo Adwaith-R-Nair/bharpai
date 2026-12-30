@@ -231,6 +231,17 @@ def verify_receipts(receipts: list[Receipt], trusted: dict[str, str]) -> VerifyR
     return VerifyReport(len(receipts), prev, tuple(seen_keys))
 
 
+def signed_state(receipts: list[Receipt]) -> str | None:
+    """The hash of state.json in the newest RUN_FINISHED receipt. None when that run was from
+    before the hash was recorded, or when no run has finished. A run that broke off in the
+    middle never wrote its state, so the last finished one is the one that counts."""
+    for receipt in reversed(receipts):
+        payload = receipt.body()
+        if payload.get("kind") == "RUN_FINISHED":
+            return payload["body"].get("state_sha256")
+    return None
+
+
 def load_trusted(path: Path) -> dict[str, str]:
     """Read the committed public key file: {"keys": [{"id": ..., "alg": "ed25519", "public": ...}]}."""
     try:
