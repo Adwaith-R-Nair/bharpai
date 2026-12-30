@@ -1,0 +1,173 @@
+{
+ "vendor": {
+  "id": "digitalocean",
+  "name": "DigitalOcean",
+  "status_host": "status.digitalocean.com",
+  "sla_url": "https://www.digitalocean.com/sla/cpu-droplets"
+ },
+ "outcome": "CANNOT_EXPRESS",
+ "reason": "cannot express yet: deadline: within two billing cycles",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.99",
+   "quotes": [
+    "DigitalOcean commits to a Monthly Uptime Percentage of 99.99% for each individual Droplet instance."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "DigitalOcean commits to a Monthly Uptime Percentage of 99.99% for each individual Droplet instance."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "CPU Droplet",
+   "quotes": [
+    "DigitalOcean CPU Droplet SLA"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "If DigitalOcean fails to meet the Monthly Uptime Percentage during a billing cycle, you are eligible for Service Credits as outlined below: Monthly Uptime Percentage Service Credit Percentage less than 99.99% 100%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "other",
+    "days": 0
+   },
+   "quotes": [
+    "To request a Service Credit, contact DigitalOcean at success @digitalocean .com within two (2) billing cycles of the month when the downtime occurred."
+   ],
+   "status": "cannot_express",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "within two billing cycles",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": false,
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "code cannot check that a sentence is absent"
+   ],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Scheduled maintenance or customer-initiated downtime.",
+    "Factors beyond DigitalOcean’s reasonable control (force majeure events, third-party outages, customer equipment or network issues).",
+    "Customer account restrictions, misuse, or violation of the DigitalOcean Customer Agreement.",
+    "Issues arising from customer application code or configuration errors."
+   ],
+   "quotes": [
+    "Scheduled maintenance or customer-initiated downtime.",
+    "Factors beyond DigitalOcean’s reasonable control (force majeure events, third-party outages, customer equipment or network issues).",
+    "Customer account restrictions, misuse, or violation of the DigitalOcean Customer Agreement.",
+    "Issues arising from customer application code or configuration errors."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": null,
+     "hi": "99.99",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 100,
+     "quote": "less than 99.99% 100%"
+    }
+   ],
+   "quotes": [
+    "less than 99.99% 100%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "368ccf315c5aa6fe0be03cbf73513b8eea3fc0c767c4704d081b4519aae71c05",
+  "text_sha256": "ebbe3ef0a4bee99ba0124ef62b8ce5ea81518079192093ca69eeb5aa82fd204e",
+  "chars": 7617,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 2,
+  "failed_requests": 1,
+  "tokens_in": 2222,
+  "tokens_out": 498,
+  "answer_seconds": 2.3,
+  "seconds": 28.2
+ }
+}

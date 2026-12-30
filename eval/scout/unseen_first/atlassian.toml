@@ -1,0 +1,92 @@
+# Drafted by the scout on 2026-12-30. NOT IN USE until a person has done this:
+# 1. Read the page. 2. Read the objections below. 3. Map status page components to scopes.
+# 4. Remove `proposed = true` and move the entry to vendors.toml.
+# Person must fill in or confirm: component to scope mapping.
+# Objection to exclusions: This adds extra exclusions for sandbox, free, beta products, and documented feature exemptions. Page: "The Service Level Commitment does not apply to (i) sandbox instances or Free or Beta Products (or similar concepts in the Agreement) or (ii) features excluded from the Service Level Commitment in the applicable Documentation."
+schema = 1
+
+[[vendor]]
+id = "atlassian"
+name = "Atlassian"
+status_host = "jira-software.status.atlassian.com"
+sla_url = "https://www.atlassian.com/legal/sla"
+proposed = true
+plan = "Premium"
+period = "month"
+commitment = "99.9"
+credit_model = "tiers"
+deadline_rule = "days_after_period_end"
+deadline_days = 15
+customer_logs_required = true
+
+  [[vendor.tier]]
+  lo = "99.0"
+  hi = "99.9"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 10
+  quote = "tier_1"
+
+  [[vendor.tier]]
+  lo = "95.0"
+  hi = "99.0"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 25
+  quote = "tier_2"
+
+  [[vendor.tier]]
+  hi = "95.0"
+  lo_inclusive = false
+  hi_inclusive = false
+  credit_pct = 50
+  quote = "tier_3"
+
+  [[vendor.quote]]
+  key = "commitment"
+  text = "Premium 99.9%"
+  must_contain = ["99.9"]
+
+  [[vendor.quote]]
+  key = "period"
+  text = "monthly uptime percentage"
+
+  [[vendor.quote]]
+  key = "plan"
+  text = "Premium"
+
+  [[vendor.quote]]
+  key = "deadline"
+  text = "within fifteen (15) days after the end of the calendar month in which the alleged failure occurred"
+
+  [[vendor.quote]]
+  key = "evidence"
+  text = "provide any other reasonably requested information or documentation"
+
+  [[vendor.quote]]
+  key = "exclusion_1"
+  text = "Customer’s use of the Cloud Products in a manner not authorized under the Agreement;"
+
+  [[vendor.quote]]
+  key = "exclusion_2"
+  text = "force majeure events or other factors outside of Atlassian’s reasonable control, including internet access or related problems;"
+
+  [[vendor.quote]]
+  key = "exclusion_3"
+  text = "Customer equipment, software, network connections or other infrastructure;"
+
+  [[vendor.quote]]
+  key = "exclusion_4"
+  text = "routine scheduled maintenance or reasonable emergency maintenance as stated in the Atlassian Maintenance Policy ."
+
+  [[vendor.quote]]
+  key = "tier_1"
+  text = "Less than 99.9% but greater than or equal to 99.0% 10%"
+
+  [[vendor.quote]]
+  key = "tier_2"
+  text = "Less than 99.0% but greater than or equal to 95.0% 25%"
+
+  [[vendor.quote]]
+  key = "tier_3"
+  text = "Less than 95.0% 50%"

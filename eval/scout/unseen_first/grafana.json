@@ -1,0 +1,198 @@
+{
+ "vendor": {
+  "id": "grafana",
+  "name": "Grafana Labs",
+  "status_host": "status.grafana.com",
+  "sla_url": "https://grafana.com/legal/grafana-cloud-sla/"
+ },
+ "outcome": "CANNOT_EXPRESS",
+ "reason": "cannot express yet: deadline: days of the occurrence",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.5",
+   "quotes": [
+    "99.5% of requests succeed within a given monthly billing period for all generally available services."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "within a given monthly billing period for all generally available services."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Grafana Cloud",
+   "quotes": [
+    "Grafana Cloud Standard SLA"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "Service Level Credits resulting in the following SLA Performance Objective availabilities will be limited to the following percentages of the total monthly cost of the affected Service."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "other",
+    "days": 0
+   },
+   "quotes": [
+    "Customer must open a ticket with Grafana Labs providing the details pertaining to the event within ten (10) days of the occurrence."
+   ],
+   "status": "cannot_express",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "days of the occurrence",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": false,
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "code cannot check that a sentence is absent"
+   ],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Planned Grafana Labs Maintenance: repairs, upgrades and modifications to shared core infrastructure scheduled for off peak Customer hours, if Grafana Labs provides notice at least 24 hours in advance, provided that there is a maximum of 1 such maintenance per quarter.",
+    "External Network Conditions: resulting general Internet network conditions outside the reasonable control of Grafana Labs, including but not limited to DNS issues and peering disputes outside the direct control of Grafana Labs",
+    "Other Third Party Matters: caused by Customers third party software or other third party services that are outside of the scope of the Service."
+   ],
+   "quotes": [
+    "Planned Grafana Labs Maintenance: repairs, upgrades and modifications to shared core infrastructure scheduled for off peak Customer hours, if Grafana Labs provides notice at least 24 hours in advance, provided that there is a maximum of 1 such maintenance per quarter.",
+    "External Network Conditions: resulting general Internet network conditions outside the reasonable control of Grafana Labs, including but not limited to DNS issues and peering disputes outside the direct control of Grafana Labs",
+    "Other Third Party Matters: caused by Customers third party software or other third party services that are outside of the scope of the Service."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": "99.0",
+     "hi": "99.5",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "< 99.5% but >= 99.0%. 10%"
+    },
+    {
+     "lo": "98.0",
+     "hi": "99.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 20,
+     "quote": "< 99.0% but >= 98.0% 20%"
+    },
+    {
+     "lo": "97.0",
+     "hi": "98.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 50,
+     "quote": "< 98.0% but >= 97.0% 50%"
+    },
+    {
+     "lo": null,
+     "hi": "97.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 100,
+     "quote": "< 97.0% 100%"
+    }
+   ],
+   "quotes": [
+    "< 99.5% but >= 99.0%. 10%",
+    "< 99.0% but >= 98.0% 20%",
+    "< 98.0% but >= 97.0% 50%",
+    "< 97.0% 100%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "288043535c9f49b3103e5dd09810584edc659a6a348f1b4a40dcd6c68a423046",
+  "text_sha256": "c29a93cf39fbfea44d61f2933b4550e07203767bd4166e185a298e0136c3c515",
+  "chars": 6393,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 2,
+  "failed_requests": 1,
+  "tokens_in": 2178,
+  "tokens_out": 729,
+  "answer_seconds": 2.4,
+  "seconds": 27.5
+ }
+}

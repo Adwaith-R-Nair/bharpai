@@ -1,0 +1,153 @@
+{
+ "vendor": {
+  "id": "pagerduty",
+  "name": "PagerDuty",
+  "status_host": "status.pagerduty.com",
+  "sla_url": "https://www.pagerduty.com/standard-service-level-agreement/"
+ },
+ "outcome": "CANNOT_EXPRESS",
+ "reason": "cannot express yet: credit_model: fixed percentage of the monthly fee",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.9",
+   "quotes": [
+    "Once an Incident is triggered, the Hosted Service will deliver the First Responder Notification within the Notification Delivery Period for 99.9% of the notifications sent by the Hosted Service for the Customer during any calendar month."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "Once an Incident is triggered, the Hosted Service will deliver the First Responder Notification within the Notification Delivery Period for 99.9% of the notifications sent by the Hosted Service for the Customer during any calendar month."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Hosted Service",
+   "quotes": [
+    "This PagerDuty Service Level Agreement (“SLA”) applies to Customer's use of the Hosted Service(s) purchased by Customer and is governed by the PagerDuty Terms of Service or master agreement executed between Customer and PagerDuty, as applicable (the “Agreement”)."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "other",
+   "quotes": [
+    "The Service Credit is calculated as ten percent (10%) of the Fees paid for or attributable to the month when the alleged SLA breach occurred for each of the SLA's."
+   ],
+   "status": "cannot_express",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "fixed percentage of the monthly fee",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 15
+   },
+   "quotes": [
+    "Customer must submit a written Service Credit request to PagerDuty via servicecreditrequest@pagerduty.com within fifteen (15) days of the end of the calendar month in which the alleged SLA breach occurred."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": true,
+   "quotes": [
+    "Customer must include reasonable evidence that they were affected by the alleged SLA breach."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Customer's own telecommunications, Delivery Service or internet service providers, email domain server availability or mobile push notification providers;",
+    "a Force Majeure Event;",
+    "intentional or accidental filtering of network traffic by national governments, carriers or regulatory bodies.",
+    "Issues that arise from PagerDuty's limitation, suspension or termination of Customer's right to use the Service as allowed or required by the Agreement, Acceptable Use Policy, government or court orders, or other agreements."
+   ],
+   "quotes": [
+    "Customer's own telecommunications, Delivery Service or internet service providers, email domain server availability or mobile push notification providers;",
+    "a Force Majeure Event;",
+    "intentional or accidental filtering of network traffic by national governments, carriers or regulatory bodies.",
+    "Issues that arise from PagerDuty's limitation, suspension or termination of Customer's right to use the Service as allowed or required by the Agreement, Acceptable Use Policy, government or court orders, or other agreements."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [
+  "99.5"
+ ],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "3668bd15e92548383c2b5312bc8f40438beae22941be1ee7f1de98f3c643355a",
+  "text_sha256": "94a1f208e9e7a3b14e33fdec2786cbe14daf3c061b8bb529fc18e0843b0431b0",
+  "chars": 10238,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 1,
+  "failed_requests": 0,
+  "tokens_in": 2814,
+  "tokens_out": 543,
+  "answer_seconds": 2.2,
+  "seconds": 6.4
+ }
+}

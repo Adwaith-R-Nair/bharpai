@@ -1,0 +1,229 @@
+{
+ "vendor": {
+  "id": "hubspot",
+  "name": "HubSpot",
+  "status_host": "status.hubspot.com",
+  "sla_url": "https://legal.hubspot.com/product-specific-terms"
+ },
+ "outcome": "CANNOT_EXPRESS",
+ "reason": "cannot express yet: credit_model: The credit is equal to the pro-rated amount of fees applicable to the downtime as measured within two or more consecutive calendar months during which the uptime fell below the commitment.",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.95",
+   "quotes": [
+    "We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription Service in a given calendar month."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "\"Service Uptime\" means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar month - Excluded duration) x 100% = Service Uptime."
+   ],
+   "status": "accepted",
+   "round": 3,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "NOT STATED ON THE PAGE",
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 2,
+   "problems": [],
+   "notes": [
+    "the model found no plan named; a person must fill this in"
+   ],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "other",
+   "quotes": [
+    "Customer will be entitled to receive a credit equal to the pro-rated amount of fees applicable to the downtime as measured within two (2) or more consecutive calendar months during which the Service Uptime fell below 99.95%."
+   ],
+   "status": "cannot_express",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "The credit is equal to the pro-rated amount of fees applicable to the downtime as measured within two or more consecutive calendar months during which the uptime fell below the commitment.",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 20
+   },
+   "quotes": [
+    "provided Customer requests such credit within twenty (20) days of the end of the relevant calendar month in which HubSpot did not meet the Service Uptime of 99.95%."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": false,
+   "quotes": [],
+   "status": "not_on_page",
+   "round": 1,
+   "problems": [],
+   "notes": [
+    "code cannot check that a sentence is absent"
+   ],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "unavailability caused by circumstances beyond our reasonable control, including, without limitation, act of God, acts of government, emergencies, natural disasters, flood, fire, civil unrest, acts of terror, strikes or other labor problems",
+    "any problems resulting from Customer's combining or merging the Subscription Service with any hardware or software not supplied by us or not identified by us in writing as compatible with the Subscription Service",
+    "interruptions or delays in providing the Subscription Service resulting from telecommunications or internet service provider failures outside of our datacenter as measured by our third party website availability monitoring provider",
+    "any interruption or unavailability resulting from the misuse, improper use, alteration, or damage of the Subscription Service"
+   ],
+   "quotes": [
+    "unavailability caused by circumstances beyond our reasonable control, including, without limitation, act of God, acts of government, emergencies, natural disasters, flood, fire, civil unrest, acts of terror, strikes or other labor problems",
+    "any problems resulting from Customer's combining or merging the Subscription Service with any hardware or software not supplied by us or not identified by us in writing as compatible with the Subscription Service",
+    "interruptions or delays in providing the Subscription Service resulting from telecommunications or internet service provider failures outside of our datacenter as measured by our third party website availability monitoring provider",
+    "any interruption or unavailability resulting from the misuse, improper use, alteration, or damage of the Subscription Service"
+   ],
+   "status": "accepted",
+   "round": 2,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "period",
+     "value": "month",
+     "quotes": [
+      "Service Uptime means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar month - Excluded duration) x 100% = Service Uptime."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_NOT_ON_PAGE",
+       "detail": "not on the page word for word: \"Service Uptime means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar \". The page writes: \"s. \"Service Uptime\" means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar month - Excluded duration) x 100% = Service Uptime. 9.2 Service Uptime. We will use commercially reasonabl\""
+      }
+     ]
+    },
+    {
+     "field": "plan",
+     "value": "Subscription Service",
+     "quotes": [
+      "We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription Service in a given calendar month."
+     ],
+     "problems": [
+      {
+       "code": "NOT_A_PLAN_NAME",
+       "detail": "\"Subscription Service\" is not the name of a plan, edition or single service. Look for one in the title and the first lines, or leave name and quote empty"
+      }
+     ]
+    },
+    {
+     "field": "exclusions",
+     "value": [
+      "unavailability caused by circumstances beyond our reasonable control, including, without limitation, act of God, acts of government, emergencies, natural disasters, flood, fire, civil unrest, acts of terror, strikes or other labor problems (other than those involving our employees), or any other force majeure event or factors",
+      "any problems resulting from Customer's combining or merging the Subscription Service with any hardware or software not supplied by us or not identified by us in writing as compatible with the Subscription Service",
+      "interruptions or delays in providing the Subscription Service resulting from telecommunications or internet service provider failures outside of our datacenter as measured by our third party website availability monitoring provider",
+      "any interruption or unavailability resulting from the misuse, improper use, alteration, or damage of the Subscription Service"
+     ],
+     "quotes": [
+      "unavailability caused by circumstances beyond our reasonable control, including, without limitation, act of God, acts of government, emergencies, natural disasters, flood, fire, civil unrest, acts of terror, strikes or other labor problems (other than those involving our employees), or any other force majeure event or factors",
+      "any problems resulting from Customer's combining or merging the Subscription Service with any hardware or software not supplied by us or not identified by us in writing as compatible with the Subscription Service",
+      "interruptions or delays in providing the Subscription Service resulting from telecommunications or internet service provider failures outside of our datacenter as measured by our third party website availability monitoring provider",
+      "any interruption or unavailability resulting from the misuse, improper use, alteration, or damage of the Subscription Service"
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "327 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "asked": [
+    "period",
+    "plan",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "period",
+     "value": "month",
+     "quotes": [
+      "Service Uptime means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar month - Excluded duration) x 100% = Service Uptime."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_NOT_ON_PAGE",
+       "detail": "not on the page word for word: \"Service Uptime means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar \". The page writes: \"s. \"Service Uptime\" means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar month - Excluded duration) x 100% = Service Uptime. 9.2 Service Uptime. We will use commercially reasonabl\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "asked": [
+    "period"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "e612065efc92ad7719beb28caa0eb886479294f488aa635e09927128288aabda",
+  "text_sha256": "535c181cda47e9b653947c202dc33f9649eb68d2f5a70b222a6c8bd118a49fde",
+  "chars": 58470,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 4,
+  "failed_requests": 1,
+  "tokens_in": 36395,
+  "tokens_out": 1707,
+  "answer_seconds": 15.7,
+  "seconds": 49.7
+ }
+}
