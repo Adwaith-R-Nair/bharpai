@@ -3811,17 +3811,17 @@
      "broad": [
       [
        "2026-12-30T12:13:09Z",
-       "2026-12-30T14:33:55Z"
+       "2026-12-30T15:04:33Z"
       ]
      ],
-     "broad_min": "140.7",
+     "broad_min": "171.4",
      "components": [
       "Actions"
      ],
      "end": null,
      "expired": false,
      "has_timeline": true,
-     "hash": "a263e0f409c26a29a866a237c3aa79cbc9e5bc36d72ae887ebc402b8ba8c2c44",
+     "hash": "55701c3dca8df3011ec5319e21ac9eb2122b34b1c135b26089ffbbf81bd36b81",
      "id": "2cybvqg9d47d",
      "impact": "minor",
      "link": "https://stspg.io/hzv1n1cjyqfg",
@@ -3837,16 +3837,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "911.7",
+    "broad_min": "942.3",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "216.4",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "911.7",
+    "upper_min": "942.3",
     "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.3118"
+    "uptime_at_upper_pct": "99.2886"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -3865,16 +3865,16 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 450,
+   "receipt": 462,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
-    "broad": 54703,
+    "broad": 56541,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 54703
+    "upper": 56541
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
@@ -5484,6 +5484,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T14:33:55Z",
- "run": "20261230T143355Z"
+ "generated_at": "2026-12-30T15:04:33Z",
+ "run": "20261230T150433Z"
 }
