@@ -36,7 +36,7 @@ Bharpai, Hindi for making good a loss. One name everywhere: repository, site, vi
 
 ## D-09 A model window can never create a claim
 
-Changed from D-03 on 30 Dec. D-03 let quote-checked narrative windows count toward entitlement. Writing the gate test showed that this lets a misread sentence create a claim. Now a claim rests only on the vendor's structured status flags and, where the SLA asks for them, the buyer's own logs inside those flagged windows. Windows read from prose widen the upper bound only. If a breach needs minutes that exist only in prose, the case ends as EVIDENCE_REQUEST with reason NARRATIVE_ONLY_WINDOW and a person reads the quoted sentences. `tests/test_gate.py` checks this over a grid of 311,040 combinations.
+Changed from D-03 on 30 Dec. D-03 let quote-checked narrative windows count toward entitlement. Writing the gate test showed that this lets a misread sentence create a claim. Now a claim rests only on the vendor's structured status flags and, where the SLA asks for them, the buyer's own logs inside those flagged windows. Windows read from prose widen the upper bound only. If a breach needs minutes that exist only in prose, the case ends as EVIDENCE_REQUEST with reason NARRATIVE_ONLY_WINDOW and a person reads the quoted sentences. `tests/test_gate.py` checks this over a grid of 311,040 combinations (622,080 since D-15 added a field).
 
 ## D-10 Vendors: Vercel, Cloudflare and Supabase pinned, GitHub quarantined
 
@@ -53,3 +53,27 @@ Reader prompt r1 let the model use an update's timestamp when the text gave no c
 ## D-13 Deadline counted from the earliest possible eligibility
 
 Vercel's SLA counts thirty days "from the time you become eligible". Code finds the moment cumulative admitted downtime first passes the allowance and counts from there. That is the earliest reading, so the agent errs toward telling the buyer to move sooner.
+
+## D-14 A model reading can only add doubt, and that is tested above the gate
+
+D-09 was tested only at the gate. The outside review on 30 Dec showed two ways around it one layer up: a window read from prose moved a deadline, and it could land in a bucket that inherited "covered". Now the deadline, the moment of eligibility, the coverage flag and the defensible seconds are computed from status flags and buyer logs only. An unmapped component never shares a case with a mapped scope, even when it is spelled the same. `tests/test_review.py` throws random readings at whole cases and requires those four facts to stay exactly as code alone set them.
+
+## D-15 Reader off is stated on the draft; reader on and failing holds the claim
+
+The reader adds two doubts the flags cannot: an outside cause the SLA excludes (EXCLUSION_RISK) and an incident limited to free plans (AUDIENCE_RISK). If the reader is on and a write-up a claim rests on could not be read, the claim is held with WRITEUP_UNREAD, because a silent pass would hide a failure. If the operator runs with no model at all, the code-only outcome stands and the draft's checklist says the write-ups were not read. A failed call spends budget, and three failures in a row stop the reader for that run.
+
+## D-16 A buyer's log speaks only for what it measures, and only between two checks
+
+A log used to count for every scope the buyer listed, and one failed line counted as five minutes. Now the tenant file must name the scopes a log measures (`evidence_for`), and failing or watched time runs only from one check to the next check within the gap limit. A flagged window the log does not cover is never read as uptime (LOG_GAP).
+
+## D-17 Billing-month deadlines: the earliest reading, per incident
+
+Cloudflare gives until the end of the billing month after the one the incident fell in. The agent does not know a buyer's billing day. It takes the earliest date the wording allows, one month after the incident began, and gives each incident its own date. An incident past its date drops out of the case's totals and out of the draft. The five-business-day notice clause is quoted on the draft as NOTICE_REQUIRED for a person to confirm; the agent cannot know whether notice was given.
+
+## D-18 An incident out of sight is frozen at the moment it was last seen
+
+Each run records when it last saw every incident in a feed. An incident that drops off the feed, or whose feed is down, is counted only up to that moment. An open incident no longer grows while nobody is looking. No window runs past the incident's resolution or past now, and times are kept to the whole second so a live run and a replay from snapshots give the same totals.
+
+## D-19 What verification covers
+
+Appending refuses a ledger that holds a receipt from a key it was not told to trust. An empty ledger fails verification. The run summary records the ledger's length and last hash, and `verify` and the page compare against it, which catches receipts cut off the end. The page fails closed on a public key it cannot load, and after checking the chain it checks that every outcome it shows is the one in the latest signed decision for that case.

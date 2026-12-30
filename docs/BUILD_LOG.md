@@ -20,3 +20,12 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 13:21 Reader r1 on 10 development incidents: 15 windows accepted, 5 vetoed. Four weaknesses found and fixed as r2 (D-11, D-12).
 - 13:25 Reader r2 on 20 development incidents: 18 accepted, 1 vetoed, 0 failed calls. Prompt frozen.
 - 13:26 Labelling spec, eval harness and the 41 held-out logs pushed. Codex labels and the single reader pass started.
+- 13:34 First held-out score recorded before any change: 38 of 41 incidents exact, 28 of 28 accepted windows match a label, 28 of 32 labelled windows found. Four misses, all second windows.
+- 13:37 Clean-clone dry run of the README steps passed. Gate 2 reached. Rubric moved from 1.35 to 5.95 by our own estimate.
+- 13:42 Surprise: writing a sample buyer showed the gate read a gap in the buyer's log as uptime. Fixed as LOG_GAP before anyone else saw it.
+- 13:44 Codex and Gemini given a clean clone and asked to break it. Surprise: Codex found two ways a model reading could still reach a claim, above the gate where the property test did not look.
+- 13:58 Sixteen holes fixed, one test each, plus a random-reading test over whole cases. A copy with one old bug put back fails that test. 157 tests. Pushed at 14:02; `ci` and `watch` green.
+- 14:03 Second buyer live, with script-written logs marked as sample data everywhere. One case ready to file, one refused because the buyer's own log shows no failures inside 3,735 flagged minutes.
+- 14:04 Page now fails closed on a bad key, a cut ledger and a forged case list. Checked in a browser with each.
+- 14:06 Surprise: re-scoring the held-out answers showed the new whole-word quote rule threw out one correct window. Fixed, test added, and the after-review numbers are labelled as not unseen.
+- 14:09 Review written into ATTACKS.md, decisions D-14 to D-19, README claims corrected.
