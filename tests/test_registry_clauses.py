@@ -79,6 +79,7 @@ class RegistryTest(unittest.TestCase):
                          ('deadline_days = 30', 'deadline_days = "30"'),
                          ('quote = "tier"', 'quote = "nope"'),
                          ('must_contain = ["30"]', 'must_contain = ["45"]'),
+                         ('credit_pct = 10', 'credit_pct = 25'),
                          ('schema = 1', 'schema = 2')):
             with self.assertRaises(registry.RegistryError, msg=new):
                 registry.parse(GOOD.replace(old, new))

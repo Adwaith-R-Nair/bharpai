@@ -31,6 +31,7 @@ class Scope:
     components: tuple[str, ...]
     patterns: tuple[str, ...]
     quote: str | None
+    aliases: tuple[str, ...] = ()   # other words the vendor uses for this scope's product
 
     def matches(self, component: str) -> bool:
         return component in self.components or any(fnmatchcase(component, p) for p in self.patterns)
@@ -68,6 +69,21 @@ class Vendor:
 
     def quote(self, key: str) -> Quote | None:
         return next((q for q in self.quotes if q.key == key), None)
+
+    @property
+    def service_names(self) -> tuple[str, ...]:
+        """Every component the registry names outright. The closed list the model may pick from."""
+        names: list[str] = []
+        for scope in self.scopes:
+            names += [name for name in scope.components if name not in names]
+        return tuple(names)
+
+    def aliases_of(self, service: str) -> tuple[str, ...]:
+        """The service name plus the other words the registry allows for it."""
+        for scope in self.scopes:
+            if service in scope.components:
+                return (service,) + scope.aliases
+        return (service,)
 
     def scope_of(self, component: str) -> Scope | None:
         return next((scope for scope in self.scopes if scope.matches(component)), None)
@@ -121,10 +137,14 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
         tier_quote = _need(tier, "quote", str, where)
         if tier_quote not in keys:
             raise RegistryError(f"{where}: tier points at missing quote {tier_quote!r}")
+        credit_text = f"{tier['credit_pct']}%"
+        if credit_text not in next(q.text for q in quotes if q.key == tier_quote):
+            raise RegistryError(f"{where}: tier credit {credit_text} is not in its quote")
         tier_quotes.append(tier_quote)
     scopes = tuple(
         Scope(_need(s, "name", str, where), _need(s, "covered", bool, where),
-              tuple(s.get("components", ())), tuple(s.get("patterns", ())), s.get("quote"))
+              tuple(s.get("components", ())), tuple(s.get("patterns", ())), s.get("quote"),
+              tuple(s.get("aliases", ())))
         for s in raw.get("scope", [])
     )
     for scope in scopes:

@@ -78,18 +78,18 @@ customer_logs_required = true
 
   [[vendor.quote]]
   key = "tier_10"
-  text = "99.1% to 99.98%"
-  must_contain = ["99.1", "99.98"]
+  text = "99.1% to 99.98% 10%"
+  must_contain = ["99.1", "99.98", "10%"]
 
   [[vendor.quote]]
   key = "tier_25"
-  text = "95% to 99%"
-  must_contain = ["95", "99"]
+  text = "95% to 99% 25%"
+  must_contain = ["95", "99", "25%"]
 
   [[vendor.quote]]
   key = "tier_50"
-  text = "< 95%"
-  must_contain = ["95"]
+  text = "< 95% 50%"
+  must_contain = ["95", "50%"]
 
   # Which status page components fall under "serve customer content" is the
   # operator's reading of the scope sentence above. Components listed in neither
@@ -161,9 +161,170 @@ customer_logs_required = true
   # Data centre components are named like "Karachi, Pakistan - (KHI)".
   patterns = ["* - ([A-Z][A-Z][A-Z])"]
 
+# ------------------------------------------------------------------ Supabase
+# Supabase's status feed carries no component data at all, only written updates.
+# So nothing here can come from status flags: every window is read from the
+# vendor's prose by the model, checked by code, and handed to a person.
+[[vendor]]
+id = "supabase"
+name = "Supabase"
+status_host = "status.supabase.com"
+sla_url = "https://supabase.com/sla"
+plan = "Enterprise"
+period = "month"
+commitment = "99.9"
+credit_model = "tiers"
+deadline_rule = "days_after_period_end"
+deadline_days = 30
+customer_logs_required = true
+
+  [[vendor.tier]]
+  lo = "99.0"
+  hi = "99.9"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 10
+  quote = "tier_10"
+
+  [[vendor.tier]]
+  lo = "98.0"
+  hi = "99.0"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 15
+  quote = "tier_15"
+
+  [[vendor.tier]]
+  lo = "96.0"
+  hi = "98.0"
+  lo_inclusive = true
+  hi_inclusive = false
+  credit_pct = 20
+  quote = "tier_20"
+
+  [[vendor.tier]]
+  hi = "96.0"
+  hi_inclusive = false
+  credit_pct = 30
+  quote = "tier_30"
+
+  [[vendor.quote]]
+  key = "commitment"
+  text = "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+  must_contain = ["99.9", "calendar month"]
+
+  [[vendor.quote]]
+  key = "period"
+  text = "If the Uptime Commitment is not met during any particular calendar month"
+  must_contain = ["calendar month"]
+
+  [[vendor.quote]]
+  key = "plan"
+  text = "Each product is individually covered by a 99.9% uptime commitment for customers with an Enterprise tier subscription"
+  must_contain = ["Enterprise"]
+
+  [[vendor.quote]]
+  key = "deadline"
+  text = "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+  must_contain = ["30", "end of the month"]
+
+  [[vendor.quote]]
+  key = "evidence"
+  text = "supporting logs or monitoring data showing failed requests or clear unavailability"
+  must_contain = ["logs"]
+
+  [[vendor.quote]]
+  key = "cause_exclusion"
+  text = "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+  must_contain = ["external vendors"]
+
+  [[vendor.quote]]
+  key = "tier_10"
+  text = "Less than 99.9% but greater than or equal to 99.0% 10%"
+  must_contain = ["99.9", "99.0", "10%"]
+
+  [[vendor.quote]]
+  key = "tier_15"
+  text = "Less than 99.0% but greater than or equal to 98.0% 15%"
+  must_contain = ["99.0", "98.0", "15%"]
+
+  [[vendor.quote]]
+  key = "tier_20"
+  text = "Less than 98.0% but greater than or equal to 96.0% 20%"
+  must_contain = ["98.0", "96.0", "20%"]
+
+  [[vendor.quote]]
+  key = "tier_30"
+  text = "Less than 96.0% 30%"
+  must_contain = ["96.0", "30%"]
+
+  # Scope names are the product headings of the SLA itself.
+  [[vendor.scope]]
+  name = "Postgres"
+  covered = true
+  components = ["Postgres"]
+  aliases = ["database", "databases", "Postgres"]
+
+  [[vendor.scope]]
+  name = "Auth"
+  covered = true
+  components = ["Auth"]
+  aliases = ["Auth", "login", "SAML"]
+
+  [[vendor.scope]]
+  name = "Data APIs"
+  covered = true
+  components = ["Data APIs"]
+  aliases = ["PostgREST", "Data API", "REST API"]
+
+  [[vendor.scope]]
+  name = "Storage"
+  covered = true
+  components = ["Storage"]
+
+  [[vendor.scope]]
+  name = "Pooler"
+  covered = true
+  components = ["Pooler"]
+  aliases = ["Supavisor", "PgBouncer", "pooler"]
+
+  [[vendor.scope]]
+  name = "Management API"
+  covered = true
+  components = ["Management API"]
+
+  [[vendor.scope]]
+  name = "Branching"
+  covered = true
+  components = ["Branching"]
+  aliases = ["preview branches", "preview branch", "Branching"]
+
+  [[vendor.scope]]
+  name = "Realtime"
+  covered = true
+  components = ["Realtime"]
+
+  [[vendor.scope]]
+  name = "Functions"
+  covered = true
+  components = ["Functions"]
+  aliases = ["Edge Functions", "Edge Function"]
+
+  [[vendor.scope]]
+  name = "Studio"
+  covered = true
+  components = ["Studio"]
+  aliases = ["dashboard", "Studio"]
+
+  [[vendor.scope]]
+  name = "Logging"
+  covered = true
+  components = ["Logging"]
+  aliases = ["Logs", "log drains"]
+
 # ------------------------------------------------------------------ GitHub
-# The SLA document address answered with a server error on 30 Dec 2026, so no
-# sentence could be read and nothing is pinned. With no quotes the clause check
+# The SLA document address answered with a server error on every try on
+# 30 Dec 2026, so no sentence could be read and nothing is pinned. With no quotes the clause check
 # cannot pass, and every GitHub case is refused. That is the intended behaviour.
 [[vendor]]
 id = "github"
