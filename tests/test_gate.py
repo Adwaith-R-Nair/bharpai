@@ -1,0 +1,143 @@
+import itertools
+import unittest
+from dataclasses import replace
+
+from bharpai import gate, sla
+from tests.helpers import at
+
+DEC = sla.period_of("month", at("2026-12-10T00:00:00Z"))
+TIERS = (sla.Tier("99.1", "99.98", True, True, 10), sla.Tier("95", "99", True, True, 25),
+         sla.Tier(None, "95", False, False, 50))
+BASE = gate.CaseFacts(
+    covered=True, clause_ok=True, commitment="99.99", period=DEC, credit_model="tiers", tiers=TIERS,
+    logs_required=True, plan_required="Enterprise", plan_declared="Enterprise",
+    strict_s=0, broad_s=3600, upper_s=3600, customer_s=None, customer_upper_s=None,
+    history_complete=True, deadline=at("2027-01-19T00:00:00Z"), now=at("2027-01-05T00:00:00Z"))
+
+
+def decide(**changes):
+    return gate.decide(replace(BASE, **changes))
+
+
+class OutcomeTest(unittest.TestCase):
+    def check(self, decision, outcome, *reasons):
+        self.assertEqual((decision.outcome, decision.reasons), (outcome, reasons))
+
+    def test_excluded_service_is_refused_first(self):
+        self.check(decide(covered=False, strict_s=3600), gate.REFUSED, "NOT_COVERED_SERVICE")
+
+    def test_unverified_clause_is_refused_even_with_a_huge_outage(self):
+        self.check(decide(clause_ok=False, strict_s=86400, broad_s=86400, upper_s=86400,
+                          logs_required=False), gate.REFUSED, "CLAUSE_UNVERIFIED")
+
+    def test_below_threshold(self):
+        self.check(decide(broad_s=200, upper_s=200), gate.REFUSED, "BELOW_THRESHOLD")
+
+    def test_incomplete_history_cannot_say_all_clear(self):
+        self.check(decide(broad_s=200, upper_s=200, history_complete=False),
+                   gate.REFUSED, "INCOMPLETE_HISTORY")
+
+    def test_deadline_passed(self):
+        self.check(decide(now=at("2027-01-19T00:00:01Z")), gate.REFUSED, "DEADLINE_PASSED")
+
+    def test_wrong_plan(self):
+        self.check(decide(plan_declared="Pro"), gate.REFUSED, "PLAN_NOT_COVERED")
+
+    def test_unknown_plan_and_unknown_coverage_ask_a_person(self):
+        self.check(decide(plan_declared=None), gate.EVIDENCE_REQUEST, "PLAN_UNKNOWN")
+        self.check(decide(covered=None), gate.EVIDENCE_REQUEST, "COVERAGE_UNKNOWN")
+
+    def test_logs_required_and_none_given(self):
+        self.check(decide(strict_s=3600), gate.EVIDENCE_REQUEST, "CUSTOMER_LOGS_REQUIRED")
+
+    def test_logs_confirm_a_breach(self):
+        decision = decide(customer_s=1800, customer_upper_s=1800)
+        self.check(decision, gate.CLAIM_READY, "CUSTOMER_EVIDENCE_CONFIRMS")
+        self.assertEqual(decision.credit_pct, 10)
+        self.assertEqual(decision.defensible_s, 1800)
+
+    def test_logs_cannot_count_more_than_the_vendor_admits(self):
+        decision = decide(broad_s=300, upper_s=300, customer_s=99999, customer_upper_s=99999)
+        self.assertEqual(decision.defensible_s, 300)
+
+    def test_logs_show_too_little(self):
+        self.check(decide(customer_s=100, customer_upper_s=100),
+                   gate.REFUSED, "CUSTOMER_EVIDENCE_BELOW_THRESHOLD")
+
+    def test_minutes_resting_only_on_the_narrative_go_to_a_person(self):
+        self.check(decide(broad_s=3600, upper_s=7200, customer_s=100, customer_upper_s=2000),
+                   gate.EVIDENCE_REQUEST, "NARRATIVE_ONLY_WINDOW")
+
+    def test_admitted_breach_without_logs_when_the_sla_does_not_ask_for_them(self):
+        decision = decide(logs_required=False, strict_s=3600)
+        self.check(decision, gate.CLAIM_READY, "ADMITTED_BREACH")
+        self.assertEqual(decision.credit_pct, 10)
+
+    def test_degraded_only_is_not_an_admitted_breach(self):
+        self.check(decide(logs_required=False, strict_s=0), gate.EVIDENCE_REQUEST,
+                   "BREACH_ONLY_AT_UPPER_BOUND")
+
+    def test_exclusion_risk_blocks_a_claim(self):
+        self.check(decide(customer_s=1800, customer_upper_s=1800, exclusion_risk=True),
+                   gate.EVIDENCE_REQUEST, "EXCLUSION_RISK")
+
+    def test_tier_gap_and_formula_carry_no_percentage(self):
+        gap = decide(customer_s=300, customer_upper_s=300)   # 99.993%: over the allowance, no row
+        self.check(gap, gate.CLAIM_READY, "CUSTOMER_EVIDENCE_CONFIRMS", "TIER_GAP")
+        self.assertIsNone(gap.credit_pct)
+        formula = decide(credit_model="formula", commitment="100", customer_s=60, customer_upper_s=60)
+        self.check(formula, gate.CLAIM_READY, "CUSTOMER_EVIDENCE_CONFIRMS", "FORMULA_CREDIT")
+
+    def test_open_period_is_flagged(self):
+        decision = decide(now=at("2026-12-30T00:00:00Z"))
+        self.check(decision, gate.EVIDENCE_REQUEST, "CUSTOMER_LOGS_REQUIRED", "PERIOD_OPEN")
+
+    def test_every_reason_code_is_documented(self):
+        self.assertTrue(all(text.endswith(".") for text in gate.REASONS.values()))
+
+
+class SafetyPropertyTest(unittest.TestCase):
+    """Nothing that came through the model can create a claim. Checked over a grid of cases."""
+
+    def test_model_fields_never_create_claim_ready(self):
+        seconds = (0, 200, 268, 3600, 90000)
+        checked = claims = 0
+        for covered, clause_ok, logs, plan, complete, late, model, strict, broad_extra, customer in \
+                itertools.product((True, False, None), (True, False), (True, False),
+                                  ("Enterprise", "Pro", None), (True, False), (True, False),
+                                  ("tiers", "formula"), seconds, (0, 268, 3600),
+                                  (None, 0, 268, 3600)):
+            code_facts = replace(
+                BASE, covered=covered, clause_ok=clause_ok, logs_required=logs, plan_declared=plan,
+                history_complete=complete, credit_model=model, strict_s=strict,
+                broad_s=strict + broad_extra, upper_s=strict + broad_extra, customer_s=customer,
+                customer_upper_s=customer,
+                now=at("2027-02-01T00:00:00Z") if late else at("2027-01-05T00:00:00Z"))
+            baseline = gate.decide(code_facts).outcome
+            claims += baseline == gate.CLAIM_READY
+            for widen, extra_customer, risk in itertools.product((0, 500, 900000), (0, 500, 900000),
+                                                                 (False, True)):
+                with_model = replace(
+                    code_facts, upper_s=code_facts.broad_s + widen, exclusion_risk=risk,
+                    customer_upper_s=None if customer is None else customer + extra_customer)
+                checked += 1
+                if gate.decide(with_model).outcome == gate.CLAIM_READY:
+                    self.assertEqual(baseline, gate.CLAIM_READY, with_model)
+        self.assertGreater(checked, 100000)
+        self.assertGreater(claims, 0)   # the grid does contain real claims, so the test has teeth
+
+    def test_without_model_strips_exactly_the_model_fields(self):
+        facts = replace(BASE, upper_s=9999, customer_s=10, customer_upper_s=500, exclusion_risk=True)
+        clean = facts.without_model()
+        self.assertEqual((clean.upper_s, clean.customer_upper_s, clean.exclusion_risk), (3600, 10, False))
+
+    def test_missing_data_is_never_a_yes(self):
+        for change in ({"clause_ok": False}, {"covered": None}, {"plan_declared": None},
+                       {"customer_s": None, "customer_upper_s": None}):
+            fields = {"strict_s": 3600, "customer_s": 3600, "customer_upper_s": 3600, **change}
+            facts = replace(BASE, **fields)
+            self.assertNotEqual(gate.decide(facts).outcome, gate.CLAIM_READY, change)
+
+
+if __name__ == "__main__":
+    unittest.main()
