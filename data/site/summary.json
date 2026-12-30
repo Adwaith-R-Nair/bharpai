@@ -5,17 +5,17 @@
   "EVIDENCE_REQUEST": 7,
   "REFUSED": 20
  },
- "generated_at": "2026-12-30T08:01:44Z",
+ "generated_at": "2026-12-30T08:08:16Z",
  "ledger": {
-  "head": "6fc3266396a3c34723d836415c28be4e51d2289278c27d6c902635784b06a8e7",
+  "head": "fd5c15134328b0c9ac00c2648a12f3b2617e1903119faeed8323d46f765e626d",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 238
+  "receipts": 248
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T080144Z",
+ "run": "20261230T080816Z",
  "runs": [
   {
    "cases": 24,
@@ -56,9 +56,19 @@
    "seq": 238,
    "trigger": "push",
    "ts": "2026-12-30T08:01:44Z"
+  },
+  {
+   "cases": 27,
+   "decisions": 0,
+   "duration_ms": 1806,
+   "receipts": 10,
+   "run": "20261230T080816Z",
+   "seq": 248,
+   "trigger": "push",
+   "ts": "2026-12-30T08:08:16Z"
   }
  ],
- "runs_total": 4,
+ "runs_total": 5,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
