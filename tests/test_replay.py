@@ -225,6 +225,24 @@ class DecisionReceiptTest(ReplayHarness):
         self.assertEqual(len(decision["inputs_sha256"]), 64)
 
 
+class RunCommandTest(ReplayHarness):
+    def test_the_run_command_gives_the_reader_the_keys_and_the_signed_hashes(self):
+        """A stored answer is only used again when a trusted key signed for it, so the reader must
+        be told which keys those are, and what the ledgers at hand say about older answers."""
+        self.world.incidents = [NOVEMBER, short_outage("s1", 11, TIMED)]
+        self.run_once()
+        args = argparse.Namespace(data=str(self.root / "other"), keys=str(self.root / "none.json"), no_model=False,
+                                  readings_from=str(self.data), tenant=str(self.tenant), budget=3)
+        with mock.patch("bharpai.run.run") as started, mock.patch.dict("os.environ", {llm.KEY_ENV: "x"}):
+            self.assertEqual(cli.cmd_run(args), 0)
+        rd = started.call_args.kwargs["reader"]
+        incident = run.Store(self.data).read_snapshot("acme", "s1", next(iter(rd._signed))[1])
+        self.assertEqual(rd._trusted, self.trusted)
+        self.assertTrue(rd.cached(incident))
+        rd._trusted = {}
+        self.assertFalse(rd.cached(incident))
+
+
 class InvestigatorSeamTest(ReplayHarness):
     def test_a_finding_widens_the_upper_bound_and_makes_no_claim(self):
         """A finding can widen the upper bound. It cannot make a claim, and it spends the shared budget."""
