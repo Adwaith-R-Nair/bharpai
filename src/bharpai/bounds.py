@@ -84,29 +84,34 @@ def component_names(incident: Incident) -> tuple[str, ...]:
 
 
 def windows_for(incident: Incident, component: str, now: datetime) -> ComponentWindows:
-    """Status intervals for one component, straight from the vendor's feed."""
-    end_of_incident = incident.resolved_at or now
+    """Status intervals for one component, straight from the vendor's feed.
+
+    `now` is the last moment we know the feed's view of this incident. No window
+    runs past it, and none runs past the time the vendor marked the incident resolved.
+    """
+    end_of_incident = min(incident.resolved_at, now) if incident.resolved_at else now
     open_ended = incident.resolved_at is None
+    start_of_incident = min(incident.created_at, end_of_incident)
     points: list[tuple[datetime, str]] = []
     for update in incident.updates:
         for change in update.changes:
             if change.name == component:
                 points.append((update.at, change.new))
+    whole = merge([(start_of_incident, end_of_incident)])
     if component == UNATTRIBUTED and not incident.components and incident.impact != "maintenance":
         # The feed says something was wrong for this long, and does not say what.
-        span = merge([(incident.created_at, end_of_incident)])
-        return ComponentWindows(component, (), tuple(span), False, open_ended)
+        return ComponentWindows(component, (), tuple(whole), False, open_ended)
     if not points:
         # No per-component timeline. The feed still admits the incident touched
         # this component, so the whole span is the broad bound and strict is zero.
         if component in incident.components and incident.impact != "maintenance":
-            span = [(incident.created_at, end_of_incident)]
-            return ComponentWindows(component, (), tuple(merge(span)), False, open_ended)
+            return ComponentWindows(component, (), tuple(whole), False, open_ended)
         return ComponentWindows(component, (), (), False, open_ended)
     strict: list[Interval] = []
     broad: list[Interval] = []
     for index, (start, status) in enumerate(points):
         end = points[index + 1][0] if index + 1 < len(points) else end_of_incident
+        end = min(end, end_of_incident)
         if end <= start:
             continue
         if status in STRICT:

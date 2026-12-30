@@ -37,7 +37,9 @@ def parse_time(value: Any, field: str) -> datetime:
         raise FeedError(f"{field}: unreadable timestamp") from exc
     if parsed.tzinfo is None:
         raise FeedError(f"{field}: timestamp has no time zone")
-    return parsed.astimezone(timezone.utc)
+    # Whole seconds only. A snapshot stores seconds, so a live reading and a
+    # re-read snapshot of the same incident must give the same totals.
+    return parsed.astimezone(timezone.utc).replace(microsecond=0)
 
 
 def iso(moment: datetime) -> str:
