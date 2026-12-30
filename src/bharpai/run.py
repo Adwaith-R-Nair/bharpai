@@ -305,13 +305,15 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     outcomes = [_gather(vendors[subscription.vendor], subscription, tenant, policy, fetch, state, store, now, notes)
                 for subscription in tenant.subscriptions]
     # 2. The model reads the write-ups, only where one could still matter.
-    budget = Budget(reader_budget, call_gap_s)
+    # A third of the calls is kept for the investigator, so a long queue of write-ups cannot starve it.
+    budget = Budget(reader_budget - (reader_budget // 3 if investigate is not None else 0), call_gap_s)
     if reader is not None:
         read = writeups.read_all(reader, [outcome.inputs for outcome in outcomes], budget,
                                  writeups.Failures(state.reading_failures), notes.counts, notes.record, notes.veto)
         for outcome, inputs in zip(outcomes, read):
             outcome.inputs = inputs
     # Then it looks into the cases still open, with the calls that are left.
+    budget.limit = reader_budget
     if investigate is not None:
         found = investigate([(outcome.inputs, outcome.sla_text) for outcome in outcomes], budget, notes, state.stalled)
         for outcome, (findings, seen, lost) in zip(outcomes, found):

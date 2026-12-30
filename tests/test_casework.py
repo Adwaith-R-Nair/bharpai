@@ -193,8 +193,9 @@ class BudgetTest(CaseworkHarness):
                 self.script = {name: place(name) for name in ("u1", "u2", "u3")}
                 asked = self.go(budget=budget)
                 read = self.bodies("RUN_FINISHED")[-1][1]
-                self.assertEqual(asked, max(0, min(6, budget - 3)))
-                self.assertEqual((read["readings"], read["investigator_calls"]), (min(3, budget), asked))
+                reads = min(3, budget - budget // 3)       # a third is kept for the investigator
+                self.assertEqual(asked, min(6, budget - reads))
+                self.assertEqual((read["readings"], read["investigator_calls"]), (reads, asked))
 
     def test_one_gap_and_one_point_to_give_up(self):
         slept = []
