@@ -1,6 +1,6 @@
 // Deadlines as a calendar file, made in the browser. RFC 5545: CRLF, folded lines, escapes.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).calendar = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).calendar = "2.1";
 
 const icsText = (text) => String(text).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const icsTime = (at) => new Date(at).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");

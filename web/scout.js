@@ -1,7 +1,7 @@
 // Vendors the scout has read (web/scout.json, optional): what a model drafted from each SLA page,
 // what code kept or refused, and what is left for a person. The numbers are its first run, misses included.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).scout = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).scout = "2.1";
 
 const TERM_WORDS = { commitment: "Uptime promised", period: "Counted over", plan: "Plan", credit_model: "How the credit is set", deadline: "Last day to ask",
   customer_logs_required: "Asks for your logs", exclusions: "What it leaves out", tiers: "Credit table" };
@@ -80,7 +80,7 @@ function scoutVendor(v, kind, open) {
   const fields = Array.isArray(v.fields) ? v.fields : [];
   const kept = fields.filter((f) => termState(f) === "accepted").length;
   return h("details", { class: "scout-vendor", open }, h("summary", null, h("strong", { text: v.name || "Vendor" }),
-    h("span", { class: "term-strip" }, fields.map((f) => termMark(f, 14))), h("span", { text: `${kept} of ${fields.length} terms kept` }), h("span", { text: scoutLine(v, kind) })),
+    h("span", { class: "term-strip" }, fields.map((f) => termMark(f, 14))), h("span", { text: `${kept} of ${fields.length} terms passed the checks` }), h("span", { text: scoutLine(v, kind) })),
   h("div", { class: "scout-open" }, h("ul", { class: "terms" }, fields.map(termRow)), personPanel(v, kind)));
 }
 

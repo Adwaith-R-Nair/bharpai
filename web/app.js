@@ -3,7 +3,7 @@
 "use strict";
 
 const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "letter", "stage", "first", "desk", "investigation", "trail", "check", "receipts", "board", "stack", "below", "scout"];
-const VERSION = "2.0";
+const VERSION = "2.1";
 const state = { data: null, sets: {}, buyers: [], buyer: "", outcome: "", stack: null, bills: {}, billsOpen: false,
   chosen: false, twins: new Set(), tiers: null, heldout: null };
 

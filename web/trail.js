@@ -1,6 +1,6 @@
 // How the agent got here: this case's own signed receipts in order.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).trail = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).trail = "2.1";
 
 function trailFor(c, ledger) {
   // The decision, the checks of its own run, and the newest copy and reading of each incident.

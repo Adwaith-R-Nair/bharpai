@@ -4,7 +4,7 @@
 // compares them word for word, so when clerk.py changes, change the same line here.
 // Nothing here can sign, change or send anything.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).letter = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).letter = "2.1";
 
 // Values that came from the visitor's log are wrapped in these two marks, so the page can
 // highlight them. plainLetter takes them out again.

@@ -1,7 +1,7 @@
 // Where things go on the clock. Pure arithmetic, no page, so tests/test_site_geometry.py
 // can run it in Node. Times are milliseconds, sizes are pixels.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).geometry = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).geometry = "2.1";
 
 const PANEL_PAD = 15 * 60000;      // quiet time drawn on each side of an outage
 const PANEL_MIN = 34;              // no panel is narrower than this

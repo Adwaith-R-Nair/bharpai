@@ -1,6 +1,6 @@
 // The first screen: one real case, drawn live. Which one is a rule, not a choice of ours.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).first = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).first = "2.1";
 
 function firstCase(cases, now) {
   // A case that waits only for the buyer's own logs: open, past the allowance, counted in minutes.
@@ -32,12 +32,13 @@ function renderFirst() {
   first.options.lane = () => Math.max(70, Math.min(100, Math.round((window.innerHeight - 548) / 2.5)));
   const el = stageParts(first);
   const total = state.data.cases.length;
+  const worked = workedCase(state.data.cases);
   host.replaceChildren(
     h("div", { class: "live-head" }, h("h2", { text: `${c.vendor_name}, ${scopeName(c.scope)}` }), h("p", { class: "live-facts", text: firstFacts(c) }),
       h("p", { class: "made-up", text: c.sample ? "Real outage. Made-up buyer, scripted log." : "Real outage. Made-up buyer." })),
     h("div", { class: "draw-wrap" }, el.tag, el.draw),
     h("div", { class: "live-under" }, h("div", null, el.result, h("div", { class: "actions" }, el.play,
-      button(`See all ${total} cases`, () => { goTo($("board-section")); $("board").querySelector(".hit[tabindex='0']")?.focus({ preventScroll: true }); }), el.back)), moneyPanel(first)),
+      button(`See all ${total} cases`, () => { goTo($("board-section")); $("board").querySelector(".hit[tabindex='0']")?.focus({ preventScroll: true }); }), worked ? button("Watch the agent work", () => openWorked(worked), { class: "link" }) : null, el.back)), moneyPanel(first)),
     ...(el.letter ? [el.letter] : []));
   if (el.play) el.play.className = "primary";
   redraw(first);

@@ -2,7 +2,7 @@
 // it, and green appears only where the two meet. Sizes are real pixels, laid out again when
 // the width changes.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).drawing = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).drawing = "2.1";
 
 const toMs = (windows) => mergeSpans((windows || []).map(([a, b]) => [ms(a), ms(b)]));
 const spanMs = (spans) => spans.reduce((sum, [a, b]) => sum + b - a, 0);

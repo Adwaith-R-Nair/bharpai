@@ -1,7 +1,7 @@
 // The receipts, drawn so that "signed" is something you can watch hold and watch fail.
 // Between two receipts sits one fingerprint: the end of one and the start of the next.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).receipts = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).receipts = "2.1";
 
 const chain = { at: 0, count: 5, broken: null, result: null, mismatch: "", busy: 0, open: false };
 

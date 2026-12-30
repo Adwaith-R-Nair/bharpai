@@ -1,6 +1,6 @@
 // The board: every case on one real calendar, a row per vendor and product.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).board = "2.0";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).board = "2.1";
 
 const board = { rows: [], from: 0, to: 1, frame: 0, focus: "" };
 
@@ -145,8 +145,9 @@ function boardSummary() {
   // Minutes the vendor flagged against minutes its SLA allows, the sum a status bot would do.
   const over = cases.filter((c) => !countsRuns(c) && c.seconds.broad > c.seconds.allowance).length;
   const ready = of("CLAIM_READY").length;
-  return [`${over} of these ${cases.length} look claimable from the vendors' own flags. `,
-    ready ? `${ready === 1 ? "One holds" : `${ready} hold`} up today. ` : "None is, yet. ", "Pick one to see why."];
+  const open = of("EVIDENCE_REQUEST").length;
+  return [`On the vendors' own flags, ${over} of these ${cases.length} look claimable. After the contracts are checked, `,
+    `${ready || "none"} ${ready === 1 ? "is" : "are"} ready, ${open} could be with more evidence, and ${of("REFUSED").length} are refused. `, "Pick one to see why."];
 }
 
 function sayBoard(text) {
