@@ -1,0 +1,91 @@
+{
+ "set": "dev",
+ "prompt_version": "s2",
+ "model": "gemini-3.5-flash-lite",
+ "vendors": 3,
+ "fields": 23,
+ "totals": {
+  "right": 23,
+  "wrong_caught": 0,
+  "right_refused": 0,
+  "wrong_not_caught": 0,
+  "no_answer": 0
+ },
+ "outcomes": {
+  "vercel": "PROPOSED",
+  "cloudflare": "PROPOSED",
+  "supabase": "PROPOSED"
+ },
+ "outcome_expected": {
+  "vercel": "PROPOSED",
+  "cloudflare": "PROPOSED",
+  "supabase": "PROPOSED"
+ },
+ "requests": 14,
+ "seconds": 422.4,
+ "refusals_in_all_rounds": 1,
+ "rows": [
+  {
+   "id": "vercel",
+   "outcome": "PROPOSED",
+   "expected_outcome": "PROPOSED",
+   "fields": {
+    "commitment": "right",
+    "period": "right",
+    "plan": "right",
+    "credit_model": "right",
+    "tiers": "right",
+    "deadline": "right",
+    "customer_logs_required": "right",
+    "exclusions": "right"
+   },
+   "requests": 4,
+   "seconds": 99.4,
+   "failed_requests": 2,
+   "answer_seconds": 8.1,
+   "refusals": 0,
+   "objections": 3
+  },
+  {
+   "id": "cloudflare",
+   "outcome": "PROPOSED",
+   "expected_outcome": "PROPOSED",
+   "fields": {
+    "commitment": "right",
+    "period": "right",
+    "plan": "right",
+    "credit_model": "right",
+    "deadline": "right",
+    "customer_logs_required": "right",
+    "exclusions": "right"
+   },
+   "requests": 2,
+   "seconds": 12.7,
+   "failed_requests": 0,
+   "answer_seconds": 4.3,
+   "refusals": 0,
+   "objections": 3
+  },
+  {
+   "id": "supabase",
+   "outcome": "PROPOSED",
+   "expected_outcome": "PROPOSED",
+   "fields": {
+    "commitment": "right",
+    "period": "right",
+    "plan": "right",
+    "credit_model": "right",
+    "tiers": "right",
+    "deadline": "right",
+    "customer_logs_required": "right",
+    "exclusions": "right"
+   },
+   "requests": 8,
+   "seconds": 310.3,
+   "failed_requests": 5,
+   "answer_seconds": 9.6,
+   "refusals": 1,
+   "objections": 1
+  }
+ ]
+}

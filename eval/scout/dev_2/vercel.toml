@@ -1,0 +1,94 @@
+# Drafted by the scout on 2026-12-30. NOT IN USE until a person has done this:
+# 1. Read the page. 2. Read the objections below. 3. Map status page components to scopes.
+# 4. Remove `proposed = true` and move the entry to vendors.toml.
+# Person must fill in or confirm: component to scope mapping.
+# Objection to exclusions: The form misses component exclusions such as APIs and CLI. Page: "For the avoidance of doubt, this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications (by way of example only, the API's or CLI)."
+# Objection to credit_model: The credit model misses the monthly maximum aggregate cap of 50%. Page: "The maximum aggregate number of Credits issued by us to you for all Unscheduled Downtime in a single billing month will not exceed 50% of the amount due from you for the Services for the applicable month."
+# Objection to deadline: The deadline field misses the sixty-day timeframe for applying credits after request. Page: "Credits will be in the form of a monetary credit applied to future use of the Services and will be applied within sixty (60) days after the Credit was requested."
+schema = 1
+
+[[vendor]]
+id = "vercel"
+name = "Vercel"
+status_host = "www.vercel-status.com"
+sla_url = "https://vercel.com/legal/sla"
+proposed = true
+plan = "Enterprise"
+period = "month"
+commitment = "99.99"
+credit_model = "tiers"
+deadline_rule = "days_after_eligibility"
+deadline_days = 30
+customer_logs_required = true
+
+  [[vendor.tier]]
+  lo = "99.1"
+  hi = "99.98"
+  lo_inclusive = true
+  hi_inclusive = true
+  credit_pct = 10
+  quote = "tier_1"
+
+  [[vendor.tier]]
+  lo = "95"
+  hi = "99"
+  lo_inclusive = true
+  hi_inclusive = true
+  credit_pct = 25
+  quote = "tier_2"
+
+  [[vendor.tier]]
+  hi = "95"
+  lo_inclusive = false
+  hi_inclusive = false
+  credit_pct = 50
+  quote = "tier_3"
+
+  [[vendor.quote]]
+  key = "commitment"
+  text = "available 99.99% of the time, excluding any Excused Downtime events, as defined below (\" Services Level \")."
+  must_contain = ["99.99"]
+
+  [[vendor.quote]]
+  key = "period"
+  text = "during an applicable calendar month (\" Uptime \") by the total number of actual minutes in such month minus minutes of Excused Downtime"
+
+  [[vendor.quote]]
+  key = "plan"
+  text = "Enterprise Service Level Agreement"
+
+  [[vendor.quote]]
+  key = "deadline"
+  text = "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit."
+
+  [[vendor.quote]]
+  key = "evidence"
+  text = "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred."
+
+  [[vendor.quote]]
+  key = "exclusion_1"
+  text = "outages caused by the failure of any third-party vendor"
+
+  [[vendor.quote]]
+  key = "exclusion_2"
+  text = "the Internet in general"
+
+  [[vendor.quote]]
+  key = "exclusion_3"
+  text = "factors outside of our reasonable control"
+
+  [[vendor.quote]]
+  key = "exclusion_4"
+  text = "outages that resulted from your software or hardware or third party software or hardware"
+
+  [[vendor.quote]]
+  key = "tier_1"
+  text = "99.1% to 99.98% 10%"
+
+  [[vendor.quote]]
+  key = "tier_2"
+  text = "95% to 99% 25%"
+
+  [[vendor.quote]]
+  key = "tier_3"
+  text = "< 95% 50%"
