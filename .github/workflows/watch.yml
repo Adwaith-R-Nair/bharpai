@@ -100,5 +100,16 @@ jobs:
         with:
           path: _site
 
+      # The Pages API sometimes cannot see the artifact for a few seconds after
+      # the upload. One retry after a short wait, so a slow API does not cost a run.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before a second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy again if the first try failed
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
