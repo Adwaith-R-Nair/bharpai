@@ -1,0 +1,90 @@
+{
+ "checked": "2026-12-30",
+ "how": "GET /api/v2/incidents.json through netpolicy, then feeds.parse_feed",
+ "feeds": [
+  {
+   "vendor": "flyio",
+   "host": "status.flyio.net",
+   "reads": true,
+   "incidents": 25,
+   "skipped": 0,
+   "with_component_changes": 0,
+   "oldest": "2026-10-26"
+  },
+  {
+   "vendor": "atlassian",
+   "host": "jira-software.status.atlassian.com",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 50,
+   "oldest": "2026-02-03"
+  },
+  {
+   "vendor": "github",
+   "host": "www.githubstatus.com",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 34,
+   "oldest": "2026-10-30"
+  },
+  {
+   "vendor": "twilio",
+   "host": "status.twilio.com",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 48,
+   "oldest": "2026-11-30"
+  },
+  {
+   "vendor": "digitalocean",
+   "host": "status.digitalocean.com",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 49,
+   "oldest": "2026-05-12"
+  },
+  {
+   "vendor": "cockroach",
+   "host": "status.cockroachlabs.cloud",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 40,
+   "oldest": "2023-08-03"
+  },
+  {
+   "vendor": "grafana",
+   "host": "status.grafana.com",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 45,
+   "oldest": "2026-10-20"
+  },
+  {
+   "vendor": "pagerduty",
+   "host": "status.pagerduty.com",
+   "reads": false,
+   "why": "HTTP 404 from status.pagerduty.com"
+  },
+  {
+   "vendor": "hubspot",
+   "host": "status.hubspot.com",
+   "reads": true,
+   "incidents": 50,
+   "skipped": 0,
+   "with_component_changes": 30,
+   "oldest": "2026-02-05"
+  },
+  {
+   "vendor": "datadog",
+   "host": "status.datadoghq.com",
+   "reads": false,
+   "why": "HTTP 403 from status.datadoghq.com"
+  }
+ ]
+}

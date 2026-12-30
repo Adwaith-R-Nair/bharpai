@@ -7,6 +7,8 @@ PAGES_DIR holds <vendor>.html as fetched. The pages are not in the repository: t
 vendors' text. The labels hold the hash of each page's text, and a page that differs is refused.
 Results go to eval/scout/OUT_NAME/, which must not exist yet: a score is never overwritten.
 
+    python eval/scout/score.py report          (no model: adds up the stored scores in report.json)
+
 A field ends in one of these:
     right               accepted (or "cannot express") and equal to the label
     wrong_caught        code refused it, so it is not in any draft
@@ -118,7 +120,38 @@ def run(which: str, pages: Path, out: Path, call_log: Path, limit: int, only: st
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=1))
 
 
+def summary(name: str) -> dict:
+    """One stored run, added up. Splits what code missed by whether it reached a draft."""
+    stored = json.loads((HERE / name / "score.json").read_text(encoding="utf-8"))
+    missed = [{"vendor": r["id"], "field": f, "in_a_draft": r["outcome"] == "PROPOSED"}
+              for r in stored["rows"] for f, v in r["fields"].items() if v == "wrong_not_caught"]
+    refused = repaired = 0
+    for row in stored["rows"]:
+        rounds = json.loads((HERE / name / f"{row['id']}.json").read_text(encoding="utf-8"))["rounds"]
+        first = {r["field"] for r in rounds[0]["refused"]} if rounds else set()
+        refused += len(first)
+        repaired += sum(row["fields"].get(f) == "right" for f in first)
+    return {"run": name, "prompt_version": stored["prompt_version"], "model": stored["model"],
+            "vendors": stored["vendors"], "fields": stored["fields"], "totals": stored["totals"],
+            "outcomes_as_labelled": sum(r["outcome"] == r["expected_outcome"] for r in stored["rows"]),
+            "missed_by_code": missed, "refused_in_round_1": refused, "of_those_right_at_the_end": repaired,
+            "per_vendor": [{k: r[k] for k in ("id", "outcome", "expected_outcome", "requests", "failed_requests",
+                                              "answer_seconds", "seconds", "objections") if k in r} for r in stored["rows"]]}
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["report"]:
+        runs = [summary(name) for name in ("dev_1", "dev_2", "unseen_first", "unseen_after_fix")]
+        (HERE / "report.json").write_text(json.dumps({
+            "first_unseen_score": "unseen_first",
+            "notes": ["dev_1 has no no_answer verdict yet: its 7 wrong_caught fields are Cloudflare, where every call got HTTP 503.",
+                      "unseen_after_fix is on pages the fixes were made for, so it is not an unseen score.",
+                      "seconds include the waits between calls and after a 503. answer_seconds is the model alone."],
+            "runs": runs}, indent=1) + "\n",
+                                          encoding="utf-8")
+        for item in runs:
+            print(json.dumps({k: v for k, v in item.items() if k != "per_vendor"}))
+        raise SystemExit
     if len(sys.argv) not in (6, 7) or sys.argv[1] != "run" or sys.argv[2] not in ("dev", "unseen"):
         raise SystemExit(__doc__)
     run(sys.argv[2], Path(sys.argv[3]), HERE / sys.argv[4], Path(sys.argv[5]), 80, *sys.argv[6:])
