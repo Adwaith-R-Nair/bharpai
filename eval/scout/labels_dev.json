@@ -1,0 +1,165 @@
+{
+ "note": "Development set. The values are the hand-made entries in vendors.toml. The scout never sees them.",
+ "vendors": [
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "sla_url": "https://vercel.com/legal/sla",
+   "status_host": "www.vercel-status.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "5787161cf0c0ba172e7cd9f57dfe906177bdcafc824c03171926b43eb5e21488",
+   "outcome": "PROPOSED",
+   "fields": {
+    "commitment": "99.99",
+    "period": "month",
+    "plan": [
+     "Enterprise"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.1",
+      "hi": "99.98",
+      "lo_inclusive": true,
+      "hi_inclusive": true,
+      "credit_pct": 10
+     },
+     {
+      "lo": "95",
+      "hi": "99",
+      "lo_inclusive": true,
+      "hi_inclusive": true,
+      "credit_pct": 25
+     },
+     {
+      "lo": null,
+      "hi": "95",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 50
+     }
+    ],
+    "deadline": {
+     "rule": "days_after_eligibility",
+     "days": 30
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "excluding any outages caused by the failure",
+      "(\" Excused Downtime \")"
+     ],
+     [
+      "For the avoidance of doubt, this SLA does not apply",
+      "(by way of example only, the API's or CLI)."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "sla_url": "https://www.cloudflare.com/business-sla/",
+   "status_host": "www.cloudflarestatus.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "72af6ca238417001488619f36d6d237aa490726e24a5b31e57bad3e8dc6e3841",
+   "outcome": "PROPOSED",
+   "fields": {
+    "commitment": "100",
+    "period": "month",
+    "plan": [
+     "Business",
+     "Business Level",
+     "Business Customers"
+    ],
+    "credit_model": "formula",
+    "deadline": {
+     "rule": "billing_month_after_incident",
+     "days": 0
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "2.7 \"Customer Planned Downtime\" is downtime",
+      "products or services from other persons or entities."
+     ],
+     [
+      "2.12 \"Scheduled Availability\" is",
+      "downtime caused by Force Majeure."
+     ],
+     [
+      "Unscheduled Service Outages exclude",
+      "downtime cause by Force Majeure."
+     ],
+     [
+      "4.1 This SLA and any applicable Service Levels do not apply",
+      "Customer’s Authorized Users’ accounts or equipment."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "sla_url": "https://supabase.com/sla",
+   "status_host": "status.supabase.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "1da693dd8c3518d8e659742d2345612fb16bd4b682d7919be88ccf295c421262",
+   "outcome": "PROPOSED",
+   "fields": {
+    "commitment": "99.9",
+    "period": "month",
+    "plan": [
+     "Enterprise",
+     "Enterprise Platform"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.0",
+      "hi": "99.9",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     },
+     {
+      "lo": "98.0",
+      "hi": "99.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 15
+     },
+     {
+      "lo": "96.0",
+      "hi": "98.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 20
+     },
+     {
+      "lo": null,
+      "hi": "96.0",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 30
+     }
+    ],
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 30
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "Scheduled Downtime/Maintenance Windows: Periods",
+      "Alpha products are not covered by the SLA."
+     ],
+     [
+      "Supabase is not responsible for outages or service interruptions",
+      "collection or retention policies."
+     ]
+    ]
+   }
+  }
+ ]
+}
