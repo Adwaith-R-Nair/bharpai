@@ -221,18 +221,19 @@ class PerIncidentDeadlineTest(unittest.TestCase):
         vendor = vendor_from(PER_INCIDENT)
         old = outage("p1", "API", "2026-12-01T10:00:00Z", "2026-12-01T11:00:00Z")
         new = outage("p2", "API", "2026-12-20T10:00:00Z", "2026-12-20T11:00:00Z")
-        # Both flagged hours are watched from end to end: 60 failed minutes, then 50.
+        # Both flagged hours are watched from end to end. Sixty failed checks in a row are
+        # 59 minutes between failures, and fifty are 49.
         probes = evidence.parse_log(
             "\n".join(f"2026-12-01T10:{m:02d}:00Z,x,fail" for m in range(60)) + "\n2026-12-01T11:00:00Z,x,ok\n"
             + "\n".join(f"2026-12-20T10:{m:02d}:00Z,x,fail" for m in range(50)) + "\n"
             + "\n".join(f"2026-12-20T10:{m:02d}:00Z,x,ok" for m in range(50, 60)) + "\n2026-12-20T11:00:00Z,x,ok\n")
         subscription = sub(["API"], ["API"])
         both = decide_all(vendor, subscription, [old, new], at("2026-12-30T00:00:00Z"), probes)["acme/api/2026-12"]
-        self.assertEqual((both.decision.outcome, both.facts.customer_s), (gate.CLAIM_READY, 6600))
+        self.assertEqual((both.decision.outcome, both.facts.customer_s), (gate.CLAIM_READY, 6480))
         self.assertEqual(both.deadline, at("2027-01-01T10:00:00Z"))      # the first one to run out
         # On 10 January the first incident's month is up. Only the second can still be claimed.
         later = decide_all(vendor, subscription, [old, new], at("2027-01-10T00:00:00Z"), probes)["acme/api/2026-12"]
-        self.assertEqual((later.decision.outcome, later.facts.customer_s), (gate.CLAIM_READY, 3000))
+        self.assertEqual((later.decision.outcome, later.facts.customer_s), (gate.CLAIM_READY, 2940))
         self.assertEqual(later.deadline, at("2027-01-20T10:00:00Z"))
         draft = clerk.claim_draft(later, vendor, "T", False)
         self.assertIn("2026-12-20T10:00:00Z", draft)
@@ -279,7 +280,7 @@ class ClerkTest(unittest.TestCase):
 
     def test_a_gap_in_the_credit_table_is_not_called_a_formula(self):
         gap = WITH_LOGS.replace('  hi = "99.9"\n  hi_inclusive = false', '  hi = "99.0"\n  hi_inclusive = false') \
-                       .replace('text = "below 99.9%: 10% credit"', 'text = "below 99.0%: 10% credit, above 99.9% none"')
+                       .replace('text = "below 99.9%: 10% credit"', 'text = "below 99.0%: 10% credit"')
         vendor, assessment = self.assessment(gap, 60)       # 60 minutes down: about 99.87%, between the rows
         self.assertEqual(assessment.decision.reasons, ("CUSTOMER_EVIDENCE_CONFIRMS", "TIER_GAP"))
         draft = clerk.claim_draft(assessment, vendor, "T", False)

@@ -144,7 +144,8 @@ class RunTest(unittest.TestCase):
         self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\nevidence_for = ["API"]\n')
         self.go()
         case = self.case()
-        self.assertEqual((case["outcome"], case["numbers"]["customer_min"]), ("CLAIM_READY", "50.0"))
+        # Fifty failed checks a minute apart: 49 minutes between the first and the last.
+        self.assertEqual((case["outcome"], case["numbers"]["customer_min"]), ("CLAIM_READY", "49.0"))
         self.assertEqual(case["reasons"][0]["code"], "CUSTOMER_EVIDENCE_CONFIRMS")
 
     def test_a_log_that_missed_the_window_asks_for_more_and_does_not_refuse(self):

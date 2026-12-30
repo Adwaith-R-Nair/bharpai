@@ -51,6 +51,6 @@ if __name__ == "__main__":
     HERE.mkdir(exist_ok=True)
     write("vercel.csv", "https://shop.example/health", [
         (utc(3, 4, 10), utc(3, 4, 20)),      # outside any window Vercel flagged
-        (utc(20, 20, 25), utc(20, 20, 50)),  # inside the incident Vercel flagged that evening
+        (utc(20, 20, 25), utc(20, 20, 55)),  # inside the incident Vercel flagged that evening
     ])
     write("cloudflare.csv", "https://api.example/health", [])
