@@ -123,7 +123,7 @@ class SafetyPropertyTest(unittest.TestCase):
                 checked += 1
                 if gate.decide(with_model).outcome == gate.CLAIM_READY:
                     self.assertEqual(baseline, gate.CLAIM_READY, with_model)
-        self.assertGreater(checked, 100000)
+        self.assertEqual(checked, 311040)   # the figure quoted in the README
         self.assertGreater(claims, 0)   # the grid does contain real claims, so the test has teeth
 
     def test_without_model_strips_exactly_the_model_fields(self):
