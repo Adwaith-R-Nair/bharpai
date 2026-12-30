@@ -322,7 +322,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                             "model": reader.stats() if reader else None})
     store.save_state(state)
     summary = write_site(store, tenant, outcomes, views, run_id, stamp, state, reader, book)
-    log(f"run {run_id}: {len(views)} cases {tally}, {counts['receipts'] + 1} receipts, "
+    log(f"run {run_id}: {len(views)} cases {tally}, {counts['receipts']} receipts, "
         f"{counts['snapshots']} snapshots, {counts['readings']} model readings")
     return summary
 
