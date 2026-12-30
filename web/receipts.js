@@ -51,6 +51,7 @@ function receiptSubject(r) {
   }
   if (r.kind === "RUN_STARTED") return [`Started by ${TRIGGER_WORDS[b.trigger] || "an unknown trigger"}`];
   if (r.kind === "RUN_FINISHED") return [plural(b.receipts || 0, "receipt", "receipts"), `${((b.duration_ms || 0) / 1000).toFixed(1)} s`];
+  if (r.kind === "UNREAD") return [names[b.vendor] || b.vendor, plural(b.incidents.length, "write-up", "write-ups")];
   return [names[b.vendor] || "", b.name || (b.incident ? `Incident ${b.incident}` : "")].filter(Boolean);
 }
 

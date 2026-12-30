@@ -72,7 +72,7 @@ const KIND_WORDS = {
   RUN_STARTED: "Run started", RUN_FINISHED: "Run finished", CLAUSE_CHECK: "SLA page checked",
   FEED: "Status page read", SNAPSHOT: "Incident copy kept", READING: "Write-up read",
   VETO: "Quote rejected", DECISION: "Decision", INVESTIGATION: "Investigated",
-  READING_FAILED: "Write-up not read", CASE_CLOSED: "Case closed",
+  READING_FAILED: "Write-up not read", CASE_CLOSED: "Case closed", UNREAD: "Write-ups still open",
 };
 
 function reasonText(code, c) {

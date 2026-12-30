@@ -334,7 +334,7 @@ function drawLabels(lay, account) {
     extra ? s("text", { class: "clock dim", x: 0, y: y + 80, text: extra }) : null];
   return [
     block(row.top, `${c.vendor_name} says`, flagged, "flagged by its status page", readMs ? `+${minutesOf(readMs / 1000)} read by the model` : ""),
-    s("text", { class: "clock dim", x: 0, y: row.axis + 22, text: "Clock, UTC" }),
+    s("text", { class: "clock dim", x: 0, y: Math.max(row.axis + 22, row.top + (readMs ? 97 : 80)), text: "Clock, UTC" }),
     single ? null : block(row.yours, who, yours, account ? failing : "")];
 }
 

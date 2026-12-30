@@ -204,7 +204,8 @@ def _ask_for_own_records(assessment: Assessment, vendor: Vendor) -> list[str]:
     share = Decimal(100) - Decimal(vendor.commitment)
     asks = [f"This SLA does not count minutes for {case.scope}. It counts {_own_failures(assessment)}."]
     if measure is not None:
-        asks.append(f'In the SLA\'s words: "{measure.text}"')
+        # A sentence that opens with its own quotation mark is not given a second pair.
+        asks.append("In the SLA's words: " + (measure.text if measure.text[0] in "\"\u201c" else f'"{measure.text}"'))
     asks.append(f"A credit needs more than {share}% of them to have failed over the whole {case.period.kind}.")
     if case.broad:
         asks.append(f"Look in your own records first for these windows (UTC), where {vendor.name} flagged a problem:")
