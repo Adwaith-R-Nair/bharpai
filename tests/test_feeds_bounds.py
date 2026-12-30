@@ -110,6 +110,17 @@ class BoundsTest(unittest.TestCase):
         windows = bounds.windows_for(feeds.parse_incident("v", raw), "Functions", self.now)
         self.assertEqual(windows.broad, ())
 
+    def test_incident_with_no_components_is_filed_as_unattributed(self):
+        raw = raw_incident(components=(), updates=[
+            ("2026-12-10T10:00:00Z", "investigating", "Some users cannot log in.", []),
+            ("2026-12-10T12:00:00Z", "resolved", "Fixed.", [])])
+        incident = feeds.parse_incident("v", raw)
+        self.assertEqual(bounds.component_names(incident), (bounds.UNATTRIBUTED,))
+        windows = bounds.windows_for(incident, bounds.UNATTRIBUTED, self.now)
+        self.assertEqual((windows.strict, bounds.total_seconds(list(windows.broad))), ((), 7200))
+        # An incident that does name components never also lands in the unattributed bucket.
+        self.assertEqual(bounds.windows_for(self.incident, bounds.UNATTRIBUTED, self.now).broad, ())
+
     def test_merge_joins_overlaps_and_drops_empty(self):
         a, b, c, d = (at(f"2026-12-10T1{n}:00:00Z") for n in range(4))
         self.assertEqual(bounds.merge([(b, c), (a, b), (b, b), (a, c)]), [(a, c)])
