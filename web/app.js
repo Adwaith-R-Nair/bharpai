@@ -314,6 +314,8 @@ async function start() {
   $("case-prev").addEventListener("click", () => stepCase(-1));
   $("case-next").addEventListener("click", () => stepCase(1));
   $("all-deadlines").addEventListener("click", () => saveDeadlines(shownCases().filter(isOpen), "bharpai-deadlines.ics"));
+  let moved = false;
+  for (const kind of ["wheel", "touchstart", "pointerdown", "keydown"]) window.addEventListener(kind, () => { moved = true; }, { once: true, passive: true });
   onResize();
   onBack();
   setInterval(renderStatus, 30000);
@@ -327,6 +329,8 @@ async function start() {
   await checkNow();
   await Promise.all([loadHeldout().then(renderModelFacts), loadScout(), findTwins()]);
   if (desk.c && state.twins.has(desk.c.id) && trialOf(desk.c) === NO_TRIAL) openCase(desk.c.id, "quiet");
+  // Parts that came in late have pushed the page down, so go once more to where the link pointed.
+  if (place && !state.chosen && !moved) goToPart(place);
 }
 
 start().catch((err) => sayBroken(`The page stopped: ${err.message || err}. Reload to try again.`));
