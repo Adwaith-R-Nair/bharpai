@@ -43,3 +43,6 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 15:51 Surprise: GitHub's schedule had started no run in five slots. Each run now arms a timer that starts the next one (D-25).
 - 18:58 The laptop was off for part of the afternoon. The agent was not: five timer-started runs from 16:27 to 18:31, all green and signed.
 - 19:10 Backstop timer added. Its first draft would have piled up runs during a long outage; it now also checks whether any run has begun. 203 tests.
+- 20:51 Model reading switched on in the public run. 18 write-ups read across both buyers, 9 windows accepted, 2 refused by code, 3 of 21 calls failed with HTTP 503. No outcome changed.
+- 20:51 Surprise: one refused window came from "We're deploying a fix starting Friday 18 December 2026 at 06:00 UTC". The model took the time of the fix for the time of the outage. Code threw it out.
+- 20:51 On the ready case the reading moved the upper bound from 190 to 309 minutes and the claim stayed at 25. The receipt list said "Ready to file became Ready to file"; it now says the details changed.

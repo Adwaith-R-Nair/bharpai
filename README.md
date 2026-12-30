@@ -140,7 +140,7 @@ This table is the only place that says what works. A row says "run" only after t
 | Dashboard | run: live at the address above |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10) |
 | GitHub | quarantined: its SLA document address returned HTTP 500 on every try, so nothing is pinned and every GitHub case is refused |
-| Model reading of write-ups | run locally and scored, see below. In the unattended run it is on only once the repository has a `GEMINI_API_KEY` secret; the dashboard says which. The dashboard also shows what code refused in the scored run, from the stored answers |
+| Model reading of write-ups | run and scored on held-out incidents, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 calls per run and buyer. That run read 18 write-ups across both buyers, accepted 9 windows and refused 2. Three of its 21 calls failed with HTTP 503. No outcome changed. The dashboard also shows what code refused in the scored run, from the stored answers |
 | Buyer log path (ready to file) | run: the unattended run also decides for a second, made-up buyer (`tenants/sample.toml`) whose logs were written by `tenants/make_sample_logs.py`. Its one ready-to-file case is marked as sample data on the page, in the receipt and in the draft. No real buyer log has been through it |
 | Outside review | run twice: Codex CLI and Gemini CLI on a clean copy, 30 Dec 2026. Findings and fixes in `docs/ATTACKS.md`, tests in `tests/test_review.py` and `tests/test_review3.py` |
 | Log preview on the page | run: checked in a browser. `tests/test_logcheck.py` runs the page's rule and the agent's rule on 300 made-up logs and requires the same seconds (it needs Node.js and is skipped without it) |
