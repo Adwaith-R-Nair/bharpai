@@ -162,7 +162,7 @@ function renderProof() {
   }));
   const model = summary.model || {};
   $("model-status").textContent = model.enabled
-    ? `${model.name} read ${model.readings_total} incident write-ups and proposed time windows. Code accepted ${model.windows_accepted} and vetoed ${model.windows_vetoed}. It cannot create a claim.`
+    ? `${model.name} has read ${plural(model.readings_total, "incident write-up", "incident write-ups")} and proposed time windows. Code accepted ${model.windows_accepted} and vetoed ${model.windows_vetoed}. A model window can widen an upper bound. It cannot create a claim.`
     : "This run used no model. Outcomes come from code alone. When a model is on, it only reads vendor write-ups and proposes time windows, and it cannot create a claim.";
 }
 
@@ -288,6 +288,31 @@ function openCase(id, userAction) {
           h("span", { class: "small", text: `${utc(i.start)}${i.end ? "" : ", still open"}. ${i.components.slice(0, 4).join(", ")}${i.components.length > 4 ? ` and ${i.components.length - 4} more` : ""}${i.has_timeline ? "" : ". No component timeline, whole span counted as upper bound only"}` })),
         h("td", { class: "num", text: minutesText(i.strict_min) }),
         h("td", { class: "num", text: minutesText(i.broad_min) }))))));
+
+  const read = c.incidents.filter((i) => i.reading);
+  if (read.length) {
+    const blocks = [];
+    for (const i of read) {
+      const r = i.reading;
+      for (const w of r.windows) {
+        blocks.push(h("blockquote", null,
+          h("p", { text: w.start_quote === w.end_quote ? `"${w.start_quote}"` : `"${w.start_quote}" ... "${w.end_quote}"` }),
+          h("footer", null, `${w.service}, ${utc(w.start)} to ${utc(w.end, false)}, ${w.severity}. From `, safeLink(i.link, i.name))));
+      }
+      if (r.cause === "third_party") {
+        blocks.push(h("blockquote", null, h("p", { text: `"${r.cause_quote}"` }),
+          h("footer", { class: "missing" }, "The vendor blames an outside provider. Its SLA excludes those. From ", safeLink(i.link, i.name))));
+      }
+      if (r.audience !== "all" && r.windows.length) {
+        blocks.push(h("blockquote", null, h("p", { text: `"${r.audience_quote}"` }),
+          h("footer", null, r.audience === "free_plan_only" ? "The vendor says this hit free plan projects only." : "The vendor says only some customers were affected.")));
+      }
+    }
+    const vetoed = read.reduce((sum, i) => sum + i.reading.vetoed, 0);
+    parts.push(h("h4", { text: "What the vendor's write-ups add" }),
+      h("p", { class: "note", text: `A model read ${plural(read.length, "write-up", "write-ups")} for this case and proposed time windows. Code kept only those whose quoted words are in the vendor's text and contain the clock times used${vetoed ? `, and threw out ${vetoed}` : ""}. These windows widen the upper bound. They cannot create a claim.` }),
+      blocks.length ? blocks : h("p", { class: "note", text: "The write-ups state no window with clock times beyond what the status flags already show." }));
+  }
 
   const trail = decisionTrail(c.id);
   parts.push(h("h4", { text: "Signed receipts for this case" }),

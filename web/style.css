@@ -280,6 +280,8 @@ blockquote p { margin: 0; }
 blockquote footer { font: 500 var(--step--1) var(--sans); color: var(--ink-soft); padding: 0; margin: 0.15rem 0 0; max-width: none; }
 blockquote footer.missing { color: var(--refused); font-weight: 700; }
 
+.note { font: 500 var(--step--1)/1.5 var(--sans); color: var(--ink-soft); max-width: 42rem; margin: 0 0 0.5rem; }
+
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1.25rem; margin: 0; }
 .facts dt { color: var(--ink-soft); font: 500 var(--step--1)/1.9 var(--sans); }
 .facts dd { margin: 0; }
