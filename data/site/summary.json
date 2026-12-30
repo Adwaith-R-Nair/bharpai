@@ -5,17 +5,17 @@
   "EVIDENCE_REQUEST": 7,
   "REFUSED": 20
  },
- "generated_at": "2026-12-30T10:57:29Z",
+ "generated_at": "2026-12-30T11:28:45Z",
  "ledger": {
-  "head": "fe1316c6a2a95d8046fef27aee06a3cb03ebeca294cfc9f21c859b19340c4174",
+  "head": "b1f02adf8e8bd7e7d4ec7fe570cb6c8d987fa8be2650c68178469af1cccfe388",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 363
+  "receipts": 374
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T105729Z",
+ "run": "20261230T112845Z",
  "runs": [
   {
    "cases": 24,
@@ -212,9 +212,23 @@
    "trigger": "timer",
    "ts": "2026-12-30T10:57:29Z",
    "vetoes": 0
+  },
+  {
+   "cases": 27,
+   "decisions": 1,
+   "duration_ms": 778,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 11,
+   "run": "20261230T112845Z",
+   "seq": 374,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-30T11:28:45Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 14,
+ "runs_total": 15,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -237,7 +251,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "85480685d7d8c04c35774cf682e48cf03d39b6acb4cf219577ba80cb705c0c51",
+    "page_sha256": "4a6d0e072f39c6831143c32d9453c21ab9173c53dd81764b9768dfec6e4ca4b6",
     "reason": "OK",
     "vendor": "vercel"
    },
