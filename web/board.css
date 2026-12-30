@@ -90,6 +90,9 @@ h1 { font-size: clamp(2.125rem, 0.35rem + 3.13vw, 3.25rem); line-height: 1.02; f
 .replaying:not(.judging) .row-time svg { clip-path: inset(-3px calc(100% - var(--sweep, 0) * 100%) -3px 0); }
 .judging .row-time::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--sweep, 0) * 100%); width: 2px; background: var(--yours); }
 
+.vendor-ground button.primary { background: #fff; color: var(--vendor); border-color: #fff; }
+.vendor-ground button.primary:hover { background: var(--fog); }
+
 @media (max-width: 1099px) {
   .how-read { flex-basis: 100%; }
 }

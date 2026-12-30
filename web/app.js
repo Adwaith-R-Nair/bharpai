@@ -175,6 +175,9 @@ function paintAll(wanted, options) {
   renderPromises();
   renderModelFacts();
   renderHow();
+  const worked = workedCase(cases);
+  $("watch-agent").hidden = !worked;
+  $("watch-agent").onclick = () => openWorked(worked);
   $("all-deadlines").hidden = !cases.some(isOpen);
 }
 

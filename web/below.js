@@ -112,16 +112,14 @@ function openHood() {
 
 function renderHow() {
   // The page says the model picks its own steps only when this run's cases carry such steps.
-  const worked = state.data.cases.flatMap((c) => (c.investigation && Array.isArray(c.investigation.goals) ? c.investigation.goals : [])).filter((goal) => Array.isArray(goal.steps) && goal.steps.length);
+  const worked = state.data.cases.flatMap(goalsOf).filter((goal) => stepsOf(goal).length);
   for (const el of document.querySelectorAll("[data-with]")) el.hidden = el.dataset.with !== (worked.length ? "investigator" : "reader");
   const steps = worked.flatMap((goal) => goal.steps);
   $("how-now").hidden = !steps.length;
   if (!steps.length) return;
-  // The case where the model did the most is the one to look at.
-  const count = (c) => (c.investigation && Array.isArray(c.investigation.goals) ? c.investigation.goals : []).reduce((sum, goal) => sum + (goal.steps || []).length, 0);
-  const most = [...state.data.cases].sort((a, b) => count(b) - count(a))[0];
+  const most = workedCase(state.data.cases);
   $("how-now").replaceChildren(`In this run's cases: ${plural(worked.length, "question", "questions")}, ${plural(steps.length, "step", "steps")} chosen by the model, ${steps.filter((step) => step.ok === false).length} refused by code. `,
-    button(`See them on ${most.vendor_name}, ${scopeName(most.scope)}`, () => { openCase(most.id, "board"); const found = document.querySelector(".agent"); if (found) goTo(found); }, { class: "link" }));
+    most ? button("Watch the agent work a case", () => openWorked(most), { class: "link" }) : "");
 }
 
 function renderRuns() {

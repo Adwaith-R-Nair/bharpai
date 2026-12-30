@@ -47,7 +47,8 @@ function stepAnswer(step) {
 
 function stepRows(steps) {
   const list = h("ol", { class: "steps" });
-  const row = (step) => h("li", { class: step.ok === false ? "refused" : "" }, h("p", { class: "did" }, stepWords(step)), h("p", { class: "got", text: stepAnswer(step) }));
+  const row = (step) => h("li", { class: step.ok === false ? "refused" : "" }, h("p", { class: "did" }, stepWords(step)), h("p", { class: "got", text: stepAnswer(step) }),
+    step.why ? h("p", { class: "why" }, h("span", { class: "who-tag model", text: "model" }), ` “${shortText(step.why, 200)}”`) : null);
   const paint = (all) => {
     const long = steps.length > 10 && !all;
     const shown = long ? steps.slice(0, 8) : steps;
@@ -101,36 +102,56 @@ function askList(asks) {
   return host;
 }
 
+const goalsOf = (c) => (c.investigation && Array.isArray(c.investigation.goals) ? c.investigation.goals : []).filter((goal) => goal && typeof goal === "object");
+const stepsOf = (goal) => (Array.isArray(goal.steps) ? goal.steps : []);
+const refusedIn = (goal) => stepsOf(goal).filter((step) => step.ok === false).length;
+
+// The case that shows the agent at work: still open, with the most steps that went through.
+function workedCase(cases) {
+  const went = (c) => goalsOf(c).reduce((sum, goal) => sum + stepsOf(goal).length - refusedIn(goal), 0);
+  const found = cases.filter((c) => c.outcome !== "REFUSED" && went(c)).sort((a, b) => went(b) - went(a))[0];
+  return found || null;
+}
+
+function openWorked(c) {
+  openCase(c.id, "board");
+  const found = document.querySelector(".agent");
+  if (found) goTo(found);
+}
+
+function goalSteps(goal) {
+  const no = refusedIn(goal);
+  return [stepRows(stepsOf(goal)), h("p", { class: "small", text: [`Code ran ${stepsOf(goal).length - no} of these ${stepsOf(goal).length} steps and refused ${no || "none"}.`,
+    shortText(goal.stop_text), goal.played_back ? "The pages had not changed, so the last run used the recorded answers again." : ""].filter(Boolean).join(" ") })];
+}
+
 function investigationPanel(found, c) {
-  if (!found || typeof found !== "object" || !Array.isArray(found.goals)) return null;
-  const goals = found.goals.filter((goal) => goal && typeof goal === "object");
-  const worked = goals.filter((goal) => Array.isArray(goal.steps) && goal.steps.length);
-  const byCode = goals.filter((goal) => goal.stop === "SETTLED_BY_CODE").length;
+  if (!found || typeof found !== "object") return null;
+  const goals = goalsOf(c);
+  const worked = goals.filter((goal) => stepsOf(goal).length);
+  const settled = goals.filter((goal) => goal.stop === "SETTLED_BY_CODE" && !worked.includes(goal));
   const waiting = goals.filter((goal) => (goal.stop === "OUT_OF_BUDGET" || goal.stop === "MODEL_FAILED") && !worked.includes(goal)).length;
   const asks = Array.isArray(found.asks) ? found.asks : [];
-  if (!worked.length && !byCode && !waiting && !asks.length) return null;
+  if (!worked.length && !settled.length && !waiting && !asks.length) return null;
   const main = worked[0] || goals.find((goal) => goal.kind !== "ASK_BUYER") || goals[0];
   const could = main ? couldBecome(main, c) : [];
-  const refused = (goal) => goal.steps.filter((step) => step.ok === false).length;
   // Open the question where code said no most often: that is the part worth seeing.
-  const shown = [...worked].sort((a, b) => refused(b) - refused(a))[0];
-  const total = worked.reduce((sum, goal) => sum + goal.steps.length, 0);
-  const turned = worked.reduce((sum, goal) => sum + refused(goal), 0);
-  const one = (goal) => [stepRows(goal.steps),
-    h("p", { class: "small", text: [`The model chose these ${goal.steps.length} steps. Code ran each one${refused(goal) ? ` and refused ${refused(goal)}` : " and refused none"}.`,
-      goal.stop_text ? shortText(goal.stop_text) : "", goal.played_back ? "Nothing had changed, so this run used the recorded answers again." : ""].filter(Boolean).join(" ") })];
+  const shown = [...worked].sort((a, b) => refusedIn(b) - refusedIn(a))[0];
+  const total = worked.reduce((sum, goal) => sum + stepsOf(goal).length, 0);
+  const no = worked.reduce((sum, goal) => sum + refusedIn(goal), 0);
+  const waits = waiting ? h("p", { text: `${plural(waiting, `${worked.length ? "more " : ""}question waits`, `${worked.length ? "more " : ""}questions wait`)} for the next runs. Each run may only call the model so many times.` }) : null;
+  const settledPart = settled.length > 3 || (settled.length && !worked.length) ? h("p", { text: `${plural(settled.length, "question was", "questions were")} settled by plain code, with no model.` })
+    : settled.map((goal) => h("p", null, h("strong", { text: `${goalTitle(goal, c)} ` }), `Settled by plain code, with no model. ${shortText(goal.settled)}`));
   return h("section", { class: "agent", "aria-labelledby": "agent-title" },
     h("h3", { id: "agent-title", text: "What the agent went and checked" }),
-    worked.length > 1 ? h("p", { class: "agent-sum", text: `${worked.length} questions. ${total} steps chosen by the model. Code refused ${turned || "none"}.` }) : null,
+    worked.length ? h("p", { class: "agent-sum", text: `${plural(worked.length, "question", "questions")}. ${plural(total, "step", "steps")} chosen by the model. Code refused ${no || "none"}.` }) : null,
     h("div", { class: "agent-grid" },
-      h("div", { class: "agent-steps" },
-        worked.length ? worked.map((goal) => (worked.length > 1
-          ? h("details", { open: goal === shown }, h("summary", { text: goalTitle(goal, c) }), one(goal)) : [h("h4", { text: goalTitle(goal, c) }), one(goal)]))
-          : main ? h("h4", { text: goalTitle(main, c) }) : null,
-        byCode ? h("p", { class: "small", text: `${plural(byCode, "question was", "questions were")} answered by plain code, with no model.` }) : null,
-        waiting ? h("p", { class: "small", text: `${plural(waiting, "question waits", "questions wait")} for a later run. Each run may only call the model so many times.` }) : null),
       h("div", { class: "agent-next" },
-        asks.length ? [h("h4", { text: "What a person should do next" }), askList(asks)] : null,
+        asks.length ? [h("h4", { text: "What you should do next" }), askList(asks)] : null,
         could.length ? [h("h4", { text: "What the answer could change" }), h("ul", { class: "could" }, could)] : null,
-        h("p", { class: "small", text: "Nothing the model finds can create a claim." }))));
+        h("p", { class: "small", text: "Nothing the model finds can create a claim." })),
+      h("div", { class: "agent-steps" }, h("h4", { text: "How it got there" }),
+        worked.map((goal) => (worked.length > 1
+          ? h("details", { open: goal === shown }, h("summary", { text: goalTitle(goal, c) }), goalSteps(goal)) : [h("p", { class: "goal", text: goalTitle(goal, c) }), goalSteps(goal)])),
+        h("div", { class: "agent-rest" }, settledPart, waits))));
 }
