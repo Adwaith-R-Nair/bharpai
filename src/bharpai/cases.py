@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 
 from . import bounds, evidence, gate, sla
 from .bounds import Interval
-from .clauses import ClauseCheck
+from .clauses import ClauseCheck, normalise
 from .feeds import Incident, iso
 from .registry import Vendor
 from .tenant import Subscription
@@ -100,7 +100,7 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
     known_until = known_until or {}
     scope_names = {scope.name for scope in vendor.scopes}
     grouped: dict[tuple[str, bool, str], dict] = {}
-    for incident in sorted(incidents, key=lambda item: item.created_at):
+    for incident in sorted(incidents, key=lambda item: (item.created_at, item.id)):
         if incident.impact == "maintenance":
             continue
         per_scope: dict[tuple[str, bool], dict] = {}
@@ -177,6 +177,38 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
     return sorted(cases, key=lambda case: (case.period.start, case.scope), reverse=True)
 
 
+_CLOCK_TIME = re.compile(r"\d:\d\d")
+
+
+def named(words: tuple[str, ...], text: str) -> bool:
+    return any(re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", text, re.IGNORECASE)
+               for word in words)
+
+
+def can_add_minutes(vendor: Vendor, case: Case, incident: Incident) -> bool:
+    """Could a reading of this write-up add a window to this case? Plain code can rule most out:
+    a window needs a clock time in the vendor's words, near this period, for a service in this
+    scope. Where it cannot rule one out the answer is yes."""
+    own = next((c for c in case.contributions if c.incident.id == incident.id), None)
+    text = normalise(" ".join([incident.name] + [update.body for update in incident.updates]))
+    if incident.impact == "maintenance" or (own and own.expired) or not _CLOCK_TIME.search(text):
+        return False
+    times = [incident.created_at] + [update.at for update in incident.updates]
+    if incident.resolved_at:
+        times.append(incident.resolved_at)
+    if max(times) + NARRATIVE_REACH <= case.period.start or incident.created_at - NARRATIVE_REACH >= case.period.end:
+        return False
+    if own or case.scope == bounds.UNATTRIBUTED:
+        # A window on a service the text does not name is filed as unattributed, whatever it is.
+        return True
+
+    def in_scope(component: str) -> bool:
+        scope = vendor.scope_of(component)
+        return (scope.name if scope else component) == case.scope
+    return any(in_scope(name) for name in incident.components) or any(
+        in_scope(name) and named(vendor.aliases_of(name), text) for name in vendor.service_names)
+
+
 @dataclass(frozen=True)
 class Assessment:
     case: Case
@@ -200,6 +232,7 @@ class Assessment:
             "clause_reason": clause.reason, "exclusion_risk": facts.exclusion_risk,
             **({"audience_risk": True} if facts.audience_risk else {}),
             **({"writeup_unread": True} if facts.writeup_unread else {}),
+            **({"unread_could_add": True} if facts.unread_could_add else {}),
             "eligible_at": iso(self.eligible_at) if self.eligible_at else None,
             "deadline": iso(self.deadline) if self.deadline else None,
             "incidents": [{"id": c.incident.id, "hash": c.incident.content_hash,
@@ -209,6 +242,7 @@ class Assessment:
                            **({"expired": True} if c.expired else {})}
                           for c in case.contributions],
             **({"customer_unwatched_s": facts.customer_unwatched_s,
+                "customer_anywhere_s": facts.customer_anywhere_s,
                 "customer_windows": [[iso(a), iso(b)] for a, b in self.customer_windows]}
                if facts.customer_s is not None else {}),
             **self.decision.to_body(),
@@ -218,7 +252,7 @@ class Assessment:
 def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscription,
            now: datetime, probes: tuple[evidence.Probe, ...] | None = None,
            exclusion_risk: bool = False, audience_risk: bool = False,
-           writeup_unread: bool = False) -> Assessment:
+           writeup_unread: bool = False, unread_could_add: bool = False) -> Assessment:
     """Turn a case into facts and a decision.
 
     Deadline, eligibility, coverage and the buyer's confirmed minutes are all
@@ -241,6 +275,7 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
     broad_s = bounds.total_seconds(case.broad)
     customer_s: int | None = None
     customer_upper_s: int | None = None
+    customer_anywhere_s: int | None = None
     customer_windows: tuple[Interval, ...] = ()
     unwatched: tuple[Interval, ...] = ()
     if probes is not None and case.scope in subscription.evidence_for:
@@ -248,6 +283,7 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         # Entitlement counts failures inside the vendor's status flags only.
         customer_windows = tuple(evidence.intersect(in_period, case.broad))
         customer_s = bounds.total_seconds(list(customer_windows))
+        customer_anywhere_s = bounds.total_seconds(in_period)
         customer_upper_s = bounds.total_seconds(evidence.intersect(in_period, upper))
         unwatched = tuple(evidence.subtract(case.broad, evidence.watched_intervals(probes)))
     facts = gate.CaseFacts(
@@ -260,5 +296,6 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         exclusion_risk=exclusion_risk,
         customer_unwatched_s=bounds.total_seconds(list(unwatched)),
         audience_risk=audience_risk, writeup_unread=writeup_unread,
+        unread_could_add=unread_could_add, customer_anywhere_s=customer_anywhere_s,
         notice_required=vendor.quote("notice") is not None)
     return Assessment(case, facts, gate.decide(facts), eligible_at, deadline, customer_windows, unwatched)

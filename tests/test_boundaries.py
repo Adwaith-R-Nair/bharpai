@@ -7,7 +7,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1] / "src" / "bharpai"
 MODEL_MODULES = {"llm", "reader", "investigator"}
 DECIDING = ("gate", "sla", "bounds", "ledger", "clauses", "evidence", "cases", "clerk", "netpolicy",
-            "feeds", "tenant")
+            "feeds", "tenant", "derive", "store", "writeups")
 
 
 def imports_of(path: Path) -> set[str]:

@@ -1,12 +1,14 @@
 """The code checks that stand between the model's answer and the case. No model is called here."""
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from bharpai import feeds, llm, reader, registry
-from tests.helpers import at, raw_incident
+from bharpai import feeds, ledger, llm, reader, registry
+from tests.helpers import at, new_ledger, raw_incident
 from tests.test_registry_clauses import GOOD
 
 BODY = ("Between 15:10 and 15:40 UTC on December 10, API requests failed for some customers. "
@@ -124,12 +126,103 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual((first.receipt["proposed"], first.receipt["accepted"]), (1, 1))
         again = rd.read(VENDOR, incident())
         self.assertEqual((self.calls, again.fresh, again.windows), (1, False, first.windows))
-        # Tamper with the cached answer: the checks still run, so it cannot slip through.
-        path = next(Path(self.dir.name).glob("*/*.json"))
-        stored = json.loads(path.read_text())
-        stored["answer"]["windows"][0]["end_utc"] = "2026-12-10T19:40:00Z"
-        path.write_text(json.dumps(stored))
-        self.assertEqual(rd.read(VENDOR, incident()).windows, {})
+        # An answer in the first format, with no signed hash at hand, changed on disk: the checks
+        # still run, so a window the vendor's words do not support cannot slip through.
+        self.first_format(end_utc="2026-12-10T19:40:00Z")
+        self.assertEqual((rd.read(VENDOR, incident()).windows, self.calls), ({}, 1))
+
+    def path(self):
+        return next(Path(self.dir.name).glob("*/*.json"))
+
+    def edit(self, **changes):
+        path = self.path()
+        path.write_text(json.dumps({**json.loads(path.read_text()), **changes}))
+
+    def first_format(self, **window_changes):
+        """Rewrite the stored answer the way the first version of the agent kept it."""
+        path, one = self.path(), incident()
+        path.unlink()
+        path.with_name(f"{one.id}.{one.content_hash[:16]}.r2.json").write_text(json.dumps({
+            "vendor": "acme", "incident": one.id, "incident_hash": one.content_hash,
+            "model": llm.model_name(), "prompt_version": "r2", "answer": answer(window(**window_changes)),
+            "accepted": 1, "vetoed": 0}))
+
+    def signed_reader(self):
+        """A reader that trusts one key, and one answer it has stored and had signed."""
+        book, trusted = new_ledger(Path(self.dir.name) / "ledger.jsonl")
+        rd = reader.GeminiReader(Path(self.dir.name), generate=self.generate, min_interval_s=0, trusted=trusted)
+        first = rd.read(VENDOR, incident())
+        receipt = book.append("READING", "2026-12-30T12:00:00Z", "run", first.receipt)
+        first.seal(receipt)
+        return rd, first, receipt
+
+    def test_a_stored_answer_can_be_checked_by_anyone_against_its_signed_hash(self):
+        rd, first, receipt = self.signed_reader()
+        stored = json.loads(self.path().read_text())
+        self.assertEqual(ledger.sha256_hex(stored["raw"]), receipt.body()["body"]["answer_sha256"])
+        self.assertEqual(json.loads(stored["raw"]), stored["answer"])
+        self.assertEqual(stored["receipt"]["hash"], receipt.hash)
+        again = rd.read(VENDOR, incident())
+        self.assertEqual((self.calls, again.ref), (1, first.ref))
+        self.assertEqual((again.ref["receipt"], again.ref["format"]), (receipt.hash, 2))
+
+    def test_a_stored_answer_that_was_changed_is_not_used_again(self):
+        rd, _first, _receipt = self.signed_reader()
+        other = answer(cause="vendor", cause_quote="API requests failed")
+        text = json.dumps(other)
+        for changes in ({"answer": other}, {"raw": text},
+                        {"answer": other, "raw": text},
+                        # Even with a hash that fits, the signature is for the answer the model gave.
+                        {"answer": other, "raw": text, "answer_sha256": ledger.sha256_hex(text)},
+                        {"receipt": None}):
+            before = self.calls
+            self.assertTrue(rd.cached(incident()))
+            self.edit(**changes)
+            self.assertFalse(rd.cached(incident()), changes)
+            asked = rd.read(VENDOR, incident())
+            self.assertEqual((self.calls, asked.fresh), (before + 1, True))
+            self.assertTrue(asked.refused_copy)
+            book, trusted = new_ledger(Path(self.dir.name) / f"ledger{self.calls}.jsonl")
+            asked.seal(book.append("READING", "2026-12-30T12:00:00Z", "run", asked.receipt))
+            rd._trusted = trusted
+
+    def test_the_model_name_is_part_of_what_identifies_a_stored_answer(self):
+        rd = reader.GeminiReader(Path(self.dir.name), generate=self.generate, min_interval_s=0)
+        rd.read(VENDOR, incident())
+        with mock.patch.dict(os.environ, {llm.MODEL_ENV: "another-model"}):
+            self.assertFalse(rd.cached(incident()))
+        self.assertTrue(rd.cached(incident()))
+        self.first_format()
+        self.assertTrue(rd.cached(incident()))
+        with mock.patch.dict(os.environ, {llm.MODEL_ENV: "another-model"}):
+            self.assertFalse(rd.cached(incident()))
+
+    def test_a_first_format_answer_works_is_marked_and_is_checked_when_its_receipt_is_at_hand(self):
+        rd = reader.GeminiReader(Path(self.dir.name), generate=self.generate, min_interval_s=0, trusted={})
+        rd.read(VENDOR, incident())
+        self.first_format()
+        old = rd.read(VENDOR, incident())
+        self.assertEqual((self.calls, old.ref["format"], old.ref["receipt"], list(old.windows)), (1, 1, None, ["API"]))
+        # The model's text, as the live answers were written: schema order, two spaces of indent.
+        sent = json.dumps(answer(window()), indent=2)
+        shuffled = json.loads(json.dumps(json.loads(sent), sort_keys=True))
+        self.assertEqual(reader._as_sent(shuffled), sent)
+        book, trusted = new_ledger(Path(self.dir.name) / "ledger.jsonl")
+        receipt = book.append("READING", "2026-12-30T12:00:00Z", "run", {
+            "incident": incident().id, "hash": incident().content_hash, "model": llm.model_name(),
+            "prompt_version": "r2", "answer_sha256": ledger.sha256_hex(sent)})
+        rd = reader.GeminiReader(Path(self.dir.name), generate=self.generate, min_interval_s=0, trusted=trusted,
+                                 signed=reader.signed_answers([receipt]))
+        self.assertEqual(rd.read(VENDOR, incident()).ref["receipt"], receipt.hash)
+        self.edit(answer=answer(window(severity="degraded")))
+        self.assertFalse(rd.cached(incident()))
+
+    def test_an_error_never_carries_the_key(self):
+        with mock.patch.dict(os.environ, {llm.KEY_ENV: "secret-value"}):
+            text = reader._short_error(llm.LlmError("bad\nkey secret-value " + "x" * 500))
+        self.assertNotIn("secret-value", text)
+        self.assertLessEqual(len(text), 160)
+        self.assertNotIn("\n", text)
 
     def test_prompt_marks_the_log_as_data_and_lists_services_as_json(self):
         rd = reader.GeminiReader(Path(self.dir.name), generate=self.generate, min_interval_s=0)
