@@ -97,19 +97,34 @@ def source_text(incident: Incident) -> str:
     return "\n".join(lines)
 
 
-def vendor_text(incident: Incident) -> str:
-    """What a quote may come from: only words the vendor wrote. No header lines of ours."""
-    return _norm(" \n ".join([incident.name] + [update.body for update in incident.updates]))
-
-
-def _time_forms(moment: datetime) -> set[str]:
-    hour, minute = moment.hour, moment.minute
-    return {f"{hour:02d}:{minute:02d}", f"{hour}:{minute:02d}", f"{hour % 12 or 12}:{minute:02d}"}
+def vendor_parts(incident: Incident) -> list[str]:
+    """What a quote may come from: the title and each update, one at a time, in the vendor's words.
+    Kept apart so that a quote cannot be stitched together across two updates."""
+    return [_norm(incident.name)] + [_norm(update.body) for update in incident.updates]
 
 
 def _anchored(moment: datetime, quote: str) -> bool:
-    """Is this clock time written inside the quote?"""
-    return any(re.search(rf"(?<![\d:]){re.escape(form)}(?!\d)", quote) for form in _time_forms(moment))
+    """Is this clock time written inside the quote? A bare "4:05" is 04:05 and nothing else;
+    a twelve-hour time counts only when the quote says am or pm."""
+    for match in re.finditer(r"(?<![\d:.])(\d{1,2}):(\d{2})(?![\d:])(?:\s*([ap])\.?m\b)?", quote, re.IGNORECASE):
+        hour, minute, half = int(match.group(1)), int(match.group(2)), (match.group(3) or "").lower()
+        if minute != moment.minute:
+            continue
+        if not half:
+            if hour == moment.hour:
+                return True
+        elif 1 <= hour <= 12 and hour % 12 + (12 if half == "p" else 0) == moment.hour:
+            return True
+    return False
+
+
+def _in_text(quote: str, parts: list[str]) -> bool:
+    """Is the quote inside one part of the vendor's text, as whole words? "5:10" cut out of
+    "15:10" is not, and neither is a quote that runs from one update into the next."""
+    if not quote:
+        return False
+    pattern = re.compile(rf"(?<![\w:.]){re.escape(quote)}(?![\w:])")
+    return any(pattern.search(part) for part in parts)
 
 
 def _named(words: tuple[str, ...], text: str) -> bool:
@@ -141,6 +156,7 @@ class Reading:
     audience: str = "all"
     audience_quote: str = ""
     exclusion_risk: bool = False
+    audience_risk: bool = False
     receipt: dict[str, Any] = field(default_factory=dict)
     fresh: bool = False
 
@@ -148,7 +164,8 @@ class Reading:
 def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
     """Plain code. Takes the model's raw answer and keeps only what the vendor's text supports."""
     reading = Reading()
-    text = vendor_text(incident)
+    parts = vendor_parts(incident)
+    text = " ".join(parts)
     times = [incident.created_at] + [update.at for update in incident.updates]
     if incident.resolved_at:
         times.append(incident.resolved_at)
@@ -180,8 +197,11 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
         elif not (low <= start and end <= high):
             veto("OUT_OF_RANGE", label)
         elif not start_quote or not end_quote or len(start_quote) > MAX_QUOTE or len(end_quote) > MAX_QUOTE \
-                or start_quote not in text or end_quote not in text:
+                or not _in_text(start_quote, parts) or not _in_text(end_quote, parts):
             veto("QUOTE_NOT_IN_SOURCE", label)
+        elif start.second or end.second:
+            # Vendors write clock times to the minute. Seconds mean the time came from somewhere else.
+            veto("TIME_NOT_IN_QUOTE", label)
         elif not _anchored(start, start_quote) or not _anchored(end, end_quote):
             veto("TIME_NOT_IN_QUOTE", label)
         else:
@@ -200,18 +220,20 @@ def check(vendor: Vendor, incident: Incident, data: dict[str, Any]) -> Reading:
 
     cause, cause_quote = data.get("cause"), _clean_quote(data.get("cause_quote"))
     if cause in CAUSES and cause != "unstated":
-        if cause_quote and len(cause_quote) <= MAX_QUOTE and cause_quote in text:
+        if len(cause_quote) <= MAX_QUOTE and _in_text(cause_quote, parts):
             reading.cause, reading.cause_quote = cause, cause_quote
         else:
             veto("QUOTE_NOT_IN_SOURCE", f"cause {cause}")
     audience, audience_quote = data.get("audience"), _clean_quote(data.get("audience_quote"))
     if audience in AUDIENCES and audience != "all":
-        if audience_quote and len(audience_quote) <= MAX_QUOTE and audience_quote in text:
+        if len(audience_quote) <= MAX_QUOTE and _in_text(audience_quote, parts):
             reading.audience, reading.audience_quote = audience, audience_quote
         else:
             veto("QUOTE_NOT_IN_SOURCE", f"audience {audience}")
     # Doubt only: a quoted third-party cause matters when the SLA excludes third-party failures.
     reading.exclusion_risk = reading.cause == "third_party" and vendor.quote("cause_exclusion") is not None
+    # Doubt only: the vendor says the incident hit free-plan customers, and the SLA covers a paid plan.
+    reading.audience_risk = reading.audience == "free_plan_only"
     return reading
 
 
