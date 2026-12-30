@@ -68,6 +68,23 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_site(args: argparse.Namespace) -> int:
+    """Put the static dashboard and the latest run's data in one folder, ready to serve."""
+    import shutil
+    data, out = Path(args.data), Path(args.out)
+    if not (data / "site" / "summary.json").exists():
+        print(f"no run data under {data}; run the agent first", file=sys.stderr)
+        return 1
+    shutil.copytree(Path(args.web), out, dirs_exist_ok=True)
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    for name in ("summary.json", "cases.json"):
+        shutil.copyfile(data / "site" / name, out / "data" / name)
+    shutil.copyfile(data / "ledger.jsonl", out / "data" / "ledger.jsonl")
+    shutil.copyfile(Path(args.keys), out / "data" / "keys.json")
+    print(f"site written to {out}; serve it with: python -m http.server -d {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bharpai", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
@@ -84,6 +101,13 @@ def main(argv: list[str] | None = None) -> int:
     verify_p.add_argument("--data", default="data")
     verify_p.add_argument("--keys", default="keys/ledger.pub.json")
     verify_p.set_defaults(func=cmd_verify)
+
+    site_p = sub.add_parser("site", help="assemble the static dashboard with the latest run data")
+    site_p.add_argument("--data", default="data")
+    site_p.add_argument("--web", default="web")
+    site_p.add_argument("--keys", default="keys/ledger.pub.json")
+    site_p.add_argument("--out", default="_site")
+    site_p.set_defaults(func=cmd_site)
 
     key_p = sub.add_parser("keygen", help="make a ledger signing key")
     key_p.add_argument("--env", default=".env")
