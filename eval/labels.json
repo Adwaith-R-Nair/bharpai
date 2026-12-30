@@ -1,0 +1,323 @@
+{
+ "labeller": "Codex CLI 0.180.0, read-only sandbox, given only eval/LABELLING.md and eval/held_out_logs.txt",
+ "labelled_at": "2026-12-30",
+ "adjudicated": false,
+ "labels": [
+  {
+   "key": "cloudflare/1nr1elmmgf2x",
+   "windows": [
+    [
+     "2026-12-09T14:10:00Z",
+     "2026-12-09T18:45:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "cloudflare/1se6byabmz0c",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/21nr44vfl9we",
+   "windows": [
+    [
+     "2026-12-13T10:56:00Z",
+     "2026-12-13T11:00:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "cloudflare/228mnyxy3xlo",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/g80h2zlfznd0",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/hbkppuwxmyjw",
+   "windows": [
+    [
+     "2026-12-23T02:22:00Z",
+     "2026-12-23T03:04:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "cloudflare/nkg8k3b47m44",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/nmqedpx9x5rc",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/opouehn312z5",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/q0xt1rlnok88",
+   "windows": [
+    [
+     "2026-12-09T20:40:00Z",
+     "2026-12-09T21:20:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "cloudflare/qknwl1v68721",
+   "windows": []
+  },
+  {
+   "key": "cloudflare/s2g82n3biqra",
+   "windows": [
+    [
+     "2026-12-08T07:16:00Z",
+     "2026-12-08T07:43:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "cloudflare/t434k4xonhkg",
+   "windows": [
+    [
+     "2026-12-09T12:12:00Z",
+     "2026-12-09T14:12:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/0fj57jwq889s",
+   "windows": [
+    [
+     "2026-11-29T03:01:00Z",
+     "2026-11-29T03:32:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/121bhnw0ptrb",
+   "windows": [
+    [
+     "2026-12-02T16:00:00Z",
+     "2026-12-02T19:42:00Z"
+    ],
+    [
+     "2026-12-02T16:00:00Z",
+     "2026-12-02T23:00:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/3frb6d8ttxj6",
+   "windows": [
+    [
+     "2026-12-13T17:25:00Z",
+     "2026-12-13T19:23:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/b88q5hs9vljn",
+   "windows": [
+    [
+     "2026-12-10T15:47:00Z",
+     "2026-12-10T15:51:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/d3qyz0m9fr1n",
+   "windows": [
+    [
+     "2026-12-16T20:16:00Z",
+     "2026-12-16T21:22:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/dvy0t3mvh1lg",
+   "windows": [
+    [
+     "2026-11-11T20:05:00Z",
+     "2026-11-11T21:02:00Z"
+    ],
+    [
+     "2026-11-11T20:18:00Z",
+     "2026-11-11T20:55:00Z"
+    ],
+    [
+     "2026-11-11T20:06:00Z",
+     "2026-11-11T20:50:00Z"
+    ],
+    [
+     "2026-11-11T20:20:00Z",
+     "2026-11-11T21:00:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/gl7yhd7jx00v",
+   "windows": [
+    [
+     "2026-11-12T17:59:00Z",
+     "2026-11-12T19:05:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/qn8mfv6q5hlx",
+   "windows": [
+    [
+     "2026-11-25T15:43:00Z",
+     "2026-11-25T16:36:00Z"
+    ],
+    [
+     "2026-11-25T15:43:00Z",
+     "2026-11-25T16:21:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/r2ffm5ty5sfc",
+   "windows": [
+    [
+     "2026-12-01T19:45:00Z",
+     "2026-12-01T23:15:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "github/xxb3l2bm76dr",
+   "windows": [
+    [
+     "2026-11-09T09:23:00Z",
+     "2026-11-09T11:40:00Z"
+    ],
+    [
+     "2026-11-09T09:23:00Z",
+     "2026-11-09T10:37:00Z"
+    ],
+    [
+     "2026-11-09T01:00:00Z",
+     "2026-11-09T11:40:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "supabase/01M75QY01FTMG52WQ9WPN3EYYV",
+   "windows": []
+  },
+  {
+   "key": "supabase/01M783P2MAAXZ8TR7ZRJSTNJEZ",
+   "windows": [
+    [
+     "2026-11-12T14:14:00Z",
+     "2026-11-12T14:18:00Z"
+    ],
+    [
+     "2026-11-12T14:25:00Z",
+     "2026-11-12T14:29:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "supabase/01M7XA6SG5X8V4AH2PW2SKZ9VB",
+   "windows": [
+    [
+     "2026-11-20T18:00:00Z",
+     "2026-11-20T18:20:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "supabase/01M8TV6JPZPD1B5X3C7F9CG8YY",
+   "windows": []
+  },
+  {
+   "key": "supabase/01M9TNB6NXYAF37YS7R6DZXHSQ",
+   "windows": []
+  },
+  {
+   "key": "supabase/01MAFX82HQ07TBWW25NMMNW6B4",
+   "windows": [
+    [
+     "2026-12-21T04:30:00Z",
+     "2026-12-21T14:40:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "supabase/01MAW7MQ44VZY83863VYA4Y06N",
+   "windows": []
+  },
+  {
+   "key": "vercel/9mwnzxknwysy",
+   "windows": []
+  },
+  {
+   "key": "vercel/bwkmw4hmrgmk",
+   "windows": []
+  },
+  {
+   "key": "vercel/gk45lsnmx35m",
+   "windows": [
+    [
+     "2026-07-08T19:05:00Z",
+     "2026-07-09T13:16:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "vercel/j0ll7yc1jscj",
+   "windows": []
+  },
+  {
+   "key": "vercel/j6cdljvmf2wf",
+   "windows": []
+  },
+  {
+   "key": "vercel/kndhly1hl696",
+   "windows": [
+    [
+     "2026-06-30T22:24:00Z",
+     "2026-07-01T16:08:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "vercel/l0msz49j1f81",
+   "windows": [
+    [
+     "2026-11-24T13:10:00Z",
+     "2026-11-24T13:56:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "vercel/mskkl0ryk3zn",
+   "windows": [
+    [
+     "2026-07-17T10:18:00Z",
+     "2026-07-17T14:10:00Z"
+    ]
+   ]
+  },
+  {
+   "key": "vercel/xfkn71bbvc99",
+   "windows": []
+  },
+  {
+   "key": "vercel/ydqg5447j7j0",
+   "windows": []
+  },
+  {
+   "key": "vercel/yy1sm6x5l83q",
+   "windows": [
+    [
+     "2026-09-28T13:01:00Z",
+     "2026-09-28T13:11:00Z"
+    ]
+   ]
+  }
+ ]
+}
