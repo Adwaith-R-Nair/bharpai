@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from .bounds import Interval, clip, merge, total_seconds
-from .feeds import FeedError, parse_time
+from .feeds import FeedError, exact_time, parse_time
 
 RESULTS = ("ok", "fail")
 MAX_LINES = 500_000
@@ -47,6 +47,7 @@ class Probe:
 
 def parse_log(text: str) -> tuple[Probe, ...]:
     probes: list[Probe] = []
+    target = ""
     for lineno, line in enumerate(text.splitlines(), start=1):
         if lineno > MAX_LINES:
             raise EvidenceError("log is too long")
@@ -57,14 +58,18 @@ def parse_log(text: str) -> tuple[Probe, ...]:
         if len(parts) != 3 or parts[2] not in RESULTS:
             raise EvidenceError(f"line {lineno}: expected `time,target,ok|fail`")
         try:
-            at = parse_time(parts[0], f"line {lineno}")
+            parse_time(parts[0], f"line {lineno}")
+            # Kept to the thousandth, so that a gap just over the limit is not rounded down to it.
+            at = exact_time(parts[0])
+            at = at.replace(microsecond=at.microsecond // 1000 * 1000)
         except FeedError as exc:
             raise EvidenceError(str(exc)) from exc
         if probes and at < probes[-1].at:
             raise EvidenceError(f"line {lineno}: times go backwards")
-        if probes and parts[1][:300] != probes[0].target:
+        if probes and parts[1] != target:
             raise EvidenceError(f"line {lineno}: a second target; one log watches one target")
-        probes.append(Probe(at, parts[1][:300], parts[2] == "ok"))
+        target = parts[1]
+        probes.append(Probe(at, target[:300], parts[2] == "ok"))
     return tuple(probes)
 
 
@@ -77,7 +82,7 @@ def _spans(probes: tuple[Probe, ...], max_gap_s: int, only_failed: bool) -> list
         nxt = probes[index + 1]
         if nxt.at - probe.at > cap or (only_failed and (probe.ok or nxt.ok)):
             continue
-        intervals.append((probe.at, nxt.at))
+        intervals.append((probe.at.replace(microsecond=0), nxt.at.replace(microsecond=0)))
     return merge(intervals)
 
 

@@ -22,13 +22,13 @@ function parseLog(text) {
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(parts[0])) {
       return { error: `Line ${i + 1}: the time must look like 2026-12-20T20:21:00Z.` };
     }
-    const at = Math.floor(Date.parse(parts[0]) / 1000) * 1000;
+    const at = Date.parse(parts[0]);
     if (Number.isNaN(at)) return { error: `Line ${i + 1}: that time does not exist.` };
     if (probes.length && at < probes[probes.length - 1].at) return { error: `Line ${i + 1}: times go backwards.` };
-    if (probes.length && parts[1].slice(0, 300) !== probes[0].target) {
+    if (probes.length && parts[1] !== probes[0].target) {
       return { error: `Line ${i + 1}: a second target. One log watches one target.` };
     }
-    probes.push({ at, target: parts[1].slice(0, 300), ok: parts[2] === "ok" });
+    probes.push({ at, target: parts[1], ok: parts[2] === "ok" });
   }
   return { probes };
 }
@@ -43,12 +43,15 @@ function mergeSpans(spans) {
   return out;
 }
 
+// Gaps are judged on the exact time, and only what is accepted is cut to whole seconds.
+const wholeSecond = (ms) => Math.floor(ms / 1000) * 1000;
+
 function logSpans(probes, onlyFailed) {
   const spans = [];
   for (let i = 0; i + 1 < probes.length; i += 1) {
     const next = probes[i + 1];
     if (next.at - probes[i].at > LOG_GAP_MS || (onlyFailed && (probes[i].ok || next.ok))) continue;
-    spans.push([probes[i].at, next.at]);
+    spans.push([wholeSecond(probes[i].at), wholeSecond(next.at)]);
   }
   return mergeSpans(spans);
 }

@@ -45,8 +45,8 @@ def parse_time(value: Any, field: str) -> datetime:
     return parsed.astimezone(timezone.utc).replace(microsecond=0)
 
 
-def _exact_time(value: str) -> datetime:
-    """The same moment as parse_time, with its fraction of a second kept. For ordering only."""
+def exact_time(value: str) -> datetime:
+    """The same moment as parse_time, with its fraction of a second kept. For ordering and for gaps."""
     return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
@@ -186,7 +186,7 @@ def parse_incident(vendor: str, raw: Any) -> Incident:
             body=_text(item.get("body") or "", "body", MAX_BODY_CHARS),
             changes=tuple(changes),
         ))
-        order.append((_exact_time(posted), -position))
+        order.append((exact_time(posted), -position))
     # Oldest first, by the time as the vendor wrote it. Two updates inside one second keep
     # their true order after the times are cut to whole seconds. The feed lists newest first,
     # so on an exact tie the later position is the older update.
