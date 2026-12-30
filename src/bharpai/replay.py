@@ -166,8 +166,7 @@ def inputs_of(decided: Decided, archive: Archive, registry: dict[str, Vendor]) -
     return derive.Inputs(
         now=parse_time(decided.ts, "ts"), vendor=vendor,
         subscription=Subscription(vendor.id, buyer["plan"], tuple(buyer["uses"]), None, tuple(buyer["evidence_for"])),
-        clause=ClauseCheck(vendor.id, clause["ok"], clause["reason"], clause["page_sha256"],
-                           tuple(clause["found"]), tuple(clause["missing"]), clause["detail"]),
+        clause=ClauseCheck.from_body(clause),
         incidents=incidents,
         known_until={incident_id: parse_time(seen, "seen") for incident_id, seen in feed["frozen"]},
         coverage_start=parse_time(feed["coverage_start"], "coverage_start") if feed["coverage_start"] else None,

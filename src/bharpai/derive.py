@@ -22,7 +22,7 @@ from .tenant import Subscription
 # Raise this by one whenever a change to the code can change a decision for the same inputs.
 # Every case is then decided and signed again on the next run, and `replay` says that an older
 # decision was made under older rules instead of calling it different.
-RULES = 2
+RULES = 3
 
 
 @dataclass(frozen=True)
@@ -135,7 +135,8 @@ def inputs_sha256(assessment: cases.Assessment, inputs: Inputs) -> str:
         "registry_entry_sha256": vendor_sha256(inputs.vendor),
         "buyer": [subscription.plan, list(subscription.uses), list(subscription.evidence_for)],
         "log_sha256": inputs.log_sha256 if with_log else None,
-        "clause": [inputs.clause.ok, inputs.clause.reason],
+        "clause": [inputs.clause.ok, inputs.clause.reason, inputs.clause.source, inputs.clause.text_url,
+                   inputs.clause.page_sha256],
         "coverage_start": iso(inputs.coverage_start) if inputs.coverage_start else None,
         "trustworthy": inputs.trustworthy, "frozen": frozen(inputs),
         "incidents": sorted([incident.id, incident.content_hash] for incident in inputs.incidents),

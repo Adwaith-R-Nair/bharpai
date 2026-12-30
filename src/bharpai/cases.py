@@ -19,7 +19,7 @@ from . import bounds, evidence, gate, sla
 from .bounds import Interval
 from .clauses import ClauseCheck, normalise
 from .feeds import Incident, iso
-from .registry import Vendor
+from .registry import MINUTES, Vendor
 from .tenant import Subscription
 
 
@@ -55,6 +55,8 @@ class Case:
     period: sla.Period
     contributions: tuple[Contribution, ...]
     history_complete: bool
+    measured_in: str = MINUTES
+    measure_quote: str | None = None
 
     @property
     def counted(self) -> tuple[Contribution, ...]:
@@ -173,7 +175,9 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
             id=case_id, vendor=vendor.id, scope=scope_name,
             covered=scope.covered if scope else None,
             scope_quote=scope.quote if scope else None,
-            period=period, contributions=tuple(bucket["items"]), history_complete=complete))
+            period=period, contributions=tuple(bucket["items"]), history_complete=complete,
+            measured_in=scope.measured_in if scope else MINUTES,
+            measure_quote=scope.measure_quote if scope else None))
     return sorted(cases, key=lambda case: (case.period.start, case.scope), reverse=True)
 
 
@@ -229,7 +233,8 @@ class Assessment:
             "strict_s": facts.strict_s, "broad_s": facts.broad_s, "upper_s": facts.upper_s,
             "customer_s": facts.customer_s, "customer_upper_s": facts.customer_upper_s,
             "history_complete": facts.history_complete, "clause_ok": facts.clause_ok,
-            "clause_reason": clause.reason, "exclusion_risk": facts.exclusion_risk,
+            "clause_reason": clause.reason, "clause_source": clause.source, "clause_url": clause.text_url,
+            "measured_in": facts.measured_in, "exclusion_risk": facts.exclusion_risk,
             **({"audience_risk": True} if facts.audience_risk else {}),
             **({"writeup_unread": True} if facts.writeup_unread else {}),
             **({"unread_could_add": True} if facts.unread_could_add else {}),
@@ -264,7 +269,8 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
     strict_s = bounds.total_seconds(case.strict)
     upper_s = bounds.total_seconds(upper)
     allowance = sla.allowance_seconds(case.period, vendor.commitment)
-    eligible_at = bounds.crossing_time(case.broad, allowance)
+    counts_minutes = case.measured_in == MINUTES
+    eligible_at = bounds.crossing_time(case.broad, allowance) if counts_minutes else None
     if vendor.deadline_rule == PER_INCIDENT:
         # The date to act by is the first one still ahead. If none is ahead, the last one that passed.
         dates = [c.own_deadline for c in case.contributions if c.own_deadline is not None]
@@ -278,7 +284,7 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
     customer_anywhere_s: int | None = None
     customer_windows: tuple[Interval, ...] = ()
     unwatched: tuple[Interval, ...] = ()
-    if probes is not None and case.scope in subscription.evidence_for:
+    if probes is not None and counts_minutes and case.scope in subscription.evidence_for:
         in_period = bounds.clip(evidence.failure_intervals(probes), case.period.start, case.period.end)
         # Entitlement counts failures inside the vendor's status flags only.
         customer_windows = tuple(evidence.intersect(in_period, case.broad))
@@ -297,5 +303,6 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         customer_unwatched_s=bounds.total_seconds(list(unwatched)),
         audience_risk=audience_risk, writeup_unread=writeup_unread,
         unread_could_add=unread_could_add, customer_anywhere_s=customer_anywhere_s,
-        notice_required=vendor.quote("notice") is not None)
+        notice_required=vendor.quote("notice") is not None,
+        clause_archived=clause.archived, measured_in=case.measured_in)
     return Assessment(case, facts, gate.decide(facts), eligible_at, deadline, customer_windows, unwatched)
