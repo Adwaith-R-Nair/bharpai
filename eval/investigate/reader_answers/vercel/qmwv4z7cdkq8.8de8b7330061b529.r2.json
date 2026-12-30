@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "December 2nd, 05:00 UTC",
+    "end_utc": "2026-12-02T05:00:00Z",
+    "service": "Domain Registration",
+    "severity": "unavailable",
+    "start_quote": "Between December 1st, 19:00 UTC",
+    "start_utc": "2026-12-01T19:00:00Z"
+   }
+  ]
+ },
+ "incident": "qmwv4z7cdkq8",
+ "incident_hash": "8de8b7330061b52965ce75814428f0987132feafe32a4b0f72fe2f4d3037cdef",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

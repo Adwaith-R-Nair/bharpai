@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some Vercel Functions runtime logs from Washington (iad1)",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "between 12:27 and 14:26 UTC",
+    "end_utc": "2026-12-29T14:26:00Z",
+    "service": "Functions",
+    "severity": "unavailable",
+    "start_quote": "between 12:27 and 14:26 UTC",
+    "start_utc": "2026-12-29T12:27:00Z"
+   }
+  ]
+ },
+ "incident": "h6hy3ccgzzr8",
+ "incident_hash": "1c278f701f10d1353666d018dcac09988d40ea7b75cecc3a37518b882632822c",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "vercel",
+ "vetoed": 0
+}

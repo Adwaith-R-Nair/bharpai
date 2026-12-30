@@ -1,0 +1,168 @@
+{
+ "components": [
+  "Pull Requests",
+  "Actions"
+ ],
+ "created_at": "2026-11-10T16:10:52Z",
+ "id": "hnf21m9jkl3c",
+ "impact": "critical",
+ "name": "Incident with Git Operations and Pull Requests",
+ "resolved_at": "2026-11-10T17:55:03Z",
+ "shortlink": "https://stspg.io/16nsnk2th3rv",
+ "updates": [
+  {
+   "at": "2026-11-10T16:10:52Z",
+   "body": "We are investigating reports of degraded performance for Actions and Pull Requests",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T16:26:37Z",
+   "body": "Actions and Pull Requests are experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T16:31:01Z",
+   "body": "We're investigating elevated response times for Git operations and pull requests. GitHub Actions workflows that are triggered from Pull Requests are delayed. We're working to mitigate the impact and will share updates as we learn more.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T16:39:58Z",
+   "body": "Actions is experiencing degraded availability. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T17:07:48Z",
+   "body": "We continue to investigate elevated response times for Git operations and pull requests. Some pull-request processing and Actions workflows are improving, but delays and failures persist. We're monitoring the impact and working to restore normal service.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T17:12:54Z",
+   "body": "Pull Requests is experiencing degraded performance. We are continuing to investigate.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "major_outage"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T17:28:17Z",
+   "body": "Actions is operating normally.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T17:46:33Z",
+   "body": "We continue to investigate elevated response times for Git operations and pull requests. Actions workflows are recovering. Pull request processing has shown some improvement, but users continue to experience delays and failures. We’re monitoring the impact and working to restore normal service.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-10T17:55:03Z",
+   "body": "On November 10, 2026, from approximately 15:00 UTC to 17:55 UTC, GitHub experienced degraded performance affecting repository pages, pull requests, and GitHub Actions. Customers may have seen slow or failed page loads and delays processing pull request updates and merges. Some pull requests continued to display an earlier source-branch commit after the broader service degradation ended. GitHub Actions workflows were delayed for approximately 1.8% of events, peaking at about 7% between 16:30 and 16:50 UTC. Delays were typically 1.5 to 3.5 minutes, up to 10 minutes. Approximately 0.09% of pull request events did not start their workflows and needed to be re-triggered. <br /><br />The degradation resulted from overload in the shared infrastructure that supports Git operations. Recent changes increased background processing and the work required to compute pull request merges, adding pressure to the same systems used by customer-facing requests. We mitigated the incident by disabling a recent merge-processing optimization, pausing background analysis, and temporarily limiting lower-priority traffic. The temporary limits also restricted access to commit pages for users who were not signed in. Background processing continued to catch up after service health recovered. <br /><br />We have reduced repeated repository-analysis work and are adding workload-level concurrency controls to better protect customer-facing requests. We are also improving our procedures for safely reducing background load and making pull request synchronization more resilient to temporary failures.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Pull Requests",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "github"
+}

@@ -1,0 +1,34 @@
+{
+ "supabase/01MA32A38W24ZT8BXZY26A9QX0": {
+  "from": "public run 20261230T153328Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 746,
+  "tokens_out": 55,
+  "ms": 702
+ },
+ "supabase/01MAE65WTDXSWXZQQA46GAQ68N": {
+  "from": "public run 20261230T153328Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 645,
+  "tokens_out": 223,
+  "ms": 1529
+ },
+ "vercel/h6hy3ccgzzr8": {
+  "from": "public run 20261230T151919Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 697,
+  "tokens_out": 186,
+  "ms": 4540
+ },
+ "vercel/qmwv4z7cdkq8": {
+  "from": "public run 20261230T151919Z",
+  "calls": 1,
+  "failed_calls": 0,
+  "tokens_in": 622,
+  "tokens_out": 169,
+  "ms": 5103
+ }
+}

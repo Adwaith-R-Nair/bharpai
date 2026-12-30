@@ -1,0 +1,274 @@
+{
+ "components": [
+  "Dashboard",
+  "Observability",
+  "Speed Insights",
+  "Web Analytics",
+  "Firewall"
+ ],
+ "created_at": "2026-08-17T14:30:28Z",
+ "id": "nxvrk1jk0zyb",
+ "impact": "minor",
+ "name": "Partial disruption of Observability, Analytics, Firewall, Usage, and Login in Dashboard",
+ "resolved_at": "2026-08-17T21:25:26Z",
+ "shortlink": "https://stspg.io/sqztsdm8bq4d",
+ "updates": [
+  {
+   "at": "2026-08-17T14:30:28Z",
+   "body": "We are investigating a partial disruption to Observability, Web Analytics, Speed Insights, Firewall, and Usage in Dashboard. We will share updates as they become available.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Firewall",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Observability",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-08-17T15:09:49Z",
+   "body": "We are continuing to investigate this issue. We will share updates as they become available.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Firewall",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Observability",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-08-17T16:06:23Z",
+   "body": "We are also investigating an issue where some customers may be unable to sign in to Dashboard with time-based one-time passwords (TOTP). We will share updates as they become available.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Firewall",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Observability",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-08-17T16:44:55Z",
+   "body": "We have implemented a fix for the disruption, and services have started to recover. We will share more information as it becomes available.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Firewall",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Observability",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-08-17T16:46:03Z",
+   "body": "We are continuing to monitor for any further issues.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Firewall",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "partial_outage",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-08-17T17:51:57Z",
+   "body": "Login with TOTP has completely recovered. We are still working to ingest missing observability data during this period. We will share more information as it becomes available.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Firewall",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-08-17T20:13:29Z",
+   "body": "Services have recovered. We are still working to ingest missing observability data during this period.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Firewall",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "degraded_performance",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-08-17T21:25:26Z",
+   "body": "Services have recovered. We are still working to ingest missing observability data during this period.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Firewall",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Observability",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "operational",
+     "old": "degraded_performance"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}
