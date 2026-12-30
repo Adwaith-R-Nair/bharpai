@@ -98,7 +98,8 @@ def windows_for(incident: Incident, component: str, now: datetime) -> ComponentW
             if change.name == component:
                 points.append((update.at, change.new))
     whole = merge([(start_of_incident, end_of_incident)])
-    if component == UNATTRIBUTED and not incident.components and incident.impact != "maintenance":
+    if component == UNATTRIBUTED and not incident.components and incident.impact != "maintenance" \
+            and not any(update.changes for update in incident.updates):
         # The feed says something was wrong for this long, and does not say what.
         return ComponentWindows(component, (), tuple(whole), False, open_ended)
     if not points:

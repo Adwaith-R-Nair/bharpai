@@ -42,6 +42,11 @@ def parse_time(value: Any, field: str) -> datetime:
     return parsed.astimezone(timezone.utc).replace(microsecond=0)
 
 
+def _exact_time(value: str) -> datetime:
+    """The same moment as parse_time, with its fraction of a second kept. For ordering only."""
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
 def iso(moment: datetime) -> str:
     return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -137,6 +142,7 @@ def parse_incident(vendor: str, raw: Any) -> Incident:
     components = tuple(_text(c.get("name"), "component name", 200) for c in components_raw
                        if isinstance(c, dict))
     updates: list[Update] = []
+    order: list[tuple[datetime, int]] = []
     raw_updates = raw.get("incident_updates")
     if not isinstance(raw_updates, list):
         raise FeedError("incident_updates: expected a list")
@@ -155,13 +161,18 @@ def parse_incident(vendor: str, raw: Any) -> Incident:
                 raise FeedError(f"update {position}: unknown component status")
             name = _canonical(_text(change.get("name"), "component name", 200), components)
             changes.append(ComponentChange(name, old, new))
+        posted = item.get("display_at") or item.get("created_at")
         updates.append(Update(
-            at=parse_time(item.get("display_at") or item.get("created_at"), f"update {position}"),
+            at=parse_time(posted, f"update {position}"),
             status=status,
             body=_text(item.get("body") or "", "body", MAX_BODY_CHARS),
             changes=tuple(changes),
         ))
-    updates.sort(key=lambda update: update.at)
+        order.append((_exact_time(posted), -position))
+    # Oldest first, by the time as the vendor wrote it. Two updates inside one second keep
+    # their true order after the times are cut to whole seconds. The feed lists newest first,
+    # so on an exact tie the later position is the older update.
+    updates = [update for _key, update in sorted(zip(order, updates), key=lambda pair: pair[0])]
     resolved_raw = raw.get("resolved_at")
     draft = Incident(
         vendor=vendor, id=incident_id, name=_text(raw.get("name"), "name"), impact=impact,

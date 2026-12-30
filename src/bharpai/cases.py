@@ -10,6 +10,7 @@ This module must never import the model client (see tests/test_boundaries.py).
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
@@ -105,14 +106,19 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
         per_scope: dict[tuple[str, bool], dict] = {}
         extra = narrative.get(incident.id, {})
         seen_until = min(known_until.get(incident.id, now), now)
-        names = list(bounds.component_names(incident))
-        names += [name for name in extra if name not in names]
+        flagged_names = bounds.component_names(incident)
+        names = list(flagged_names) + [name for name in extra if name not in flagged_names]
         for component in names:
             scope = vendor.scope_of(component)
             scope_name = scope.name if scope else component
             if scope_name not in subscription.uses:
                 continue
-            windows = bounds.windows_for(incident, component, seen_until)
+            if component in flagged_names:
+                windows = bounds.windows_for(incident, component, seen_until)
+            else:
+                # A name only the model's reading supplied. It gets no status windows at all,
+                # so a reading can never add a flagged minute, whatever name it lands on.
+                windows = bounds.ComponentWindows(component, (), (), False, incident.resolved_at is None)
             # Mapped and unmapped names never share a case, even when spelled the same:
             # coverage comes from the registry and from nothing else.
             entry = per_scope.setdefault((scope_name, scope is not None), {
@@ -129,6 +135,10 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
             spans = bounds.merge(entry["broad"] + entry["narrative"])
             if not spans:
                 continue
+            flags = bounds.merge(entry["broad"])
+            # The incident's own first flag, before any cut at a month boundary. An incident
+            # that runs over midnight on the last day has one start and so one deadline.
+            first_flag = flags[0][0] if flags else None
             for period in sla.periods_touching(vendor.period, spans[0][0], spans[-1][1]):
                 contribution = Contribution(
                     incident, tuple(entry["components"]),
@@ -140,20 +150,27 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
                     continue
                 if vendor.deadline_rule == PER_INCIDENT and contribution.broad:
                     # Dated from the vendor's own flags. A window the model read cannot move it.
-                    own = sla.deadline(vendor.deadline_rule, vendor.deadline_days, period, None,
-                                       contribution.broad[0][0])
+                    own = sla.deadline(vendor.deadline_rule, vendor.deadline_days, period, None, first_flag)
                     contribution = replace(contribution, own_deadline=own, expired=now >= own)
                 bucket = grouped.setdefault((scope_name, mapped, period.label), {
                     "scope": entry["scope"], "period": period, "items": []})
                 bucket["items"].append(contribution)
     cases = []
-    for (scope_name, mapped, label), bucket in grouped.items():
+    scope_slugs = {slug(name) for name in scope_names}
+    taken: set[str] = set()
+    for (scope_name, mapped, label), bucket in sorted(grouped.items(), key=lambda item: (not item[0][1], item[0])):
         scope, period = bucket["scope"], bucket["period"]
-        # An unmapped component that happens to be spelled like a scope gets its own id.
-        name_slug = slug(scope_name) + ("-unmapped" if not mapped and scope_name in scope_names else "")
+        # An unmapped component whose name comes out like a scope's gets its own id, and so do
+        # two unmapped names that come out alike. Two cases never share an id.
+        name_slug = slug(scope_name) + ("-unmapped" if not mapped and slug(scope_name) in scope_slugs else "")
+        case_id = f"{vendor.id}/{name_slug}/{label}"
+        if case_id in taken:
+            mark = hashlib.sha256(scope_name.encode("utf-8")).hexdigest()[:6]
+            case_id = f"{vendor.id}/{name_slug}-{mark}/{label}"
+        taken.add(case_id)
         complete = feed_ok and coverage_start is not None and coverage_start <= period.start
         cases.append(Case(
-            id=f"{vendor.id}/{name_slug}/{label}", vendor=vendor.id, scope=scope_name,
+            id=case_id, vendor=vendor.id, scope=scope_name,
             covered=scope.covered if scope else None,
             scope_quote=scope.quote if scope else None,
             period=period, contributions=tuple(bucket["items"]), history_complete=complete))
@@ -191,7 +208,9 @@ class Assessment:
                            "narrative_s": bounds.total_seconds(list(c.narrative)),
                            **({"expired": True} if c.expired else {})}
                           for c in case.contributions],
-            **({"customer_unwatched_s": facts.customer_unwatched_s} if facts.customer_s is not None else {}),
+            **({"customer_unwatched_s": facts.customer_unwatched_s,
+                "customer_windows": [[iso(a), iso(b)] for a, b in self.customer_windows]}
+               if facts.customer_s is not None else {}),
             **self.decision.to_body(),
         }
 
