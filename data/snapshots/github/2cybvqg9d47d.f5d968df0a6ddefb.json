@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Actions"
+ ],
+ "created_at": "2026-12-30T12:13:09Z",
+ "id": "2cybvqg9d47d",
+ "impact": "minor",
+ "name": "Delays in Actions runner group updates",
+ "resolved_at": null,
+ "shortlink": "https://stspg.io/hzv1n1cjyqfg",
+ "updates": [
+  {
+   "at": "2026-12-30T12:13:09Z",
+   "body": "We are investigating reports of degraded performance for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T12:13:20Z",
+   "body": "We are investigating reports of delays to Actions runner group updates.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  }
+ ],
+ "vendor": "github"
+}

@@ -5,17 +5,17 @@
   "EVIDENCE_REQUEST": 1,
   "REFUSED": 10
  },
- "generated_at": "2026-12-30T11:59:52Z",
+ "generated_at": "2026-12-30T12:31:21Z",
  "ledger": {
-  "head": "a0c9216038d992df2bd74194037f71255568de146e7437b9fff7edb9e91d3472",
+  "head": "d321bd29b46146f8b355b233eb740c565db650f9c4dcdab7a14c51fee5bf106c",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 193
+  "receipts": 200
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T115952Z",
+ "run": "20261230T123121Z",
  "runs": [
   {
    "cases": 12,
@@ -170,9 +170,23 @@
    "trigger": "timer",
    "ts": "2026-12-30T11:59:52Z",
    "vetoes": 0
+  },
+  {
+   "cases": 12,
+   "decisions": 1,
+   "duration_ms": 730,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 7,
+   "run": "20261230T123121Z",
+   "seq": 200,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-30T12:31:21Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 11,
+ "runs_total": 12,
  "tenant": {
   "name": "Sample buyer",
   "note": "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live.",
@@ -195,7 +209,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "4a6d0e072f39c6831143c32d9453c21ab9173c53dd81764b9768dfec6e4ca4b6",
+    "page_sha256": "fbe26a4d578d7ad0f5f8ffc9847ae9fe1a7035f6b72de5ce398a13bd23466386",
     "reason": "OK",
     "vendor": "vercel"
    },
