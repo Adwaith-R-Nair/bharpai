@@ -189,13 +189,20 @@ def _vendor(raw: dict) -> Vendor:  # type: ignore[type-arg]
     )
 
 
-def parse(text: str) -> tuple[Vendor, ...]:
+def parse(text: str, allow_proposed: bool = False) -> tuple[Vendor, ...]:
+    """Read a registry file. An entry the scout drafted is marked `proposed = true` and is
+    refused here, so pasting a draft into vendors.toml is not enough: a person takes the mark out."""
     try:
         raw = tomllib.loads(text)
     except tomllib.TOMLDecodeError as exc:
         raise RegistryError(f"registry is not valid TOML: {exc}") from exc
     if raw.get("schema") != 1:
         raise RegistryError("registry schema must be 1")
+    if not allow_proposed:
+        for item in raw.get("vendor", []):
+            if item.get("proposed", False) is not False:
+                raise RegistryError(f"vendor {item.get('id', '?')}: still marked proposed; "
+                                    "a person must review it and remove the mark")
     vendors = tuple(_vendor(item) for item in raw.get("vendor", []))
     ids = [vendor.id for vendor in vendors]
     if not vendors or len(ids) != len(set(ids)):
