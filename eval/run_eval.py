@@ -62,7 +62,12 @@ def score(data: Path) -> None:
         incident = load(data, key)
         totals["incidents"] += 1
         if not rd.cached(incident):
+            # An incident with no answer still counts: its labels are missed and it is not exact.
             totals["unread"] += 1
+            totals["labelled"] += len(labels.get(key, set()))
+            rows.append({"key": key, "name": incident.name, "labelled": sorted(labels.get(key, set())),
+                         "accepted": [], "unsupported": [], "missed": sorted(labels.get(key, set())),
+                         "vetoes": [], "exact": False, "unread": True})
             continue
         result = rd.read(VENDORS[incident.vendor], incident)
         got = {(w["start"], w["end"]) for w in result.accepted}
@@ -90,7 +95,7 @@ def score(data: Path) -> None:
         rows.append({"key": key, "name": incident.name, "labelled": sorted(want), "accepted": sorted(got),
                      "unsupported": sorted(got - want), "missed": sorted(want - got),
                      "vetoes": result.vetoes, "exact": got == want})
-    read_count = totals["incidents"] - totals["unread"]
+    read_count = totals["incidents"]      # unread incidents stay in the denominator
     report = {
         "split_rule": SPLIT["rule"], "model": rd.stats()["name"], "prompt_version": reader.PROMPT_VERSION,
         "totals": totals,
@@ -148,7 +153,11 @@ def checks(data: Path) -> None:
         "blocked_by_checks": blocked,
         "blocked_that_were_labelled": sum(1 for row in blocked if row["labelled"]),
     }
-    (HERE / "checks.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    target = HERE / (sys.argv[3] if len(sys.argv) > 3 else "checks.json")
+    if target.exists():
+        # Like the first score, the first comparison is kept. A later one names a new file.
+        raise SystemExit(f"{target.name} already exists and is never overwritten; pass another file name")
+    target.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
 
 
