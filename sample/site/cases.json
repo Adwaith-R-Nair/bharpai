@@ -160,13 +160,13 @@
    "eligible_at": "2026-12-07T16:12:55Z",
    "evidence_request": [
     "Your logs have no checks in these flagged windows (UTC). Export logs that cover them:",
-    "  2026-12-30T08:49:56Z to 2026-12-30T13:02:01Z",
+    "  2026-12-30T08:49:56Z to 2026-12-30T13:32:37Z",
     "You need more than 0.0 minutes of failures inside flagged windows for a claim to stand. So far your logs show 0.0.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 117,
-   "headline": "Your logs missed 252.0 of the 3987.1 minutes Cloudflare flagged. We will not call that uptime.",
+   "headline": "Your logs missed 282.6 of the 4017.7 minutes Cloudflare flagged. We will not call that uptime.",
    "history_complete": false,
    "id": "cloudflare/content-serving/2026-12",
    "incidents": [
@@ -395,17 +395,17 @@
      "broad": [
       [
        "2026-12-30T08:49:56Z",
-       "2026-12-30T13:02:01Z"
+       "2026-12-30T13:32:37Z"
       ]
      ],
-     "broad_min": "252.0",
+     "broad_min": "282.6",
      "components": [
       "Phoenix, United States - (PHX)"
      ],
      "end": null,
      "expired": false,
      "has_timeline": true,
-     "hash": "3854a340d7c390a0d7fb3ef2ecf4ab6905e56d1ac89c1d6a3b8dec7513dc7f1a",
+     "hash": "e4e7cacbfc78df051b56e3dc41bed2e47e82717d6ea1878560e6f7580b479cad",
      "id": "0cff0oosv7m5",
      "impact": "minor",
      "link": "https://www.cloudflarestatus.com/incidents/0cff0oosv7m5",
@@ -421,16 +421,16 @@
    ],
    "numbers": {
     "allowance_min": "0.0",
-    "broad_min": "3987.1",
+    "broad_min": "4017.7",
     "commitment_pct": "100",
     "credit_pct": null,
     "customer_min": "0.0",
     "defensible_min": "0.0",
     "strict_min": "0.0",
-    "unwatched_min": "252.0",
-    "upper_min": "3987.1",
+    "unwatched_min": "282.6",
+    "upper_min": "4017.7",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "91.0682"
+    "uptime_at_upper_pct": "90.9997"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -484,22 +484,22 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 206,
+   "receipt": 214,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
     "allowance": 0,
-    "broad": 239227,
+    "broad": 241063,
     "customer": 0,
     "period": 2678400,
     "strict": 0,
-    "upper": 239227
+    "upper": 241063
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [
     [
      "2026-12-30T08:49:56Z",
-     "2026-12-30T13:02:01Z"
+     "2026-12-30T13:32:37Z"
     ]
    ],
    "vendor": "cloudflare",
@@ -2202,6 +2202,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T13:02:01Z",
- "run": "20261230T130201Z"
+ "generated_at": "2026-12-30T13:32:37Z",
+ "run": "20261230T133237Z"
 }
