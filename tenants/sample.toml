@@ -1,0 +1,25 @@
+# A sample buyer, to show what happens when a buyer supplies logs.
+#
+# The buyer is made up and so are its logs: tenants/make_sample_logs.py wrote
+# them. Nobody ran those checks. Every case that uses them is marked as sample
+# data on the page, in the receipt and in the draft.
+#
+# Everything about the vendors is real and is read live.
+
+name = "Sample buyer"
+note = "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live."
+sample_evidence = true
+
+[[subscription]]
+vendor = "vercel"
+plan = "Enterprise"
+uses = ["Content serving", "Build and control plane"]
+evidence = "sample-logs/vercel.csv"
+evidence_for = ["Content serving"]   # the log checks a page served from the edge
+
+[[subscription]]
+vendor = "cloudflare"
+plan = "Business"
+uses = ["Content serving"]
+evidence = "sample-logs/cloudflare.csv"
+evidence_for = ["Content serving"]
