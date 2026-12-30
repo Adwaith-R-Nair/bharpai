@@ -21,3 +21,6 @@ private/
 
 # run output that is rebuilt
 out/
+_site/
+/data/
+/my-keys.json
