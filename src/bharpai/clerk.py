@@ -214,7 +214,10 @@ def evidence_request(assessment: Assessment, vendor: Vendor, clause: ClauseCheck
         return []
     asks: list[str] = []
     reasons = decision.reasons
-    if "COVERAGE_UNKNOWN" in reasons:
+    if "COVERAGE_UNKNOWN" in reasons and assessment.case.scope == bounds.UNATTRIBUTED:
+        asks.append(f"Ask {vendor.name} which product these incidents hit, and whether it is inside the SLA. "
+                    "The status page names none.")
+    elif "COVERAGE_UNKNOWN" in reasons:
         asks.append(f"Confirm with {vendor.name}, or from your order form, whether "
                     f"{assessment.case.scope} is inside the SLA.")
     if "PLAN_UNKNOWN" in reasons:

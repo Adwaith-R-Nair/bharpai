@@ -278,6 +278,15 @@ class ClerkTest(unittest.TestCase):
         return vendor, decide_all(vendor, subscription, [incident], MID_JAN,
                                   log("2026-12-10T10:00:00Z", minutes))["acme/api/2026-12"]
 
+    def test_an_unnamed_product_is_asked_about_in_plain_words(self):
+        vendor = vendor_from(WITH_LOGS)
+        case = decide_all(vendor, sub(["Unattributed"]), [bare("k2", "2026-12-10T10:00:00Z", "2026-12-10T12:00:00Z")],
+                          MID_JAN)["acme/unattributed/2026-12"]
+        self.assertIn("COVERAGE_UNKNOWN", case.decision.reasons)
+        asks = " ".join(clerk.evidence_request(case, vendor))
+        self.assertIn("which product these incidents hit", asks)
+        self.assertNotIn("Unattributed", asks)
+
     def test_a_gap_in_the_credit_table_is_not_called_a_formula(self):
         gap = WITH_LOGS.replace('  hi = "99.9"\n  hi_inclusive = false', '  hi = "99.0"\n  hi_inclusive = false') \
                        .replace('text = "below 99.9%: 10% credit"', 'text = "below 99.0%: 10% credit"')
