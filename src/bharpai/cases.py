@@ -11,8 +11,8 @@ This module must never import the model client (see tests/test_boundaries.py).
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
 
 from . import bounds, evidence, gate, sla
 from .bounds import Interval
@@ -35,11 +35,13 @@ class Contribution:
     narrative: tuple[Interval, ...]
     has_timeline: bool
     open_ended: bool
+    own_deadline: datetime | None = None   # set when the SLA gives each incident its own deadline
+    expired: bool = False                  # that deadline has passed
 
     @property
-    def end(self) -> datetime | None:
-        ends = [interval[1] for interval in self.broad + self.narrative]
-        return max(ends) if ends else None
+    def flagged_end(self) -> datetime | None:
+        """When the vendor's own flags for this incident stop. Windows read by the model do not count."""
+        return max((interval[1] for interval in self.broad), default=None)
 
 
 @dataclass(frozen=True)
@@ -53,9 +55,18 @@ class Case:
     contributions: tuple[Contribution, ...]
     history_complete: bool
 
+    @property
+    def counted(self) -> tuple[Contribution, ...]:
+        """The incidents this case may still rest on. Where each incident has its own deadline,
+        one that has run out drops from the totals. If every one has run out, all are kept so
+        the gate can see what was missed and refuse for the right reason."""
+        live = tuple(c for c in self.contributions if not c.expired)
+        return live if any(c.broad for c in live) or not any(c.expired for c in self.contributions) \
+            else self.contributions
+
     def _all(self, field: str) -> list[Interval]:
         out: list[Interval] = []
-        for contribution in self.contributions:
+        for contribution in self.counted:
             out.extend(getattr(contribution, field))
         return bounds.merge(out)
 
@@ -74,18 +85,26 @@ class Case:
 
 # incident id -> component name -> accepted narrative windows (already quote-checked by code)
 Narrative = dict[str, dict[str, list[Interval]]]
+NARRATIVE_REACH = timedelta(days=3)   # a write-up cannot move an incident further back than this
+PER_INCIDENT = "billing_month_after_incident"
 
 
 def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident], now: datetime,
           coverage_start: datetime | None, feed_ok: bool,
-          narrative: Narrative | None = None) -> list[Case]:
+          narrative: Narrative | None = None,
+          known_until: dict[str, datetime] | None = None) -> list[Case]:
+    """`known_until` caps an incident we can no longer see in the feed at the moment we last saw it.
+    An open incident must not keep growing on the strength of data we no longer have."""
     narrative = narrative or {}
-    grouped: dict[tuple[str, str], dict] = {}
+    known_until = known_until or {}
+    scope_names = {scope.name for scope in vendor.scopes}
+    grouped: dict[tuple[str, bool, str], dict] = {}
     for incident in sorted(incidents, key=lambda item: item.created_at):
         if incident.impact == "maintenance":
             continue
-        per_scope: dict[str, dict] = {}
+        per_scope: dict[tuple[str, bool], dict] = {}
         extra = narrative.get(incident.id, {})
+        seen_until = min(known_until.get(incident.id, now), now)
         names = list(bounds.component_names(incident))
         names += [name for name in extra if name not in names]
         for component in names:
@@ -93,17 +112,20 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
             scope_name = scope.name if scope else component
             if scope_name not in subscription.uses:
                 continue
-            windows = bounds.windows_for(incident, component, now)
-            entry = per_scope.setdefault(scope_name, {
+            windows = bounds.windows_for(incident, component, seen_until)
+            # Mapped and unmapped names never share a case, even when spelled the same:
+            # coverage comes from the registry and from nothing else.
+            entry = per_scope.setdefault((scope_name, scope is not None), {
                 "scope": scope, "components": [], "strict": [], "broad": [], "narrative": [],
                 "has_timeline": False, "open_ended": False})
             entry["components"].append(component)
             entry["strict"] += windows.strict
             entry["broad"] += windows.broad
-            entry["narrative"] += extra.get(component, [])
+            entry["narrative"] += bounds.clip(extra.get(component, []), incident.created_at - NARRATIVE_REACH,
+                                              now)
             entry["has_timeline"] |= windows.has_timeline
             entry["open_ended"] |= windows.open_ended
-        for scope_name, entry in per_scope.items():
+        for (scope_name, mapped), entry in per_scope.items():
             spans = bounds.merge(entry["broad"] + entry["narrative"])
             if not spans:
                 continue
@@ -116,15 +138,22 @@ def build(vendor: Vendor, subscription: Subscription, incidents: list[Incident],
                     entry["has_timeline"], entry["open_ended"])
                 if not contribution.broad and not contribution.narrative:
                     continue
-                bucket = grouped.setdefault((scope_name, period.label), {
+                if vendor.deadline_rule == PER_INCIDENT and contribution.broad:
+                    # Dated from the vendor's own flags. A window the model read cannot move it.
+                    own = sla.deadline(vendor.deadline_rule, vendor.deadline_days, period, None,
+                                       contribution.broad[0][0])
+                    contribution = replace(contribution, own_deadline=own, expired=now >= own)
+                bucket = grouped.setdefault((scope_name, mapped, period.label), {
                     "scope": entry["scope"], "period": period, "items": []})
                 bucket["items"].append(contribution)
     cases = []
-    for (scope_name, label), bucket in grouped.items():
+    for (scope_name, mapped, label), bucket in grouped.items():
         scope, period = bucket["scope"], bucket["period"]
+        # An unmapped component that happens to be spelled like a scope gets its own id.
+        name_slug = slug(scope_name) + ("-unmapped" if not mapped and scope_name in scope_names else "")
         complete = feed_ok and coverage_start is not None and coverage_start <= period.start
         cases.append(Case(
-            id=f"{vendor.id}/{slug(scope_name)}/{label}", vendor=vendor.id, scope=scope_name,
+            id=f"{vendor.id}/{name_slug}/{label}", vendor=vendor.id, scope=scope_name,
             covered=scope.covered if scope else None,
             scope_quote=scope.quote if scope else None,
             period=period, contributions=tuple(bucket["items"]), history_complete=complete))
@@ -152,12 +181,15 @@ class Assessment:
             "customer_s": facts.customer_s, "customer_upper_s": facts.customer_upper_s,
             "history_complete": facts.history_complete, "clause_ok": facts.clause_ok,
             "clause_reason": clause.reason, "exclusion_risk": facts.exclusion_risk,
+            **({"audience_risk": True} if facts.audience_risk else {}),
+            **({"writeup_unread": True} if facts.writeup_unread else {}),
             "eligible_at": iso(self.eligible_at) if self.eligible_at else None,
             "deadline": iso(self.deadline) if self.deadline else None,
             "incidents": [{"id": c.incident.id, "hash": c.incident.content_hash,
                            "strict_s": bounds.total_seconds(list(c.strict)),
                            "broad_s": bounds.total_seconds(list(c.broad)),
-                           "narrative_s": bounds.total_seconds(list(c.narrative))}
+                           "narrative_s": bounds.total_seconds(list(c.narrative)),
+                           **({"expired": True} if c.expired else {})}
                           for c in case.contributions],
             **({"customer_unwatched_s": facts.customer_unwatched_s} if facts.customer_s is not None else {}),
             **self.decision.to_body(),
@@ -166,21 +198,33 @@ class Assessment:
 
 def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscription,
            now: datetime, probes: tuple[evidence.Probe, ...] | None = None,
-           exclusion_risk: bool = False) -> Assessment:
+           exclusion_risk: bool = False, audience_risk: bool = False,
+           writeup_unread: bool = False) -> Assessment:
+    """Turn a case into facts and a decision.
+
+    Deadline, eligibility, coverage and the buyer's confirmed minutes are all
+    worked out from the vendor's status flags. Windows the model read are used
+    for `upper_s` and `customer_upper_s` and for nothing else, so the model
+    cannot move a deadline, change coverage or add a confirmed minute.
+    """
     upper = case.upper
     strict_s = bounds.total_seconds(case.strict)
     upper_s = bounds.total_seconds(upper)
     allowance = sla.allowance_seconds(case.period, vendor.commitment)
-    eligible_at = bounds.crossing_time(upper, allowance)
-    ends = [c.end for c in case.contributions if c.end is not None]
-    deadline = sla.deadline(vendor.deadline_rule, vendor.deadline_days, case.period,
-                            eligible_at, max(ends) if ends else None)
+    eligible_at = bounds.crossing_time(case.broad, allowance)
+    if vendor.deadline_rule == PER_INCIDENT:
+        # The date to act by is the first one still ahead. If none is ahead, the last one that passed.
+        dates = [c.own_deadline for c in case.contributions if c.own_deadline is not None]
+        ahead = [date for date in dates if now < date]
+        deadline = min(ahead) if ahead else max(dates, default=None)
+    else:
+        deadline = sla.deadline(vendor.deadline_rule, vendor.deadline_days, case.period, eligible_at, None)
     broad_s = bounds.total_seconds(case.broad)
     customer_s: int | None = None
     customer_upper_s: int | None = None
     customer_windows: tuple[Interval, ...] = ()
     unwatched: tuple[Interval, ...] = ()
-    if probes is not None:
+    if probes is not None and case.scope in subscription.evidence_for:
         in_period = bounds.clip(evidence.failure_intervals(probes), case.period.start, case.period.end)
         # Entitlement counts failures inside the vendor's status flags only.
         customer_windows = tuple(evidence.intersect(in_period, case.broad))
@@ -195,5 +239,7 @@ def assess(case: Case, vendor: Vendor, clause: ClauseCheck, subscription: Subscr
         customer_s=customer_s, customer_upper_s=customer_upper_s,
         history_complete=case.history_complete, deadline=deadline, now=now,
         exclusion_risk=exclusion_risk,
-        customer_unwatched_s=bounds.total_seconds(list(unwatched)))
+        customer_unwatched_s=bounds.total_seconds(list(unwatched)),
+        audience_risk=audience_risk, writeup_unread=writeup_unread,
+        notice_required=vendor.quote("notice") is not None)
     return Assessment(case, facts, gate.decide(facts), eligible_at, deadline, customer_windows, unwatched)

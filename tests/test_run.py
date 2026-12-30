@@ -141,7 +141,7 @@ class RunTest(unittest.TestCase):
                             for line in self.case()["evidence_request"]))
         log = "\n".join(f"2026-12-10T10:{m:02d}:00Z,https://t.example/health,fail" for m in range(0, 50))
         (self.root / "probe.csv").write_text(log + "\n2026-12-10T10:50:00Z,https://t.example/health,ok\n")
-        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\n')
+        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\nevidence_for = ["API"]\n')
         self.go()
         case = self.case()
         self.assertEqual((case["outcome"], case["numbers"]["customer_min"]), ("CLAIM_READY", "50.0"))
@@ -153,13 +153,13 @@ class RunTest(unittest.TestCase):
         # Checks every minute, all passing, but only for the first ten minutes of a two hour window.
         log = "\n".join(f"2026-12-10T10:{m:02d}:00Z,https://t.example/health,ok" for m in range(0, 10))
         (self.root / "probe.csv").write_text(log + "\n")
-        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\n')
+        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\nevidence_for = ["API"]\n')
         self.go()
         case = self.case()
         self.assertEqual((case["outcome"], case["reasons"][0]["code"]), ("EVIDENCE_REQUEST", "LOG_GAP"))
         self.assertEqual(case["numbers"]["customer_min"], "0.0")
-        self.assertEqual(case["unwatched_windows"], [["2026-12-10T10:14:00Z", "2026-12-10T12:00:00Z"]])
-        self.assertTrue(any("2026-12-10T10:14:00Z to 2026-12-10T12:00:00Z" in line
+        self.assertEqual(case["unwatched_windows"], [["2026-12-10T10:09:00Z", "2026-12-10T12:00:00Z"]])
+        self.assertTrue(any("2026-12-10T10:09:00Z to 2026-12-10T12:00:00Z" in line
                             for line in case["evidence_request"]))
 
     def test_a_log_that_watched_the_whole_window_and_saw_nothing_is_a_refusal(self):
@@ -168,7 +168,7 @@ class RunTest(unittest.TestCase):
         lines = [f"2026-12-10T{h:02d}:{m:02d}:00Z,https://t.example/health,ok"
                  for h in (9, 10, 11, 12) for m in range(0, 60, 4)]
         (self.root / "probe.csv").write_text("\n".join(lines) + "\n")
-        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\n')
+        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\nevidence_for = ["API"]\n')
         self.go()
         case = self.case()
         self.assertEqual((case["outcome"], case["reasons"][0]["code"]),
@@ -179,7 +179,7 @@ class RunTest(unittest.TestCase):
         self.vendors = registry.parse(GOOD.replace("customer_logs_required = false",
                                                    "customer_logs_required = true"))
         (self.root / "probe.csv").write_text("this is not a log\n")
-        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\n')
+        self.tenant.write_text(self.tenant.read_text() + 'evidence = "probe.csv"\nevidence_for = ["API"]\n')
         self.go()
         self.assertEqual(self.case()["outcome"], "EVIDENCE_REQUEST")
         self.assertEqual(self.receipts("VETO")[0]["body"]["code"], "LOG_REJECTED")

@@ -1,10 +1,12 @@
-"""Command line: run, verify, keygen."""
+"""Command line: run, verify, site, keygen."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -45,8 +47,16 @@ def cmd_keygen(args: argparse.Namespace) -> int:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
+    data = Path(args.data)
+    head = count = None
+    summary = data / "site" / "summary.json"
+    if summary.exists():
+        # The run writes the ledger's length and last hash here too. A ledger cut short shows up.
+        recorded = json.loads(summary.read_text(encoding="utf-8")).get("ledger", {})
+        head, count = recorded.get("head"), recorded.get("receipts")
     try:
-        report = ledger.verify_file(Path(args.data) / "ledger.jsonl", ledger.load_trusted(Path(args.keys)))
+        report = ledger.verify_file(data / "ledger.jsonl", ledger.load_trusted(Path(args.keys)),
+                                    expect_head=head, expect_count=count, whole_runs=True)
     except ledger.LedgerError as exc:
         print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
         return 1
@@ -61,27 +71,48 @@ def cmd_run(args: argparse.Namespace) -> int:
         from . import reader as reader_mod
         reader = reader_mod.build(Path(args.data))
     try:
-        run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget)
+        keys = Path(args.keys)
+        trusted = ledger.load_trusted(keys) if keys.exists() else None
+        run_mod.run(Path(args.data), Path(args.tenant), reader=reader, reader_budget=args.budget,
+                    trusted_keys=trusted)
     except ledger.LedgerError as exc:
         print(f"refusing to run: {exc}", file=sys.stderr)
         return 1
     return 0
 
 
+def _copy_buyer(data: Path, keys: Path, dest: Path) -> dict[str, str]:
+    """Copy one buyer's run data into the site and say who the buyer is."""
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ("summary.json", "cases.json"):
+        shutil.copyfile(data / "site" / name, dest / name)
+    shutil.copyfile(data / "ledger.jsonl", dest / "ledger.jsonl")
+    shutil.copyfile(keys, dest / "keys.json")
+    tenant = json.loads((data / "site" / "summary.json").read_text(encoding="utf-8"))["tenant"]
+    return {"name": str(tenant["name"]), "sample": bool(tenant["sample_evidence"])}
+
+
 def cmd_site(args: argparse.Namespace) -> int:
     """Put the static dashboard and the latest run's data in one folder, ready to serve."""
-    import shutil
-    data, out = Path(args.data), Path(args.out)
+    data, out, keys = Path(args.data), Path(args.out), Path(args.keys)
     if not (data / "site" / "summary.json").exists():
         print(f"no run data under {data}; run the agent first", file=sys.stderr)
         return 1
     shutil.copytree(Path(args.web), out, dirs_exist_ok=True)
-    (out / "data").mkdir(parents=True, exist_ok=True)
-    for name in ("summary.json", "cases.json"):
-        shutil.copyfile(data / "site" / name, out / "data" / name)
-    shutil.copyfile(data / "ledger.jsonl", out / "data" / "ledger.jsonl")
-    shutil.copyfile(Path(args.keys), out / "data" / "keys.json")
-    print(f"site written to {out}; serve it with: python -m http.server -d {out}")
+    buyers = [{"id": "", "path": "data", **_copy_buyer(data, keys, out / "data")}]
+    for item in args.extra or []:
+        name, _, folder = item.partition("=")
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,30}", name) or not folder:
+            print(f"--extra wants name=folder with a short lower-case name, got {item!r}", file=sys.stderr)
+            return 1
+        if not (Path(folder) / "site" / "summary.json").exists():
+            print(f"no run data under {folder}; leaving buyer {name!r} out of the site", file=sys.stderr)
+            continue
+        buyers.append({"id": name, "path": f"buyers/{name}",
+                       **_copy_buyer(Path(folder), keys, out / "buyers" / name)})
+    (out / "data" / "buyers.json").write_text(json.dumps({"buyers": buyers}, indent=1) + "\n", encoding="utf-8")
+    print(f"site written to {out} for {len(buyers)} buyer profile(s); "
+          f"serve it with: python -m http.server -d {out}")
     return 0
 
 
@@ -94,7 +125,9 @@ def main(argv: list[str] | None = None) -> int:
     run_p.add_argument("--data", default="data", help="directory holding the ledger and snapshots")
     run_p.add_argument("--tenant", default="tenants/example.toml", help="the buyer's profile")
     run_p.add_argument("--no-model", action="store_true", help="skip the narrative reading step")
-    run_p.add_argument("--budget", type=int, default=12, help="most model readings in one run")
+    run_p.add_argument("--budget", type=int, default=12, help="most model calls in one run")
+    run_p.add_argument("--keys", default="keys/ledger.pub.json",
+                       help="public keys whose earlier receipts may already be in the ledger")
     run_p.set_defaults(func=cmd_run)
 
     verify_p = sub.add_parser("verify", help="check every hash link and signature in the ledger")
@@ -107,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     site_p.add_argument("--web", default="web")
     site_p.add_argument("--keys", default="keys/ledger.pub.json")
     site_p.add_argument("--out", default="_site")
+    site_p.add_argument("--extra", action="append", metavar="NAME=DIR",
+                        help="another buyer's data directory to publish beside the first")
     site_p.set_defaults(func=cmd_site)
 
     key_p = sub.add_parser("keygen", help="make a ledger signing key")

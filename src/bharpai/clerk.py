@@ -6,7 +6,7 @@ change an outcome and never sends anything anywhere.
 
 from __future__ import annotations
 
-from . import bounds, gate, sla
+from . import bounds, evidence, gate, sla
 from .cases import Assessment
 from .feeds import iso
 from .registry import Vendor
@@ -61,11 +61,64 @@ def headline(assessment: Assessment, vendor: Vendor) -> str:
         return (f"Your logs missed {_minutes(assessment.facts.customer_unwatched_s)} of the "
                 f"{_minutes(assessment.facts.broad_s)} minutes {vendor.name} flagged. "
                 "We will not call that uptime.")
+    if first == "AUDIENCE_RISK":
+        return (f"{vendor.name}'s own account says an incident here hit free-plan customers. "
+                "Check that it reached you before filing.")
+    if first == "WRITEUP_UNREAD":
+        return ("The numbers support a claim, but the vendor's write-up could not be read this run. "
+                "Held until it is read.")
     if decision.outcome == gate.CLAIM_READY:
-        credit = f"{decision.credit_pct}% of the monthly fee" if decision.credit_pct else "a credit set by formula"
         return (f"Defensible claim: {_minutes(decision.defensible_s)} minutes of downtime against "
-                f"an allowance of {allowance}. Published credit: {credit}. Waiting for your approval.")
+                f"an allowance of {allowance}. {_credit_line(decision)} Waiting for your approval.")
     return gate.REASONS[first]
+
+
+def _credit_line(decision: gate.Decision) -> str:
+    if decision.credit_pct is not None:
+        return f"Published credit tier: {decision.credit_pct}%."
+    if "TIER_GAP" in decision.reasons:
+        return "The SLA's credit table has no row for this exact level, so the vendor must say what applies."
+    return "The SLA sets the credit by a formula that needs figures only the vendor holds."
+
+
+def _relied(assessment: Assessment) -> list:
+    """The incidents a claim rests on: flagged by the vendor, not past their own deadline, and,
+    where the buyer's log is the evidence, overlapping a window that log confirms."""
+    flagged = [c for c in assessment.case.counted if c.broad]
+    if assessment.facts.customer_s is None:
+        return [c for c in flagged if c.strict]
+    confirmed = list(assessment.customer_windows)
+    return [c for c in flagged if evidence.intersect(list(c.broad), confirmed)]
+
+
+def before_filing(assessment: Assessment, vendor: Vendor, model_on: bool) -> list[str]:
+    """What a person must still check. Empty unless the outcome is CLAIM_READY."""
+    decision = assessment.decision
+    if decision.outcome != gate.CLAIM_READY:
+        return []
+    checks = ["Check the listed windows against your own records. The agent has not seen your contract."]
+    notice = vendor.quote("notice")
+    if notice is not None:
+        checks.append(f'The SLA also asks for notice: "{notice.text}". Confirm you gave it in time.')
+    exclusion = vendor.quote("cause_exclusion")
+    if model_on:
+        checks.append("The agent read the vendor's write-ups for these incidents and found no stated "
+                      "outside cause and no free-plan-only audience. Read them yourself as well.")
+    else:
+        checks.append("The agent did not read the vendor's write-ups in this run. Read them for causes "
+                      "the SLA excludes and for who was affected.")
+    if exclusion is not None:
+        checks.append(f'The SLA excludes some causes: "{exclusion.text}".')
+    if "TIER_GAP" in decision.reasons:
+        checks.append("Your availability falls between two rows of the vendor's credit table. "
+                      "Ask the vendor which row applies.")
+    expired = [c for c in assessment.case.contributions if c.expired]
+    if expired:
+        checks.append(f"{len(expired)} earlier incident(s) in this period are past their own deadline "
+                      "and are left out of this draft.")
+    if decision.period_open:
+        checks.append("The period is still open. If more downtime is flagged the numbers will change.")
+    return checks
 
 
 def evidence_request(assessment: Assessment, vendor: Vendor) -> list[str]:
@@ -82,6 +135,12 @@ def evidence_request(assessment: Assessment, vendor: Vendor) -> list[str]:
         asks.append(f"Confirm that your contract is the {vendor.plan} plan.")
     if "EXCLUSION_RISK" in reasons:
         asks.append("Read the vendor's stated cause for these incidents against the SLA exclusions.")
+    if "AUDIENCE_RISK" in reasons:
+        asks.append("The vendor's write-up says an incident here affected free-plan customers. "
+                    "Confirm from your own records that it reached your plan.")
+    if "WRITEUP_UNREAD" in reasons:
+        asks.append("Nothing is needed from you yet. The agent will read the vendor's write-up on a "
+                    "later run. You can also read it yourself from the incident links below.")
     if "CUSTOMER_LOGS_REQUIRED" in reasons or "BREACH_ONLY_AT_UPPER_BOUND" in reasons:
         asks.append("Export your request or probe logs for these windows (UTC). Only failures "
                     "inside them can be counted:")
@@ -119,8 +178,8 @@ def claim_draft(assessment: Assessment, vendor: Vendor, tenant_name: str, sample
         f"To: {vendor.name} support",
         f"Subject: Service credit request, {case.scope}, {case.period.label}",
         "",
-        f"We are a {vendor.plan} customer ({tenant_name}). Under your SLA ({vendor.sla_url}) "
-        f"you commit to {vendor.commitment}% availability per {vendor.period}.",
+        f"We are a customer on the {vendor.plan} plan ({tenant_name}). Under your SLA ({vendor.sla_url}) "
+        f"you commit to {vendor.commitment}% availability per {case.period.kind}.",
         f"For {case.period.label} our records show {_minutes(decision.defensible_s)} minutes of "
         f"unavailability for {case.scope}, inside windows your own status page reports. "
         f"The allowance at {vendor.commitment}% is {sla.fmt_minutes(decision.allowance_s)} minutes.",
@@ -128,12 +187,14 @@ def claim_draft(assessment: Assessment, vendor: Vendor, tenant_name: str, sample
     ]
     if decision.credit_pct is not None:
         lines.append(f"Your published table gives a credit of {decision.credit_pct}% for that level.")
+    elif "TIER_GAP" in decision.reasons:
+        lines.append("Your published table has no row for that exact level. Please confirm the credit that applies.")
     else:
         lines.append("Your SLA sets the credit by formula. Please confirm the amount.")
     lines += ["", "Windows (UTC), each inside an incident on your status page:"]
     lines += ["  " + line for line in _windows(list(assessment.customer_windows) or case.strict)]
     lines += ["", "Status page incidents relied on:"]
-    lines += [f"  {c.incident.name} ({c.incident.shortlink or c.incident.id})" for c in case.contributions]
+    lines += [f"  {c.incident.name} ({c.incident.shortlink or c.incident.id})" for c in _relied(assessment)]
     if vendor.customer_logs_required:
         lines += ["", "Our log files for these windows are attached."]
     return "\n".join(lines)

@@ -33,6 +33,7 @@ class Reader(Protocol):
 
 
 READ_HORIZON_DAYS = 75   # older incidents are past every deadline in the registry
+READER_GIVE_UP = 3       # failed model calls in a row before the run stops asking
 
 
 # ---------------------------------------------------------------- storage
@@ -44,6 +45,7 @@ class State:
     coverage_start: dict[str, str] = field(default_factory=dict)         # vendor -> ISO time
     cases: dict[str, dict[str, Any]] = field(default_factory=dict)       # case id -> last decision
     runs: int = 0
+    seen: dict[str, dict[str, str]] = field(default_factory=dict)        # vendor -> id -> last seen in feed
 
 
 class Store:
@@ -58,12 +60,12 @@ class Store:
             return State()
         raw = json.loads(self.state_path.read_text(encoding="utf-8"))
         return State(raw.get("incidents", {}), raw.get("coverage_start", {}),
-                     raw.get("cases", {}), int(raw.get("runs", 0)))
+                     raw.get("cases", {}), int(raw.get("runs", 0)), raw.get("seen", {}))
 
     def save_state(self, state: State) -> None:
         write_json(self.state_path, {"incidents": state.incidents,
                                      "coverage_start": state.coverage_start,
-                                     "cases": state.cases, "runs": state.runs})
+                                     "cases": state.cases, "runs": state.runs, "seen": state.seen})
 
     def snapshot_path(self, vendor: str, incident_id: str, content_hash: str) -> Path:
         return self.root / "snapshots" / vendor / f"{incident_id}.{content_hash[:16]}.json"
@@ -127,6 +129,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         fetch: Callable[..., netpolicy.Fetched] = netpolicy.fetch,
         reader: Reader | None = None, reader_budget: int = 12,
         registry: tuple[registry_mod.Vendor, ...] | None = None,
+        trusted_keys: dict[str, str] | None = None,
         log: Callable[[str], None] = print) -> dict[str, Any]:
     started = time.monotonic()
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
@@ -137,11 +140,13 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
             raise tenant_mod.TenantError(f"vendor {subscription.vendor!r} is not in the registry")
     policy = netpolicy.Policy(registry_mod.allowed_hosts(tuple(vendors.values())))
     store = Store(data_dir)
-    book = ledger.Ledger(store.ledger_path, ledger.load_private_key())
+    book = ledger.Ledger(store.ledger_path, ledger.load_private_key(), trusted_keys)
     state = store.load_state()
     run_id = now.strftime("%Y%m%dT%H%M%SZ")
     stamp = iso(now)
-    counts = {"receipts": 0, "decisions": 0, "snapshots": 0, "vetoes": 0, "readings": 0}
+    counts = {"receipts": 0, "decisions": 0, "snapshots": 0, "vetoes": 0, "readings": 0,
+              "reading_failures": 0}
+    failed_in_a_row = 0
 
     def record(kind: str, body: dict[str, Any]) -> ledger.Receipt:
         counts["receipts"] += 1
@@ -202,8 +207,10 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         coverage: datetime | None = None
         if result is not None:
             skipped = len(result.skipped)
+            seen = state.seen.setdefault(vendor.id, {})
             for incident in result.incidents:
                 current[incident.id] = incident
+                seen[incident.id] = stamp
                 prior = held.get(incident.id)
                 if prior == incident.content_hash:
                     continue
@@ -226,10 +233,19 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         record("FEED", feed_body)
 
         # Incidents that have dropped off the feed's latest page are read back from our snapshots.
+        # An incident we can no longer see is frozen at the moment we last saw it. If it was
+        # still open then, it does not keep growing while we are not looking.
         incidents = list(current.values())
+        known_until: dict[str, datetime] = {}
+        last_seen = state.seen.get(vendor.id, {})
         for incident_id, content_hash in held.items():
             if incident_id not in current:
-                incidents.append(store.read_snapshot(vendor.id, incident_id, content_hash))
+                incident = store.read_snapshot(vendor.id, incident_id, content_hash)
+                incidents.append(incident)
+                if incident_id in last_seen:
+                    known_until[incident_id] = feeds.parse_time(last_seen[incident_id], "seen")
+                else:
+                    known_until[incident_id] = max([incident.created_at] + [u.at for u in incident.updates])
 
         # 3. The buyer's own logs, if any. A bad log is rejected whole.
         probes = None
@@ -240,12 +256,15 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                 veto("evidence", "LOG_REJECTED", str(bad), vendor=vendor.id)
 
         trustworthy = feed_ok and skipped == 0
-        built = cases.build(vendor, subscription, incidents, now, coverage, trustworthy)
+        built = cases.build(vendor, subscription, incidents, now, coverage, trustworthy,
+                            known_until=known_until)
         assessments = [cases.assess(case, vendor, clause, subscription, now, probes) for case in built]
 
         # 4. The model reads the vendor's narrative, only where it could still matter.
         narrative: cases.Narrative = {}
-        risky: set[str] = set()
+        risky: set[str] = set()       # the write-up blames a cause the SLA excludes
+        narrowed: set[str] = set()    # the write-up limits the incident to free-plan customers
+        unread: set[str] = set()      # the reader should have read this write-up and could not
         readings: dict[str, Any] = {}
         if reader is not None and clause.ok:
             wanted: dict[str, Incident] = {}
@@ -262,11 +281,19 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
             for incident in sorted(wanted.values(), key=lambda item: item.created_at, reverse=True):
                 if incident.created_at < horizon or incident.impact == "maintenance":
                     continue
-                if counts["readings"] >= reader_budget and not reader.cached(incident):
-                    continue
+                if not reader.cached(incident):
+                    # A failed call spends budget too, and a model that keeps failing is left alone.
+                    spent = counts["readings"] + counts["reading_failures"]
+                    if spent >= reader_budget or failed_in_a_row >= READER_GIVE_UP:
+                        unread.add(incident.id)
+                        continue
                 reading = reader.read(vendor, incident)
                 if reading is None:
+                    counts["reading_failures"] += 1
+                    failed_in_a_row += 1
+                    unread.add(incident.id)
                     continue
+                failed_in_a_row = 0
                 if reading.fresh:
                     counts["readings"] += 1
                     record("READING", reading.receipt)
@@ -278,12 +305,20 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                     narrative[incident.id] = reading.windows
                 if reading.exclusion_risk:
                     risky.add(incident.id)
-            if narrative or risky:
-                built = cases.build(vendor, subscription, incidents, now, coverage, trustworthy, narrative)
-                assessments = [
-                    cases.assess(case, vendor, clause, subscription, now, probes,
-                                 exclusion_risk=any(c.incident.id in risky for c in case.contributions))
-                    for case in built]
+                if reading.audience_risk:
+                    narrowed.add(incident.id)
+            built = cases.build(vendor, subscription, incidents, now, coverage, trustworthy, narrative,
+                                known_until=known_until)
+
+            def touches(case: cases.Case, ids: set[str]) -> bool:
+                # Only incidents whose status flags the case rests on can cast doubt on it.
+                return any(c.incident.id in ids for c in case.contributions if c.broad)
+
+            assessments = [
+                cases.assess(case, vendor, clause, subscription, now, probes,
+                             exclusion_risk=touches(case, risky), audience_risk=touches(case, narrowed),
+                             writeup_unread=touches(case, unread))
+                for case in built]
 
         outcomes.append(VendorOutcome(vendor, clause, feed_ok, feed_error, incidents, skipped,
                                       coverage, assessments, readings))
@@ -307,7 +342,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                 state.cases[case_id] = {"fingerprint": fingerprint, "seq": receipt.seq,
                                         "outcome": assessment.decision.outcome,
                                         "first_seq": last["first_seq"] if last else receipt.seq}
-            views.append(case_view(assessment, outcome, tenant, state.cases[case_id]))
+            views.append(case_view(assessment, outcome, tenant, state.cases[case_id], reader is not None))
     for case_id in sorted(set(state.cases) - live_ids):
         vendor_id = case_id.split("/", 1)[0]
         if any(o.vendor.id == vendor_id and o.feed_ok for o in outcomes):
@@ -345,7 +380,7 @@ def _reading_view(reading: Any, components: tuple[str, ...]) -> dict[str, Any] |
 
 
 def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tenant_mod.Tenant,
-              last: dict[str, Any]) -> dict[str, Any]:
+              last: dict[str, Any], model_on: bool = False) -> dict[str, Any]:
     case, decision, facts, vendor = assessment.case, assessment.decision, assessment.facts, outcome.vendor
     relied = ["commitment", "period", "deadline"]
     if case.scope_quote:
@@ -391,6 +426,7 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
         "sla_url": vendor.sla_url, "quotes": quotes,
         "evidence_request": clerk.evidence_request(assessment, vendor),
         "claim_draft": clerk.claim_draft(assessment, vendor, tenant.name, sample),
+        "before_filing": clerk.before_filing(assessment, vendor, model_on),
         "sample": sample,
         "customer_windows": _pairs(assessment.customer_windows),
         "unwatched_windows": _pairs(assessment.unwatched),
@@ -404,6 +440,7 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
             "narrative_min": sla.fmt_minutes(bounds.total_seconds(list(c.narrative))),
             "strict": _pairs(c.strict), "broad": _pairs(c.broad), "narrative": _pairs(c.narrative),
             "hash": c.incident.content_hash,
+            "own_deadline": iso(c.own_deadline) if c.own_deadline else None, "expired": c.expired,
             "reading": _reading_view(outcome.readings.get(c.incident.id), c.components),
         } for c in case.contributions],
         "receipt": last["seq"], "first_receipt": last["first_seq"],
