@@ -42,6 +42,12 @@ REASONS = {
     "CUSTOMER_EVIDENCE_BELOW_THRESHOLD": "Your logs show less downtime than the allowance.",
     "LOG_GAP": "Your logs do not cover every window the vendor flagged. "
                "The time they missed could still add up to a breach.",
+    "AUDIENCE_RISK": "The vendor's write-up says an incident in this case hit a plan or "
+                     "group of customers that may not include you.",
+    "WRITEUP_UNREAD": "The vendor's write-up for an incident in this case could not be read this run, "
+                      "so its stated cause and audience are unchecked.",
+    "NOTICE_REQUIRED": "The SLA also sets a notice step with its own time limit. "
+                       "Confirm you met it before filing.",
     "CUSTOMER_LOGS_REQUIRED": "The SLA says you must supply your own log files.",
     "BREACH_ONLY_AT_UPPER_BOUND": "A breach exists only if degraded minutes count; your logs decide.",
     "EXCLUSION_RISK": "The vendor's own text points at a cause the SLA excludes.",
@@ -75,11 +81,14 @@ class CaseFacts:
     now: datetime
     exclusion_risk: bool = False    # (model) a verified quote blames an excluded cause
     customer_unwatched_s: int = 0   # flagged seconds the buyer's log did not watch
+    audience_risk: bool = False     # (model) a verified quote limits the incident to another audience
+    writeup_unread: bool = False    # the reader is on and failed to read an incident in this case
+    notice_required: bool = False   # the registry pins a notice sentence for this vendor
 
     def without_model(self) -> "CaseFacts":
         """The same case as if the model had said nothing."""
         return replace(self, upper_s=self.broad_s, customer_upper_s=self.customer_s,
-                       exclusion_risk=False)
+                       exclusion_risk=False, audience_risk=False)
 
 
 @dataclass(frozen=True)
@@ -145,7 +154,7 @@ def decide(facts: CaseFacts) -> Decision:
         if not facts.history_complete:
             return done(REFUSED, "INCOMPLETE_HISTORY")
         return done(REFUSED, "BELOW_THRESHOLD")
-    if facts.deadline is not None and facts.now > facts.deadline:
+    if facts.deadline is not None and facts.now >= facts.deadline:
         return done(REFUSED, "DEADLINE_PASSED")
     if facts.plan_declared is not None and facts.plan_declared != facts.plan_required:
         return done(REFUSED, "PLAN_NOT_COVERED")
@@ -155,15 +164,21 @@ def decide(facts: CaseFacts) -> Decision:
         return done(EVIDENCE_REQUEST, "PLAN_UNKNOWN")
 
     if sla.breaches(period, facts.commitment, defensible):
+        # Anything that casts doubt sends the case to a person. Doubt can only block.
         if facts.exclusion_risk:
             return done(EVIDENCE_REQUEST, "EXCLUSION_RISK")
-        basis = "CUSTOMER_EVIDENCE_CONFIRMS" if facts.customer_s is not None else "ADMITTED_BREACH"
+        if facts.audience_risk:
+            return done(EVIDENCE_REQUEST, "AUDIENCE_RISK")
+        if facts.writeup_unread:
+            return done(EVIDENCE_REQUEST, "WRITEUP_UNREAD")
+        basis = ["CUSTOMER_EVIDENCE_CONFIRMS" if facts.customer_s is not None else "ADMITTED_BREACH"]
+        tail = ["NOTICE_REQUIRED"] if facts.notice_required else []
         if facts.credit_model == "formula":
-            return done(CLAIM_READY, basis, "FORMULA_CREDIT")
+            return done(CLAIM_READY, *basis, "FORMULA_CREDIT", *tail)
         tier = sla.tier_for(facts.tiers, up_def)
         if tier is None:
-            return done(CLAIM_READY, basis, "TIER_GAP")
-        return done(CLAIM_READY, basis, credit=tier.credit_pct)
+            return done(CLAIM_READY, *basis, "TIER_GAP", *tail)
+        return done(CLAIM_READY, *basis, *tail, credit=tier.credit_pct)
     if facts.customer_s is not None:
         # A log that was not looking is not evidence of uptime.
         possible = min(defensible + facts.customer_unwatched_s, broad_s)

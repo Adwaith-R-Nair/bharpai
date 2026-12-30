@@ -131,15 +131,17 @@ class SafetyPropertyTest(unittest.TestCase):
                 now=at("2027-02-01T00:00:00Z") if late else at("2027-01-05T00:00:00Z"))
             baseline = gate.decide(code_facts).outcome
             claims += baseline == gate.CLAIM_READY
-            for widen, extra_customer, risk in itertools.product((0, 500, 900000), (0, 500, 900000),
-                                                                 (False, True)):
+            for widen, extra_customer, risk, audience in itertools.product(
+                    (0, 500, 900000), (0, 500, 900000), (False, True), (False, True)):
                 with_model = replace(
                     code_facts, upper_s=code_facts.broad_s + widen, exclusion_risk=risk,
+                    audience_risk=audience,
                     customer_upper_s=None if customer is None else customer + extra_customer)
                 checked += 1
+                self.assertEqual(with_model.without_model(), code_facts)
                 if gate.decide(with_model).outcome == gate.CLAIM_READY:
                     self.assertEqual(baseline, gate.CLAIM_READY, with_model)
-        self.assertEqual(checked, 311040)   # the figure quoted in the README
+        self.assertEqual(checked, 622080)   # the figure quoted in the README
         self.assertGreater(claims, 0)   # the grid does contain real claims, so the test has teeth
 
     def test_without_model_strips_exactly_the_model_fields(self):
