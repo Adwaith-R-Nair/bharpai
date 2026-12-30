@@ -8,7 +8,8 @@ const OUTCOME_WORDS = {
   EVIDENCE_REQUEST: "Evidence needed",
   REFUSED: "Refused",
 };
-const state = { summary: null, cases: [], ledger: [], keys: {}, outcome: "", vendor: "", open: "" };
+const state = { summary: null, cases: [], ledger: [], keys: {}, outcome: "", vendor: "", open: "",
+  base: "data", buyers: [], buyer: "" };
 
 // ---------------------------------------------------------------- small helpers
 
@@ -68,14 +69,19 @@ async function verifyLedger(receipts, trusted) {
   // Same rule as `python -m bharpai verify`: hash = sha256(prev + "\n" + payload),
   // signature = Ed25519 over the 32 raw hash bytes, every receipt linked to the one before.
   const encoder = new TextEncoder();
+  if (!receipts.length) return { ok: false, at: 0, why: "the ledger holds no receipts" };
+  if (!Object.keys(trusted).length) return { ok: false, at: 0, why: "no public key is published to check against" };
   let signatures = true;
   const keys = {};
-  try {
-    for (const [id, publicKey] of Object.entries(trusted)) {
+  for (const [id, publicKey] of Object.entries(trusted)) {
+    try {
       keys[id] = await crypto.subtle.importKey("raw", fromB64(publicKey), { name: "Ed25519" }, false, ["verify"]);
+    } catch (err) {
+      // Only a browser with no Ed25519 at all may skip signatures, and the page says so.
+      // A key that will not load for any other reason is a failure, not a pass.
+      if (err && err.name === "NotSupportedError") { signatures = false; break; }
+      return { ok: false, at: 0, why: `published key ${id} cannot be read` };
     }
-  } catch (err) {
-    signatures = false;
   }
   let prev = "0".repeat(64);
   for (let i = 0; i < receipts.length; i += 1) {
@@ -87,12 +93,40 @@ async function verifyLedger(receipts, trusted) {
     if (signatures) {
       const key = keys[r.key];
       if (!key) return { ok: false, at: i + 1, why: "it is signed by a key this project does not publish" };
-      const good = await crypto.subtle.verify({ name: "Ed25519" }, key, fromB64(r.sig), fromHex(r.hash));
+      let good = false;
+      try {
+        good = await crypto.subtle.verify({ name: "Ed25519" }, key, fromB64(r.sig), fromHex(r.hash));
+      } catch (err) {
+        good = false;
+      }
       if (!good) return { ok: false, at: i + 1, why: "its signature is not valid" };
     }
     prev = r.hash;
   }
   return { ok: true, count: receipts.length, signatures, head: prev };
+}
+
+function crossCheck(receipts, result) {
+  // The chain shows nothing was changed. These checks tie the rest of the page to it:
+  // the ledger ends where the run summary says, and every outcome shown is the one signed.
+  const recorded = state.summary.ledger || {};
+  if (recorded.receipts !== result.count || recorded.head !== result.head) {
+    return `the ledger ends at receipt ${result.count}, but the run summary names receipt ${recorded.receipts}`;
+  }
+  const signed = {};
+  for (const receipt of receipts) {
+    if (!receipt.payload.includes('"kind":"DECISION"')) continue;
+    const payload = JSON.parse(receipt.payload);
+    if (payload.kind === "DECISION") signed[payload.body.case] = { seq: receipt.seq, outcome: payload.body.outcome };
+  }
+  for (const c of state.cases) {
+    const last = signed[c.id];
+    if (!last) return `case ${c.id} is on the page but has no signed decision`;
+    if (last.outcome !== c.outcome || last.seq !== c.receipt) {
+      return `case ${c.id} is shown as ${c.outcome}, but receipt ${last.seq} signed ${last.outcome}`;
+    }
+  }
+  return "";
 }
 
 async function runVerification(receipts, note) {
@@ -101,15 +135,22 @@ async function runVerification(receipts, note) {
   status.textContent = "Checking the ledger in your browser.";
   const started = performance.now();
   const result = await verifyLedger(receipts, state.keys);
+  const mismatch = result.ok ? crossCheck(receipts, result) : "";
   const ms = Math.round(performance.now() - started);
-  if (result.ok) {
+  if (result.ok && !mismatch) {
     status.dataset.state = "ok";
+    const tied = "Every outcome on this page matches its signed receipt.";
     status.textContent = result.signatures
-      ? `All ${result.count} receipts link up and carry a valid Ed25519 signature. Checked in your browser in ${ms} ms.`
-      : `All ${result.count} receipts link up. Your browser cannot check Ed25519 signatures, so run the verify command for those.`;
+      ? `All ${result.count} receipts link up and carry a valid Ed25519 signature. ${tied} Checked in your browser in ${ms} ms.`
+      : `All ${result.count} receipts link up. ${tied} Your browser cannot check Ed25519 signatures, so run the verify command for those.`;
+  } else if (result.ok) {
+    status.dataset.state = "bad";
+    status.textContent = `The receipts link up, but ${mismatch}.`;
   } else {
     status.dataset.state = "bad";
-    status.textContent = `${note || "Ledger broken."} Receipt ${result.at} fails: ${result.why}.`;
+    status.textContent = result.at
+      ? `${note || "Ledger broken."} Receipt ${result.at} fails: ${result.why}.`
+      : `Ledger not verified: ${result.why}.`;
   }
 }
 
@@ -146,24 +187,46 @@ function renderSentence() {
   $("who").textContent = `Buyer profile: ${summary.tenant.name}. ${summary.tenant.note}`;
 }
 
+function renderBuyers() {
+  const box = $("buyers");
+  if (state.buyers.length < 2) { box.hidden = true; return; }
+  box.hidden = false;
+  box.replaceChildren(h("span", { class: "buyers-label", text: "Show the run for" }),
+    ...state.buyers.map((buyer) => h("a", {
+      href: buyer.id ? `?buyer=${encodeURIComponent(buyer.id)}` : location.pathname,
+      "aria-current": String(buyer.id === state.buyer),
+      text: buyer.sample ? `${buyer.name} (logs written by a script)` : `${buyer.name} (no logs)`,
+    })));
+  const raw = $("raw-ledger");
+  if (raw && state.buyer) raw.href = `https://github.com/Adwaith-R-Nair/bharpai/tree/ledger/${encodeURIComponent(state.buyer)}`;
+}
+
 function renderProof() {
   const { summary } = state;
   const late = Date.now() - new Date(summary.generated_at).getTime() > 3 * 3600 * 1000;
-  $("last-run").textContent = `${ago(summary.generated_at)}, at ${utc(summary.generated_at)}. `
-    + `${plural(summary.runs_total, "run", "runs")} so far, none started by a person pressing a button here.`
+  const last = summary.runs[summary.runs.length - 1] || {};
+  const starters = { schedule: "the half-hourly schedule", push: "a code push", workflow_dispatch: "a manual start",
+    local: "a local command" };
+  const byWhat = {};
+  for (const run of summary.runs) byWhat[run.trigger] = (byWhat[run.trigger] || 0) + 1;
+  const mix = Object.entries(byWhat).map(([trigger, n]) => `${n} by ${starters[trigger] || trigger || "an unknown trigger"}`).join(", ");
+  $("last-run").textContent = `${ago(summary.generated_at)}, at ${utc(summary.generated_at)}, started by `
+    + `${starters[last.trigger] || last.trigger || "an unknown trigger"}. It took ${((last.duration_ms || 0) / 1000).toFixed(1)} s `
+    + `and wrote ${plural(last.receipts || 0, "receipt", "receipts")}. `
+    + `Of the last ${plural(summary.runs.length, "run", "runs")}: ${mix}.`
     + (late ? " The schedule is running late." : "");
   const ticks = $("ticks");
   const peak = Math.max(...summary.runs.map((run) => run.receipts), 1);
   ticks.replaceChildren(...summary.runs.map((run) => {
-    const tick = h("i", { title: `${utc(run.ts)}: ${run.receipts} receipts, ${run.decisions} decisions changed`,
+    const tick = h("i", { title: `${utc(run.ts)}, ${run.trigger || "unknown trigger"}: ${run.receipts} receipts, ${run.decisions} decisions changed`,
       class: run.decisions ? "changed" : "" });
     tick.style.height = `${Math.max(14, Math.round(100 * Math.sqrt(run.receipts / peak)))}%`;
     return tick;
   }));
   const model = summary.model || {};
   $("model-status").textContent = model.enabled
-    ? `${model.name} has read ${plural(model.readings_total, "incident write-up", "incident write-ups")} and proposed time windows. Code accepted ${model.windows_accepted} and vetoed ${model.windows_vetoed}. A model window can widen an upper bound. It cannot create a claim.`
-    : "This run used no model. Outcomes come from code alone. When a model is on, it only reads vendor write-ups and proposes time windows, and it cannot create a claim.";
+    ? `${model.name} has read ${plural(model.readings_total, "incident write-up", "incident write-ups")} and proposed time windows. Code accepted ${model.windows_accepted} and vetoed ${model.windows_vetoed}. In the last run it was called ${plural(model.calls || 0, "time", "times")} and failed ${model.failures || 0}. What it reads can widen an upper bound or hold a claim back. It cannot create a claim.`
+    : "This run used no model. Outcomes come from code alone. When a model is on, it reads vendor write-ups. What it reads can widen an upper bound or hold a claim back. It cannot create a claim.";
 }
 
 // ---------------------------------------------------------------- register
@@ -261,6 +324,10 @@ function openCase(id, userAction) {
   if (c.claim_draft) {
     parts.push(h("h4", { text: "Draft claim, for a person to review and send" }), h("pre", { text: c.claim_draft }));
   }
+  if (c.before_filing && c.before_filing.length) {
+    parts.push(h("h4", { text: "Before you file" }),
+      h("ul", null, c.before_filing.map((line) => h("li", { text: line }))));
+  }
 
   parts.push(h("h4", { text: "SLA sentences this rests on" }),
     c.quotes.length ? c.quotes.map((q) => h("blockquote", null,
@@ -285,7 +352,7 @@ function openCase(id, userAction) {
       h("thead", null, h("tr", null, h("th", { text: "Incident" }), h("th", { class: "num", text: "Major outage" }), h("th", { class: "num", text: "Not operational" }))),
       h("tbody", null, c.incidents.map((i) => h("tr", null,
         h("td", null, safeLink(i.link, i.name),
-          h("span", { class: "small", text: `${utc(i.start)}${i.end ? "" : ", still open"}. ${i.components.slice(0, 4).join(", ")}${i.components.length > 4 ? ` and ${i.components.length - 4} more` : ""}${i.has_timeline ? "" : ". No component timeline, whole span counted as upper bound only"}` })),
+          h("span", { class: "small", text: `${utc(i.start)}${i.end ? "" : ", still open"}. ${i.components.slice(0, 4).join(", ")}${i.components.length > 4 ? ` and ${i.components.length - 4} more` : ""}${i.has_timeline ? "" : ". No component timeline, whole span counted as upper bound only"}${i.expired ? `. Past its own deadline of ${utc(i.own_deadline)}, so left out of the totals` : ""}` })),
         h("td", { class: "num", text: minutesText(i.strict_min) }),
         h("td", { class: "num", text: minutesText(i.broad_min) }))))));
 
@@ -310,7 +377,7 @@ function openCase(id, userAction) {
     }
     const vetoed = read.reduce((sum, i) => sum + i.reading.vetoed, 0);
     parts.push(h("h4", { text: "What the vendor's write-ups add" }),
-      h("p", { class: "note", text: `A model read ${plural(read.length, "write-up", "write-ups")} for this case and proposed time windows. Code kept only those whose quoted words are in the vendor's text and contain the clock times used${vetoed ? `, and threw out ${vetoed}` : ""}. These windows widen the upper bound. They cannot create a claim.` }),
+      h("p", { class: "note", text: `A model read ${plural(read.length, "write-up", "write-ups")} for this case and proposed time windows. Code kept only those whose quoted words are in the vendor's text and contain the clock times used${vetoed ? `, and threw out ${vetoed}` : ""}. These windows widen the upper bound. A stated outside cause or a free-plan-only audience holds a claim back. Nothing here can create a claim.` }),
       blocks.length ? blocks : h("p", { class: "note", text: "The write-ups state no window with clock times beyond what the status flags already show." }));
   }
 
@@ -360,10 +427,25 @@ async function getJson(path) {
   return reply.json();
 }
 
+async function pickBuyer() {
+  // The folder to read comes from a list this site ships, never straight from the address bar.
+  try {
+    const listed = await getJson("data/buyers.json");
+    state.buyers = listed.buyers.filter((b) => b.path === "data" || /^buyers\/[a-z][a-z0-9-]{0,30}$/.test(b.path));
+  } catch (err) {
+    state.buyers = [];
+  }
+  const asked = new URLSearchParams(location.search).get("buyer") || "";
+  const found = state.buyers.find((b) => b.id === asked);
+  state.buyer = found ? found.id : "";
+  state.base = found ? found.path : "data";
+}
+
 async function start() {
+  await pickBuyer();
   try {
     const [summary, cases, keys] = await Promise.all([
-      getJson("data/summary.json"), getJson("data/cases.json"), getJson("data/keys.json")]);
+      getJson(`${state.base}/summary.json`), getJson(`${state.base}/cases.json`), getJson(`${state.base}/keys.json`)]);
     state.summary = summary;
     state.cases = cases.cases;
     for (const key of keys.keys) state.keys[key.id] = key.public;
@@ -372,6 +454,7 @@ async function start() {
     $("verify-status").textContent = String(err.message || err);
     return;
   }
+  renderBuyers();
   renderSentence();
   renderProof();
   renderVendors();
@@ -381,7 +464,8 @@ async function start() {
   if (first) openCase(first.id, false);
 
   try {
-    const reply = await fetch("data/ledger.jsonl", { cache: "no-store" });
+    const reply = await fetch(`${state.base}/ledger.jsonl`, { cache: "no-store" });
+    if (!reply.ok) throw new Error(`ledger.jsonl returned ${reply.status}`);
     const text = await reply.text();
     state.ledger = text.split("\n").filter(Boolean).map((line) => JSON.parse(line));
     if (state.open) openCase(state.open, false);

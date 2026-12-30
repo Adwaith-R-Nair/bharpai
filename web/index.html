@@ -18,7 +18,7 @@
   <nav class="mast-links" aria-label="Project">
     <a href="https://github.com/Adwaith-R-Nair/bharpai">Source</a>
     <a href="https://github.com/Adwaith-R-Nair/bharpai#how-it-works">How it works</a>
-    <a href="https://github.com/Adwaith-R-Nair/bharpai/tree/ledger/data">Raw ledger</a>
+    <a id="raw-ledger" href="https://github.com/Adwaith-R-Nair/bharpai/tree/ledger/data">Raw ledger</a>
   </nav>
 </header>
 
@@ -28,6 +28,7 @@
       which service credits you can defend, which need your logs, and which to drop.</p>
     <p class="sentence" id="sentence">Reading the latest run.</p>
     <p class="who" id="who"></p>
+    <p class="buyers" id="buyers" hidden></p>
   </section>
 
   <section class="proof" aria-label="Proof that this runs unattended">
@@ -80,14 +81,15 @@
       <li>It does not say a vendor "breached". A status page is the vendor's own admission, which is a floor, not a measurement of your service.</li>
       <li>It does not turn credit percentages into money. It never sees your bill.</li>
       <li>It does not let the model decide. The model reads text and proposes time windows. Code checks every quote and picks every outcome.</li>
-      <li>The buyer on this page is an example profile with no logs. Vendor data is real and read live.</li>
+      <li>It does not know your billing dates. Months here are calendar months in UTC, and a deadline is the earliest date the SLA's wording allows.</li>
+      <li>The buyers on this page are made up. Where a buyer has logs, a script wrote them and every case that uses them says so. Vendor data is real and read live.</li>
     </ul>
   </section>
 </main>
 
 <footer>
   <p>Built for the Zyrelyx Global AI Hackathon, December 2026, by Adwaith R Nair. MIT licence.
-    The page is static. It reads three files the scheduled run committed and makes no other request.</p>
+    The page is static. It reads only files the scheduled run committed and makes no other request.</p>
 </footer>
 
 <script src="app.js"></script>
