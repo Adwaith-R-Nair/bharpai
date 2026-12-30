@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Some customers",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "p99730j8ttvg",
+ "incident_hash": "8b90575954c95dfa5e4fa74efc0389b18ddcc1158ea754fdda95dc17456f7c1a",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

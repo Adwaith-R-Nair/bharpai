@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "requests to buckets in Eastern North America (ENAM)",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "j1mkfnyzehvm",
+ "incident_hash": "c8dc978c160771124dd663e65206072f8a1c9e6a806fac859d2fc562864085bc",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}

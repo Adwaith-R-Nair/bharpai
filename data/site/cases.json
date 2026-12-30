@@ -232,7 +232,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-09T21:13:19Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-09T21:13:19Z",
      "strict": [],
      "strict_min": "0.0"
@@ -419,7 +426,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-16T16:20:39Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Magic Transit customers with Advanced TCP Protection enabled",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 1,
+      "windows": []
+     },
      "start": "2026-12-16T16:20:39Z",
      "strict": [],
      "strict_min": "0.0"
@@ -492,10 +506,32 @@
      "impact": "none",
      "link": "https://www.cloudflarestatus.com/incidents/k05f87xs977v",
      "name": "AI Gateway TypeSafe Jev models returning 503 errors",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-12-23T17:38:00Z",
+       "2026-12-23T18:08:00Z"
+      ]
+     ],
+     "narrative_min": "30.0",
      "own_deadline": "2027-01-23T17:38:00Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Requests using a customer's own TypeSafe API key (BYOK) and requests to other providers were not affected by this issue.",
+      "cause": "vendor",
+      "cause_quote": "The issue was on Cloudflare's side",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-23T18:08:00Z",
+        "end_quote": "and 18:08 UTC on December 23, 2026, requests to TypeSafe Jev models through AI Gateway unified billing returned 503 errors.",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "unavailable",
+        "start": "2026-12-23T17:38:00Z",
+        "start_quote": "Between 17:38"
+       }
+      ]
+     },
      "start": "2026-12-23T17:38:00Z",
      "strict": [],
      "strict_min": "0.0"
@@ -600,7 +636,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 485,
+   "receipt": 511,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -655,7 +691,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-05T15:58:01Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-05T15:58:01Z",
      "strict": [],
      "strict_min": "0.0"
@@ -682,7 +725,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-05T21:28:34Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for buckets in Western North America",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-05T21:28:34Z",
      "strict": [],
      "strict_min": "0.0"
@@ -709,7 +759,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-06T19:09:01Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "requests to R2 in Tel Aviv region",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-06T19:09:01Z",
      "strict": [],
      "strict_min": "0.0"
@@ -736,7 +793,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-07T18:20:38Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-07T18:20:38Z",
      "strict": [],
      "strict_min": "0.0"
@@ -763,7 +827,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-11T16:15:03Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "requests to buckets in Eastern North America (ENAM)",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-11T16:15:03Z",
      "strict": [],
      "strict_min": "0.0"
@@ -790,7 +861,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-16T18:10:34Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some customers",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-16T18:10:34Z",
      "strict": [],
      "strict_min": "0.0"
@@ -910,7 +988,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 486,
+   "receipt": 512,
    "sample": false,
    "scope": "R2",
    "seconds": {
@@ -936,7 +1014,7 @@
    "evidence_request": [
     "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
     "  2026-12-07T16:12:55Z to 2026-12-07T18:06:01Z",
-    "  2026-12-10T14:57:27Z to 2026-12-11T01:06:19Z",
+    "  2026-12-10T14:13:00Z to 2026-12-11T01:06:19Z",
     "  2026-12-14T08:15:41Z to 2026-12-14T08:50:14Z",
     "  2026-12-17T12:29:27Z to 2026-12-18T17:12:41Z",
     "  2026-12-19T19:35:20Z to 2026-12-20T15:53:47Z",
@@ -947,7 +1025,7 @@
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 177,
-   "headline": "Cloudflare admits up to 4052.3 minutes against an allowance of 0.0. The SLA needs your own logs to turn that into a claim.",
+   "headline": "Cloudflare admits up to 4096.7 minutes against an allowance of 0.0. The SLA needs your own logs to turn that into a claim.",
    "history_complete": false,
    "id": "cloudflare/content-serving/2026-12",
    "incidents": [
@@ -973,7 +1051,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-07T16:12:55Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "subset of Cloudflare Network Interconnects in Paris, FR.",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 1,
+      "windows": []
+     },
      "start": "2026-12-07T16:12:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1000,10 +1085,50 @@
      "impact": "minor",
      "link": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq",
      "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-12-10T14:13:00Z",
+       "2026-12-10T15:40:00Z"
+      ]
+     ],
+     "narrative_min": "87.0",
      "own_deadline": "2027-01-10T14:57:27Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-12-10T15:40:00Z",
+        "end_quote": "15:40 UTC on December 10, 2026",
+        "proposed_service": "Beirut, Lebanon - (BEY)",
+        "service": "Beirut, Lebanon - (BEY)",
+        "severity": "degraded",
+        "start": "2026-12-10T14:13:00Z",
+        "start_quote": "between 14:13"
+       },
+       {
+        "end": "2026-12-10T15:40:00Z",
+        "end_quote": "15:40 UTC on December 10, 2026",
+        "proposed_service": "Luanda, Angola - (LAD)",
+        "service": "Luanda, Angola - (LAD)",
+        "severity": "degraded",
+        "start": "2026-12-10T14:13:00Z",
+        "start_quote": "between 14:13"
+       },
+       {
+        "end": "2026-12-10T15:40:00Z",
+        "end_quote": "15:40 UTC on December 10, 2026",
+        "proposed_service": "Lagos, Nigeria - (LOS)",
+        "service": "Lagos, Nigeria - (LOS)",
+        "severity": "degraded",
+        "start": "2026-12-10T14:13:00Z",
+        "start_quote": "between 14:13"
+       }
+      ]
+     },
      "start": "2026-12-10T14:57:27Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1031,7 +1156,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-14T08:15:41Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-14T08:15:41Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1058,7 +1190,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-17T12:29:27Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "affecting parts of the Asia Pacific region",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-17T12:29:27Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1085,7 +1224,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-17T17:15:05Z",
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "a small share of requests may take 2–10 seconds to start responding.",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 1,
+      "windows": []
+     },
      "start": "2026-12-17T17:15:05Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1113,7 +1259,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-18T06:34:29Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-18T06:34:29Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1140,7 +1293,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": "2027-01-19T19:35:20Z",
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-19T19:35:20Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1223,9 +1383,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "4052.3",
+    "upper_min": "4096.7",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "90.9221"
+    "uptime_at_upper_pct": "90.8226"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -1279,7 +1439,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 487,
+   "receipt": 513,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -1288,7 +1448,7 @@
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 243140
+    "upper": 245807
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
    "unwatched_windows": [],
@@ -1523,7 +1683,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some customers",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-27T17:09:16Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3935,10 +4102,10 @@
      "broad": [
       [
        "2026-12-30T12:13:09Z",
-       "2026-12-30T15:19:19Z"
+       "2026-12-30T15:24:25Z"
       ]
      ],
-     "broad_min": "186.1",
+     "broad_min": "191.2",
      "components": [
       "Actions"
      ],
@@ -3961,16 +4128,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "957.1",
+    "broad_min": "962.2",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "216.4",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "957.1",
+    "upper_min": "962.2",
     "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.2775"
+    "uptime_at_upper_pct": "99.2736"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -3989,16 +4156,16 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 488,
+   "receipt": 514,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
-    "broad": 57427,
+    "broad": 57733,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 57427
+    "upper": 57733
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
@@ -5608,6 +5775,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T15:19:19Z",
- "run": "20261230T151919Z"
+ "generated_at": "2026-12-30T15:24:25Z",
+ "run": "20261230T152425Z"
 }

@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "requests to R2 in Tel Aviv region",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "o8s8o1hjhjmi",
+ "incident_hash": "059000cf0c70166b554ed2bd08de5ca0253bf8b693e775effeb9b73718caa63a",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "cloudflare",
+ "vetoed": 0
+}
