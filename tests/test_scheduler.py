@@ -3,6 +3,9 @@ hours, so each run arms a timer workflow that starts the next one. These tests h
 pieces that keep that chain honest and keep it from running away."""
 
 import os
+import subprocess
+import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -43,6 +46,33 @@ class WorkflowTest(unittest.TestCase):
         arm = WATCH.split("- name: Arm the timer for the next run", 1)[1]
         self.assertIn("if: always()", arm.split("run:", 1)[0])
         self.assertIn("gh workflow run tick.yml", arm)
+
+    def test_a_replay_difference_is_loud_and_costs_no_receipt(self):
+        order = [WATCH.index(name) for name in (
+            "- name: Commit the receipts", "- name: Work every decision out again", "- name: Assemble the static site",
+            "- name: Arm the timer for the next run", "- name: Fail the run if a decision did not come out as signed")]
+        self.assertEqual(order, sorted(order))
+        step = WATCH[order[1]:order[2]]
+        self.assertIn("continue-on-error: true", step)
+        self.assertIn("timeout-minutes: 3", step)
+        self.assertIn("if: always() && steps.replay.outcome == 'failure'", WATCH[order[4]:])
+        script = textwrap.dedent(step.split("run: |\n", 1)[1])
+        for codes, want, word in (({"data": 0, "sample": 0}, 0, ""), ({"data": 1, "sample": 0}, 1, "::error"),
+                                  ({"data": 0, "sample": 1}, 1, "::error"), ({"data": 2, "sample": 2}, 0, "::warning"),
+                                  ({"data": 2, "sample": 1}, 1, "::error")):
+            with tempfile.TemporaryDirectory() as folder:
+                fake = Path(folder, "python")
+                fake.write_text("#!/bin/sh\ncase \"$*\" in\n" + "".join(
+                    f"  *'--data _ledger/{buyer} '*) echo report {buyer}; exit {code};;\n"
+                    for buyer, code in codes.items()) + "esac\n")
+                fake.chmod(0o755)
+                done = subprocess.run(["bash", "-e", "-c", script], cwd=folder, capture_output=True, text=True, env={
+                    "PATH": f"{folder}:{os.environ['PATH']}", "BUYERS": "data sample",
+                    "GITHUB_STEP_SUMMARY": str(Path(folder, "summary.md"))})
+                self.assertEqual(done.returncode, want, (codes, done.stderr))
+                self.assertIn(word, done.stdout)
+                self.assertEqual("::" in done.stdout, bool(word))
+                self.assertIn("report sample", Path(folder, "summary.md").read_text())   # both are always tried
 
     def test_the_timer_waits_without_a_runner_and_there_is_only_one(self):
         nxt = TICK.split("\n  next:", 1)[1].split("\n  backstop:", 1)[0]
