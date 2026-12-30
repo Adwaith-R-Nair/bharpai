@@ -131,7 +131,7 @@ This table is the only place that says what works. A row says "run" only after t
 | Dashboard | run: live at the address above |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10) |
 | GitHub | quarantined: its SLA document address returned HTTP 500 on every try, so nothing is pinned and every GitHub case is refused |
-| Model reading of write-ups | run locally and scored, see below. In the scheduled run it is on only once the repository has a `GEMINI_API_KEY` secret; the dashboard says which |
+| Model reading of write-ups | run locally and scored, see below. In the scheduled run it is on only once the repository has a `GEMINI_API_KEY` secret; the dashboard says which. The dashboard also shows what code refused in the scored run, from the stored answers |
 | Buyer log path (ready to file) | run: the scheduled run also decides for a second, made-up buyer (`tenants/sample.toml`) whose logs were written by `tenants/make_sample_logs.py`. Its one ready-to-file case is marked as sample data on the page, in the receipt and in the draft. No real buyer log has been through it |
 | Outside review | run twice: Codex CLI and Gemini CLI on a clean copy, 30 Dec 2026. Findings and fixes in `docs/ATTACKS.md`, tests in `tests/test_review.py` and `tests/test_review3.py` |
 | Log preview on the page | run: checked in a browser. `tests/test_logcheck.py` runs the page's rule and the agent's rule on 300 made-up logs and requires the same seconds (it needs Node.js and is skipped without it) |
@@ -153,6 +153,8 @@ The model is used in one place: reading a vendor's write-up for time windows. Th
 The code checks removed all 4 raw proposals that matched no label and removed nothing that was labelled. The 4 misses are all second windows inside incidents where the main window was found.
 
 After each outside review the quote checks were made stricter. Re-scoring the same stored answers gives the same table, row for row, both times (`eval/report_after_review.json`, `eval/report_after_round3.json`). Those are not unseen numbers. Each re-score caught one mistake in a new check: a rule that threw out a correct window was fixed the first time, and one that threw out three was taken out the second time.
+
+The dashboard shows the five proposals the code refused in that run, each with the model's own quotes and the reason. A script builds that panel from the stored answers (`eval/run_eval.py refused`), and `tests/test_heldout_view.py` fails if the two drift apart.
 
 This is a small test: one run, 32 labelled windows, a model as labeller. The method, every failure and the limits are in [`eval/RESULTS.md`](eval/RESULTS.md). To re-score it yourself with no key and no network:
 

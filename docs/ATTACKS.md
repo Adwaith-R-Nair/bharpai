@@ -168,7 +168,10 @@ Codex pointed out that the made-up Vercel log failed between 20:25 and 20:50 on 
 - "Notice quoted on the draft": the notice clause is on the checklist beside the draft.
 - "Minutes the status flags alone do not show" in the results was too narrow a name for the baseline. It is renamed.
 
+### Done because the reviewer asked
+
+- Codex pointed out that the public run has no model key, so a visitor never sees a veto. The page now shows the five proposals code refused on the held-out answers, each with the model's own quotes and the reason. A script builds the panel from the stored answers and a test keeps the two in step. The public run itself still reads no write-ups until the repository has a `GEMINI_API_KEY` secret.
+
 ### Not done
 
-- Showing a stored veto on the page beside its raw answer, while the public run has no model key. The public run still reads no write-ups until the repository has a `GEMINI_API_KEY` secret.
 - A check that a claim's minutes do not come after a recovery the vendor stated in words. The checklist covers the "monitoring" status only.
