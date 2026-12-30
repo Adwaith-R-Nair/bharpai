@@ -90,18 +90,22 @@ def nearest(quote: str, page: str) -> str:
 
 
 def _quoted(check: Check, page: str) -> bool:
-    """Every quote must be there, short enough to pin, and on the page word for word."""
+    """Every quote must be there, short enough to pin, and on the page word for word. A quote that is
+    only too long is refused, but the other checks still run, so the model hears every fault at once."""
+    readable = True
     if not check.quotes or not all(check.quotes):
         check.refuse("NO_QUOTE", "give the sentence from the page that says this")
         return False
     for quote in check.quotes:
         if len(quote) > MAX_QUOTE:
-            check.refuse("QUOTE_TOO_LONG", f"{len(quote)} characters; copy at most {MAX_QUOTE}")
-        elif on_page(quote, page) < 0:
+            check.refuse("QUOTE_TOO_LONG", f"{len(quote)} characters; copy at most {MAX_QUOTE}. Copy only the piece "
+                                           "of it that says this, and leave out the rest")
+        if on_page(quote, page) < 0:
             near = nearest(quote, page)
             hint = f' The page writes: "{near}"' if near else ""
             check.refuse("QUOTE_NOT_ON_PAGE", f'not on the page word for word: "{quote[:120]}".{hint}')
-    return check.status != REJECTED
+            readable = False
+    return readable
 
 
 # ---------------------------------------------------------------- the strict loader, one field at a time
@@ -221,7 +225,7 @@ def check_credit_model(answer: dict[str, Any], page: str) -> Check:
         return _unexpressible(out, clean(part.get("why_other"), 200) or "the credit is not a table or a formula")
     if out.value == "formula" and not re.search(r"=.*ratio|ratio.*=", out.quotes[0], re.I):
         out.refuse("WORDS_DO_NOT_SAY_IT", "formula means a written formula with an affected-customer ratio in it. "
-                                          "For any other sum use other")
+                                          "If the credit is a percentage read from a table, use tiers. For anything else use other")
     elif out.value not in registry.CREDIT_MODELS:
         out.refuse("BAD_SHAPE", "credit_model must be tiers, formula or other")
     return out
@@ -341,8 +345,9 @@ def check_deadline(answer: dict[str, Any], page: str) -> Check:
         out.refuse("BAD_SHAPE", "unknown deadline rule")
         return out
     if rule != "billing_month_after_incident" and not re.search(rf"(?<![\d.]){days}\)?\s+{_DAYS}", out.quotes[0]):
-        out.refuse("NUMBER_NOT_IN_QUOTE", f"the quote does not give {days} calendar days. Business days, hours and "
-                                          "months need the rule other")
+        out.refuse("NUMBER_NOT_IN_QUOTE", f"the quote does not give {days} calendar days. If the page gives no number "
+                                          "of calendar days, the rule is other: that is right for months, billing "
+                                          "cycles, business days and hours")
         return out
     if not _CUES[rule].search(out.quotes[0]):
         out.refuse("WORDS_DO_NOT_SAY_IT", f"the quote does not say the clock starts as {rule} means. If it starts "
@@ -365,10 +370,12 @@ def check_logs(answer: dict[str, Any], page: str) -> Check:
             out.refuse("WORDS_DO_NOT_SAY_IT", "the quote does not ask for logs, monitoring data or other evidence")
         return out
     out = Check("customer_logs_required", False, (), UNQUOTED, notes=["code cannot check that a sentence is absent"])
-    asks = [s for s in re.split(r"(?<=[.;:])\s+", page)
-            if _ASKS_EVIDENCE.search(s) and re.search(r"\b(claim|credit|request)", s, re.I)]
-    if asks:
-        out.refuse("PAGE_MENTIONS_EVIDENCE", f'you say no evidence is asked for, but the page writes: "{asks[0][:260]}"')
+    for match in _ASKS_EVIDENCE.finditer(page):
+        # Near a word about the claim. A menu that lists a product called Logs is not a demand.
+        around = page[max(0, match.start() - 150):match.end() + 150]
+        if re.search(r"\b(claims?|credits?|requests?)\b", around, re.I) and re.search(r"\b(must|include|provide|submit)", around, re.I):
+            out.refuse("PAGE_MENTIONS_EVIDENCE", f'you say no evidence is asked for, but the page writes: "{around}"')
+            break
     return out
 
 
@@ -383,7 +390,8 @@ def check_exclusions(answer: dict[str, Any], page: str) -> Check:
 
 
 def _unexpressible(out: Check, reason: str) -> Check:
-    out.status, out.reason = UNEXPRESSIBLE, reason
+    if out.status != REJECTED:       # a bad quote is still a refusal, whatever the answer says
+        out.status, out.reason = UNEXPRESSIBLE, reason
     return out
 
 
@@ -399,6 +407,11 @@ def check_answer(answer: dict[str, Any], page: str, only: tuple[str, ...] = FIEL
     for name, look in simple.items():
         if name in only:
             done[name] = look(answer, page)
+    if "plan" in only and commitment and done["plan"].quotes:
+        others = [n for n in re.findall(_NUMBER, done["plan"].quotes[0]) if 90 <= Fraction(n) <= 100 and pct(n) != pct(commitment)]
+        if others:
+            done["plan"].refuse("PLAN_OF_OTHER_TERMS", f"this sentence is about {others[0]}%, and the commitment you gave is "
+                                                       f"{commitment}%. Name the plan that has {commitment}%, or leave it empty")
     if "tiers" in only:
         done["tiers"] = check_tiers(answer, page, commitment)
         if "commitment" in done and any(p["code"] == "TIER_ABOVE_COMMITMENT" for p in done["tiers"].problems):

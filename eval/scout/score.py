@@ -1,7 +1,7 @@
 """Score the scout field by field against labels a reader wrote from the same pages.
 
     python eval/scout/score.py run dev   PAGES_DIR OUT_NAME CALL_LOG
-    python eval/scout/score.py run unseen PAGES_DIR OUT_NAME CALL_LOG
+    python eval/scout/score.py run unseen PAGES_DIR OUT_NAME CALL_LOG [vendor,vendor]
 
 PAGES_DIR holds <vendor>.html as fetched. The pages are not in the repository: they are the
 vendors' text. The labels hold the hash of each page's text, and a page that differs is refused.
@@ -91,8 +91,9 @@ def report(rows: list[dict]) -> dict:
             "refusals_in_all_rounds": sum(r["refusals"] for r in rows), "rows": rows}
 
 
-def run(which: str, pages: Path, out: Path, call_log: Path, limit: int) -> None:
+def run(which: str, pages: Path, out: Path, call_log: Path, limit: int, only: str = "") -> None:
     labels = json.loads((HERE / f"labels_{which}.json").read_text(encoding="utf-8"))["vendors"]
+    labels = [label for label in labels if not only or label["id"] in only.split(",")]
     out.mkdir()                       # fails if it is there: a score is never overwritten
     rows = []
     for label in labels:
@@ -118,6 +119,6 @@ def run(which: str, pages: Path, out: Path, call_log: Path, limit: int) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 6 or sys.argv[1] != "run" or sys.argv[2] not in ("dev", "unseen"):
+    if len(sys.argv) not in (6, 7) or sys.argv[1] != "run" or sys.argv[2] not in ("dev", "unseen"):
         raise SystemExit(__doc__)
-    run(sys.argv[2], Path(sys.argv[3]), HERE / sys.argv[4], Path(sys.argv[5]), 80)
+    run(sys.argv[2], Path(sys.argv[3]), HERE / sys.argv[4], Path(sys.argv[5]), 80, *sys.argv[6:])

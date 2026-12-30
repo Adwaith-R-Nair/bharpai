@@ -35,7 +35,7 @@ from . import clauses, llm, netpolicy
 from . import scout_checks as checks
 from .scout_checks import ACCEPTED, FIELDS, REJECTED, UNEXPRESSIBLE, UNQUOTED, Check
 
-PROMPT_VERSION = "s2"
+PROMPT_VERSION = "s3"   # s3 changes what code sends back, not the first prompt
 REPAIR_ROUNDS = 2
 MAX_PAGE_CHARS = 120_000
 MIN_PAGE_CHARS = 600

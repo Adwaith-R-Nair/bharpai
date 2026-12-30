@@ -139,6 +139,23 @@ class ChecksTest(unittest.TestCase):
             found = checks.check_plan({"plan": {"name": name, "quote": quote}}, TEXT, "Acme")
             self.assertEqual(codes(found), ["NOT_A_PLAN_NAME"], name)
 
+    def test_a_plan_named_beside_another_uptime_is_refused(self):
+        found = self.look(plan={"name": "Pro", "quote": "Our Pro plan promises 99.5% and nothing else."})
+        self.assertEqual(codes(found["plan"]), ["PLAN_OF_OTHER_TERMS"])
+
+    def test_a_long_quote_does_not_hide_what_else_is_wrong(self):
+        quote = "Acme" + TEXT.split("Acme", 1)[1][:320]
+        self.assertGreater(len(quote.strip()), checks.MAX_QUOTE)
+        found = self.look(credit_model={"value": "formula", "quote": quote})
+        self.assertEqual(codes(found["credit_model"]), ["QUOTE_TOO_LONG", "WORDS_DO_NOT_SAY_IT"])
+        other = self.look(credit_model={"value": "other", "why_other": "x", "quote": quote})
+        self.assertEqual(other["credit_model"].status, checks.REJECTED)
+
+    def test_a_menu_that_lists_logs_is_not_a_demand_for_evidence(self):
+        page = "Products Monitoring Logs Log Management Request a demo " + TEXT.replace("attach server logs that show the failed requests", "say when")
+        found = checks.check_logs({"customer_logs_required": {"value": False, "quote": ""}}, page)
+        self.assertEqual(found.status, checks.UNQUOTED)
+
     def test_formula_means_the_one_formula_the_gate_knows(self):
         found = self.look(credit_model={"value": "formula", "quote": "a percentage of the monthly fee"})
         self.assertEqual(codes(found["credit_model"]), ["WORDS_DO_NOT_SAY_IT"])
