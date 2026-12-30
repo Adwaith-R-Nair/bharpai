@@ -83,6 +83,14 @@ Git is the database. GitHub Actions is the scheduler. GitHub Pages is the host. 
 | `src/bharpai/run.py`, `cli.py` | One unattended run, and the command line |
 | `web/` | The static dashboard, no build step, no external requests |
 
+## Why one model step, and code for the rest
+
+A run has five roles, each with one contract. A fetcher may read only allow-listed hosts. A reader proposes time windows, a cause and an audience from the vendor's prose. An auditor checks every proposal against the vendor's own words. A gate decides. A clerk writes the evidence request or the draft from templates.
+
+Only the reader is a model. The other four are code on purpose. Their inputs are structured, their rules fit in a table, and a wrong answer either costs a buyer a claim or sends a vendor a false one. A second model in any of those seats would be a second thing to audit, and nothing measured here says it would decide better than a table that can be tested over every combination.
+
+Where a second model pass would earn its place is measured, not guessed. The four windows the reader missed on the held-out test are all second windows inside an incident where the first was found. A second read of such incidents, behind the same checks, is the next step. It is not built.
+
 ## Run it yourself
 
 You need Python 3.12 or newer. There is one dependency, `cryptography`, for the signatures.
