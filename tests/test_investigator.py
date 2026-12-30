@@ -634,5 +634,16 @@ class IntegrationTest(unittest.TestCase):
         self.assertEqual([g["stop"] for g in result.view["goals"]], ["FOR_THE_BUYER"])
 
 
+class ProductNames(unittest.TestCase):
+    def test_a_plain_word_is_not_taken_for_a_product(self):
+        for service, text, there in (
+                ("Functions", "We continue to monitor to ensure all project lifecycle functions stabilize.", False),
+                ("Functions", "Edge Functions are failing to deploy.", True),
+                ("Functions", "ELEVATED ERRORS ON FUNCTIONS", True),
+                ("Data APIs", "Requests to the data apis are timing out.", True)):
+            with self.subTest(text=text):
+                self.assertEqual(planner.names_product(SUPABASE, service, text), there)
+
+
 if __name__ == "__main__":
     unittest.main()

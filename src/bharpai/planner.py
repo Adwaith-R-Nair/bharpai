@@ -120,9 +120,17 @@ def known_names(vendor: Vendor, incidents: Iterable[Incident]) -> tuple[str, ...
 
 
 def names_product(vendor: Vendor, service: str, text: str) -> bool:
-    """Is this product, or another word the registry allows for it, written in the text?"""
-    return any(re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", text, re.IGNORECASE)
-               for word in vendor.aliases_of(service))
+    """Is this product, or another word the registry allows for it, written in the text?
+
+    A name of one word is often a plain word too: "issues with Actions", "an alert that pages us",
+    "project lifecycle functions". So such a name counts only when the vendor wrote it with a
+    capital letter. This misses a real "the dashboard is down", and then a person places the
+    incident, which is the safe way to be wrong."""
+    for word in vendor.aliases_of(service):
+        for match in re.finditer(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", text, re.IGNORECASE):
+            if " " in word or word.islower() or not match.group(0).islower():
+                return True
+    return False
 
 
 def products_in(vendor: Vendor, incident: Incident, known: tuple[str, ...]) -> tuple[str, ...]:

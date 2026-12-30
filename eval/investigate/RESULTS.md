@@ -51,6 +51,8 @@ These were designed on the same 20 incidents, so `report_after.json` is **not** 
 1. Code now adds the sentence that defines the covered service when the agent did not keep it. Scope goes from 2 of 6 to 6 of 6. Four of the 6 are the work of code, not of the model.
 2. The reader goes first. The investigator reads an incident again only when the reader gave no answer or left a clock time unused. On the stored answers that looks at 3 of 8 incidents again and finds 13 of 13 windows with 17 replies and 24,379 tokens. The investigator alone used 22 replies and 32,474 tokens.
 
+3. A one-word product name now counts only when the vendor wrote it with a capital letter. On a real case the older rule took "project lifecycle functions" for the product Functions. Of 177 stored incidents, 42 name fewer products under the new rule: most were plain words such as "issues" and "restrict access", some were real, such as "the Vercel dashboard", and those now go to a person. With this rule one placing question (`vercel/1s8rqbswvwqc`) shows the model a different list, so its stored reply cannot be played back and it was not asked again. Playing the rest back gives 5 of 7 for placing. Windows and scope are unchanged. The first score above, 6 of 7, is with the older rule.
+
 ## Real open cases (a trial, no labels)
 
 `real_cases.json`, with held-out incidents taken away. No outcome changed and none could. The Workers and Studio answers are the ones from the test above, played back, so they are not extra evidence.
