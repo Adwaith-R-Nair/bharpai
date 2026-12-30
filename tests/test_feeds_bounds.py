@@ -1,3 +1,4 @@
+import json
 import unittest
 from fractions import Fraction
 
@@ -11,6 +12,19 @@ class FeedTest(unittest.TestCase):
         self.assertEqual([u.status for u in incident.updates],
                          ["investigating", "identified", "monitoring", "resolved"])
         self.assertTrue(incident.has_timeline)
+
+    def test_one_broken_item_never_stops_the_feed(self):
+        # Each of these once ended the whole run, for every vendor, for as long as it stayed on the feed.
+        for change in ({"name": "a\ud800b"}, {"id": "\ud800"}, {"created_at": "0001-01-01T00:00:00+05:00"},
+                       {"created_at": "9999-12-31T23:59:59-05:00"}, {"resolved_at": "9999-12-31T23:59:59Z"},
+                       {"incident_updates": [None]}, {"incident_updates": 5}):
+            with self.subTest(change=change):
+                body = json.dumps({"page": {"name": "p\ud800"}, "incidents": [
+                    {**raw_incident(), "started_at": None, **change}, {**raw_incident(), "id": "good1"}]}).encode()
+                result = feeds.parse_feed("v", body)
+                self.assertEqual([incident.id for incident in result.incidents], ["good1"])
+                self.assertEqual(len(result.skipped), 1)
+                json.dumps([result.page_name, result.skipped], ensure_ascii=False).encode("utf-8")
 
     def test_unknown_values_are_rejected_not_guessed(self):
         for change in ({"impact": "catastrophic"}, {"id": "../../etc"}, {"created_at": "yesterday"}):
