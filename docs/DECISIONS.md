@@ -36,7 +36,7 @@ Bharpai, Hindi for making good a loss. One name everywhere: repository, site, vi
 
 ## D-09 A model window can never create a claim
 
-Changed from D-03 on 30 Dec. D-03 let quote-checked narrative windows count toward entitlement. Writing the gate test showed that this lets a misread sentence create a claim. Now a claim rests only on the vendor's structured status flags and, where the SLA asks for them, the buyer's own logs inside those flagged windows. Windows read from prose widen the upper bound only. If a breach needs minutes that exist only in prose, the case ends as EVIDENCE_REQUEST with reason NARRATIVE_ONLY_WINDOW and a person reads the quoted sentences. `tests/test_gate.py` checks this over a grid of several hundred thousand combinations.
+Changed from D-03 on 30 Dec. D-03 let quote-checked narrative windows count toward entitlement. Writing the gate test showed that this lets a misread sentence create a claim. Now a claim rests only on the vendor's structured status flags and, where the SLA asks for them, the buyer's own logs inside those flagged windows. Windows read from prose widen the upper bound only. If a breach needs minutes that exist only in prose, the case ends as EVIDENCE_REQUEST with reason NARRATIVE_ONLY_WINDOW and a person reads the quoted sentences. `tests/test_gate.py` checks this over a grid of 311,040 combinations.
 
 ## D-10 Vendors: Vercel, Cloudflare and Supabase pinned, GitHub quarantined
 
