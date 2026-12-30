@@ -13,18 +13,19 @@
     "command": "vercel logs requests --environment production --since 2026-12-20T20:19:12Z --until 2026-12-20T23:29:23Z --limit 10000 --json >> vercel-requests.jsonl",
     "paste_format": "2026-12-10T10:00:00Z,https://shop.example/health,fail",
     "steps": [
+     "This is likely too late unless you have Observability Plus. Vercel keeps runtime logs for 3 days on Enterprise, or 30 days with Observability Plus (https://vercel.com/docs/logs/runtime#limits). For an older window, use logs you kept yourself or an outside monitor.",
      "Run the command from your project's folder. Vercel describes it (https://vercel.com/docs/cli/logs). It returns at most 10,000 records for one window and says when there are more.",
-     "Do this soon. Vercel keeps runtime logs for 3 days on Enterprise, or 30 days with Observability Plus (https://vercel.com/docs/logs/runtime#limits). For an older window, use logs you kept yourself or an outside monitor.",
      "Write one line for each check or request, oldest first, for one address only: the time in UTC, the address, and ok or fail.",
      "Keep the good requests as well as the failed ones. Time counts as down only between two failed lines in a row that are at most 5 minutes apart."
     ],
     "title": "Export your request records from Vercel"
    },
    "evidence_request": [
-    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "Export your request or probe logs for these windows (UTC), which Vercel flagged:",
     "  2026-12-20T20:19:12Z to 2026-12-20T23:29:23Z",
+    "You need more than 4.4 minutes of failures inside flagged windows for a claim to stand.",
+    "Bring logs for these windows (UTC) too. Vercel wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-12-29T12:27:00Z to 2026-12-29T14:26:00Z",
-    "You need more than 4.4 minutes of failures inside those windows for a claim to stand.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Vercel: 2027-01-19T20:23:39Z."
    ],
@@ -643,8 +644,8 @@
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -682,8 +683,8 @@
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -701,8 +702,8 @@
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
@@ -1194,15 +1195,17 @@
     "title": "Bring a log for these windows"
    },
    "evidence_request": [
-    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "Export your request or probe logs for these windows (UTC), which Cloudflare flagged:",
     "  2026-12-07T16:12:55Z to 2026-12-07T18:06:01Z",
-    "  2026-12-10T14:13:00Z to 2026-12-11T01:06:19Z",
+    "  2026-12-10T14:57:27Z to 2026-12-11T01:06:19Z",
     "  2026-12-14T08:15:41Z to 2026-12-14T08:50:14Z",
     "  2026-12-17T12:29:27Z to 2026-12-18T17:12:41Z",
     "  2026-12-19T19:35:20Z to 2026-12-20T15:53:47Z",
     "  2026-12-24T09:28:05Z to 2026-12-24T10:04:55Z",
     "  2026-12-30T08:49:56Z to 2026-12-30T14:07:14Z",
-    "You need more than 0.0 minutes of failures inside those windows for a claim to stand.",
+    "You need more than 0.0 minutes of failures inside flagged windows for a claim to stand.",
+    "Bring logs for these windows (UTC) too. Cloudflare wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
+    "  2026-12-10T14:13:00Z to 2026-12-10T14:57:27Z",
     "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
@@ -2102,8 +2105,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2141,8 +2144,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2200,8 +2203,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2219,8 +2222,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2238,8 +2241,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2257,8 +2260,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
@@ -2366,9 +2369,8 @@
    "eligible_at": null,
    "evidence_help": null,
    "evidence_request": [
-    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "Bring logs for these windows (UTC) if you have them. Supabase wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-12-22T04:35:00Z to 2026-12-22T05:35:00Z",
-    "You need more than 44.6 minutes of failures inside those windows for a claim to stand.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Supabase: 2027-01-31T00:00:00Z."
    ],
@@ -2985,8 +2987,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3004,8 +3006,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3063,8 +3065,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3082,8 +3084,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3101,8 +3103,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3140,8 +3142,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3159,8 +3161,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -3178,8 +3180,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
+      "stop": "MODEL_FAILED",
+      "stop_text": "The model could not be reached. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
@@ -3292,7 +3294,7 @@
     "title": "Bring a log for these windows"
    },
    "evidence_request": [
-    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "Export your request or probe logs for these windows (UTC), which GitHub flagged:",
     "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
     "  2026-11-10T16:10:52Z to 2026-11-10T17:55:03Z",
     "  2026-11-13T15:47:12Z to 2026-11-13T17:28:01Z",
@@ -3300,7 +3302,7 @@
     "  2026-11-25T15:56:50Z to 2026-11-25T16:36:44Z",
     "  2026-12-02T17:42:06Z to 2026-12-02T19:12:37Z",
     "  2026-12-10T17:19:09Z to 2026-12-10T17:28:16Z",
-    "You need more than 132.4 minutes of failures inside those windows for a claim to stand.",
+    "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -3600,7 +3602,7 @@
     "upper": 41590
    },
    "sla_text": {
-    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3629,14 +3631,14 @@
     "title": "Bring a log for these windows"
    },
    "evidence_request": [
-    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "Export your request or probe logs for these windows (UTC), which GitHub flagged:",
     "  2026-11-03T13:42:17Z to 2026-11-03T13:43:50Z",
     "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
     "  2026-11-05T23:58:28Z to 2026-11-06T00:06:11Z",
     "  2026-11-25T15:58:08Z to 2026-11-25T16:32:46Z",
     "  2026-12-02T16:55:35Z to 2026-12-02T19:12:37Z",
     "  2026-12-10T17:20:05Z to 2026-12-10T17:28:16Z",
-    "You need more than 132.4 minutes of failures inside those windows for a claim to stand.",
+    "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -3896,7 +3898,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 641,
+   "receipt": 666,
    "sample": false,
    "scope": "Issues",
    "seconds": {
@@ -3908,7 +3910,7 @@
     "upper": 17394
    },
    "sla_text": {
-    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3937,11 +3939,11 @@
     "title": "Bring a log for these windows"
    },
    "evidence_request": [
-    "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
+    "Export your request or probe logs for these windows (UTC), which GitHub flagged:",
     "  2026-11-03T20:57:14Z to 2026-11-03T22:37:36Z",
     "  2026-11-04T09:49:55Z to 2026-11-04T11:30:42Z",
     "  2026-11-25T16:05:03Z to 2026-11-25T16:25:34Z",
-    "You need more than 132.4 minutes of failures inside those windows for a claim to stand.",
+    "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
@@ -4118,7 +4120,7 @@
     "upper": 13300
    },
    "sla_text": {
-    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4761,7 +4763,7 @@
     "upper": 60439
    },
    "sla_text": {
-    "sha256": "9cdd32c8e2ba9cc8a158013d113568d7d1c07034f8bccc3d5aee3179316183b3",
+    "sha256": "64a04ecb78c4e1a49336e2711b673bc7f9ad1064bcda056db81b8a7ae09dc106",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -7852,6 +7854,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T17:23:46Z",
- "run": "20261230T172346Z"
+ "generated_at": "2026-12-30T17:35:05Z",
+ "run": "20261230T173505Z"
 }

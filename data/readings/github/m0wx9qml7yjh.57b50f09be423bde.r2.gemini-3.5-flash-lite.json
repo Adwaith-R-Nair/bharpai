@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "The incident was caused by an account-level configuration change that was incompatible with the custom models serving these features.",
+  "windows": [
+   {
+    "end_quote": "Between 23:10 UTC on November 24, 2026 and 01:15 UTC on November 25, 2026, code suggestions in IDEs with GitHub Copilot were degraded across all regions.",
+    "end_utc": "2026-11-25T01:15:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "Between 23:10 UTC on November 24, 2026 and 01:15 UTC on November 25, 2026, code suggestions in IDEs with GitHub Copilot were degraded across all regions.",
+    "start_utc": "2026-11-24T23:10:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "0c6208e487e7c9f4912d9463388ea02b5883793af386eb73e63f0ae0a0002665",
+ "format": 2,
+ "incident": "m0wx9qml7yjh",
+ "incident_hash": "57b50f09be423bde2c6cb7640cebf2085ab1a0f00e3110bbb83c6f98b1d7cbff",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-11-24T23:10:00Z\",\n      \"end_utc\": \"2026-11-25T01:15:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"Between 23:10 UTC on November 24, 2026 and 01:15 UTC on November 25, 2026, code suggestions in IDEs with GitHub Copilot were degraded across all regions.\",\n      \"end_quote\": \"Between 23:10 UTC on November 24, 2026 and 01:15 UTC on November 25, 2026, code suggestions in IDEs with GitHub Copilot were degraded across all regions.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"The incident was caused by an account-level configuration change that was incompatible with the custom models serving these features.\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "6377fb84cee76a5b9d22c553ed451bbb9cfdc0c9424136e5cb0bb6659b2cb72e",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"0c6208e487e7c9f4912d9463388ea02b5883793af386eb73e63f0ae0a0002665\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"57b50f09be423bde2c6cb7640cebf2085ab1a0f00e3110bbb83c6f98b1d7cbff\",\"incident\":\"m0wx9qml7yjh\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":5533,\"prompt_sha256\":\"7a6a20cacf8f7859567bb79744c95cdf7f0db11a6043a12b47b5b32734ab8a6b\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":867,\"tokens_out\":271,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T173505Z\",\"ts\":\"2026-12-30T17:35:05Z\"}",
+  "prev": "b6f1b6d663faae39b7ab07dc1b5aa35df7f3fc83eed187dc96790225f4009c3f",
+  "seq": 661,
+  "sig": "7MgFIyyHsJRylCg0xcZAbZkccUg69/BSll4bGou6nV6OfxeZG2JP8p/OKIUQ7jM68uaELEHDbXZP1WpeRgi0Dg=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
