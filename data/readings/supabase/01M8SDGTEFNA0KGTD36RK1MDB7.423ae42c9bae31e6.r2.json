@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "affected users",
+  "cause": "vendor",
+  "cause_quote": "We have identified an issue where the auth service is not starting correctly after pause or other restore actions.",
+  "windows": []
+ },
+ "incident": "01M8SDGTEFNA0KGTD36RK1MDB7",
+ "incident_hash": "423ae42c9bae31e61e88cbc3ef2396c1ade533fb2b05ad9c4b009ab3998fec21",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

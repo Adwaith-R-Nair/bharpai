@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "when creating new projects",
+  "cause": "vendor",
+  "cause_quote": "delays in DNS record creation",
+  "windows": []
+ },
+ "incident": "01M8CAPAKR35CS7HFN1FZH01AY",
+ "incident_hash": "423b78793076a8552a83b0586ca78fdbe8d7da3dba56f4ceb5355c798dbb662b",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

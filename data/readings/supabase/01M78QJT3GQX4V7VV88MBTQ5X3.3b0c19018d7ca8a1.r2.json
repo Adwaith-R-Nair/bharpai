@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Only a subset of projects are affected.",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "01M78QJT3GQX4V7VV88MBTQ5X3",
+ "incident_hash": "3b0c19018d7ca8a126b7f2956df3871237eeeabe5cf334a4262f184b6b6d20f6",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "a subset of projects",
+  "cause": "vendor",
+  "cause_quote": "EC2 scheduled events are timing out",
+  "windows": []
+ },
+ "incident": "01M7KTJ9JF2ZX7934BENS430HX",
+ "incident_hash": "63e6e05774807f5164f68ba40b201bc92b253e29a9fd22a7c4d626979cb76f99",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

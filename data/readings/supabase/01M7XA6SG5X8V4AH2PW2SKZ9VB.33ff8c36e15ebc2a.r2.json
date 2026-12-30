@@ -1,0 +1,25 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "for some customers",
+  "cause": "third_party",
+  "cause_quote": "an upstream provider experienced an issue",
+  "windows": [
+   {
+    "end_quote": "and 18:20 UTC",
+    "end_utc": "2026-11-20T18:20:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "Between 18:00",
+    "start_utc": "2026-11-20T18:00:00Z"
+   }
+  ]
+ },
+ "incident": "01M7XA6SG5X8V4AH2PW2SKZ9VB",
+ "incident_hash": "33ff8c36e15ebc2a1b06bc07df4b3c9379d562a71f14068a812c4edb01d84d5c",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

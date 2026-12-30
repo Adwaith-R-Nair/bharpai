@@ -1,0 +1,16 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Some invoices with multiple failed payment attempts",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "incident": "01M843CVR1J1RD508Y1PTFYFSJ",
+ "incident_hash": "88feffc7eff190417ce563c9012f4250062d1f18430bc9abe1749daadefbeaaf",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "vendor": "supabase",
+ "vetoed": 0
+}

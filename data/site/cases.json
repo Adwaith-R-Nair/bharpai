@@ -1494,7 +1494,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "affected users",
+      "cause": "vendor",
+      "cause_quote": "We have identified an issue where the auth service is not starting correctly after pause or other restore actions.",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-01T18:22:53Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1521,7 +1528,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Image Transformation errors in us-east-1",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-12-02T07:41:12Z",
      "strict": [],
      "strict_min": "0.0"
@@ -1928,7 +1942,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 536,
+   "receipt": 561,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -2203,7 +2217,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Only a subset of projects are affected.",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-11-12T20:35:57Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2257,7 +2278,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "a subset of projects",
+      "cause": "vendor",
+      "cause_quote": "EC2 scheduled events are timing out",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-11-17T03:59:44Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2311,8 +2339,59 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-11-17T20:36:21Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-20T18:00:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "33ff8c36e15ebc2a1b06bc07df4b3c9379d562a71f14068a812c4edb01d84d5c",
+     "id": "01M7XA6SG5X8V4AH2PW2SKZ9VB",
+     "impact": "minor",
+     "link": "",
+     "name": "Gateway availability disruption ",
+     "narrative": [
+      [
+       "2026-11-20T18:00:00Z",
+       "2026-11-20T18:20:00Z"
+      ]
+     ],
+     "narrative_min": "20.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for some customers",
+      "cause": "third_party",
+      "cause_quote": "an upstream provider experienced an issue",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-20T18:20:00Z",
+        "end_quote": "and 18:20 UTC",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "unavailable",
+        "start": "2026-11-20T18:00:00Z",
+        "start_quote": "Between 18:00"
+       }
+      ]
+     },
+     "start": "2026-11-20T18:00:00Z",
      "strict": [],
      "strict_min": "0.0"
     },
@@ -2338,7 +2417,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some invoices with multiple failed payment attempts",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-11-23T11:41:54Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2365,7 +2451,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some customers",
+      "cause": "vendor",
+      "cause_quote": "platform maintenance",
+      "vetoed": 2,
+      "windows": []
+     },
      "start": "2026-11-23T22:58:49Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2392,7 +2485,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "when creating new projects",
+      "cause": "vendor",
+      "cause_quote": "delays in DNS record creation",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-11-26T16:23:20Z",
      "strict": [],
      "strict_min": "0.0"
@@ -2407,9 +2507,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "5098.6",
+    "upper_min": "5118.6",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "88.1975"
+    "uptime_at_upper_pct": "88.1512"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-11",
@@ -2454,7 +2554,7 @@
      "text": "We could not map this component to the SLA's scope; a person must confirm."
     }
    ],
-   "receipt": 490,
+   "receipt": 562,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -2463,7 +2563,7 @@
     "customer": null,
     "period": 2592000,
     "strict": 0,
-    "upper": 305919
+    "upper": 307119
    },
    "sla_url": "https://supabase.com/sla",
    "unwatched_windows": [],
@@ -4521,10 +4621,10 @@
      "broad": [
       [
        "2026-12-30T12:13:09Z",
-       "2026-12-30T15:33:28Z"
+       "2026-12-30T16:05:07Z"
       ]
      ],
-     "broad_min": "200.3",
+     "broad_min": "231.9",
      "components": [
       "Actions"
      ],
@@ -4547,16 +4647,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "971.2",
+    "broad_min": "1002.9",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "216.4",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "971.2",
+    "upper_min": "1002.9",
     "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.2668"
+    "uptime_at_upper_pct": "99.2429"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -4575,16 +4675,16 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 535,
+   "receipt": 560,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
-    "broad": 58276,
+    "broad": 60175,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 58276
+    "upper": 60175
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
    "unwatched_windows": [],
@@ -6194,6 +6294,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T15:33:28Z",
- "run": "20261230T153328Z"
+ "generated_at": "2026-12-30T16:05:07Z",
+ "run": "20261230T160507Z"
 }
