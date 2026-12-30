@@ -22,7 +22,7 @@ All four picked A. The spread on A (7.0 to 8.6) is wider than the gaps we would 
 | # | Attack | From | Answer |
 |---|---|---|---|
 | 1 | A public status page cannot prove a contractual entitlement. The SLA measures the customer's own error rate, per service and region. One question from a judge who knows contracts ends the pitch | Codex, engineer, research | Accepted. We never say "proves". The status page is the vendor's own admission, a lower bound. An eligibility gate lists every condition the clause sets; each needs evidence. Missing customer evidence produces an exact evidence request, not a claim |
-| 2 | It is a cron job with one extraction call. The model decides nothing | Claude judge, engineer | Accepted. Code computes lower and upper downtime bounds for every incident. The model runs a budgeted tool loop only when the bounds straddle the SLA threshold, and code accepts or rejects each window it proposes. The trace shows code vetoing the model |
+| 2 | It is a cron job with one extraction call. The model decides nothing | Claude judge, engineer | Accepted. Code computes lower and upper downtime bounds for every incident. The model reads each write-up once. With the calls left in the same budget, an investigator works on open cases: code picks the questions whose answer could change the case, the model picks its steps, and code checks each step and quote. What it finds can widen the upper bound or add a doubt, never make a claim. Refused steps are shown. (Until 30 Dec 22:00 IST this row described such a loop as if it was built. It was not. It is now: D-28) |
 | 3 | The two audit inputs are the same vendor-written record, so the audit catches extraction errors, not vendor understatement | Claude judge | Accepted and stated in the README limits. The third input is the customer's own probe or request log, which the gate asks for |
 | 4 | "Disagreements go to a person" means most incidents: measured on 37 GitHub incidents, 23 differ by over 10 minutes between narrative and feed | engineer (measured) | Accepted. Disagreement is the normal case, so it becomes the bounds, not an escalation |
 | 5 | The idea is not new. Complaya, Fintropy, SLA Witness, SLA Credit Watch and Uptime Audit are in the space | research (pages read) | Accepted. We name them in the README. We compete on the mechanism: refusal as a first-class outcome, quoted clauses re-checked on the live page, signed receipts a judge can verify in the browser |
@@ -39,7 +39,7 @@ All four picked A. The spread on A (7.0 to 8.6) is wider than the gaps we would 
 ### What changed in the plan because of this round
 
 1. Bounds instead of a single downtime number.
-2. Model loop only on straddling cases, with a call budget.
+2. Model loop only on open cases, for questions whose answer could change the case, within the run's call budget.
 3. Three outcomes, with refusal and evidence request shown as loudly as a claim.
 4. Hourly unattended runs from the first day.
 5. Tier percentages, not dollar headlines.

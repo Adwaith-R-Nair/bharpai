@@ -37,6 +37,9 @@ def parse_time(value: Any, field: str) -> datetime:
         raise FeedError(f"{field}: unreadable timestamp") from exc
     if parsed.tzinfo is None:
         raise FeedError(f"{field}: timestamp has no time zone")
+    if not 2000 <= parsed.year <= 2100:
+        # A year at the edge of the calendar overflows when it is moved to UTC or a deadline is added.
+        raise FeedError(f"{field}: year out of range")
     # Whole seconds only. A snapshot stores seconds, so a live reading and a
     # re-read snapshot of the same incident must give the same totals.
     return parsed.astimezone(timezone.utc).replace(microsecond=0)
@@ -102,6 +105,11 @@ def _text(value: Any, field: str, limit: int = 400) -> str:
     if not isinstance(value, str):
         raise FeedError(f"{field}: expected text")
     return value[:limit]
+
+
+def _plain(text: str) -> str:
+    """Text that can always be written to a file and a receipt."""
+    return text.encode("ascii", "replace").decode("ascii")
 
 
 def _record_hash(record: dict[str, Any]) -> str:
@@ -222,11 +230,14 @@ def parse_feed(vendor: str, body: bytes) -> FeedResult:
             incident = parse_incident(vendor, item)
             posted.append(_posted_time(item))
             incidents.append(incident)
-        except FeedError as exc:
+        except (FeedError, ValueError, OverflowError, TypeError, AttributeError) as exc:
+            # One item we cannot read must not stop the run for every vendor. It is skipped, and a
+            # feed with a skipped item is not trusted to be whole.
             ident = str(item.get("id"))[:64] if isinstance(item, dict) else "?"
-            skipped.append((ident, str(exc)))
+            skipped.append((_plain(ident), _plain(str(exc))[:200] if isinstance(exc, FeedError)
+                            else f"unreadable: {type(exc).__name__}"))
     page = raw.get("page") if isinstance(raw.get("page"), dict) else {}
-    return FeedResult(vendor, str(page.get("name", ""))[:100], tuple(incidents), tuple(skipped),
+    return FeedResult(vendor, _plain(str(page.get("name", "")))[:100], tuple(incidents), tuple(skipped),
                       min(posted, default=None))
 
 

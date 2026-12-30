@@ -12,7 +12,7 @@ A status page is the vendor's admission and a lower bound, not the SLA measure. 
 
 ## D-03 Bounds, not one number
 
-Narrative and component timeline usually disagree (measured: 23 of 37 GitHub incidents differ by over 10 minutes). Code computes a lower and an upper downtime bound. Both over the threshold: candidate. Both under: refuse. Straddling: the model investigates under a call budget.
+Narrative and component timeline usually disagree (measured: 23 of 37 GitHub incidents differ by over 10 minutes). Code computes a lower and an upper downtime bound. Both over the threshold: candidate. Both under: refuse. Straddling: the case stays open for a person. An investigator may look into open cases with the calls the reader left. It can widen the upper bound or add a doubt, and cannot make a claim (D-09, D-28).
 
 ## D-04 Git is the database
 
@@ -39,6 +39,8 @@ Bharpai, Hindi for making good a loss. One name everywhere: repository, site, vi
 Changed from D-03 on 30 Dec. D-03 let quote-checked narrative windows count toward entitlement. Writing the gate test showed that this lets a misread sentence create a claim. Now a claim rests only on the vendor's structured status flags and, where the SLA asks for them, the buyer's own logs inside those flagged windows. Windows read from prose widen the upper bound only. If a breach needs minutes that exist only in prose, the case ends as EVIDENCE_REQUEST with reason NARRATIVE_ONLY_WINDOW and a person reads the quoted sentences. `tests/test_gate.py` checks this over a grid of 311,040 combinations (622,080 since D-15 added a field).
 
 ## D-10 Vendors: Vercel, Cloudflare and Supabase pinned, GitHub quarantined
+
+Replaced for GitHub by D-27: the page was never down.
 
 GitHub's SLA document address answered HTTP 500 on every try on 30 Dec, from the laptop and it would from the scheduled run too, so no sentence could be read. GitHub stays in the registry with `unpinned = true` and every GitHub case is refused with CLAUSE_UNVERIFIED. That is the behaviour we want to show, not a gap to hide. Supabase replaced it as the third pinned vendor: its SLA is plain HTML and all ten pinned sentences match the live page.
 
@@ -102,3 +104,30 @@ A reading may not be later than the update it was quoted from: that rule stops a
 
 GitHub's schedule did not start one run in this repository's first three hours. Five slots went by while GitHub reported Actions as healthy, and other new repositories report the same on GitHub's community forum. An agent that runs only when someone pushes is not unattended. So the last step of every `watch` run starts the `tick` workflow. Its `next` job sits behind a 30 minute wait timer on a deployment environment, which holds no runner, and then starts the next run. A newer timer replaces an older one. A guard stops the two workflows chasing each other if the wait timer is ever missing. A second job, `backstop`, waits 90 minutes and starts a run only if none has succeeded in the last 45 and none has begun in the last 25, so one lost timer cannot stop the agent for good and a long outage cannot pile up runs. The two environments and their wait times are repository settings, not files, so a fork has to create them. The schedule stays as one more starter. Each run's signed first receipt names what started it: `timer`, `schedule`, `push` or `workflow_dispatch`.
 
+## D-26 Every decision can be worked out again
+
+`verify` shows that no receipt was changed. It does not show that a decision follows from its inputs. So a run now gathers its inputs first and decides second, in one function with no file, clock, network or model (`derive.py`). Each decision receipt names its inputs by hash. `python -m bharpai replay` loads them from the ledger branch, runs the same function and compares the outcome, the reasons and every number. The workflow does this after every run, once the receipts are pushed, so a difference turns the run red and loses nothing. Two inputs are taken from signed receipts and not repeated: the SLA sentence check, because we do not store vendors' pages, and the investigator's notes on SLA sentences, which change no decision. `derive.RULES` goes up whenever code can change a decision for the same inputs. The last receipt of a run also signs the agent's saved state, so an edited state file stops the next run.
+
+A refusal that rests on a total stays open while an unread write-up could add minutes. Refusals on scope, wording, plan or date stand.
+
+## D-27 GitHub's SLA page was never down
+
+We believed an HTTP 500 for nine hours. GitHub's page answers 500 to a request that accepts anything (`Accept: */*`, which is what `curl` sends) and 200 to one that asks for `text/html`, which our client already did. Nobody had tried it through our client, because the entry was marked unpinned. Twelve sentences are pinned now. The lesson is kept here because the mistake was ours: we tested the vendor with a different tool from the one the agent uses.
+
+An entry may also name an archived copy of its SLA page, one exact dated address. It is used only if the live page fails, and a case that rests on it can never be ready to file (SLA_ARCHIVED).
+
+GitHub's SLA counts Actions by runs that gave no output within five minutes, not by minutes. So for Actions, flagged minutes can neither make nor refuse a claim. They show where to look, and the case tells the buyer which command lists their own late runs.
+
+## D-28 An investigator that works inside a grant
+
+Code plans the questions, by asking the gate which unknown fact could change the outcome. For each one it issues a grant: which tools, which incidents, how many steps. The model picks its own steps, sees each result and goes on until it stops or a limit stops it. Code checks every action against the grant and every quote against the source. Findings can add a doubt or widen the upper bound, never make a case ready to file. The reader goes first; the investigator takes what it left unused, from the same 12 calls. A finding stays until the vendor edits that text, so a run without calls cannot drop a doubt.
+
+Looking for reasons against a ready claim is built but switched off, because it was not measured. On 20 development incidents the investigator found more windows than the one-shot reader and did no better than a fixed word search on scope questions (`eval/investigate/RESULTS.md`).
+
+## D-29 A scout drafts vendors, a person approves them
+
+A registry of four vendors typed in by hand does not grow by itself. The scout reads one SLA page a person names, fills in the terms with a quote for each, gets code's refusals back and repairs them for at most two rounds, then argues against its own draft. A term our registry has no word for ends as "cannot express yet" with the reason, not as a near fit. A draft carries a mark that the live registry refuses, so nothing it writes is used until a person maps the components and takes the mark out.
+
+## D-30 A plain word is not a product
+
+"Issues with Actions" does not name GitHub Issues, and "project lifecycle functions" does not name Functions. A one-word product name counts only when the vendor wrote it with a capital letter. This misses some real mentions, and those go to a person.
