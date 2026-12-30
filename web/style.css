@@ -347,3 +347,24 @@ footer p { max-width: 46rem; }
   .file.opened .stamp { animation: stamp 0.22s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
   @keyframes stamp { from { transform: rotate(-3deg) scale(1.6); opacity: 0; } to { transform: rotate(-3deg) scale(1); opacity: 1; } }
 }
+
+/* The log preview inside a case file. */
+#log-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: 400 var(--step--1)/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.6rem 0.7rem;
+  margin: 0.4rem 0 0.6rem;
+  resize: vertical;
+}
+#log-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.file .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.log-result { margin-top: 0.7rem; min-height: 1.4em; }
+.log-result[data-state="bad"] { color: var(--refused); font-weight: 600; }
+.file p.small { font: 500 var(--step--1)/1.45 var(--sans); color: var(--ink-soft); max-width: 46rem; margin: 0.2rem 0 0; }
+#log-input { max-width: 46rem; }

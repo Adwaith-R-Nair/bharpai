@@ -335,6 +335,60 @@ function decisionTrail(caseId) {
   return items;
 }
 
+function flaggedWindows(c) {
+  // The windows the agent counts for this case: the vendor's own status flags.
+  const live = c.incidents.filter((i) => !i.expired && i.broad.length);
+  const used = live.length ? live : c.incidents;
+  return used.flatMap((i) => i.broad);
+}
+
+function exampleLog(windows) {
+  // One check a minute around the first flagged window, failing for up to ten minutes inside it.
+  const start = Date.parse(windows[0][0]);
+  const end = Math.min(Date.parse(windows[0][1]), start + 10 * 60000);
+  const lines = ["# made-up example, written by this page"];
+  for (let at = start - 3 * 60000; at <= end + 3 * 60000; at += 60000) {
+    const failed = at >= start && at <= end;
+    lines.push(`${new Date(at).toISOString().replace(".000Z", "Z")},https://your-app.example/health,${failed ? "fail" : "ok"}`);
+  }
+  return lines.join("\n");
+}
+
+function logPreview(c) {
+  const windows = flaggedWindows(c);
+  if (!windows.length || typeof checkLog !== "function") return null;
+  const input = h("textarea", { id: "log-input", rows: "6", spellcheck: "false",
+    "aria-label": "Your checks, one per line", placeholder: "2026-12-20T20:21:00Z,https://your-app.example/health,fail" });
+  const out = h("p", { id: "log-result", class: "log-result", "aria-live": "polite" });
+  const run = h("button", { type: "button", text: "Check this log" });
+  const fill = h("button", { type: "button", text: "Fill in a made-up example" });
+  const mins = (seconds) => (seconds / 60).toFixed(1);
+  fill.addEventListener("click", () => { input.value = exampleLog(windows); out.textContent = ""; });
+  run.addEventListener("click", () => {
+    const result = checkLog(input.value, windows);
+    out.dataset.state = "";
+    if (result.error) {
+      out.dataset.state = "bad";
+      out.textContent = `That log was not accepted. ${result.error} A bad log is rejected whole.`;
+      return;
+    }
+    if (!result.checks) { out.textContent = "No checks to read yet."; return; }
+    const flagged = windows.reduce((sum, [a, b]) => sum + (Date.parse(b) - Date.parse(a)) / 1000, 0);
+    const over = result.failing_s > c.seconds.allowance;
+    out.textContent = `${plural(result.checks, "check", "checks")} read. ${mins(result.failing_s)} minutes between failed checks fall inside the windows ${c.vendor_name} flagged. `
+      + `The allowance for this period is ${c.numbers.allowance_min} minutes, so this log shows ${over ? "more" : "no more"} than the allowance. `
+      + (result.unwatched_s ? `It did not watch ${mins(result.unwatched_s)} of the ${mins(flagged)} flagged minutes, and the agent will not refuse on a log that was not looking. ` : "It watched every flagged minute. ")
+      + "The agent's other checks still apply when it runs: coverage, plan, deadline and the vendor's write-ups.";
+  });
+  return [
+    h("h4", { text: "Try a log against this case" }),
+    h("p", { class: "small", text: "Paste checks of your own, one per line: time, target, ok or fail. The page counts the time between failed checks that falls inside the flagged windows, by the same rule the agent uses. Nothing leaves your browser and nothing here is signed." }),
+    input,
+    h("div", { class: "actions" }, run, fill),
+    out,
+  ];
+}
+
 function openCase(id, userAction) {
   const c = state.cases.find((item) => item.id === id);
   if (!c) return;
@@ -367,6 +421,9 @@ function openCase(id, userAction) {
       h("ul", null, c.before_filing.map((line) => h("li", { text: line }))));
   }
 
+  const preview = logPreview(c);
+  if (preview) parts.push(...preview);
+
   parts.push(h("h4", { text: "SLA sentences this rests on" }),
     c.quotes.length ? c.quotes.map((q) => h("blockquote", null,
       h("p", { text: `"${q.text}"` }),
@@ -385,12 +442,15 @@ function openCase(id, userAction) {
       h("dt", { text: "Period" }), h("dd", { text: c.period_open ? "Still open, totals can grow" : "Closed" }),
       h("dt", { text: "History held" }), h("dd", { text: c.history_complete ? "Every incident in the period" : "Not the whole period yet" })));
 
+  // Incidents past their own deadline drop from the totals while another is still live.
+  // When every one has run out they are all shown, so the refusal can say what was missed.
+  const someLive = c.incidents.some((i) => !i.expired && i.broad.length);
   parts.push(h("h4", { text: `Status page incidents counted (${c.incidents.length})` }),
     h("table", null,
       h("thead", null, h("tr", null, h("th", { text: "Incident" }), h("th", { class: "num", text: "Major outage" }), h("th", { class: "num", text: "Not operational" }))),
       h("tbody", null, c.incidents.map((i) => h("tr", null,
         h("td", null, safeLink(i.link, i.name),
-          h("span", { class: "small", text: `${utc(i.start)}${i.end ? "" : ", still open"}. ${i.components.slice(0, 4).join(", ")}${i.components.length > 4 ? ` and ${i.components.length - 4} more` : ""}${i.has_timeline ? "" : ". No component timeline, whole span counted as upper bound only"}${i.expired ? `. Past its own deadline of ${utc(i.own_deadline)}, so left out of the totals` : ""}` })),
+          h("span", { class: "small", text: `${utc(i.start)}${i.end ? "" : ", still open"}. ${i.components.slice(0, 4).join(", ")}${i.components.length > 4 ? ` and ${i.components.length - 4} more` : ""}${i.has_timeline ? "" : ". No component timeline, whole span counted as upper bound only"}${i.expired ? `. Past its own deadline of ${utc(i.own_deadline)}${someLive ? ", so left out of the totals" : ""}` : ""}` })),
         h("td", { class: "num", text: minutesText(i.strict_min) }),
         h("td", { class: "num", text: minutesText(i.broad_min) }))))));
 
