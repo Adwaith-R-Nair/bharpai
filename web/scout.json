@@ -1,0 +1,836 @@
+{
+ "page_note": "A person gave the scout 10 SLA pages it had never seen. On that first run 70 of 77 terms came out right. Code stopped 3 wrong ones and refused 2 that were right. It missed 2 wrong ones, and none of those reached a draft. Nothing here is in use until a person approves it.",
+ "totals": {
+  "vendors": 10,
+  "fields": 77,
+  "right": 70,
+  "wrong_caught": 3,
+  "right_refused": 2,
+  "wrong_not_caught": 2,
+  "no_answer": 0
+ },
+ "vendors": [
+  {
+   "name": "Atlassian",
+   "sla_url": "https://www.atlassian.com/legal/sla",
+   "outcome": "PROPOSED",
+   "status": "waiting for a person",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.9",
+     "quote": "Premium 99.9%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "monthly uptime percentage",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Premium",
+     "quote": "Premium",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "tiers",
+     "quote": "Monthly Uptime Percentage Service Credit*",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "15 days after period end",
+     "quote": "within fifteen (15) days after the end of the calendar month in which the alleged failure occurred",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "yes",
+     "quote": "provide any other reasonably requested information or documentation",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "Customer\u2019s use of the Cloud Products in a manner not authorized under the Agreement;; force majeure events or other factors outside of Atlassian\u2019s reasonable control, including internet access or related problems;; Customer equipment, software, network connections or other infrastructure;; routine scheduled maintenance or reasonable emergency maintenance as stated in the Atlassian Maintenance Policy .",
+     "quote": "Customer\u2019s use of the Cloud Products in a manner not authorized under the Agreement;",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "tiers",
+     "value": "3 rows",
+     "quote": "Less than 99.9% but greater than or equal to 99.0% 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [
+    {
+     "about": "exclusions: This adds extra exclusions for sandbox, free, beta products, and documented feature exemptions.",
+     "quote": "The Service Level Commitment does not apply to (i) sandbox instances or Free or Beta Products (or similar concepts in the Agreement) or (ii) features excluded from the Service Level Commitment in the applicable Documentation."
+    }
+   ],
+   "rounds": 1,
+   "refused": 0,
+   "cannot": ""
+  },
+  {
+   "name": "GitHub",
+   "sla_url": "https://web.archive.org/web/20261113091739/https://github.com/customer-terms/github-online-services-sla",
+   "outcome": "PROPOSED",
+   "status": "waiting for a person",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.9",
+     "quote": "GitHub commits to maintain at least 99.9% Uptime for the applicable GitHub service.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "quarter",
+     "quote": "\u201cApplicable Period\u201d means the calendar quarter in which a Service Credit is owed.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "GitHub Online Services",
+     "quote": "GitHub Online Services SLA",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 2
+    },
+    {
+     "name": "credit_model",
+     "value": "tiers",
+     "quote": "Service Credits are calculated as follows:",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "30 days after period end",
+     "quote": "Customer may redeem Service Credits only upon written request within thirty (30) days of the end of the Applicable Period.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "no",
+     "quote": "",
+     "accepted": false,
+     "state": "not_on_page",
+     "reason": "code cannot check that a sentence is absent",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "Due to factors outside our reasonable control (for example, natural disaster, war, acts of terrorism, riots, government action, or a network or device failure external to our data centers, including at your site or between your site and our data center);; For a Preview, or a purchase made with a subscription credit;; That result from the use of services, hardware, or software not provided by us, including, but not limited to, issues resulting from inadequate bandwidth or related to third-party software or services;",
+     "quote": "Due to factors outside our reasonable control (for example, natural disaster, war, acts of terrorism, riots, government action, or a network or device failure external to our data centers, including at your site or between your site and our data center);",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "tiers",
+     "value": "3 rows",
+     "quote": "99.5% <= Uptime < 99.9% 5%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 2,
+   "refused": 1,
+   "cannot": ""
+  },
+  {
+   "name": "Twilio",
+   "sla_url": "https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis",
+   "outcome": "PROPOSED",
+   "status": "waiting for a person",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.95",
+     "quote": "Services APIs (as defined below) 99.95%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "\u201c Actual Monthly API Availability Percentage \u201d = (A-B)/A * 100, where: \u2022 A = Total Monthly API Time (as defined below), and \u2022 B = Unavailable Monthly API Time (as defined below).",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Services APIs",
+     "quote": "Services APIs (as defined below)",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "tiers",
+     "quote": "Services APIs Less than 99.95% 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "30 days after period end",
+     "quote": "within thirty (30) days from the last day of the calendar month in which Customer claims Twilio failed to meet the applicable Monthly API Availability Percentage Threshold or achieve a Successful Connection Rate.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "yes",
+     "quote": "any documentation of the Unavailable Monthly API Time or failure to achieve a Successful Connection Rate.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "(a) is caused by factors outside of Twilio\u2019s reasonable control, including, without limitation, telecommunications provider-related problems or issues, Internet access or related problems occurring beyond the point in the network where Twilio maintains access and control over the Services APIs;; (d) occurs during Twilio\u2019s scheduled maintenance for which Twilio will provide at least twenty-four (24) hours prior notice;; (f) results from any Services APIs that are identified as alpha, beta, not generally available, limited release, developer preview, or any similar Services APIs offered by Twilio;",
+     "quote": "(a) is caused by factors outside of Twilio\u2019s reasonable control, including, without limitation, telecommunications provider-related problems or issues, Internet access or related problems occurring beyond the point in the network where Twilio maintains access and control over the Services APIs;",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "tiers",
+     "value": "1 rows",
+     "quote": "Services APIs Less than 99.95% 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [
+    {
+     "about": "commitment: The form misses the 99.99% commitment available for specific SendGrid email packages.",
+     "quote": "SendGrid Services API (as defined below) during the calendar months in which Customer has purchased the Email Deliverability, Email Experts as a Service, Email Program Management, Email Program Management and Strategy, or Email Strategy \u2013 Gold package 99.99%"
+    },
+    {
+     "about": "plan: The form misses the SendGrid Services API and its eligible service packages.",
+     "quote": "SendGrid Services API (as defined below) during the calendar months in which Customer has purchased the Email Deliverability, Email Experts as a Service, Email Program Management, Email Program Management and Strategy, or Email Strategy \u2013 Gold package"
+    },
+    {
+     "about": "tiers: The form misses the credit tier for higher-tier Twilio editions.",
+     "quote": "Twilio Services APIs during the calendar months in which Customer has purchased the Twilio Administration Edition (if purchased prior to October 24, 2024) or Twilio Enterprise Edition Less than 99.99% 10%"
+    }
+   ],
+   "rounds": 1,
+   "refused": 0,
+   "cannot": ""
+  },
+  {
+   "name": "Cockroach Labs",
+   "sla_url": "https://www.cockroachlabs.com/cloud-terms-and-conditions/cockroachcloud-technical-service-level-agreement/",
+   "outcome": "INCOMPLETE",
+   "status": "no draft: code still refused a term",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.99",
+     "quote": "Monthly Uptime Percentage Service Credit Less than 99.99%* but equal to or greater than 99.0% 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 2
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "Monthly Uptime Percentage Service Credit Less than 99.99%* but equal to or greater than 99.0% 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Advanced",
+     "quote": "*99.999% for Multi-Region Clusters under Advanced Plan",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "tiers",
+     "quote": "Service Credits are calculated as a percentage of the charges paid by you for the product that did not meet the Monthly Uptime Percentage commitment in a billing cycle for a Multi-Region Cluster or Single-Region Cluster, as applicable, in accordance with the following:",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "1 days after period end",
+     "quote": "You must submit a claim and all required information by the end of the month immediately following the month in which the Downtime occurred.",
+     "accepted": false,
+     "state": "rejected",
+     "reason": "the quote does not give 1 calendar days. Business days, hours and months need the rule other",
+     "round": 3
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "yes",
+     "quote": "Your claim must include all information Cockroach Labs reasonably requires to validate the claim, including without limitation (i) a description of the events resulting in Downtime (including documentation of errors to validate Company claimed outage, with any confidential or sensitive information redacted)",
+     "accepted": false,
+     "state": "rejected",
+     "reason": "308 characters; copy at most 300",
+     "round": 3
+    },
+    {
+     "name": "exclusions",
+     "value": "(i) Company\u2019s or any third party\u2019s misuse of the Services, negligence, or willful actions or omissions; (ii) factors outside of Cockroach Labs\u2019 reasonable control, including widespread internet outages or access issues or any force majeure event; (v) your or any third party\u2019s equipment, software, or other technology; This Cockroach Labs Technical Service Level Agreement does not apply to Beta Features.",
+     "quote": "(i) Company\u2019s or any third party\u2019s misuse of the Services, negligence, or willful actions or omissions",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "tiers",
+     "value": "3 rows",
+     "quote": "Less than 99.99%* but equal to or greater than 99.0% 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 3,
+   "refused": 7,
+   "cannot": ""
+  },
+  {
+   "name": "Fly.io",
+   "sla_url": "https://fly.io/legal/sla-uptime/",
+   "outcome": "INCOMPLETE",
+   "status": "no draft: code still refused a term",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.9",
+     "quote": "Fly.io will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Fly.io (the \u201cUptime Commitment\u201d).",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "Fly.io will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Fly.io (the \u201cUptime Commitment\u201d).",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Enterprise",
+     "quote": "The following Service Level Agreement between Fly.io, Inc. (\u201cFly.io\u201d) and Customer will apply to the Services for Customers with an Enterprise plan during the applicable Subscription Term.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "formula",
+     "quote": "The amount of any Service Credit due hereunder shall be calculated as follows: X * Y, where X = the total fees due from Customer to Fly.io for the affected Services for the relevant calendar month (regardless of when billed or payable), and Y = the Credit Percentage corresponding with the Actual Availability provided (as a percentage of total time) for the relevant calendar month, as set forth in the table below.",
+     "accepted": false,
+     "state": "rejected",
+     "reason": "416 characters; copy at most 300",
+     "round": 3
+    },
+    {
+     "name": "deadline",
+     "value": "30 days after period end",
+     "quote": "To request a Service Credit, Customer must send an email to Fly.io support@fly.io within thirty (30) days of the end of the month in which the Uptime Commitment was not met.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "no",
+     "quote": "",
+     "accepted": false,
+     "state": "not_on_page",
+     "reason": "code cannot check that a sentence is absent",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "scheduled maintenance disclosed with at least 24 hours\u2019 notice by email; Customer\u2019s or Permitted Users\u2019 acts or omissions; force majeure events; hacking or virus attacks, or reasonable emergency maintenance",
+     "quote": "scheduled maintenance disclosed with at least 24 hours\u2019 notice by email",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 3,
+   "refused": 3,
+   "cannot": ""
+  },
+  {
+   "name": "Datadog",
+   "sla_url": "https://www.datadoghq.com/legal/msa/",
+   "outcome": "CANNOT_EXPRESS",
+   "status": "no draft",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.8",
+     "quote": "Datadog commits to make the Services Available at least 99.8% of the time, exclusive of any time the Services are not Available as a result of one or more Exceptions (the \u201cAvailability Standard\u201d).",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Core Service",
+     "quote": "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "other",
+     "quote": "In the event of such termination, Datadog will issue a Pro-Rated Refund (as defined in Section 11.4) for such Core Service.",
+     "accepted": false,
+     "state": "cannot_express",
+     "reason": "Pro-rated refund for terminated order commitments upon availability failure",
+     "round": 2
+    },
+    {
+     "name": "deadline",
+     "value": "0 other",
+     "quote": "If the actual Availability of the applicable Core Service is less than the Availability Standard in any two consecutive months, Customer may terminate the applicable Order commitments for such Core Service in the calendar month following such two-month period upon written notice to Datadog.",
+     "accepted": false,
+     "state": "cannot_express",
+     "reason": "calendar month following such two-month period",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "no",
+     "quote": "",
+     "accepted": false,
+     "state": "rejected",
+     "reason": "you say no evidence is asked for, but the page writes: \"Product Observability Infrastructure Infrastructure Monitoring Custom Metrics Network Monitoring End User Device Monitoring Container Monitoring Kubernetes Autoscaling Serverless Monitoring Cloud Cost Management Storage Management GPU Monitoring Applications A\"",
+     "round": 3
+    },
+    {
+     "name": "exclusions",
+     "value": "Customer\u2019s breach of this Agreement, an Order or the AUP; Customer\u2019s failure to configure and use the Services in accordance with the Documentation; failures of, or issues with, Customer\u2019s Environment; Force Majeure Events",
+     "quote": "Customer\u2019s breach of this Agreement, an Order or the AUP",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 3,
+   "refused": 4,
+   "cannot": "credit_model: Pro-rated refund for terminated order commitments upon availability failure; deadline: calendar month following such two-month period"
+  },
+  {
+   "name": "DigitalOcean",
+   "sla_url": "https://www.digitalocean.com/sla/cpu-droplets",
+   "outcome": "CANNOT_EXPRESS",
+   "status": "no draft",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.99",
+     "quote": "DigitalOcean commits to a Monthly Uptime Percentage of 99.99% for each individual Droplet instance.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "DigitalOcean commits to a Monthly Uptime Percentage of 99.99% for each individual Droplet instance.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "CPU Droplet",
+     "quote": "DigitalOcean CPU Droplet SLA",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "tiers",
+     "quote": "If DigitalOcean fails to meet the Monthly Uptime Percentage during a billing cycle, you are eligible for Service Credits as outlined below: Monthly Uptime Percentage Service Credit Percentage less than 99.99% 100%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "0 other",
+     "quote": "To request a Service Credit, contact DigitalOcean at success @digitalocean .com within two (2) billing cycles of the month when the downtime occurred.",
+     "accepted": false,
+     "state": "cannot_express",
+     "reason": "within two billing cycles",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "no",
+     "quote": "",
+     "accepted": false,
+     "state": "not_on_page",
+     "reason": "code cannot check that a sentence is absent",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "Scheduled maintenance or customer-initiated downtime.; Factors beyond DigitalOcean\u2019s reasonable control (force majeure events, third-party outages, customer equipment or network issues).; Customer account restrictions, misuse, or violation of the DigitalOcean Customer Agreement.; Issues arising from customer application code or configuration errors.",
+     "quote": "Scheduled maintenance or customer-initiated downtime.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "tiers",
+     "value": "1 rows",
+     "quote": "less than 99.99% 100%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 1,
+   "refused": 0,
+   "cannot": "deadline: within two billing cycles"
+  },
+  {
+   "name": "Grafana Labs",
+   "sla_url": "https://grafana.com/legal/grafana-cloud-sla/",
+   "outcome": "CANNOT_EXPRESS",
+   "status": "no draft",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.5",
+     "quote": "99.5% of requests succeed within a given monthly billing period for all generally available services.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "within a given monthly billing period for all generally available services.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Grafana Cloud",
+     "quote": "Grafana Cloud Standard SLA",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "tiers",
+     "quote": "Service Level Credits resulting in the following SLA Performance Objective availabilities will be limited to the following percentages of the total monthly cost of the affected Service.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "0 other",
+     "quote": "Customer must open a ticket with Grafana Labs providing the details pertaining to the event within ten (10) days of the occurrence.",
+     "accepted": false,
+     "state": "cannot_express",
+     "reason": "days of the occurrence",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "no",
+     "quote": "",
+     "accepted": false,
+     "state": "not_on_page",
+     "reason": "code cannot check that a sentence is absent",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "Planned Grafana Labs Maintenance: repairs, upgrades and modifications to shared core infrastructure scheduled for off peak Customer hours, if Grafana Labs provides notice at least 24 hours in advance, provided that there is a maximum of 1 such maintenance per quarter.; External Network Conditions: resulting general Internet network conditions outside the reasonable control of Grafana Labs, including but not limited to DNS issues and peering disputes outside the direct control of Grafana Labs; Other Third Party Matters: caused by Customers third party software or other third party services that are outside of the scope of the Service.",
+     "quote": "Planned Grafana Labs Maintenance: repairs, upgrades and modifications to shared core infrastructure scheduled for off peak Customer hours, if Grafana Labs provides notice at least 24 hours in advance, provided that there is a maximum of 1 such maintenance per quarter.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "tiers",
+     "value": "4 rows",
+     "quote": "< 99.5% but >= 99.0%. 10%",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 1,
+   "refused": 0,
+   "cannot": "deadline: days of the occurrence"
+  },
+  {
+   "name": "HubSpot",
+   "sla_url": "https://legal.hubspot.com/product-specific-terms",
+   "outcome": "CANNOT_EXPRESS",
+   "status": "no draft",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.95",
+     "quote": "We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription Service in a given calendar month.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "\"Service Uptime\" means (total hours in calendar month - Excluded duration - Downtime duration) / (total hours in calendar month - Excluded duration) x 100% = Service Uptime.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 3
+    },
+    {
+     "name": "plan",
+     "value": "NOT STATED ON THE PAGE",
+     "quote": "",
+     "accepted": false,
+     "state": "not_on_page",
+     "reason": "the model found no plan named; a person must fill this in",
+     "round": 2
+    },
+    {
+     "name": "credit_model",
+     "value": "other",
+     "quote": "Customer will be entitled to receive a credit equal to the pro-rated amount of fees applicable to the downtime as measured within two (2) or more consecutive calendar months during which the Service Uptime fell below 99.95%.",
+     "accepted": false,
+     "state": "cannot_express",
+     "reason": "The credit is equal to the pro-rated amount of fees applicable to the downtime as measured within two or more consecutive calendar months during which the uptime fell below the commitment.",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "20 days after period end",
+     "quote": "provided Customer requests such credit within twenty (20) days of the end of the relevant calendar month in which HubSpot did not meet the Service Uptime of 99.95%.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "no",
+     "quote": "",
+     "accepted": false,
+     "state": "not_on_page",
+     "reason": "code cannot check that a sentence is absent",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "unavailability caused by circumstances beyond our reasonable control, including, without limitation, act of God, acts of government, emergencies, natural disasters, flood, fire, civil unrest, acts of terror, strikes or other labor problems; any problems resulting from Customer's combining or merging the Subscription Service with any hardware or software not supplied by us or not identified by us in writing as compatible with the Subscription Service; interruptions or delays in providing the Subscription Service resulting from telecommunications or internet service provider failures outside of our datacenter as measured by our third party website availability monitoring provider; any interruption or unavailability resulting from the misuse, improper use, alteration, or damage of the Subscription Service",
+     "quote": "unavailability caused by circumstances beyond our reasonable control, including, without limitation, act of God, acts of government, emergencies, natural disasters, flood, fire, civil unrest, acts of terror, strikes or other labor problems",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 2
+    }
+   ],
+   "objections": [],
+   "rounds": 3,
+   "refused": 4,
+   "cannot": "credit_model: The credit is equal to the pro-rated amount of fees applicable to the downtime as measured within two or more consecutive calendar months during which the uptime fell below the commitment."
+  },
+  {
+   "name": "PagerDuty",
+   "sla_url": "https://www.pagerduty.com/standard-service-level-agreement/",
+   "outcome": "CANNOT_EXPRESS",
+   "status": "no draft",
+   "fields": [
+    {
+     "name": "commitment",
+     "value": "99.9",
+     "quote": "Once an Incident is triggered, the Hosted Service will deliver the First Responder Notification within the Notification Delivery Period for 99.9% of the notifications sent by the Hosted Service for the Customer during any calendar month.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "period",
+     "value": "month",
+     "quote": "Once an Incident is triggered, the Hosted Service will deliver the First Responder Notification within the Notification Delivery Period for 99.9% of the notifications sent by the Hosted Service for the Customer during any calendar month.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "plan",
+     "value": "Hosted Service",
+     "quote": "This PagerDuty Service Level Agreement (\u201cSLA\u201d) applies to Customer's use of the Hosted Service(s) purchased by Customer and is governed by the PagerDuty Terms of Service or master agreement executed between Customer and PagerDuty, as applicable (the \u201cAgreement\u201d).",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "credit_model",
+     "value": "other",
+     "quote": "The Service Credit is calculated as ten percent (10%) of the Fees paid for or attributable to the month when the alleged SLA breach occurred for each of the SLA's.",
+     "accepted": false,
+     "state": "cannot_express",
+     "reason": "fixed percentage of the monthly fee",
+     "round": 1
+    },
+    {
+     "name": "deadline",
+     "value": "15 days after period end",
+     "quote": "Customer must submit a written Service Credit request to PagerDuty via servicecreditrequest@pagerduty.com within fifteen (15) days of the end of the calendar month in which the alleged SLA breach occurred.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "customer_logs_required",
+     "value": "yes",
+     "quote": "Customer must include reasonable evidence that they were affected by the alleged SLA breach.",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    },
+    {
+     "name": "exclusions",
+     "value": "Customer's own telecommunications, Delivery Service or internet service providers, email domain server availability or mobile push notification providers;; a Force Majeure Event;; intentional or accidental filtering of network traffic by national governments, carriers or regulatory bodies.; Issues that arise from PagerDuty's limitation, suspension or termination of Customer's right to use the Service as allowed or required by the Agreement, Acceptable Use Policy, government or court orders, or other agreements.",
+     "quote": "Customer's own telecommunications, Delivery Service or internet service providers, email domain server availability or mobile push notification providers;",
+     "accepted": true,
+     "state": "accepted",
+     "reason": "",
+     "round": 1
+    }
+   ],
+   "objections": [],
+   "rounds": 1,
+   "refused": 0,
+   "cannot": "credit_model: fixed percentage of the monthly fee"
+  }
+ ]
+}

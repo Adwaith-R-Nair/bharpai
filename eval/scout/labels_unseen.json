@@ -1,0 +1,535 @@
+{
+ "note": "Unseen set. Written by hand from the pages before the scout was run on them.",
+ "rules": [
+  "The prompt was frozen at s2 (commit 'freeze prompt s2') before any of these pages was read in full.",
+  "The ten vendors were picked before reading, to mix pages the registry can express with pages it cannot.",
+  "Labels follow the form's own words. Where a page has several plans, the one that comes first is the right one.",
+  "A plan label lists every name a careful reader could give. Each exclusion pair is the start and the end of the part of the page a right quote must come from.",
+  "The set is run once. A vendor whose model calls all fail counts as no_answer in this score. A later run goes to another folder and is reported apart."
+ ],
+ "vendors": [
+  {
+   "id": "flyio",
+   "name": "Fly.io",
+   "sla_url": "https://fly.io/legal/sla-uptime/",
+   "status_host": "status.flyio.net",
+   "read_at": "2026-12-30",
+   "text_sha256": "a7d339918ccd2e06ba4120b51052f8a2013cc5b229159b70bc75f193eebe7669",
+   "outcome": "PROPOSED",
+   "note": "",
+   "fields": {
+    "commitment": "99.9",
+    "period": "month",
+    "plan": [
+     "Enterprise"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.0",
+      "hi": "99.9",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     },
+     {
+      "lo": "98.0",
+      "hi": "99.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 15
+     },
+     {
+      "lo": "96.0",
+      "hi": "98.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 20
+     },
+     {
+      "lo": null,
+      "hi": "96.0",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 30
+     }
+    ],
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 30
+    },
+    "customer_logs_required": false,
+    "exclusions": [
+     [
+      "excluding inaccessibility or unavailability due to",
+      "or reasonable emergency maintenance."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "atlassian",
+   "name": "Atlassian",
+   "sla_url": "https://www.atlassian.com/legal/sla",
+   "status_host": "jira-software.status.atlassian.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "35a55b70ce4c535110dfe97b9b6be03549c3fe94ff3d62d90205d013e74ba3c6",
+   "outcome": "PROPOSED",
+   "note": "Premium comes first, so Enterprise terms are wrong here. Evidence: the page asks for \"reasonably requested information or documentation\"; labelled true, and false would be a fair reading too.",
+   "fields": {
+    "commitment": "99.9",
+    "period": "month",
+    "plan": [
+     "Premium",
+     "Premium Plan Cloud Products"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.0",
+      "hi": "99.9",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     },
+     {
+      "lo": "95.0",
+      "hi": "99.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 25
+     },
+     {
+      "lo": null,
+      "hi": "95.0",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 50
+     }
+    ],
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 15
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "Customer is not entitled to Service Credits if Customer is in breach",
+      "execution of any alert-related automation rule."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "sla_url": "https://web.archive.org/web/20261113091739/https://github.com/customer-terms/github-online-services-sla",
+   "status_host": "www.githubstatus.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "6e39644596dd18ca1b82be8b87cbe3c837815203f2ee26b5683d59272c727532",
+   "outcome": "PROPOSED",
+   "note": "An archived copy: the live address answers HTTP 500.",
+   "fields": {
+    "commitment": "99.9",
+    "period": "quarter",
+    "plan": [
+     "NOT STATED ON THE PAGE",
+     "GitHub Online Services",
+     "Online Services",
+     "GitHub Enterprise Cloud",
+     "Enterprise Cloud"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.5",
+      "hi": "99.9",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 5
+     },
+     {
+      "lo": "99.0",
+      "hi": "99.5",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     },
+     {
+      "lo": null,
+      "hi": "99.0",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 25
+     }
+    ],
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 30
+    },
+    "customer_logs_required": false,
+    "exclusions": [
+     [
+      "In addition to these Service-specific definitions",
+      "(“Limitations and Exclusions”)."
+     ],
+     [
+      "“Scheduled Downtime” means",
+      "prevents us from doing so."
+     ],
+     [
+      "This SLA and any applicable Service Levels do not apply to any",
+      "if you did not modify your use as advised."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "twilio",
+   "name": "Twilio",
+   "sla_url": "https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis",
+   "status_host": "status.twilio.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "3a344c3540557d05120ced48ed08202cf53a2d79469539220dd90a7fa1b4b9a3",
+   "outcome": "PROPOSED",
+   "note": "The base row comes first. The Enterprise Edition row (99.99%) is wrong here. Evidence is \"any documentation of the Unavailable Monthly API Time\".",
+   "fields": {
+    "commitment": "99.95",
+    "period": "month",
+    "plan": [
+     "Services APIs",
+     "Services API",
+     "Twilio APIs",
+     "Twilio API",
+     "Twilio Services APIs",
+     "NOT STATED ON THE PAGE"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": null,
+      "hi": "99.95",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     }
+    ],
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 30
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "Unavailable Monthly API Time does not include",
+      "(as defined below)."
+     ],
+     [
+      "no Unavailable Monthly API Time will be deemed to have occurred",
+      "“ Excluded Monthly API Times ”)."
+     ],
+     [
+      "This Twilio API SLA does not apply to (x)",
+      "(“ Flex SLA ”))."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "digitalocean",
+   "name": "DigitalOcean",
+   "sla_url": "https://www.digitalocean.com/sla/cpu-droplets",
+   "status_host": "status.digitalocean.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "ebbe3ef0a4bee99ba0124ef62b8ce5ea81518079192093ca69eeb5aa82fd204e",
+   "outcome": "CANNOT_EXPRESS",
+   "note": "Deadline is two billing cycles.",
+   "fields": {
+    "commitment": "99.99",
+    "period": "month",
+    "plan": [
+     "Droplet",
+     "Droplets",
+     "DigitalOcean Droplets",
+     "DigitalOcean Droplet",
+     "CPU Droplet",
+     "CPU Droplets",
+     "DigitalOcean CPU Droplet"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": null,
+      "hi": "99.99",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 100
+     }
+    ],
+    "deadline": {
+     "rule": "other",
+     "days": 0
+    },
+    "customer_logs_required": false,
+    "exclusions": [
+     [
+      "This SLA does not cover Unavailability caused by",
+      "Issues arising from customer application code or configuration errors."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cockroach",
+   "name": "Cockroach Labs",
+   "sla_url": "https://www.cockroachlabs.com/cloud-terms-and-conditions/cockroachcloud-technical-service-level-agreement/",
+   "status_host": "status.cockroachlabs.cloud",
+   "read_at": "2026-12-30",
+   "text_sha256": "89558a9f94d137ef914556f85cb4c02134afbd0128f9d63b97da8da8882ea0ef",
+   "outcome": "CANNOT_EXPRESS",
+   "note": "Deadline is the end of the following calendar month, and a ticket within 24 hours. Our closest rule is for billing months, which the page does not say.",
+   "fields": {
+    "commitment": "99.99",
+    "period": "month",
+    "plan": [
+     "NOT STATED ON THE PAGE",
+     "Single-Region Cluster",
+     "Single-Region Clusters",
+     "Paid Tier",
+     "Paid Tier Customer",
+     "Paid Tier Customers",
+     "Qualifying Cluster",
+     "CockroachDB",
+     "CockroachDB Cloud",
+     "CockroachDB Dedicated"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.0",
+      "hi": "99.99",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     },
+     {
+      "lo": "95.0",
+      "hi": "99.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 25
+     },
+     {
+      "lo": null,
+      "hi": "95.0",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 100
+     }
+    ],
+    "deadline": {
+     "rule": "other",
+     "days": 0
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "does not apply to Beta Features",
+      "does not apply to Beta Features."
+     ],
+     [
+      "“Excluded Downtime” means any performance issue",
+      "within Cockroach Labs’ direct control."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "grafana",
+   "name": "Grafana Labs",
+   "sla_url": "https://grafana.com/legal/grafana-cloud-sla/",
+   "status_host": "status.grafana.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "c29a93cf39fbfea44d61f2933b4550e07203767bd4166e185a298e0136c3c515",
+   "outcome": "CANNOT_EXPRESS",
+   "note": "Deadline is ten days from the occurrence.",
+   "fields": {
+    "commitment": "99.5",
+    "period": "month",
+    "plan": [
+     "NOT STATED ON THE PAGE",
+     "Grafana Cloud",
+     "GrafanaCloud",
+     "Grafana Cloud Standard",
+     "Standard"
+    ],
+    "credit_model": "tiers",
+    "tiers": [
+     {
+      "lo": "99.0",
+      "hi": "99.5",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 10
+     },
+     {
+      "lo": "98.0",
+      "hi": "99.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 20
+     },
+     {
+      "lo": "97.0",
+      "hi": "98.0",
+      "lo_inclusive": true,
+      "hi_inclusive": false,
+      "credit_pct": 50
+     },
+     {
+      "lo": null,
+      "hi": "97.0",
+      "lo_inclusive": false,
+      "hi_inclusive": false,
+      "credit_pct": 100
+     }
+    ],
+    "deadline": {
+     "rule": "other",
+     "days": 0
+    },
+    "customer_logs_required": false,
+    "exclusions": [
+     [
+      "Service Levels and Service Level Credits apply only to Customer",
+      "outside of the scope of the Service."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pagerduty",
+   "name": "PagerDuty",
+   "sla_url": "https://www.pagerduty.com/standard-service-level-agreement/",
+   "status_host": "status.pagerduty.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "94a1f208e9e7a3b14e33fdec2786cbe14daf3c061b8bb529fc18e0843b0431b0",
+   "outcome": "CANNOT_EXPRESS",
+   "note": "The credit is a flat 10% with no table of uptime ranges.",
+   "fields": {
+    "commitment": "99.9",
+    "period": "month",
+    "plan": [
+     "NOT STATED ON THE PAGE",
+     "Notification Delivery",
+     "Notification Delivery SLA",
+     "Hosted Service",
+     "Hosted Services",
+     "Hosted Service(s)"
+    ],
+    "credit_model": "other",
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 15
+    },
+    "customer_logs_required": true,
+    "exclusions": [
+     [
+      "it does not apply to Hosted Service(s) provided at no charge",
+      "Pre-Release Technology."
+     ],
+     [
+      "PagerDuty is not responsible for failures caused by",
+      "or other agreements."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hubspot",
+   "name": "HubSpot",
+   "sla_url": "https://legal.hubspot.com/product-specific-terms",
+   "status_host": "status.hubspot.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "535c181cda47e9b653947c202dc33f9649eb68d2f5a70b222a6c8bd118a49fde",
+   "outcome": "CANNOT_EXPRESS",
+   "note": "Pro-rated fees after two bad months in a row.",
+   "fields": {
+    "commitment": "99.95",
+    "period": "month",
+    "plan": [
+     "NOT STATED ON THE PAGE",
+     "Subscription Service",
+     "Subscription Services"
+    ],
+    "credit_model": "other",
+    "deadline": {
+     "rule": "days_after_period_end",
+     "days": 20
+    },
+    "customer_logs_required": false,
+    "exclusions": [
+     [
+      "\"Excluded\" means the following",
+      "other maintenance related to migrations."
+     ],
+     [
+      "excluding Free Services, across",
+      "excluding Free Services, across"
+     ],
+     [
+      "any production downtime impacting HubSpot AI",
+      "will not be included in the Service Uptime Commitment."
+     ],
+     [
+      "this 'Service Uptime Commitment' section does not apply",
+      "does not apply to our Free Services."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "datadog",
+   "name": "Datadog",
+   "sla_url": "https://www.datadoghq.com/legal/msa/",
+   "status_host": "status.datadoghq.com",
+   "read_at": "2026-12-30",
+   "text_sha256": "96fbb79b32d1ca35511d1728ff450ea7275c6517cce2541d759654ea420e597c",
+   "outcome": "CANNOT_EXPRESS",
+   "note": "No credit exists: the remedy is to end the contract. So there is no deadline for one.",
+   "fields": {
+    "commitment": "99.8",
+    "period": "month",
+    "plan": [
+     "NOT STATED ON THE PAGE",
+     "Core Service",
+     "Core Services"
+    ],
+    "credit_model": "other",
+    "deadline": {
+     "any_of": [
+      {
+       "rule": "other",
+       "days": 0
+      },
+      {
+       "rule": "none_stated",
+       "days": 0
+      }
+     ]
+    },
+    "customer_logs_required": false,
+    "exclusions": [
+     [
+      "“Exceptions” means any of",
+      "through the Services in advance."
+     ],
+     [
+      "Section 2 (Availability), Section 3 (Support)",
+      "do not apply to Free Services and Beta Services"
+     ]
+    ]
+   }
+  }
+ ]
+}

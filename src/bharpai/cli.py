@@ -1,4 +1,4 @@
-"""Command line: run, verify, replay, actions-check, site, keygen."""
+"""Command line: run, verify, replay, actions-check, scout, site, keygen."""
 
 from __future__ import annotations
 
@@ -191,6 +191,12 @@ def cmd_site(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["scout"]:
+        # The scout has its own arguments. It drafts a vendor for a person and is no part of a run.
+        from . import scout
+        load_dotenv(Path(".env"))
+        return scout.main(argv[1:])
     parser = argparse.ArgumentParser(prog="bharpai", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -225,6 +231,9 @@ def main(argv: list[str] | None = None) -> int:
                                                      "a help for a person, never an input to a case")
     actions_p.add_argument("file", help="the actions-runs.csv that the case's command wrote")
     actions_p.set_defaults(func=cmd_actions_check)
+
+    sub.add_parser("scout", help="draft the registry entry of a new vendor from its SLA page, for a person to approve",
+                   add_help=False)
 
     site_p = sub.add_parser("site", help="assemble the static dashboard with the latest run data")
     site_p.add_argument("--data", default="data")

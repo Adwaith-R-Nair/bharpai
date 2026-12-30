@@ -1,0 +1,233 @@
+{
+ "vendor": {
+  "id": "supabase",
+  "name": "Supabase",
+  "status_host": "status.supabase.com",
+  "sla_url": "https://supabase.com/sla"
+ },
+ "outcome": "PROPOSED",
+ "reason": "",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.9",
+   "quotes": [
+    "Supabase will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Supabase (the \"Uptime Commitment\")."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "Supabase will provide Actual Availability for at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month during the Subscription Term, as measured by Supabase (the \"Uptime Commitment\")."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Enterprise",
+   "quotes": [
+    "will apply to the Services for Customers subscribed to an Enterprise Plan as specified in an Order Form during the applicable Subscription Term."
+   ],
+   "status": "accepted",
+   "round": 2,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "where Credit Percentage is derived from the table below:"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 30
+   },
+   "quotes": [
+    "To request a Service Credit, Customer must send an email to Supabase at support@supabase.io within thirty (30) days of the end of the month in which the Uptime Commitment was not met."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": true,
+   "quotes": [
+    "(c) supporting logs or monitoring data showing failed requests or clear unavailability."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+    "Scheduled Downtime/Maintenance Windows: Periods of time that Supabase has communicated in advance, during which the service may be temporarily unavailable due to planned maintenance, upgrades, or other scheduled activities.",
+    "Beta: The product or feature is in limited release. Beta products are not covered by the SLA."
+   ],
+   "quotes": [
+    "Third-Party Vendors: Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers.",
+    "Scheduled Downtime/Maintenance Windows: Periods of time that Supabase has communicated in advance, during which the service may be temporarily unavailable due to planned maintenance, upgrades, or other scheduled activities.",
+    "Beta: The product or feature is in limited release. Beta products are not covered by the SLA."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": [
+    {
+     "field": "exclusions",
+     "quote": "Integration Partners: Failures or downtime related to third-party integration partners, such as Resend for email delivery, or other external service failures.",
+     "why": "It misses additional exclusions regarding integration partners."
+    }
+   ]
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": "99.0",
+     "hi": "99.9",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "Less than 99.9% but greater than or equal to 99.0% 10%"
+    },
+    {
+     "lo": "98.0",
+     "hi": "99.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 15,
+     "quote": "Less than 99.0% but greater than or equal to 98.0% 15%"
+    },
+    {
+     "lo": "96.0",
+     "hi": "98.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 20,
+     "quote": "Less than 98.0% but greater than or equal to 96.0% 20%"
+    },
+    {
+     "lo": null,
+     "hi": "96.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 30,
+     "quote": "Less than 96.0% 30%"
+    }
+   ],
+   "quotes": [
+    "Less than 99.9% but greater than or equal to 99.0% 10%",
+    "Less than 99.0% but greater than or equal to 98.0% 15%",
+    "Less than 98.0% but greater than or equal to 96.0% 20%",
+    "Less than 96.0% 30%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "plan",
+     "value": "Enterprise",
+     "quotes": [
+      "The following Service Level Agreement, which is incorporated into and forms part of the Enterprise SaaS Subscription Agreement available at https://supabase.com/enterprise-terms , or such other agreement for the provision of the Services entered into between Supabase and Customer (each as defined in the Agreement) (the \"Agreement\"), will apply to the Services for Customers subscribed to an Enterprise Plan as specified in an Order Form during the applicable Subscription Term."
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "479 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "asked": [
+    "plan"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [
+  {
+   "field": "exclusions",
+   "quote": "Integration Partners: Failures or downtime related to third-party integration partners, such as Resend for email delivery, or other external service failures.",
+   "why": "It misses additional exclusions regarding integration partners."
+  }
+ ],
+ "objections_dropped": 1,
+ "other_percentages": [],
+ "person_must": [
+  "component to scope mapping"
+ ],
+ "objection_pass": "run",
+ "page": {
+  "sha256": "75fe3cca150dbbe65cbdfe0cdc8aa44cc7afa2e866ffabbacf1c1e80d4a8134c",
+  "text_sha256": "1da693dd8c3518d8e659742d2345612fb16bd4b682d7919be88ccf295c421262",
+  "chars": 17137,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 8,
+  "failed_requests": 5,
+  "tokens_in": 12980,
+  "tokens_out": 1870,
+  "answer_seconds": 9.6,
+  "seconds": 310.3
+ }
+}

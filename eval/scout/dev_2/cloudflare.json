@@ -1,0 +1,186 @@
+{
+ "vendor": {
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "status_host": "www.cloudflarestatus.com",
+  "sla_url": "https://www.cloudflare.com/business-sla/"
+ },
+ "outcome": "PROPOSED",
+ "reason": "",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "100",
+   "quotes": [
+    "1.1 100% Uptime. The Service will serve Customer Content 100% of the time without qualification."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "2.14 \"Service Credit\" is the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Business Level",
+   "quotes": [
+    "2.3 \"Business Level\" is a specific service plan provided by Company."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "formula",
+   "quotes": [
+    "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "billing_month_after_incident",
+    "days": 0
+   },
+   "quotes": [
+    "3.4 In order for Company to consider a Claim, Customer must submit the Claim, including sufficient evidence to support the Claim, by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": [
+    {
+     "field": "deadline",
+     "quote": "In order to be eligible to submit a Claim with respect to any Incident, the Customer must first have notified Customer Support of the Incident, using the procedures set forth by Company, within five business days following the Incident.",
+     "why": "It misses the mandatory prior notice requirement within five business days."
+    }
+   ]
+  },
+  {
+   "field": "customer_logs_required",
+   "value": true,
+   "quotes": [
+    "Customer must provide to Customer Support all reasonable details regarding the Claim, including but not limited to, detailed descriptions of the Incident(s), the duration of the Incident, network traceroutes, the URL(s) affected and any attempts made by Customer to resolve the Incident."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "Due to factors outside Company’s reasonable control",
+    "That resulted from Customer’s or third party hardware or software",
+    "That resulted from actions or inactions of Customer or third parties",
+    "During beta and trial Service (as determined by Company)"
+   ],
+   "quotes": [
+    "Due to factors outside Company’s reasonable control",
+    "That resulted from Customer’s or third party hardware or software",
+    "That resulted from actions or inactions of Customer or third parties",
+    "During beta and trial Service (as determined by Company)"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": [
+    {
+     "field": "exclusions",
+     "quote": "Caused by Customer’s use of the Service after Company advised Customer to modify its use of the Service, if Customer did not modify its use as advised;",
+     "why": "It misses the exclusion for ignoring Company modification advice."
+    },
+    {
+     "field": "exclusions",
+     "quote": "Attributable to the acts or omissions of Customer or Customer’s employees, agents, contractors, or vendors, or anyone gaining access to Company’s Service by means of Customer’s Authorized Users’ accounts or equipment.",
+     "why": "It misses exclusions attributable to authorized users or various personnel."
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": []
+  }
+ ],
+ "objections": [
+  {
+   "field": "deadline",
+   "quote": "In order to be eligible to submit a Claim with respect to any Incident, the Customer must first have notified Customer Support of the Incident, using the procedures set forth by Company, within five business days following the Incident.",
+   "why": "It misses the mandatory prior notice requirement within five business days."
+  },
+  {
+   "field": "exclusions",
+   "quote": "Caused by Customer’s use of the Service after Company advised Customer to modify its use of the Service, if Customer did not modify its use as advised;",
+   "why": "It misses the exclusion for ignoring Company modification advice."
+  },
+  {
+   "field": "exclusions",
+   "quote": "Attributable to the acts or omissions of Customer or Customer’s employees, agents, contractors, or vendors, or anyone gaining access to Company’s Service by means of Customer’s Authorized Users’ accounts or equipment.",
+   "why": "It misses exclusions attributable to authorized users or various personnel."
+  }
+ ],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [
+  "component to scope mapping"
+ ],
+ "objection_pass": "run",
+ "page": {
+  "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+  "text_sha256": "72af6ca238417001488619f36d6d237aa490726e24a5b31e57bad3e8dc6e3841",
+  "chars": 9002,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 2,
+  "failed_requests": 0,
+  "tokens_in": 5446,
+  "tokens_out": 697,
+  "answer_seconds": 4.3,
+  "seconds": 12.7
+ }
+}

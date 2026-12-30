@@ -1,0 +1,321 @@
+{
+ "vendor": {
+  "id": "cockroach",
+  "name": "Cockroach Labs",
+  "status_host": "status.cockroachlabs.cloud",
+  "sla_url": "https://www.cockroachlabs.com/cloud-terms-and-conditions/cockroachcloud-technical-service-level-agreement/"
+ },
+ "outcome": "INCOMPLETE",
+ "reason": "code refused deadline, customer_logs_required after the last round",
+ "fields": [
+  {
+   "field": "commitment",
+   "value": "99.99",
+   "quotes": [
+    "Monthly Uptime Percentage Service Credit Less than 99.99%* but equal to or greater than 99.0% 10%"
+   ],
+   "status": "accepted",
+   "round": 2,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "period",
+   "value": "month",
+   "quotes": [
+    "Monthly Uptime Percentage Service Credit Less than 99.99%* but equal to or greater than 99.0% 10%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "plan",
+   "value": "Advanced",
+   "quotes": [
+    "*99.999% for Multi-Region Clusters under Advanced Plan"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "credit_model",
+   "value": "tiers",
+   "quotes": [
+    "Service Credits are calculated as a percentage of the charges paid by you for the product that did not meet the Monthly Uptime Percentage commitment in a billing cycle for a Multi-Region Cluster or Single-Region Cluster, as applicable, in accordance with the following:"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "deadline",
+   "value": {
+    "rule": "days_after_period_end",
+    "days": 1
+   },
+   "quotes": [
+    "You must submit a claim and all required information by the end of the month immediately following the month in which the Downtime occurred."
+   ],
+   "status": "rejected",
+   "round": 3,
+   "problems": [
+    {
+     "code": "NUMBER_NOT_IN_QUOTE",
+     "detail": "the quote does not give 1 calendar days. Business days, hours and months need the rule other"
+    }
+   ],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "customer_logs_required",
+   "value": true,
+   "quotes": [
+    "Your claim must include all information Cockroach Labs reasonably requires to validate the claim, including without limitation (i) a description of the events resulting in Downtime (including documentation of errors to validate Company claimed outage, with any confidential or sensitive information redacted)"
+   ],
+   "status": "rejected",
+   "round": 3,
+   "problems": [
+    {
+     "code": "QUOTE_TOO_LONG",
+     "detail": "308 characters; copy at most 300"
+    }
+   ],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "exclusions",
+   "value": [
+    "(i) Company’s or any third party’s misuse of the Services, negligence, or willful actions or omissions",
+    "(ii) factors outside of Cockroach Labs’ reasonable control, including widespread internet outages or access issues or any force majeure event",
+    "(v) your or any third party’s equipment, software, or other technology",
+    "This Cockroach Labs Technical Service Level Agreement does not apply to Beta Features."
+   ],
+   "quotes": [
+    "(i) Company’s or any third party’s misuse of the Services, negligence, or willful actions or omissions",
+    "(ii) factors outside of Cockroach Labs’ reasonable control, including widespread internet outages or access issues or any force majeure event",
+    "(v) your or any third party’s equipment, software, or other technology",
+    "This Cockroach Labs Technical Service Level Agreement does not apply to Beta Features."
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  },
+  {
+   "field": "tiers",
+   "value": [
+    {
+     "lo": "99.0",
+     "hi": "99.99",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 10,
+     "quote": "Less than 99.99%* but equal to or greater than 99.0% 10%"
+    },
+    {
+     "lo": "95.0",
+     "hi": "99.0",
+     "lo_inclusive": true,
+     "hi_inclusive": false,
+     "credit_pct": 25,
+     "quote": "Less than 99.0% but equal to or greater than 95.0% 25%"
+    },
+    {
+     "lo": null,
+     "hi": "95.0",
+     "lo_inclusive": false,
+     "hi_inclusive": false,
+     "credit_pct": 100,
+     "quote": "Less than 95.0% 100%"
+    }
+   ],
+   "quotes": [
+    "Less than 99.99%* but equal to or greater than 99.0% 10%",
+    "Less than 99.0% but equal to or greater than 95.0% 25%",
+    "Less than 95.0% 100%"
+   ],
+   "status": "accepted",
+   "round": 1,
+   "problems": [],
+   "notes": [],
+   "reason": "",
+   "objections": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "asked": [
+    "commitment",
+    "period",
+    "plan",
+    "credit_model",
+    "tiers",
+    "deadline",
+    "customer_logs_required",
+    "exclusions"
+   ],
+   "refused": [
+    {
+     "field": "commitment",
+     "value": "99.9",
+     "quotes": [
+      "Less than 99.99%* but equal to or greater than 99.0% 10%"
+     ],
+     "problems": [
+      {
+       "code": "NUMBER_NOT_IN_QUOTE",
+       "detail": "the quote writes 99.99, 99.0, 10, not 99.9%"
+      }
+     ]
+    },
+    {
+     "field": "deadline",
+     "value": {
+      "rule": "days_after_period_end",
+      "days": 30
+     },
+     "quotes": [
+      "You must submit a claim and all required information by the end of the month immediately following the month in which the Downtime occurred."
+     ],
+     "problems": [
+      {
+       "code": "NUMBER_NOT_IN_QUOTE",
+       "detail": "the quote does not give 30 calendar days. Business days, hours and months need the rule other"
+      }
+     ]
+    },
+    {
+     "field": "customer_logs_required",
+     "value": true,
+     "quotes": [
+      "Your claim must include all information Cockroach Labs reasonably requires to validate the claim, including without limitation (i) a description of the events resulting in Downtime (including documentation of errors to validate Company claimed outage, with any confidential or sensitive information redacted)"
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "308 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "asked": [
+    "commitment",
+    "deadline",
+    "customer_logs_required"
+   ],
+   "refused": [
+    {
+     "field": "deadline",
+     "value": {
+      "rule": "days_after_period_end",
+      "days": 0
+     },
+     "quotes": [
+      "You must submit a claim and all required information by the end of the month immediately following the month in which the Downtime occurred."
+     ],
+     "problems": [
+      {
+       "code": "NUMBER_NOT_IN_QUOTE",
+       "detail": "the quote does not give 0 calendar days. Business days, hours and months need the rule other"
+      }
+     ]
+    },
+    {
+     "field": "customer_logs_required",
+     "value": true,
+     "quotes": [
+      "Your claim must include all information Cockroach Labs reasonably requires to validate the claim, including without limitation (i) a description of the events resulting in Downtime (including documentation of errors to validate Company claimed outage, with any confidential or sensitive information redacted)"
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "308 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "asked": [
+    "deadline",
+    "customer_logs_required"
+   ],
+   "refused": [
+    {
+     "field": "deadline",
+     "value": {
+      "rule": "days_after_period_end",
+      "days": 1
+     },
+     "quotes": [
+      "You must submit a claim and all required information by the end of the month immediately following the month in which the Downtime occurred."
+     ],
+     "problems": [
+      {
+       "code": "NUMBER_NOT_IN_QUOTE",
+       "detail": "the quote does not give 1 calendar days. Business days, hours and months need the rule other"
+      }
+     ]
+    },
+    {
+     "field": "customer_logs_required",
+     "value": true,
+     "quotes": [
+      "Your claim must include all information Cockroach Labs reasonably requires to validate the claim, including without limitation (i) a description of the events resulting in Downtime (including documentation of errors to validate Company claimed outage, with any confidential or sensitive information redacted)"
+     ],
+     "problems": [
+      {
+       "code": "QUOTE_TOO_LONG",
+       "detail": "308 characters; copy at most 300"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "objections": [],
+ "objections_dropped": 0,
+ "other_percentages": [],
+ "person_must": [],
+ "objection_pass": "not run: no draft to object to",
+ "page": {
+  "sha256": "d0544b805b10170240d8543abc8d170c9837a14782b3100006a2eef308023d62",
+  "text_sha256": "89558a9f94d137ef914556f85cb4c02134afbd0128f9d63b97da8da8882ea0ef",
+  "chars": 7282,
+  "read_at": "2026-12-30"
+ },
+ "model": {
+  "name": "gemini-3.5-flash-lite",
+  "prompt_version": "s2",
+  "requests": 4,
+  "failed_requests": 1,
+  "tokens_in": 7406,
+  "tokens_out": 2181,
+  "answer_seconds": 8.4,
+  "seconds": 43.4
+ }
+}
