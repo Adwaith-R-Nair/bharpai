@@ -1,8 +1,8 @@
 """One unattended run: read the vendors, check the clauses, decide, record.
 
 Everything here is plain code. The model, when one is configured, is reached
-only through the `reader` argument, and what it returns has already been
-checked by code before it gets here. The decisions themselves are worked out in
+only through the `reader` and `investigate` arguments, and what they return has
+already been checked by code before it gets here. The decisions themselves are worked out in
 derive.py, from inputs alone, so `replay` can work them out again.
 """
 
@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import os
 import time
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -25,11 +25,15 @@ from .store import State, Store, file_sha256, json_text, write_json, write_text
 from .writeups import Budget, Reader
 
 FEED_PAGE_SIZE = 50
-# Called between the readings and the final decision: (inputs, the cases so far, the budget it
-# shares with the reader, record) -> incident id -> an object shaped like reader.Reading. Of that,
-# only `windows`, `exclusion_risk`, `audience_risk` and `ref` are used, so whatever it finds can
-# widen an upper bound or cast doubt and nothing else. `ref` goes into the DECISION receipt.
-Investigate = Callable[[derive.Inputs, list[cases.Assessment], Budget, Callable[..., Any]], dict[str, Any]]
+# Called between the readings and the final decision, once for all vendors: (the inputs and the
+# SLA text of each vendor, the budget it shares with the reader, notes, the cases the model failed
+# on) -> for each vendor, findings by incident and views by case. A finding is shaped like
+# reader.Reading. Of that, only `windows`, `exclusion_risk`, `audience_risk` and `ref` are used, so
+# whatever it finds can widen an upper bound or cast doubt and nothing else. `ref` goes into the
+# DECISION receipt. The SLA text is not part of the inputs, because no decision may rest on it
+# except through the clause check. See casework.py.
+Investigate = Callable[[list[tuple[derive.Inputs, str]], Budget, Any, dict[str, str]],
+                       list[tuple[dict[str, Any], dict[str, Any]]]]
 
 
 # ---------------------------------------------------------------- gathering the inputs
@@ -41,7 +45,7 @@ class Notes:
     def __init__(self, book: ledger.Ledger, stamp: str, run_id: str) -> None:
         self._book, self._stamp, self._run = book, stamp, run_id
         self.counts = {"receipts": 0, "decisions": 0, "snapshots": 0, "vetoes": 0, "readings": 0,
-                       "reading_failures": 0}
+                       "reading_failures": 0, "investigations": 0, "investigator_calls": 0}
 
     def record(self, kind: str, body: dict[str, Any]) -> ledger.Receipt:
         self.counts["receipts"] += 1
@@ -59,6 +63,8 @@ class VendorOutcome:
     feed_error: str
     skipped: int
     assessments: list[cases.Assessment]
+    sla_text: str = ""                  # the page the clause check used, for the investigator to search
+    investigations: dict[str, Any] = field(default_factory=dict)    # case id -> what to show of it
 
     @property
     def vendor(self) -> registry_mod.Vendor:
@@ -93,9 +99,10 @@ def _fetch_text(url: str, policy: netpolicy.Policy, fetch: Callable[..., netpoli
 
 
 def _check_clause(vendor: registry_mod.Vendor, policy: netpolicy.Policy, fetch: Callable[..., netpolicy.Fetched],
-                  notes: Notes) -> clauses.ClauseCheck:
+                  notes: Notes) -> tuple[clauses.ClauseCheck, str]:
     """Are the SLA sentences we rely on still on the vendor's live page? Only when that page does
-    not load is the archived copy looked at, and a live page that lost a sentence did load."""
+    not load is the archived copy looked at, and a live page that lost a sentence did load.
+    Returns the check and the text it was made on."""
     page, error, source = None, "", clauses.LIVE
     if not vendor.unpinned:
         page, error = _fetch_text(vendor.sla_url, policy, fetch, notes)
@@ -104,7 +111,7 @@ def _check_clause(vendor: registry_mod.Vendor, policy: netpolicy.Policy, fetch: 
             source, error = clauses.ARCHIVE, f"{error}; archived copy: {second}" if second else error
     clause = clauses.check(vendor, page.body if page else None, page.sha256 if page else None, error, source)
     notes.record("CLAUSE_CHECK", {**clause.to_body(), "url": vendor.sla_url})
-    return clause
+    return clause, clauses.page_text(page.body) if page else ""
 
 
 def _last_known(incident: Incident, seen: str | None, now: datetime) -> datetime:
@@ -156,7 +163,7 @@ def _read_log(subscription: tenant_mod.Subscription, notes: Notes) -> tuple[Any,
 def _gather(vendor: registry_mod.Vendor, subscription: tenant_mod.Subscription, tenant: tenant_mod.Tenant,
             policy: netpolicy.Policy, fetch: Callable[..., netpolicy.Fetched], state: State, store: Store,
             now: datetime, notes: Notes) -> VendorOutcome:
-    clause = _check_clause(vendor, policy, fetch, notes)
+    clause, sla_text = _check_clause(vendor, policy, fetch, notes)
     known_before = set(state.incidents.setdefault(vendor.id, {}))
     feed_error = ""
     result: feeds.FeedResult | None = None
@@ -203,7 +210,7 @@ def _gather(vendor: registry_mod.Vendor, subscription: tenant_mod.Subscription, 
                 changed=changed, skipped=[list(item) for item in skipped[:10]],
                 coverage_start=iso(coverage) if coverage else None, frozen=derive.frozen(inputs))
     notes.record("FEED", body)
-    return VendorOutcome(inputs, result is not None, feed_error, len(skipped), [])
+    return VendorOutcome(inputs, result is not None, feed_error, len(skipped), [], sla_text)
 
 
 # ---------------------------------------------------------------- the run
@@ -240,6 +247,7 @@ def _settle(outcomes: list[VendorOutcome], state: State, notes: Notes) -> None:
 def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         fetch: Callable[..., netpolicy.Fetched] = netpolicy.fetch,
         reader: Reader | None = None, reader_budget: int = 12, investigate: Investigate | None = None,
+        call_gap_s: float = 0.0,
         registry: tuple[registry_mod.Vendor, ...] | None = None,
         trusted_keys: dict[str, str] | None = None,
         log: Callable[[str], None] = print) -> dict[str, Any]:
@@ -276,18 +284,18 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     outcomes = [_gather(vendors[subscription.vendor], subscription, tenant, policy, fetch, state, store, now, notes)
                 for subscription in tenant.subscriptions]
     # 2. The model reads the write-ups, only where one could still matter.
-    budget = Budget(reader_budget)
+    budget = Budget(reader_budget, call_gap_s)
     if reader is not None:
         read = writeups.read_all(reader, [outcome.inputs for outcome in outcomes], budget,
                                  writeups.Failures(state.reading_failures), notes.counts, notes.record, notes.veto)
         for outcome, inputs in zip(outcomes, read):
             outcome.inputs = inputs
-    # The seam for an investigator. It sees the cases as they stand and spends what the reader left.
+    # Then it looks into the cases still open, with the calls that are left.
     if investigate is not None:
-        for outcome in outcomes:
-            if outcome.inputs.clause.ok:
-                findings = investigate(outcome.inputs, derive.assess(outcome.inputs), budget, notes.record)
-                outcome.inputs = replace(outcome.inputs, findings=findings)
+        found = investigate([(outcome.inputs, outcome.sla_text) for outcome in outcomes], budget, notes, state.stalled)
+        for outcome, (findings, seen) in zip(outcomes, found):
+            outcome.inputs = replace(outcome.inputs, findings=findings)
+            outcome.investigations = seen
     # 3. Decide, from the inputs alone, and sign what changed.
     for outcome in outcomes:
         outcome.assessments = derive.assess(outcome.inputs)
@@ -312,7 +320,8 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     store.commit_state()
     summary = write_site(store, tenant, outcomes, views, cases_text, run_id, stamp, state, reader, book)
     log(f"run {run_id}: {len(views)} cases {tally}, {counts['receipts']} receipts, "
-        f"{counts['snapshots']} snapshots, {counts['readings']} model readings")
+        f"{counts['snapshots']} snapshots, {counts['readings']} model readings, "
+        f"{counts['investigator_calls']} investigator calls")
     return summary
 
 
@@ -407,6 +416,8 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
             "own_deadline": iso(c.own_deadline) if c.own_deadline else None, "expired": c.expired,
             "reading": _reading_view(outcome.inputs.readings.get(c.incident.id), c.components),
         } for c in case.contributions],
+        # What the investigator did for this case, or None when it did nothing for it.
+        "investigation": outcome.investigations.get(case.id),
         "receipt": last["seq"], "first_receipt": last["first_seq"],
     }
 
@@ -438,7 +449,8 @@ def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOut
                          "cases": inner["cases"], "duration_ms": inner["duration_ms"],
                          "snapshots": inner.get("snapshots", 0), "vetoes": inner.get("vetoes", 0),
                          "readings": inner.get("readings", 0),
-                         "reading_failures": inner.get("reading_failures", 0)})
+                         "reading_failures": inner.get("reading_failures", 0),
+                         "investigator_calls": inner.get("investigator_calls", 0)})
     summary = {
         "generated_at": stamp, "run": run_id, "version": __version__,
         "tenant": {"name": tenant.name, "note": tenant.note, "sample_evidence": tenant.sample_evidence},
