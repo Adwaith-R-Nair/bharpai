@@ -136,11 +136,13 @@ def _toml_value(value: Any) -> str:
         return str(value)
     if isinstance(value, (list, tuple)):
         return "[" + ", ".join(_toml_value(item) for item in value) + "]"
-    return json.dumps(str(value).replace("\x7f", ""), ensure_ascii=False)
+    text = json.dumps(str(value).replace("\x7f", ""), ensure_ascii=False)
+    return re.sub("[\u2013\u2014]", lambda m: f"\\u{ord(m.group()):04x}", text)   # our files hold no long dashes
 
 
 def _comment(text: str) -> str:
-    return "# " + re.sub(r"[\x00-\x1f\x7f\u0085\u2028\u2029]+", " ", text)
+    text = re.sub(r"[\x00-\x1f\x7f\u0085\u2028\u2029]+", " ", text)
+    return "# " + re.sub("[\u2013\u2014]", "-", text)
 
 
 def to_toml(entry: dict[str, Any], comments: list[str] | None = None) -> str:

@@ -104,7 +104,7 @@ def run(which: str, pages: Path, out: Path, call_log: Path, limit: int, only: st
         result = scout.draft(vendor, body, caller, label["read_at"])
         if result["page"]["text_sha256"] != label["text_sha256"]:
             raise SystemExit(f"{label['id']}: this is not the page the labels were written from")
-        scout.write(result, out)
+        scout.write({**result, "toml": ""}, out)      # the JSON holds it all; drafts live in the proposals file
         fields = score_one(result, label["fields"], page)
         rows.append({"id": label["id"], "outcome": result["outcome"], "expected_outcome": label["outcome"],
                      "fields": fields, "requests": result["model"]["requests"], "seconds": result["model"]["seconds"],

@@ -234,6 +234,15 @@ class LoopTest(unittest.TestCase):
         self.assertEqual(result["outcome"], "PROPOSED", result["reason"])
         self.assertEqual(len(registry.parse(result["toml"], allow_proposed=True)), 1)
 
+    def test_a_long_dash_from_a_page_is_escaped_and_reads_back_the_same(self):
+        said = "Planned maintenance \u2013 and beta \u2014 does not count as downtime."
+        body = PAGE.replace(b"Planned maintenance does not count as downtime.", said.encode())
+        result, _ = drafted(changed(exclusions=[said]), {"objections": [
+            {"field": "tiers", "quote": "Our Pro plan promises 99.5%", "why": "a \u2013 b"}]}, body=body)
+        self.assertEqual(result["outcome"], "PROPOSED", result["reason"])
+        self.assertNotRegex(result["toml"], "[\u2013\u2014]")
+        self.assertEqual(registry.parse(result["toml"], allow_proposed=True)[0].quote("exclusion_1").text, said)
+
     def test_the_request_limits_hold(self):
         with tempfile.TemporaryDirectory() as folder:
             log = Path(folder) / "calls"
