@@ -1,0 +1,50 @@
+{
+ "components": [
+  "Builds"
+ ],
+ "created_at": "2026-09-18T21:36:09Z",
+ "id": "5c1lswm68bkg",
+ "impact": "minor",
+ "name": "Deployment stuck in initializing state",
+ "resolved_at": "2026-09-18T22:31:22Z",
+ "shortlink": "https://stspg.io/fx0fjwcpvdqr",
+ "updates": [
+  {
+   "at": "2026-09-18T21:36:09Z",
+   "body": "We are currently investigating an issue causing an elevated rate of deployments getting stuck in an initializing state. We will provide additional updates as they become available.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-09-18T22:14:37Z",
+   "body": "We have identified an issue causing deployments to get stuck in an initialized state, applied a fix, and are seeing signs of recovery for new deployments. We are continuing to monitor.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-09-18T22:31:22Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

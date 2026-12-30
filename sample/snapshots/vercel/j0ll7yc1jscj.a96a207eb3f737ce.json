@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Builds"
+ ],
+ "created_at": "2026-07-10T21:22:09Z",
+ "id": "j0ll7yc1jscj",
+ "impact": "minor",
+ "name": "Increased Build failure rates",
+ "resolved_at": "2026-07-10T23:28:43Z",
+ "shortlink": "https://stspg.io/7r7v7fr4bhbp",
+ "updates": [
+  {
+   "at": "2026-07-10T21:22:09Z",
+   "body": "We've identified an issue where some customers may experience failed Builds beginning at 21:05 UTC.\n\nA rollback is in progress to mitigate this issue. We will provide additional updates as they become available.\n\nFailed deployments can be retried and should succeed.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-10T23:28:43Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

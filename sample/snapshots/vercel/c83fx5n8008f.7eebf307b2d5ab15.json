@@ -1,0 +1,120 @@
+{
+ "components": [
+  "AI Gateway",
+  "Observability",
+  "Queues",
+  "Workflow"
+ ],
+ "created_at": "2026-11-18T20:44:33Z",
+ "id": "c83fx5n8008f",
+ "impact": "major",
+ "name": "Delays in observability data",
+ "resolved_at": "2026-11-18T23:53:54Z",
+ "shortlink": "https://stspg.io/mskmcg5p67tp",
+ "updates": [
+  {
+   "at": "2026-11-18T20:44:33Z",
+   "body": "We are investigating an issue where observability and billing data is delayed. Run status on the Workflows dashboard on Vercel may be reported as “pending” even though the run may have already started or finished. Observability data on the AI Gateway dashboard is delayed and users may see low traffic. We will provide additional updates as we have them.",
+   "changes": [
+    {
+     "name": "AI Gateway",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-11-18T20:55:25Z",
+   "body": "The issue has been identified and a fix is being implemented.",
+   "changes": [
+    {
+     "name": "AI Gateway",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Queues",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-11-18T21:30:30Z",
+   "body": "A fix has been implemented, and recovery is in process. We are monitoring the results and will provide additional updates as we have them.",
+   "changes": [
+    {
+     "name": "AI Gateway",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Queues",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-11-18T23:53:54Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "AI Gateway",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Queues",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

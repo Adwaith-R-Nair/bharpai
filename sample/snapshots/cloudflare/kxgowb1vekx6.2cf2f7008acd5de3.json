@@ -1,0 +1,26 @@
+{
+ "components": [
+  "R2"
+ ],
+ "created_at": "2026-12-28T17:35:00Z",
+ "id": "kxgowb1vekx6",
+ "impact": "minor",
+ "name": "Network Route Leak",
+ "resolved_at": "2026-12-28T18:10:00Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/kxgowb1vekx6",
+ "updates": [
+  {
+   "at": "2026-12-28T18:10:00Z",
+   "body": "One of Cloudflare's peers experienced a route leak, affecting network performance in South America. We have mitigated impact.",
+   "changes": [
+    {
+     "name": "R2",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

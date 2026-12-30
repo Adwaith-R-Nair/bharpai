@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Blob"
+ ],
+ "created_at": "2026-12-21T13:38:05Z",
+ "id": "zg1kbyd1497s",
+ "impact": "minor",
+ "name": "Elevated latency and errors in the Blob API in Washington (iad1)",
+ "resolved_at": "2026-12-21T13:52:16Z",
+ "shortlink": "https://stspg.io/dgfx36qnw3x5",
+ "updates": [
+  {
+   "at": "2026-12-21T13:38:05Z",
+   "body": "On December 21, 2026, from 10:00 to 13:00 UTC, some customers experienced elevated latency and errors when using the Vercel Blob API in Washington (iad1). Error rates have recovered, and we are monitoring the situation.",
+   "changes": [
+    {
+     "name": "Blob",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-21T13:52:16Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Blob",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

@@ -1,0 +1,38 @@
+{
+ "components": [
+  "AI Search",
+  "Billing"
+ ],
+ "created_at": "2026-12-28T15:27:09Z",
+ "id": "4m4ump8uy66q",
+ "impact": "minor",
+ "name": "AI Search Billing",
+ "resolved_at": "2026-12-28T15:35:37Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/4m4ump8uy66q",
+ "updates": [
+  {
+   "at": "2026-12-28T15:27:09Z",
+   "body": "We are investigating reports of AI Search customers reporting overcharging in their statements.",
+   "changes": [
+    {
+     "name": "AI Search",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Billing",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-28T15:35:37Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

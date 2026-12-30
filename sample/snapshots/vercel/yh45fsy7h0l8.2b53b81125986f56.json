@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Community"
+ ],
+ "created_at": "2026-07-25T18:57:40Z",
+ "id": "yh45fsy7h0l8",
+ "impact": "maintenance",
+ "name": "Vercel Community temporarily unavailable",
+ "resolved_at": "2026-07-26T17:46:26Z",
+ "shortlink": "https://stspg.io/nc6n7dnn8nz7",
+ "updates": [
+  {
+   "at": "2026-07-25T18:57:40Z",
+   "body": "The Vercel Community forums are currently undergoing maintenance. We are working to restore access as soon as possible.",
+   "changes": [
+    {
+     "name": "Community",
+     "new": "under_maintenance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-26T17:46:26Z",
+   "body": "Maintenance on Vercel Community has concluded. We thank you for your patience, and apologize for any inconvenience.",
+   "changes": [
+    {
+     "name": "Community",
+     "new": "operational",
+     "old": "under_maintenance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

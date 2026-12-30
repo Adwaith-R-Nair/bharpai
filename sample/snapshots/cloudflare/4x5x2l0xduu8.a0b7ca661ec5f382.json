@@ -1,0 +1,26 @@
+{
+ "components": [
+  "Oran, Algeria - (ORN)"
+ ],
+ "created_at": "2026-12-09T17:00:00Z",
+ "id": "4x5x2l0xduu8",
+ "impact": "minor",
+ "name": "Increased HTTP Errors in Oran, Algeria",
+ "resolved_at": "2026-12-09T18:12:00Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/4x5x2l0xduu8",
+ "updates": [
+  {
+   "at": "2026-12-09T18:12:00Z",
+   "body": "Cloudflare identified an issue that caused an increased level of HTTP errors in Oran, Algeria (ORN) between 17:00 and 18:12 UTC on December 9, 2026. During this time, customers may have experienced HTTP errors. \n\nThis incident has been resolved.",
+   "changes": [
+    {
+     "name": "Oran, Algeria - (ORN)",
+     "new": "operational",
+     "old": "under_maintenance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

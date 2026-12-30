@@ -1,0 +1,63 @@
+{
+ "components": [
+  "Beirut, Lebanon - (BEY)",
+  "Lagos, Nigeria - (LOS)",
+  "Luanda, Angola - (LAD)",
+  "Abidjan, Côte d’Ivoire - (ABJ)"
+ ],
+ "created_at": "2026-12-10T14:57:27Z",
+ "id": "fcxza02y1yhq",
+ "impact": "minor",
+ "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
+ "resolved_at": "2026-12-11T01:06:19Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq",
+ "updates": [
+  {
+   "at": "2026-12-10T14:57:27Z",
+   "body": "Cloudflare identified an issue that caused an increased level of HTTP errors in Beirut, Lebanon (BEY), Luanda, Angola (LAD), and Lagos, Nigeria (LOS) between 14:13 and 15:40 UTC on December 10, 2026. During this time, customers may have experienced HTTP errors.",
+   "changes": [
+    {
+     "name": "Beirut, Lebanon - (BEY)",
+     "new": "degraded_performance",
+     "old": "under_maintenance"
+    },
+    {
+     "name": "Luanda, Angola - (LAD)",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-10T16:48:03Z",
+   "body": "We are continuing to work on a fix for the issue.",
+   "changes": [
+    {
+     "name": "Lagos, Nigeria - (LOS)",
+     "new": "degraded_performance",
+     "old": "under_maintenance"
+    },
+    {
+     "name": "Abidjan, Côte d’Ivoire - (ABJ)",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-10T21:49:14Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-11T01:06:19Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

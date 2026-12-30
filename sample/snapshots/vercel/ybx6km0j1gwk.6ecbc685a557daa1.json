@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-08-18T23:00:00Z",
+ "id": "ybx6km0j1gwk",
+ "impact": "none",
+ "name": "Elevated errors for Workflow streams",
+ "resolved_at": "2026-08-18T23:00:00Z",
+ "shortlink": "https://stspg.io/2szns4x5lfs2",
+ "updates": [
+  {
+   "at": "2026-08-18T23:00:00Z",
+   "body": "From 10:57pm to 11:43pm UTC, a percentage of Workflows streams calls failed. Workflow steps that had a failing stream call would retry, and if the step hit the max retries, the workflow failed. Workflow streams have recovered and are working correctly now.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

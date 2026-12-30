@@ -1,0 +1,38 @@
+{
+ "components": [
+  "R2"
+ ],
+ "created_at": "2026-12-06T19:09:01Z",
+ "id": "o8s8o1hjhjmi",
+ "impact": "minor",
+ "name": "Elevated R2 errors in Tel Aviv region",
+ "resolved_at": "2026-12-06T19:25:05Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/o8s8o1hjhjmi",
+ "updates": [
+  {
+   "at": "2026-12-06T19:09:01Z",
+   "body": "We are investigating an issue where requests to R2 in Tel Aviv region might experience elevated error rates.",
+   "changes": [
+    {
+     "name": "R2",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-06T19:19:36Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-06T19:25:05Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

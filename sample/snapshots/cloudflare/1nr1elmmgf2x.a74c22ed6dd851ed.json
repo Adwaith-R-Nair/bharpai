@@ -1,0 +1,26 @@
+{
+ "components": [
+  "Audit Logs"
+ ],
+ "created_at": "2026-12-09T14:10:00Z",
+ "id": "1nr1elmmgf2x",
+ "impact": "minor",
+ "name": "Temporary Audit logs ingestion issues",
+ "resolved_at": "2026-12-09T18:45:00Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/1nr1elmmgf2x",
+ "updates": [
+  {
+   "at": "2026-12-09T18:45:00Z",
+   "body": "Cloudflare experienced temporary ingestion issues for our Audit Logs v1 product between 14:10 to 18:45UTC on 9th December 2026. Ingestion is now restored, logs not ingested during the affected period will be backfilled.",
+   "changes": [
+    {
+     "name": "Audit Logs",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

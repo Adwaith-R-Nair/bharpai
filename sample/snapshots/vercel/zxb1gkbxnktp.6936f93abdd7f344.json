@@ -1,0 +1,50 @@
+{
+ "components": [
+  "Dashboard"
+ ],
+ "created_at": "2026-07-23T06:47:01Z",
+ "id": "zxb1gkbxnktp",
+ "impact": "critical",
+ "name": "Dashboard authentication errors",
+ "resolved_at": "2026-07-23T07:41:57Z",
+ "shortlink": "https://stspg.io/k5mrp1pc2l00",
+ "updates": [
+  {
+   "at": "2026-07-23T06:47:01Z",
+   "body": "We are investigating an issue causing the dashboard to be inaccessible for some users.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "major_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-23T07:08:53Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "major_outage",
+     "old": "major_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-23T07:41:57Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Dashboard",
+     "new": "operational",
+     "old": "major_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

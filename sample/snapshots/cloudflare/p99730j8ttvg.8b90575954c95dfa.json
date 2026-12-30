@@ -1,0 +1,32 @@
+{
+ "components": [
+  "R2"
+ ],
+ "created_at": "2026-12-16T18:10:34Z",
+ "id": "p99730j8ttvg",
+ "impact": "minor",
+ "name": "Elevated write errors for R2 Object Storage",
+ "resolved_at": "2026-12-16T19:45:38Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/p99730j8ttvg",
+ "updates": [
+  {
+   "at": "2026-12-16T18:10:34Z",
+   "body": "Some customers experienced intermittent errors when uploading objects to R2 in the San Jose and Phoenix storage regions. Write error rates have returned to normal, and we are monitoring for recurrence.",
+   "changes": [
+    {
+     "name": "R2",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-16T19:45:38Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

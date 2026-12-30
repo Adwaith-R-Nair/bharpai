@@ -1,0 +1,50 @@
+{
+ "components": [
+  "Pages",
+  "Workers Builds",
+  "Workflows"
+ ],
+ "created_at": "2026-12-05T14:08:13Z",
+ "id": "u03uuo520xhp",
+ "impact": "minor",
+ "name": "Increased latency and errors for Workflows, Pages, and Workers Builds in WNAM",
+ "resolved_at": "2026-12-05T16:55:59Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/u03uuo520xhp",
+ "updates": [
+  {
+   "at": "2026-12-05T14:08:13Z",
+   "body": "We are seeing Increased latency and errors for Workflows in Western North America region (WNAM).\nWe are currently investigating this issue.",
+   "changes": [
+    {
+     "name": "Workflows",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Pages",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "Workers Builds",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-05T14:50:54Z",
+   "body": "We are seeing increased latency and errors for Workflows in the Western North America region (WNAM). Additionally, some users of Pages and Workers Builds may experience errors when starting builds.\n\nWe are still investigating this issue.",
+   "changes": [],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-05T16:55:59Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

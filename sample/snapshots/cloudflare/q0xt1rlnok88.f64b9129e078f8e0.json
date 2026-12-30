@@ -1,0 +1,26 @@
+{
+ "components": [
+  "Logs"
+ ],
+ "created_at": "2026-12-09T20:40:00Z",
+ "id": "q0xt1rlnok88",
+ "impact": "minor",
+ "name": "Temporary disruption in logpush delivery",
+ "resolved_at": "2026-12-09T21:20:00Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/q0xt1rlnok88",
+ "updates": [
+  {
+   "at": "2026-12-09T21:20:00Z",
+   "body": "Logpush delivery to some destinations were delayed for 40 minutes between 20:40 UTC and 21:20 UTC on 9th December.",
+   "changes": [
+    {
+     "name": "Logs",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

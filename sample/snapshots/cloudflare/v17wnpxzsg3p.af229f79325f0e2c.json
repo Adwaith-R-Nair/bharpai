@@ -1,0 +1,24 @@
+{
+ "components": [],
+ "created_at": "2026-12-27T21:22:27Z",
+ "id": "v17wnpxzsg3p",
+ "impact": "none",
+ "name": "Dashboard unavailable for some users",
+ "resolved_at": "2026-12-27T22:35:28Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/v17wnpxzsg3p",
+ "updates": [
+  {
+   "at": "2026-12-27T21:22:27Z",
+   "body": "Some users are unable to load the Cloudflare Dashboard. The data plane traffic is not impacted.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-27T22:35:28Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

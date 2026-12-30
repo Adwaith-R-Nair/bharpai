@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-07-09T13:16:00Z",
+ "id": "gk45lsnmx35m",
+ "impact": "none",
+ "name": "Delays loading Build Logs",
+ "resolved_at": "2026-07-09T13:16:00Z",
+ "shortlink": "https://stspg.io/lwv762xftprn",
+ "updates": [
+  {
+   "at": "2026-07-09T13:16:00Z",
+   "body": "The issue affecting Build Logs has been resolved. Between Jul 8 19:05 UTC and Jul 9 13:16 UTC, some Pro customers using standard machine types may have experienced missing Build Logs.\n\nNew builds after the impact period are unaffected.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

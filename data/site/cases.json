@@ -1,6 +1,7 @@
 {
  "cases": [
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
@@ -48,6 +49,7 @@
       "YUL1 - Montréal, Canada"
      ],
      "end": "2026-12-20T23:29:23Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "bf2020977c5d2b8c85be92a8d29f535e2fbb284c73f39e14ac62a6620a27fea7",
      "id": "lvsvjh9pl9wm",
@@ -56,6 +58,7 @@
      "name": "Elevated CDN request and function errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-20T20:19:12Z",
      "strict": [],
@@ -70,6 +73,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "190.1",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.5739"
@@ -133,19 +137,21 @@
     "upper": 11411
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
-   "deadline": "2027-02-01T00:00:00Z",
+   "deadline": "2027-01-09T21:13:19Z",
    "eligible_at": "2026-12-09T21:13:19Z",
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether Workers is inside the SLA.",
     "The period is still open. Totals can grow until it ends.",
-    "Earliest reading of the deadline to notify Cloudflare: 2027-02-01T00:00:00Z."
+    "Earliest reading of the deadline to notify Cloudflare: 2027-01-09T21:13:19Z."
    ],
    "first_receipt": 175,
    "headline": "We cannot tell from the SLA text whether Workers is covered. A person must confirm.",
@@ -159,11 +165,12 @@
        "2026-12-09T21:29:43Z"
       ]
      ],
-     "broad_min": "16.3",
+     "broad_min": "16.4",
      "components": [
       "Workers"
      ],
      "end": "2026-12-09T21:29:43Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "b582781b5d89da5d12a38c89b7c623ae4bc01625aedc46df432bceb34e48f343",
      "id": "snoxwzsrkfqo",
@@ -172,6 +179,7 @@
      "name": "Increased errors with Cloudflare Workers and Pages Uploads",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-09T21:13:19Z",
      "reading": null,
      "start": "2026-12-09T21:13:19Z",
      "strict": [],
@@ -189,6 +197,7 @@
       "Workers"
      ],
      "end": "2026-12-15T18:47:31Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "b169c3e9228e9d931d85f879ebeae2d57346d72021d43eeff463b2ab67fb8fed",
      "id": "opouehn312z5",
@@ -197,6 +206,7 @@
      "name": "Cloudflare Workers API Error",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-15T18:34:23Z",
      "reading": null,
      "start": "2026-12-15T18:34:23Z",
      "strict": [],
@@ -214,6 +224,7 @@
       "Workers"
      ],
      "end": "2026-12-24T02:36:33Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "00a2a26fc235e7d21fa29d96860d24e476a9425d2d3e08f7413a03f043ee0b5a",
      "id": "hv3mif375if3",
@@ -222,6 +233,7 @@
      "name": "Elevated errors when creating Workers with static assets",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-24T02:15:52Z",
      "reading": null,
      "start": "2026-12-24T02:15:52Z",
      "strict": [],
@@ -230,13 +242,14 @@
    ],
    "numbers": {
     "allowance_min": "0.0",
-    "broad_min": "50.1",
+    "broad_min": "50.2",
     "commitment_pct": "100",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
-    "upper_min": "50.1",
+    "unwatched_min": null,
+    "upper_min": "50.2",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8875"
    },
@@ -292,31 +305,33 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 175,
+   "receipt": 266,
    "sample": false,
    "scope": "Workers",
    "seconds": {
     "allowance": 0,
-    "broad": 3011,
+    "broad": 3013,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 3011
+    "upper": 3013
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
+   "unwatched_windows": [],
    "vendor": "cloudflare",
    "vendor_name": "Cloudflare"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
-   "deadline": "2027-02-01T00:00:00Z",
+   "deadline": "2027-01-16T16:20:39Z",
    "eligible_at": "2026-12-16T16:20:39Z",
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether Unattributed is inside the SLA.",
     "The period is still open. Totals can grow until it ends.",
-    "Earliest reading of the deadline to notify Cloudflare: 2027-02-01T00:00:00Z."
+    "Earliest reading of the deadline to notify Cloudflare: 2027-01-16T16:20:39Z."
    ],
    "first_receipt": 225,
    "headline": "We cannot tell from the SLA text whether Unattributed is covered. A person must confirm.",
@@ -335,6 +350,7 @@
       "Unattributed"
      ],
      "end": "2026-12-16T18:12:19Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "fd4a743a932b45d0c3fcec538465c0291364bf00977f77034e4ced52042c199c",
      "id": "228mnyxy3xlo",
@@ -343,6 +359,7 @@
      "name": "Magic Transit packet loss in São Paulo",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-16T16:20:39Z",
      "reading": null,
      "start": "2026-12-16T16:20:39Z",
      "strict": [],
@@ -360,6 +377,7 @@
       "Unattributed"
      ],
      "end": "2026-12-19T19:01:00Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "24ad40094291016aa081a3a1bf6e15b04f3f88b6fd09a50c8a7dfd73e13016ac",
      "id": "l5wiasj8yc5m",
@@ -368,6 +386,7 @@
      "name": "Elevated R2 error rates in Europe",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-19T00:34:00Z",
      "reading": null,
      "start": "2026-12-19T00:34:00Z",
      "strict": [],
@@ -385,6 +404,7 @@
       "Unattributed"
      ],
      "end": "2026-12-23T18:08:00Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "0535f606cb1b8e95cae9e81d93319b97a0f6a856d605ea52da19708ebf2420cf",
      "id": "k05f87xs977v",
@@ -393,6 +413,7 @@
      "name": "AI Gateway TypeSafe Jev models returning 503 errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-23T17:38:00Z",
      "reading": null,
      "start": "2026-12-23T17:38:00Z",
      "strict": [],
@@ -410,6 +431,7 @@
       "Unattributed"
      ],
      "end": "2026-12-27T22:35:28Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "af229f79325f0e2c59a98100f25d4699c2ca4397df4b17b1c591712030c4719d",
      "id": "v17wnpxzsg3p",
@@ -418,6 +440,7 @@
      "name": "Dashboard unavailable for some users",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-27T21:22:27Z",
      "reading": null,
      "start": "2026-12-27T21:22:27Z",
      "strict": [],
@@ -432,6 +455,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "1321.6",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "97.0392"
@@ -488,31 +512,33 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 225,
+   "receipt": 267,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
     "allowance": 0,
-    "broad": 79300,
+    "broad": 79301,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 79300
+    "upper": 79301
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
+   "unwatched_windows": [],
    "vendor": "cloudflare",
    "vendor_name": "Cloudflare"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
-   "deadline": "2027-02-01T00:00:00Z",
+   "deadline": "2027-01-05T15:58:01Z",
    "eligible_at": "2026-12-05T15:58:01Z",
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether R2 is inside the SLA.",
     "The period is still open. Totals can grow until it ends.",
-    "Earliest reading of the deadline to notify Cloudflare: 2027-02-01T00:00:00Z."
+    "Earliest reading of the deadline to notify Cloudflare: 2027-01-05T15:58:01Z."
    ],
    "first_receipt": 176,
    "headline": "We cannot tell from the SLA text whether R2 is covered. A person must confirm.",
@@ -526,11 +552,12 @@
        "2026-12-05T16:13:01Z"
       ]
      ],
-     "broad_min": "14.9",
+     "broad_min": "15.0",
      "components": [
       "R2"
      ],
      "end": "2026-12-05T16:13:01Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "ff1f10ef298a56f54575fcdea49adacc757f6536f9495ff781a3f46d9941fb3d",
      "id": "hy3lj647bygg",
@@ -539,6 +566,7 @@
      "name": "Elevated R2 error rates in Dar es Salaam",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-05T15:58:01Z",
      "reading": null,
      "start": "2026-12-05T15:58:01Z",
      "strict": [],
@@ -556,6 +584,7 @@
       "R2"
      ],
      "end": "2026-12-05T22:13:57Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "b20337ee08dfcc289c0ababf3fada4ef11f062a8392ef9b1c12b03e3656fc526",
      "id": "nkg8k3b47m44",
@@ -564,6 +593,7 @@
      "name": "Elevated R2 errors for buckets in Western North America",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-05T21:28:34Z",
      "reading": null,
      "start": "2026-12-05T21:28:34Z",
      "strict": [],
@@ -581,6 +611,7 @@
       "R2"
      ],
      "end": "2026-12-06T19:25:05Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "059000cf0c70166b554ed2bd08de5ca0253bf8b693e775effeb9b73718caa63a",
      "id": "o8s8o1hjhjmi",
@@ -589,6 +620,7 @@
      "name": "Elevated R2 errors in Tel Aviv region",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-06T19:09:01Z",
      "reading": null,
      "start": "2026-12-06T19:09:01Z",
      "strict": [],
@@ -606,6 +638,7 @@
       "R2"
      ],
      "end": "2026-12-07T18:48:33Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "99234b69f7e7df41a44cef7199992a868ee8dc3949f33492f9478341be36e143",
      "id": "wwzyc199f9ae",
@@ -614,6 +647,7 @@
      "name": "Degraded R2 download performance in Western North America",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-07T18:20:38Z",
      "reading": null,
      "start": "2026-12-07T18:20:38Z",
      "strict": [],
@@ -631,6 +665,7 @@
       "R2"
      ],
      "end": "2026-12-11T16:30:12Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "c8dc978c160771124dd663e65206072f8a1c9e6a806fac859d2fc562864085bc",
      "id": "j1mkfnyzehvm",
@@ -639,6 +674,7 @@
      "name": "Elevated R2 error rates in Eastern North America region",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-11T16:15:03Z",
      "reading": null,
      "start": "2026-12-11T16:15:03Z",
      "strict": [],
@@ -656,6 +692,7 @@
       "R2"
      ],
      "end": "2026-12-16T19:45:38Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "8b90575954c95dfa5e4fa74efc0389b18ddcc1158ea754fdda95dc17456f7c1a",
      "id": "p99730j8ttvg",
@@ -664,6 +701,7 @@
      "name": "Elevated write errors for R2 Object Storage",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-16T18:10:34Z",
      "reading": null,
      "start": "2026-12-16T18:10:34Z",
      "strict": [],
@@ -681,6 +719,7 @@
       "R2"
      ],
      "end": "2026-12-30T02:56:39Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "ba800b68aae827df751d520385f4943ef282d93c0910178b356a6a3e08380078",
      "id": "0f4y1p51axmn",
@@ -689,6 +728,7 @@
      "name": "Errors on some R2 custom domains",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-30T01:35:05Z",
      "reading": null,
      "start": "2026-12-30T01:35:05Z",
      "strict": [],
@@ -697,15 +737,16 @@
    ],
    "numbers": {
     "allowance_min": "0.0",
-    "broad_min": "296.0",
+    "broad_min": "296.1",
     "commitment_pct": "100",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
-    "upper_min": "296.0",
+    "unwatched_min": null,
+    "upper_min": "296.1",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.3367"
+    "uptime_at_upper_pct": "99.3365"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -759,26 +800,28 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 176,
+   "receipt": 268,
    "sample": false,
    "scope": "R2",
    "seconds": {
     "allowance": 0,
-    "broad": 17765,
+    "broad": 17769,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 17765
+    "upper": 17769
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
+   "unwatched_windows": [],
    "vendor": "cloudflare",
    "vendor_name": "Cloudflare"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
-   "deadline": "2027-02-01T00:00:00Z",
+   "deadline": "2027-01-07T16:12:55Z",
    "eligible_at": "2026-12-07T16:12:55Z",
    "evidence_request": [
     "Export your request or probe logs for these windows (UTC). Only failures inside them can be counted:",
@@ -790,7 +833,7 @@
     "  2026-12-24T09:28:05Z to 2026-12-24T10:04:55Z",
     "You need more than 0.0 minutes of failures inside those windows for a claim to stand.",
     "The period is still open. Totals can grow until it ends.",
-    "Earliest reading of the deadline to notify Cloudflare: 2027-02-01T00:00:00Z."
+    "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 177,
    "headline": "Cloudflare admits up to 3735.0 minutes against an allowance of 0.0. The SLA needs your own logs to turn that into a claim.",
@@ -809,6 +852,7 @@
       "Paris, France - (CDG)"
      ],
      "end": "2026-12-07T18:06:01Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "a0bebe2611b0c7080395c0b56f99648c48b18daa692b6e774a85ba63f2eedf5e",
      "id": "sx0zydi694sa",
@@ -817,6 +861,7 @@
      "name": "Cloudflare Network Interconnect Performance Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-07T16:12:55Z",
      "reading": null,
      "start": "2026-12-07T16:12:55Z",
      "strict": [],
@@ -837,6 +882,7 @@
       "Abidjan, Côte d’Ivoire - (ABJ)"
      ],
      "end": "2026-12-11T01:06:19Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "95087139a3128079135570f88ff1d09c30ecfe5bfe2cf1d4ff592cb10820e297",
      "id": "fcxza02y1yhq",
@@ -845,6 +891,7 @@
      "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-10T14:57:27Z",
      "reading": null,
      "start": "2026-12-10T14:57:27Z",
      "strict": [],
@@ -863,6 +910,7 @@
       "Asia - Luoyang, China - (LYA)"
      ],
      "end": "2026-12-14T08:50:14Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e5907d4c755002a0a9eac99649a68b27e10525b48f621b89b42b6790c83ed8cd",
      "id": "7ylz2503s1lg",
@@ -871,6 +919,7 @@
      "name": "Network Performance Issues in Luoyang Beijiao, China",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-14T08:15:41Z",
      "reading": null,
      "start": "2026-12-14T08:15:41Z",
      "strict": [],
@@ -883,11 +932,12 @@
        "2026-12-18T05:26:09Z"
       ]
      ],
-     "broad_min": "1016.6",
+     "broad_min": "1016.7",
      "components": [
       "Network"
      ],
      "end": "2026-12-18T05:26:09Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1d7986efa5ab8de2d1569c1e510152f59a7dab02896feee71fcef61e97747333",
      "id": "yjleq6nkou95",
@@ -896,6 +946,7 @@
      "name": "Network Performance Issues in Asia Pacific",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-17T12:29:27Z",
      "reading": null,
      "start": "2026-12-17T12:29:27Z",
      "strict": [],
@@ -913,6 +964,7 @@
       "CDN/Cache"
      ],
      "end": "2026-12-18T17:12:41Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "94a750bcee247dd094cc82e4200a24e4b44bbd860aa121c62223233dbeed8e4b",
      "id": "kd9clyqk8rp5",
@@ -921,6 +973,7 @@
      "name": "Increased HTTP Response Times",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-17T17:15:05Z",
      "reading": null,
      "start": "2026-12-17T17:15:05Z",
      "strict": [],
@@ -939,6 +992,7 @@
       "New Delhi, India - (DEL)"
      ],
      "end": "2026-12-18T06:54:39Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "afb0f923f93a1bf47e2761532499a61f3c9c3cbeb069cfdc0c21081417a0ed60",
      "id": "2m7q8p369qhi",
@@ -947,6 +1001,7 @@
      "name": "Increased latency and packet loss in Mumbai and New Delhi.",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-18T06:34:29Z",
      "reading": null,
      "start": "2026-12-18T06:34:29Z",
      "strict": [],
@@ -964,6 +1019,7 @@
       "São Paulo, Brazil - (GRU)"
      ],
      "end": "2026-12-20T15:53:47Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "619bc88f7cf03089622001084efd534441f668fd947baec98806d7b6328b1188",
      "id": "1se6byabmz0c",
@@ -972,6 +1028,7 @@
      "name": "Network Performance Issues in São Paulo, Brazil",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-19T19:35:20Z",
      "reading": null,
      "start": "2026-12-19T19:35:20Z",
      "strict": [],
@@ -989,6 +1046,7 @@
       "Network"
      ],
      "end": "2026-12-24T10:04:55Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "2ca890a20a3b69bafd03a67c81a510f3d776460f1f25502847537b01315621ad",
      "id": "dhbos9v47xo3",
@@ -997,6 +1055,7 @@
      "name": "Increased HTTP 522 Errors in Frankfurt, Germany",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": "2027-01-24T09:28:05Z",
      "reading": null,
      "start": "2026-12-24T09:28:05Z",
      "strict": [],
@@ -1011,9 +1070,10 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "3735.0",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "91.6330"
+    "uptime_at_upper_pct": "91.6329"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -1067,22 +1127,24 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 177,
+   "receipt": 269,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
     "allowance": 0,
-    "broad": 224101,
+    "broad": 224102,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 224101
+    "upper": 224102
    },
    "sla_url": "https://www.cloudflare.com/business-sla/",
+   "unwatched_windows": [],
    "vendor": "cloudflare",
    "vendor_name": "Cloudflare"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -1110,6 +1172,7 @@
       "Unattributed"
      ],
      "end": "2026-12-02T02:45:13Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "423ae42c9bae31e61e88cbc3ef2396c1ade533fb2b05ad9c4b009ab3998fec21",
      "id": "01M8SDGTEFNA0KGTD36RK1MDB7",
@@ -1118,6 +1181,7 @@
      "name": "Auth Service Not Starting Correctly after Restore Operations",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-01T18:22:53Z",
      "strict": [],
@@ -1135,6 +1199,7 @@
       "Unattributed"
      ],
      "end": "2026-12-02T12:38:21Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "6ca495f3fa2a7184cccafc83d43eee961b3a1772c55c8fa001e49676e763eda8",
      "id": "01M8TV6JPZPD1B5X3C7F9CG8YY",
@@ -1143,6 +1208,7 @@
      "name": "Image Transformation errors in us-east-1",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-02T07:41:12Z",
      "strict": [],
@@ -1160,6 +1226,7 @@
       "Unattributed"
      ],
      "end": "2026-12-14T17:31:43Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "4f45f217be63d2d66a4e4749ae9f434a9151c11b2db8c127892e67e5b37aa46d",
      "id": "01M9TNB6NXYAF37YS7R6DZXHSQ",
@@ -1168,6 +1235,7 @@
      "name": "Logs and Metrics Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-14T16:14:34Z",
      "strict": [],
@@ -1185,6 +1253,7 @@
       "Unattributed"
      ],
      "end": "2026-12-17T20:24:19Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "6e58e28d1e581ba2471e1ef4a813810e0b245971067f8c02de30c86e05b1b5a1",
      "id": "01MA1W338ZY39240D1MZ6A67RX",
@@ -1193,6 +1262,7 @@
      "name": "Delayed project operations in EU regions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-17T11:27:09Z",
      "strict": [],
@@ -1210,6 +1280,7 @@
       "Unattributed"
      ],
      "end": "2026-12-18T03:11:22Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "11c23aaafc25be95fbeb927d6bfd561f01a21ba438c2239f5085aa26f48bc9c6",
      "id": "01MA2MY02WW2GZ7M24PQFCYJSC",
@@ -1218,6 +1289,7 @@
      "name": "Intermittent 526 errors when connecting to projects",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-17T18:41:16Z",
      "strict": [],
@@ -1235,6 +1307,7 @@
       "Unattributed"
      ],
      "end": "2026-12-18T00:07:33Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "3f3d6f8ee7acb2c899dbd10b8003ca11b46b6464a4bd67fe4530d8030c6c14a3",
      "id": "01MA32A38W24ZT8BXZY26A9QX0",
@@ -1243,6 +1316,7 @@
      "name": "Some users experiencing issues accessing the dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-17T22:35:04Z",
      "strict": [],
@@ -1260,6 +1334,7 @@
       "Unattributed"
      ],
      "end": "2026-12-22T01:21:39Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "fc905b0199696ae669d2a5e152add89b32056570bc67937d7280172d12dffdb5",
      "id": "01MADDZVT7FS53SH76SJTJAW3G",
@@ -1268,6 +1343,7 @@
      "name": "GitHub preview branches stuck at configure",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-21T23:11:36Z",
      "strict": [],
@@ -1285,6 +1361,7 @@
       "Unattributed"
      ],
      "end": "2026-12-27T19:02:30Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "1d77524e8ed54441a6fa0ddeee652a3e1e6bd264ea3395012cef2aa14952943f",
      "id": "01MAW7MQ44VZY83863VYA4Y06N",
@@ -1293,6 +1370,7 @@
      "name": "Customer Login Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-27T17:09:16Z",
      "strict": [],
@@ -1310,6 +1388,7 @@
       "Unattributed"
      ],
      "end": "2026-12-30T05:32:33Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "73ad6ba75076454abf970949215aa12c8f588c2dbabf8cf492f245f8e24ca278",
      "id": "01MB2EZDZW7588ZHAX5BG3XRW3",
@@ -1318,6 +1397,7 @@
      "name": "Project availability issues in sa-east-1",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-30T03:12:54Z",
      "strict": [],
@@ -1332,6 +1412,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "2203.7",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "95.0632"
@@ -1395,10 +1476,12 @@
     "upper": 132227
    },
    "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
    "vendor": "supabase",
    "vendor_name": "Supabase"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -1425,6 +1508,7 @@
       "Unattributed"
      ],
      "end": "2026-11-08T12:35:48Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
      "id": "01M6XCPARB0V5QQ23RKW273S1F",
@@ -1433,6 +1517,7 @@
      "name": "Interruption in connections to Supavisor in eu-west-2",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-08T10:53:59Z",
      "strict": [],
@@ -1450,6 +1535,7 @@
       "Unattributed"
      ],
      "end": "2026-11-11T21:32:28Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "8d6e44d833e1c640e59053467eb37be697617e07692c7455f1aa74db1c041ae3",
      "id": "01M75QY01FTMG52WQ9WPN3EYYV",
@@ -1458,6 +1544,7 @@
      "name": "Project Lifecycle Issues in ap-northeast-1",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-11T16:44:20Z",
      "strict": [],
@@ -1475,6 +1562,7 @@
       "Unattributed"
      ],
      "end": "2026-11-12T14:56:11Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
      "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
@@ -1483,6 +1571,7 @@
      "name": "Storage request degradation in eu-west-1",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-12T14:48:12Z",
      "strict": [],
@@ -1500,6 +1589,7 @@
       "Unattributed"
      ],
      "end": "2026-11-12T23:40:00Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "3b0c19018d7ca8a126b7f2956df3871237eeeabe5cf334a4262f184b6b6d20f6",
      "id": "01M78QJT3GQX4V7VV88MBTQ5X3",
@@ -1508,6 +1598,7 @@
      "name": "Database Connection Errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-12T20:35:57Z",
      "strict": [],
@@ -1525,6 +1616,7 @@
       "Unattributed"
      ],
      "end": "2026-11-12T23:31:07Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "ef2ca4f96ac382f04057099001e2cd9677e2bac15abb23c5d680f8ceb7246159",
      "id": "01M78X5M8A8EY7FHDQC0EMKR59",
@@ -1533,6 +1625,7 @@
      "name": "Elevated Error rates for All Supabase project APIs",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-12T22:13:36Z",
      "strict": [],
@@ -1550,6 +1643,7 @@
       "Unattributed"
      ],
      "end": "2026-11-17T12:43:31Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "63e6e05774807f5164f68ba40b201bc92b253e29a9fd22a7c4d626979cb76f99",
      "id": "01M7KTJ9JF2ZX7934BENS430HX",
@@ -1558,6 +1652,7 @@
      "name": "Projects in sa-east-1 experiencing delayed event ingestion",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-17T03:59:44Z",
      "strict": [],
@@ -1575,6 +1670,7 @@
       "Unattributed"
      ],
      "end": "2026-11-17T09:26:02Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "133de1e7b7c5529f1d6b2a10c16526c3c8f8fff1c1b009be56f12e7e8614383f",
      "id": "01M7M28VB7RPQ89T93T9T1SBZ2",
@@ -1583,6 +1679,7 @@
      "name": "‘Project not specified’ errors reported for users in ap-northeast-2",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-17T06:14:23Z",
      "strict": [],
@@ -1600,6 +1697,7 @@
       "Unattributed"
      ],
      "end": "2026-11-17T23:43:21Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "3381e24d2f0a5ec2c7b39da270dcea9ffdb4e68f17e254ad4ebb21a326604585",
      "id": "01M7NKK4DEZ9Q8WBV1XBGD92NN",
@@ -1608,6 +1706,7 @@
      "name": "Edge Function Issues in ap-northeast-1",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-17T20:36:21Z",
      "strict": [],
@@ -1625,6 +1724,7 @@
       "Unattributed"
      ],
      "end": "2026-11-23T13:55:36Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "88feffc7eff190417ce563c9012f4250062d1f18430bc9abe1749daadefbeaaf",
      "id": "01M843CVR1J1RD508Y1PTFYFSJ",
@@ -1633,6 +1733,7 @@
      "name": "Some invoices are not marked as paid after successful payment",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-23T11:41:54Z",
      "strict": [],
@@ -1650,6 +1751,7 @@
       "Unattributed"
      ],
      "end": "2026-11-26T09:45:12Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "b4ef567c981c85415b27988a65eeddde5bb489fac6b9402cf0e0ac65086aad99",
      "id": "01M85A4AS1YN8A7ZZEFED974TR",
@@ -1658,6 +1760,7 @@
      "name": "API endpoint degradation observed Nov 13-16",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-23T22:58:49Z",
      "strict": [],
@@ -1675,6 +1778,7 @@
       "Unattributed"
      ],
      "end": "2026-11-26T18:49:08Z",
+     "expired": false,
      "has_timeline": false,
      "hash": "423b78793076a8552a83b0586ca78fdbe8d7da3dba56f4ceb5355c798dbb662b",
      "id": "01M8CAPAKR35CS7HFN1FZH01AY",
@@ -1683,6 +1787,7 @@
      "name": "Delays and Errors in Project Creation, Upgrades and Management API",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-26T16:23:20Z",
      "strict": [],
@@ -1697,6 +1802,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "5098.6",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "88.1975"
@@ -1756,10 +1862,12 @@
     "upper": 305919
    },
    "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
    "vendor": "supabase",
    "vendor_name": "Supabase"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -1784,6 +1892,7 @@
       "API"
      ],
      "end": "2026-12-15T19:30:15Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "5dc11d6305b40962d1d0a1524aab5b58eec91c5a07e8c5ddb832f72ede72b733",
      "id": "k7gbhq72cbbr",
@@ -1792,6 +1901,7 @@
      "name": "Errors sending notifications",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-15T17:20:04Z",
      "strict": [],
@@ -1806,6 +1916,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "130.1",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.7083"
@@ -1870,10 +1981,12 @@
     "upper": 7811
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -1897,6 +2010,7 @@
       "Workflow"
      ],
      "end": "2026-11-18T23:53:54Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
      "id": "c83fx5n8008f",
@@ -1905,6 +2019,7 @@
      "name": "Delays in observability data",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-18T20:44:33Z",
      "strict": [],
@@ -1919,9 +2034,10 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "189.3",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.5617"
+    "uptime_at_upper_pct": "99.5616"
    },
    "outcome": "REFUSED",
    "period": "2026-11",
@@ -1966,22 +2082,24 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 160,
+   "receipt": 258,
    "sample": false,
    "scope": "Workflow",
    "seconds": {
     "allowance": 259,
-    "broad": 11360,
+    "broad": 11361,
     "customer": null,
     "period": 2592000,
     "strict": 0,
-    "upper": 11360
+    "upper": 11361
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -2006,6 +2124,7 @@
       "Builds"
      ],
      "end": "2026-11-05T18:50:23Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "b7f5f41d5e0edcbd63b9ad8a97318334bcde5991b1c313e24aaea4c407300fb2",
      "id": "w661l7k3kf4p",
@@ -2014,6 +2133,7 @@
      "name": "Build delays and degraded Vercel Dashboard performance",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-05T18:25:10Z",
      "strict": [],
@@ -2031,6 +2151,7 @@
       "Observability"
      ],
      "end": "2026-11-18T23:53:54Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
      "id": "c83fx5n8008f",
@@ -2039,6 +2160,7 @@
      "name": "Delays in observability data",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-18T20:44:33Z",
      "strict": [],
@@ -2053,6 +2175,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "214.5",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.5033"
@@ -2105,22 +2228,24 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 161,
+   "receipt": 259,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 259,
-    "broad": 12872,
+    "broad": 12874,
     "customer": null,
     "period": 2592000,
     "strict": 0,
-    "upper": 12872
+    "upper": 12874
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -2144,6 +2269,7 @@
       "Workflow"
      ],
      "end": "2026-10-10T01:37:00Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
      "id": "bpzq72pgngc7",
@@ -2152,6 +2278,7 @@
      "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-10-10T00:15:49Z",
      "strict": [],
@@ -2166,6 +2293,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "81.1",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8181"
@@ -2225,10 +2353,12 @@
     "upper": 4870
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
@@ -2252,6 +2382,7 @@
       "Routing Middleware"
      ],
      "end": "2026-10-06T16:26:49Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "8732cccedb3ab3815f58cbc5c5002fbf7b7618833b4a68e5536d9cec42d50173",
      "id": "1dp8c0nfchtg",
@@ -2260,6 +2391,7 @@
      "name": "Vercel Auth login failures for pages with Deployment Protection enabled",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-10-06T16:10:59Z",
      "strict": [],
@@ -2274,6 +2406,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "15.8",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.9645"
@@ -2333,10 +2466,12 @@
     "upper": 950
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -2362,6 +2497,7 @@
       "Observability"
      ],
      "end": "2026-10-10T01:37:00Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
      "id": "bpzq72pgngc7",
@@ -2370,6 +2506,7 @@
      "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-10-10T00:15:49Z",
      "strict": [],
@@ -2388,6 +2525,7 @@
       "Git Integrations"
      ],
      "end": "2026-10-12T20:11:12Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "8bc0beabe96e8a86bfc806bb2c8cea346436896d800f60dd15ab7ab9ee340d35",
      "id": "sps6n39gm4sg",
@@ -2396,6 +2534,7 @@
      "name": "Increased build and deployment failures",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-10-12T13:35:07Z",
      "strict": [],
@@ -2414,6 +2553,7 @@
       "Observability"
      ],
      "end": "2026-10-23T17:32:46Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "d8479e1c52fd3229fece963576429659e95c28c1967d6cc845d59c1403b136ac",
      "id": "4lgcbsr7l8xn",
@@ -2422,6 +2562,7 @@
      "name": "Delays in Logs and Observability data",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-10-23T16:31:02Z",
      "strict": [],
@@ -2436,6 +2577,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "538.9",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "98.7926"
@@ -2500,15 +2642,17 @@
     "upper": 32339
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
-   "eligible_at": "2026-11-10T16:42:34Z",
+   "eligible_at": "2026-11-10T16:42:33Z",
    "evidence_request": [],
    "first_receipt": 178,
    "headline": "We could not confirm GitHub's SLA wording today, so we will not rely on it.",
@@ -2527,6 +2671,7 @@
       "Pull Requests"
      ],
      "end": "2026-11-04T11:50:06Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e06d93ed6de131470ab3810740d7d384123364bdb0cd7041d259e801d95af2ba",
      "id": "smtdswd1h2w4",
@@ -2535,6 +2680,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
@@ -2552,6 +2698,7 @@
       "Pull Requests"
      ],
      "end": "2026-11-10T17:55:03Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "4891c13ee6046c546d6dcc65a972531215222dfa3d6ef6bb95f7e0b6d8487305",
      "id": "hnf21m9jkl3c",
@@ -2560,6 +2707,7 @@
      "name": "Incident with Git Operations and Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-10T16:10:52Z",
      "strict": [
@@ -2582,6 +2730,7 @@
       "Pull Requests"
      ],
      "end": "2026-11-13T18:29:31Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "29f8c8d7bc3779aee94da643ada72e1d7d0bf7667912a78d6a88bbfa9c82a8f0",
      "id": "1xzmt89vv61l",
@@ -2590,6 +2739,7 @@
      "name": "Incident with Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-13T15:47:12Z",
      "strict": [],
@@ -2607,6 +2757,7 @@
       "Pull Requests"
      ],
      "end": "2026-11-16T16:26:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "013ba9590dbb1d226ed416b0997068a3d6df502255e911964e6a81e39e1d01d2",
      "id": "2zfqmghmg3s3",
@@ -2615,6 +2766,7 @@
      "name": "Incident with Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-16T11:59:40Z",
      "strict": [],
@@ -2627,11 +2779,12 @@
        "2026-11-25T16:36:44Z"
       ]
      ],
-     "broad_min": "39.8",
+     "broad_min": "39.9",
      "components": [
       "Pull Requests"
      ],
      "end": "2026-11-25T16:52:16Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "673f34df363719c8b05a437292088bd96cd1983cbb58c8dcccfea1f724707968",
      "id": "qn8mfv6q5hlx",
@@ -2640,6 +2793,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [
@@ -2648,7 +2802,7 @@
        "2026-11-25T16:31:10Z"
       ]
      ],
-     "strict_min": "21.0"
+     "strict_min": "21.1"
     },
     {
      "broad": [
@@ -2662,6 +2816,7 @@
       "Pull Requests"
      ],
      "end": "2026-12-02T20:51:24Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "115eb931aa86605050265035e784b20a8f5d29e7fc8c10780cb9130ac51711c6",
      "id": "121bhnw0ptrb",
@@ -2670,6 +2825,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-02T16:26:01Z",
      "strict": [],
@@ -2687,6 +2843,7 @@
       "Pull Requests"
      ],
      "end": "2026-12-10T17:32:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "ec34d4a58eb68bacddb722d77fda6bd3fc56aa79d38a79158c59bc5ae94f511e",
      "id": "07jlls0lbzmr",
@@ -2695,6 +2852,7 @@
      "name": "Disruption with some GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-10T17:16:56Z",
      "strict": [
@@ -2712,11 +2870,12 @@
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
-    "defensible_min": "76.4",
-    "strict_min": "76.4",
+    "defensible_min": "76.5",
+    "strict_min": "76.5",
+    "unwatched_min": null,
     "upper_min": "693.1",
     "uptime_at_defensible_pct": "99.9422",
-    "uptime_at_upper_pct": "99.4768"
+    "uptime_at_upper_pct": "99.4767"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -2735,27 +2894,29 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 178,
+   "receipt": 270,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
     "allowance": 7948,
-    "broad": 41587,
+    "broad": 41590,
     "customer": null,
     "period": 7948800,
-    "strict": 4588,
-    "upper": 41587
+    "strict": 4590,
+    "upper": 41590
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
+   "unwatched_windows": [],
    "vendor": "github",
    "vendor_name": "GitHub"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
    "deadline": "2027-01-31T00:00:00Z",
-   "eligible_at": "2026-11-25T16:20:34Z",
+   "eligible_at": "2026-11-25T16:20:33Z",
    "evidence_request": [],
    "first_receipt": 179,
    "headline": "We could not confirm GitHub's SLA wording today, so we will not rely on it.",
@@ -2774,6 +2935,7 @@
       "Issues"
      ],
      "end": "2026-11-03T13:56:18Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "557b2b0e1b88a0c8ee16def1d56682ff4818f0dae1083c3b01f0726f4b796227",
      "id": "rxlj89wpk7px",
@@ -2782,6 +2944,7 @@
      "name": "Incident with API, Git, and Copilot requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-03T13:25:19Z",
      "strict": [],
@@ -2799,6 +2962,7 @@
       "Issues"
      ],
      "end": "2026-11-04T11:50:06Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e06d93ed6de131470ab3810740d7d384123364bdb0cd7041d259e801d95af2ba",
      "id": "smtdswd1h2w4",
@@ -2807,6 +2971,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
@@ -2824,6 +2989,7 @@
       "Issues"
      ],
      "end": "2026-11-06T00:20:49Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e9bb737265447a9b3c9a6c2c2ad640a87bcfa78ab5dbd3e71bbeeabdbb78ab9e",
      "id": "pfbmpxxfq1cy",
@@ -2832,6 +2998,7 @@
      "name": "Degraded performance for multiple GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-05T23:36:06Z",
      "strict": [],
@@ -2849,6 +3016,7 @@
       "Issues"
      ],
      "end": "2026-11-25T16:52:16Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "673f34df363719c8b05a437292088bd96cd1983cbb58c8dcccfea1f724707968",
      "id": "qn8mfv6q5hlx",
@@ -2857,6 +3025,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [
@@ -2883,6 +3052,7 @@
       "Issues"
      ],
      "end": "2026-12-02T20:51:24Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "115eb931aa86605050265035e784b20a8f5d29e7fc8c10780cb9130ac51711c6",
      "id": "121bhnw0ptrb",
@@ -2891,6 +3061,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-02T16:26:01Z",
      "strict": [],
@@ -2908,6 +3079,7 @@
       "Issues"
      ],
      "end": "2026-12-10T17:32:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "ec34d4a58eb68bacddb722d77fda6bd3fc56aa79d38a79158c59bc5ae94f511e",
      "id": "07jlls0lbzmr",
@@ -2916,6 +3088,7 @@
      "name": "Disruption with some GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-10T17:16:56Z",
      "strict": [
@@ -2929,15 +3102,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "289.8",
+    "broad_min": "289.9",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "27.9",
     "strict_min": "27.9",
-    "upper_min": "289.8",
+    "unwatched_min": null,
+    "upper_min": "289.9",
     "uptime_at_defensible_pct": "99.9789",
-    "uptime_at_upper_pct": "99.7812"
+    "uptime_at_upper_pct": "99.7811"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -2956,22 +3130,24 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 179,
+   "receipt": 271,
    "sample": false,
    "scope": "Issues",
    "seconds": {
     "allowance": 7948,
-    "broad": 17391,
+    "broad": 17394,
     "customer": null,
     "period": 7948800,
-    "strict": 1675,
-    "upper": 17391
+    "strict": 1677,
+    "upper": 17394
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
+   "unwatched_windows": [],
    "vendor": "github",
    "vendor_name": "GitHub"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
@@ -2995,6 +3171,7 @@
       "Git Operations"
      ],
      "end": "2026-11-03T22:41:03Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "5505a95214271b3fbf0ac934398f356d751f1855698b82e24cae5d39ad7e7c22",
      "id": "13b6lyl8d7bz",
@@ -3003,6 +3180,7 @@
      "name": "Incident with Git Operations",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-03T20:57:14Z",
      "strict": [],
@@ -3020,6 +3198,7 @@
       "Git Operations"
      ],
      "end": "2026-11-04T11:50:06Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e06d93ed6de131470ab3810740d7d384123364bdb0cd7041d259e801d95af2ba",
      "id": "smtdswd1h2w4",
@@ -3028,6 +3207,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
@@ -3045,6 +3225,7 @@
       "Git Operations"
      ],
      "end": "2026-11-25T16:52:16Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "673f34df363719c8b05a437292088bd96cd1983cbb58c8dcccfea1f724707968",
      "id": "qn8mfv6q5hlx",
@@ -3053,6 +3234,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [],
@@ -3067,6 +3249,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "221.6",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8326"
@@ -3088,22 +3271,24 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 180,
+   "receipt": 272,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
     "allowance": 7948,
-    "broad": 13299,
+    "broad": 13300,
     "customer": null,
     "period": 7948800,
     "strict": 0,
-    "upper": 13299
+    "upper": 13300
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
+   "unwatched_windows": [],
    "vendor": "github",
    "vendor_name": "GitHub"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
@@ -3127,6 +3312,7 @@
       "Actions"
      ],
      "end": "2026-10-30T19:23:40Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1ba101812f20a10070d92be4ec58415d56d030760b4065841a8ac9089fff4ba9",
      "id": "pwxsjgnvrk6b",
@@ -3135,6 +3321,7 @@
      "name": "Incident with Actions, Pages, and Webhooks",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-10-30T17:50:54Z",
      "strict": [],
@@ -3152,6 +3339,7 @@
       "Actions"
      ],
      "end": "2026-11-04T11:50:06Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e06d93ed6de131470ab3810740d7d384123364bdb0cd7041d259e801d95af2ba",
      "id": "smtdswd1h2w4",
@@ -3160,6 +3348,7 @@
      "name": "Incident with Pull Requests, Git Operations and Issues",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
@@ -3177,6 +3366,7 @@
       "Actions"
      ],
      "end": "2026-11-04T17:01:11Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1eebafdbb0b8932f8a241995c8125986948e154bf141bc14ad84e5218191fef9",
      "id": "xr3myzj7ms51",
@@ -3185,6 +3375,7 @@
      "name": "Incident with Actions and Pages",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-04T16:05:31Z",
      "strict": [],
@@ -3197,11 +3388,12 @@
        "2026-11-04T18:07:51Z"
       ]
      ],
-     "broad_min": "27.2",
+     "broad_min": "27.3",
      "components": [
       "Actions"
      ],
      "end": "2026-11-04T18:16:08Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "585d76e28435f0e20a28aa158468f4037c37e30e308319bd2fc3bd0cfb12f082",
      "id": "h02n9572mx9y",
@@ -3210,6 +3402,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-04T17:40:33Z",
      "strict": [],
@@ -3227,6 +3420,7 @@
       "Actions"
      ],
      "end": "2026-11-05T17:42:35Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1cb7669064e57788a50d727477b84e3977c7ec477008937404093e0927425798",
      "id": "t89g2q1800fr",
@@ -3235,6 +3429,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-05T16:50:11Z",
      "strict": [],
@@ -3252,6 +3447,7 @@
       "Actions"
      ],
      "end": "2026-11-06T00:20:49Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e9bb737265447a9b3c9a6c2c2ad640a87bcfa78ab5dbd3e71bbeeabdbb78ab9e",
      "id": "pfbmpxxfq1cy",
@@ -3260,6 +3456,7 @@
      "name": "Degraded performance for multiple GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-05T23:36:06Z",
      "strict": [],
@@ -3277,6 +3474,7 @@
       "Actions"
      ],
      "end": "2026-11-09T11:50:35Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "0b5baccc7f7e713169bf894dbc14be4154b6ab9480d544ab6743a0bfd0a21d96",
      "id": "xxb3l2bm76dr",
@@ -3285,6 +3483,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-09T10:00:35Z",
      "strict": [],
@@ -3302,6 +3501,7 @@
       "Actions"
      ],
      "end": "2026-11-09T18:59:32Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "bc998b0a10b384fc3d94b4ffce9078ed06272a989c9c8ae413ff7a0872075b76",
      "id": "tp8cghg7tlc4",
@@ -3310,6 +3510,7 @@
      "name": "Incident with Actions and Checks API",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-09T18:12:37Z",
      "strict": [
@@ -3332,6 +3533,7 @@
       "Actions"
      ],
      "end": "2026-11-10T17:55:03Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "4891c13ee6046c546d6dcc65a972531215222dfa3d6ef6bb95f7e0b6d8487305",
      "id": "hnf21m9jkl3c",
@@ -3340,6 +3542,7 @@
      "name": "Incident with Git Operations and Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-10T16:10:52Z",
      "strict": [],
@@ -3357,6 +3560,7 @@
       "Actions"
      ],
      "end": "2026-11-11T21:21:39Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "2be96a86be52e7fd3e198ffa1ce6bb92f25ed784acbabe7c948681a1e8b356bf",
      "id": "dvy0t3mvh1lg",
@@ -3365,6 +3569,7 @@
      "name": "Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-11T20:48:12Z",
      "strict": [
@@ -3382,11 +3587,12 @@
        "2026-11-16T16:07:32Z"
       ]
      ],
-     "broad_min": "34.2",
+     "broad_min": "34.3",
      "components": [
       "Actions"
      ],
      "end": "2026-11-16T16:26:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "013ba9590dbb1d226ed416b0997068a3d6df502255e911964e6a81e39e1d01d2",
      "id": "2zfqmghmg3s3",
@@ -3395,6 +3601,7 @@
      "name": "Incident with Pull Requests",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-16T11:59:40Z",
      "strict": [],
@@ -3412,6 +3619,7 @@
       "Actions"
      ],
      "end": "2026-11-25T16:52:16Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "673f34df363719c8b05a437292088bd96cd1983cbb58c8dcccfea1f724707968",
      "id": "qn8mfv6q5hlx",
@@ -3420,6 +3628,7 @@
      "name": "Investigating degraded experiences across GitHub products",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-25T15:55:19Z",
      "strict": [],
@@ -3437,6 +3646,7 @@
       "Actions"
      ],
      "end": "2026-11-29T03:48:17Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e9ac5f09c8d8c84c2df500fa54d25e2e51956c0cf5600284d8b3caf369f3ed94",
      "id": "0fj57jwq889s",
@@ -3445,6 +3655,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-11-29T03:22:08Z",
      "strict": [],
@@ -3457,11 +3668,12 @@
        "2026-12-02T19:12:37Z"
       ]
      ],
-     "broad_min": "166.5",
+     "broad_min": "166.6",
      "components": [
       "Actions"
      ],
      "end": "2026-12-02T20:51:24Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "115eb931aa86605050265035e784b20a8f5d29e7fc8c10780cb9130ac51711c6",
      "id": "121bhnw0ptrb",
@@ -3470,6 +3682,7 @@
      "name": "Incident with Webhooks and Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-02T16:26:01Z",
      "strict": [
@@ -3492,6 +3705,7 @@
       "Actions"
      ],
      "end": "2026-12-04T02:30:11Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "8c4f025e5cb9bf2a6b279bf7798a31c2f7277ca71ac26eb63d625733ae01fccd",
      "id": "v78mpshn6902",
@@ -3500,6 +3714,7 @@
      "name": "Incident with Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-04T01:00:28Z",
      "strict": [],
@@ -3517,6 +3732,7 @@
       "Actions"
      ],
      "end": "2026-12-07T20:09:21Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "f43b8149c8c187709bc0d2383d4c3fc7355d6b3bf9a4cdd7ae5b7cf82c65188f",
      "id": "53t083fsgv4t",
@@ -3525,6 +3741,7 @@
      "name": "Disruption with GitHub Actions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-07T19:29:21Z",
      "strict": [
@@ -3547,6 +3764,7 @@
       "Actions"
      ],
      "end": "2026-12-10T17:32:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "ec34d4a58eb68bacddb722d77fda6bd3fc56aa79d38a79158c59bc5ae94f511e",
      "id": "07jlls0lbzmr",
@@ -3555,6 +3773,7 @@
      "name": "Disruption with some GitHub services",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-12-10T17:16:56Z",
      "strict": [],
@@ -3563,15 +3782,16 @@
    ],
    "numbers": {
     "allowance_min": "132.4",
-    "broad_min": "770.8",
+    "broad_min": "770.9",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
-    "defensible_min": "216.3",
-    "strict_min": "216.3",
-    "upper_min": "770.8",
+    "defensible_min": "216.4",
+    "strict_min": "216.4",
+    "unwatched_min": null,
+    "upper_min": "770.9",
     "uptime_at_defensible_pct": "99.8366",
-    "uptime_at_upper_pct": "99.4181"
+    "uptime_at_upper_pct": "99.4180"
    },
    "outcome": "REFUSED",
    "period": "2026-Q4",
@@ -3590,22 +3810,24 @@
      "text": "The SLA sentences we rely on could not be confirmed on the vendor's live page."
     }
    ],
-   "receipt": 181,
+   "receipt": 273,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": 7948,
-    "broad": 46250,
+    "broad": 46257,
     "customer": null,
     "period": 7948800,
-    "strict": 12982,
-    "upper": 46250
+    "strict": 12984,
+    "upper": 46257
    },
    "sla_url": "https://github.com/customer-terms/github-online-services-sla",
+   "unwatched_windows": [],
    "vendor": "github",
    "vendor_name": "GitHub"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -3629,6 +3851,7 @@
       "Builds"
      ],
      "end": "2026-09-01T20:58:43Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1b922ced2bbb24efaa2747163b788075123c32ff6016860790fae64a8184fb09",
      "id": "1z2qkcjgfx3y",
@@ -3637,6 +3860,7 @@
      "name": "Increased deployment failures",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-09-01T19:59:37Z",
      "strict": [],
@@ -3654,6 +3878,7 @@
       "Builds"
      ],
      "end": "2026-09-18T21:22:27Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "2608562721552cd5bb9e5c21bbfca63cc4de8834888f41b7372d15f619f83023",
      "id": "bwkmw4hmrgmk",
@@ -3662,6 +3887,7 @@
      "name": "Elevated Errors Triggering Deployments",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-09-18T20:32:36Z",
      "strict": [],
@@ -3679,6 +3905,7 @@
       "Builds"
      ],
      "end": "2026-09-18T22:31:22Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "f056d840bfc01345d8e21638bcc270fa5cfe922f1bd356071b83b2dcfef1c8f5",
      "id": "5c1lswm68bkg",
@@ -3687,6 +3914,7 @@
      "name": "Deployment stuck in initializing state",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-09-18T21:36:09Z",
      "strict": [],
@@ -3704,6 +3932,7 @@
       "Builds"
      ],
      "end": "2026-09-28T14:11:29Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "18f2aaebdad4ca8e8bc55129e0a26dbb7ee075520a4e7e9dab1fb20104a9e6bc",
      "id": "yy1sm6x5l83q",
@@ -3712,6 +3941,7 @@
      "name": "Build failures and 500 errors for functions using Edge runtime",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-09-28T13:44:29Z",
      "strict": [],
@@ -3726,9 +3956,10 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "181.9",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.5788"
+    "uptime_at_upper_pct": "99.5787"
    },
    "outcome": "REFUSED",
    "period": "2026-09",
@@ -3778,22 +4009,24 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 165,
+   "receipt": 260,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 259,
-    "broad": 10916,
+    "broad": 10919,
     "customer": null,
     "period": 2592000,
     "strict": 0,
-    "upper": 10916
+    "upper": 10919
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -3817,6 +4050,7 @@
       "Firewall"
      ],
      "end": "2026-08-17T21:25:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "7957bbb7b7874308c6633f98d4561a2285044049c716c0a91d3a838a8ca41b31",
      "id": "nxvrk1jk0zyb",
@@ -3825,6 +4059,7 @@
      "name": "Partial disruption of Observability, Analytics, Firewall, Usage, and Login in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-17T14:30:28Z",
      "strict": [],
@@ -3839,6 +4074,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "414.9",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.0704"
@@ -3898,10 +4134,12 @@
     "upper": 24898
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
@@ -3925,6 +4163,7 @@
       "Functions"
      ],
      "end": "2026-08-20T18:34:00Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "117cf19f83edbab9c0a5b41bd514cdc15bdfed78c5257ffe6fa6413d2e2177f4",
      "id": "w8r0qkm97p1c",
@@ -3933,6 +4172,7 @@
      "name": "New container functions are failing",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-20T17:46:33Z",
      "strict": [],
@@ -3947,6 +4187,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "47.4",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8937"
@@ -4006,10 +4247,12 @@
     "upper": 2847
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -4033,6 +4276,7 @@
       "Drains"
      ],
      "end": "2026-08-06T18:29:45Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "2fd47437cd4397d74b7e94ae56d7d155ca1d4394b4a507e7fe20c8ebf6f67359",
      "id": "vbxl834x9l7q",
@@ -4041,6 +4285,7 @@
      "name": "Delays delivering log drains",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-06T16:37:10Z",
      "strict": [],
@@ -4061,6 +4306,7 @@
       "Web Analytics"
      ],
      "end": "2026-08-17T21:25:26Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "7957bbb7b7874308c6633f98d4561a2285044049c716c0a91d3a838a8ca41b31",
      "id": "nxvrk1jk0zyb",
@@ -4069,6 +4315,7 @@
      "name": "Partial disruption of Observability, Analytics, Firewall, Usage, and Login in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-17T14:30:28Z",
      "strict": [],
@@ -4086,6 +4333,7 @@
       "Logs"
      ],
      "end": "2026-08-20T11:25:37Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "21c281f930d1d2e7a760084e26b82d2e563384d39b83ab591f719c60a1b5d8d6",
      "id": "g5svdyg45c5b",
@@ -4094,6 +4342,7 @@
      "name": "Logs unavailable to query in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-20T11:14:32Z",
      "strict": [],
@@ -4111,6 +4360,7 @@
       "Builds"
      ],
      "end": "2026-08-25T20:05:18Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "2fa3fc9e8e8511747fc6bbebec6365ee787c238c9deb01ecc100424a63f041e1",
      "id": "s6hljjh3n822",
@@ -4119,6 +4369,7 @@
      "name": "Elevated build initialization times",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-25T19:27:23Z",
      "strict": [],
@@ -4136,6 +4387,7 @@
       "Dashboard"
      ],
      "end": "2026-08-26T04:28:31Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "072dcb1a6f960b5d17942fc080e5112f38b46fbdc970f47a6da23e198269b3ee",
      "id": "75b4vyf7cm69",
@@ -4144,6 +4396,7 @@
      "name": "Failures logging in with Vercel CLI",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-08-26T03:06:11Z",
      "strict": [],
@@ -4158,9 +4411,10 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "649.4",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "98.5452"
+    "uptime_at_upper_pct": "98.5451"
    },
    "outcome": "REFUSED",
    "period": "2026-08",
@@ -4210,22 +4464,24 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 168,
+   "receipt": 261,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 267,
-    "broad": 38965,
+    "broad": 38967,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 38965
+    "upper": 38967
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -4249,6 +4505,7 @@
       "Workflow"
      ],
      "end": "2026-07-01T18:30:29Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "641553d5b29ac0c4bb15d576b7314b29901486de34e5ef15b320e7ac8c3b3b18",
      "id": "kndhly1hl696",
@@ -4257,6 +4514,7 @@
      "name": "Increase in Workflow runs stuck in pending, failed",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-01T16:57:02Z",
      "strict": [],
@@ -4274,6 +4532,7 @@
       "Workflow"
      ],
      "end": "2026-07-23T08:18:49Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1dd690e2632b265cd07ed9fe5fc4928a30a219584fb8d74a6dc665c8997c80c7",
      "id": "bwyq88fxt57g",
@@ -4282,6 +4541,7 @@
      "name": "Timeouts loading charts and observability data in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-23T07:33:48Z",
      "strict": [],
@@ -4296,6 +4556,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "138.4",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.6898"
@@ -4343,22 +4604,24 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 169,
+   "receipt": 262,
    "sample": false,
    "scope": "Workflow",
    "seconds": {
     "allowance": 267,
-    "broad": 8306,
+    "broad": 8307,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 8306
+    "upper": 8307
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -4382,6 +4645,7 @@
       "Firewall"
      ],
      "end": "2026-07-23T08:18:49Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1dd690e2632b265cd07ed9fe5fc4928a30a219584fb8d74a6dc665c8997c80c7",
      "id": "bwyq88fxt57g",
@@ -4390,6 +4654,7 @@
      "name": "Timeouts loading charts and observability data in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-23T07:33:48Z",
      "strict": [],
@@ -4404,6 +4669,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "45.0",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8991"
@@ -4463,10 +4729,12 @@
     "upper": 2701
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": true,
    "customer_windows": [],
@@ -4492,6 +4760,7 @@
       "Functions"
      ],
      "end": "2026-07-02T16:46:33Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "fcfc9381e423a9cc0fbc268b5dd0b889e65e0b6154cd63c9e1d1147698d22d70",
      "id": "bgmdgj7m7bgm",
@@ -4500,6 +4769,7 @@
      "name": "Degraded performance on CDN, Dashboard, Functions in Washington, Cleveland (iad1, cle1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-02T16:31:55Z",
      "strict": [],
@@ -4517,6 +4787,7 @@
       "Functions"
      ],
      "end": "2026-07-17T15:19:53Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "8cc170b0a7fd033e7805c8450c64bf82be6bebe855750c5e491cdbab25c1af2b",
      "id": "mskkl0ryk3zn",
@@ -4525,6 +4796,7 @@
      "name": "Increased invocation failures for Hobby Team functions",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-17T14:12:58Z",
      "strict": [],
@@ -4539,6 +4811,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "81.5",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.8173"
@@ -4586,22 +4859,24 @@
      "text": "The window to request this credit has closed."
     }
    ],
-   "receipt": 171,
+   "receipt": 263,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
     "allowance": 267,
-    "broad": 4892,
+    "broad": 4893,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 4892
+    "upper": 4893
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -4625,6 +4900,7 @@
       "Dashboard"
      ],
      "end": "2026-07-02T16:46:33Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "fcfc9381e423a9cc0fbc268b5dd0b889e65e0b6154cd63c9e1d1147698d22d70",
      "id": "bgmdgj7m7bgm",
@@ -4633,6 +4909,7 @@
      "name": "Degraded performance on CDN, Dashboard, Functions in Washington, Cleveland (iad1, cle1)",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-02T16:31:55Z",
      "strict": [],
@@ -4650,6 +4927,7 @@
       "Builds"
      ],
      "end": "2026-07-08T19:13:52Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e2a1a8e907e6ed59ab4be5697b1f092e070c2370c5681eca7c4478c3175f4149",
      "id": "lf0pm7scd74x",
@@ -4658,6 +4936,7 @@
      "name": "Delays Processing Builds",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-08T18:05:09Z",
      "strict": [],
@@ -4676,6 +4955,7 @@
       "API"
      ],
      "end": "2026-07-15T23:34:54Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "62efae2d6806758d6f2cb261108bf21bece99e0ea5d45d5dab6026571b7fab29",
      "id": "ydqg5447j7j0",
@@ -4684,6 +4964,7 @@
      "name": "Errors accessing teams that require 2FA",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-15T23:04:43Z",
      "strict": [],
@@ -4701,6 +4982,7 @@
       "Builds"
      ],
      "end": "2026-07-16T09:27:19Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "407a514c2afdeaf058614ae920c286843384e9847f27e0fc5f7243fe51bb7b73",
      "id": "xfkn71bbvc99",
@@ -4709,6 +4991,7 @@
      "name": "Missing Build CPU Minutes Usage Data",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-16T06:07:15Z",
      "strict": [],
@@ -4726,6 +5009,7 @@
       "SAML Single Sign-On"
      ],
      "end": "2026-07-16T10:45:23Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "8a263954ed131b7bcf57667f24b1e03c4281fe24848e12abb77e6969cd85ba96",
      "id": "nw8xv7ypn7y0",
@@ -4734,6 +5018,7 @@
      "name": "SAML Single Sign-On (SSO) errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-16T08:39:35Z",
      "strict": [],
@@ -4753,6 +5038,7 @@
       "Git Integrations"
      ],
      "end": "2026-07-17T00:42:10Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "abf0fd3f02ca70f906de91a9f19f5c710d9c2af6b7e85672d4aca7fc64fb2309",
      "id": "vqndbxzgzhx9",
@@ -4761,6 +5047,7 @@
      "name": "GitHub-linked deployments and authentication affected",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-16T23:09:29Z",
      "strict": [],
@@ -4778,6 +5065,7 @@
       "Dashboard"
      ],
      "end": "2026-07-23T07:41:57Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "6936f93abdd7f344e7f65da0393e08f1cd764c4a44deb51cd128d2a7205cdc76",
      "id": "zxb1gkbxnktp",
@@ -4786,6 +5074,7 @@
      "name": "Dashboard authentication errors",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-23T06:47:01Z",
      "strict": [
@@ -4810,6 +5099,7 @@
       "Web Analytics"
      ],
      "end": "2026-07-23T08:18:49Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "1dd690e2632b265cd07ed9fe5fc4928a30a219584fb8d74a6dc665c8997c80c7",
      "id": "bwyq88fxt57g",
@@ -4818,6 +5108,7 @@
      "name": "Timeouts loading charts and observability data in Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-07-23T07:33:48Z",
      "strict": [],
@@ -4826,15 +5117,16 @@
    ],
    "numbers": {
     "allowance_min": "4.4",
-    "broad_min": "554.3",
+    "broad_min": "554.4",
     "commitment_pct": "99.99",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "54.9",
-    "upper_min": "554.3",
+    "unwatched_min": null,
+    "upper_min": "554.4",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "98.7582"
+    "uptime_at_upper_pct": "98.7580"
    },
    "outcome": "REFUSED",
    "period": "2026-07",
@@ -4884,22 +5176,24 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 172,
+   "receipt": 264,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
     "allowance": 267,
-    "broad": 33259,
+    "broad": 33264,
     "customer": null,
     "period": 2678400,
     "strict": 3296,
-    "upper": 33259
+    "upper": 33264
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": null,
    "customer_windows": [],
@@ -4923,6 +5217,7 @@
       "Workflow"
      ],
      "end": "2026-06-25T13:43:22Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "bba209f67745f1d85d58bfc9baf8ced582d7f901c2809ae9b8745014b4f38f17",
      "id": "x4ngbgzymq4h",
@@ -4931,6 +5226,7 @@
      "name": "Increase in Workflow runs stuck as pending",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-06-25T07:45:00Z",
      "strict": [],
@@ -4945,6 +5241,7 @@
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
+    "unwatched_min": null,
     "upper_min": "358.3",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.1704"
@@ -5004,10 +5301,12 @@
     "upper": 21502
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   },
   {
+   "before_filing": [],
    "claim_draft": "",
    "covered": false,
    "customer_windows": [],
@@ -5031,6 +5330,7 @@
       "Dashboard"
      ],
      "end": "2026-06-26T15:14:03Z",
+     "expired": false,
      "has_timeline": true,
      "hash": "e554bd0fc66b26fea4e0c1da8d89368c358dc53ff10a739adf8b41fa71ddd6b0",
      "id": "9mwnzxknwysy",
@@ -5039,6 +5339,7 @@
      "name": "Intermittent Login Failures on Vercel Dashboard",
      "narrative": [],
      "narrative_min": "0.0",
+     "own_deadline": null,
      "reading": null,
      "start": "2026-06-26T13:08:09Z",
      "strict": [
@@ -5047,7 +5348,7 @@
        "2026-06-26T14:29:14Z"
       ]
      ],
-     "strict_min": "66.1"
+     "strict_min": "66.2"
     }
    ],
    "numbers": {
@@ -5057,7 +5358,8 @@
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
-    "strict_min": "66.1",
+    "strict_min": "66.2",
+    "unwatched_min": null,
     "upper_min": "114.8",
     "uptime_at_defensible_pct": "100.0000",
     "uptime_at_upper_pct": "99.7341"
@@ -5110,7 +5412,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 174,
+   "receipt": 265,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -5118,14 +5420,15 @@
     "broad": 6892,
     "customer": null,
     "period": 2592000,
-    "strict": 3971,
+    "strict": 3972,
     "upper": 6892
    },
    "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T08:08:16Z",
- "run": "20261230T080816Z"
+ "generated_at": "2026-12-30T08:33:23Z",
+ "run": "20261230T083323Z"
 }

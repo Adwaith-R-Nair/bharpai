@@ -1,0 +1,44 @@
+{
+ "components": [
+  "CDN/Cache",
+  "CDN Cache Purge",
+  "London, United Kingdom - (LHR)"
+ ],
+ "created_at": "2026-12-23T03:12:47Z",
+ "id": "hbkppuwxmyjw",
+ "impact": "minor",
+ "name": "Increased latency and cache purge delays in London, UK",
+ "resolved_at": "2026-12-23T07:30:10Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/hbkppuwxmyjw",
+ "updates": [
+  {
+   "at": "2026-12-23T03:12:47Z",
+   "body": "Between 02:22 and 03:04 UTC, some customers experienced increased latency and delayed cache purges in London, UK. A fix is in place and we are monitoring the results.",
+   "changes": [
+    {
+     "name": "CDN/Cache",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "London, United Kingdom - (LHR)",
+     "new": "operational",
+     "old": "under_maintenance"
+    },
+    {
+     "name": "CDN Cache Purge",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-23T07:30:10Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

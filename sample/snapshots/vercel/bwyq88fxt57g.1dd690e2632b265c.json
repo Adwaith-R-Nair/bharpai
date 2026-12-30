@@ -1,0 +1,130 @@
+{
+ "components": [
+  "Observability",
+  "Speed Insights",
+  "Web Analytics",
+  "Firewall",
+  "Sandbox",
+  "Workflow"
+ ],
+ "created_at": "2026-07-23T07:33:48Z",
+ "id": "bwyq88fxt57g",
+ "impact": "major",
+ "name": "Timeouts loading charts and observability data in Dashboard",
+ "resolved_at": "2026-07-23T08:18:49Z",
+ "shortlink": "https://stspg.io/pcy9pldzdfqw",
+ "updates": [
+  {
+   "at": "2026-07-23T07:33:48Z",
+   "body": "We are currently investigating timeouts loading observability data for Firewall, Observability, Sandboxes, Speed Insights, Web Analytics, and Workflows. This impacts charts in the Dashboard.",
+   "changes": [
+    {
+     "name": "Firewall",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Sandbox",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "partial_outage",
+     "old": "operational"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-23T07:55:33Z",
+   "body": "The team identified the source of the issue and a fix has been implemented. We are starting to see recovery. Charts and observability data should be loading again for Firewall, Observability, Sandboxes, Speed Insights, Web Analytics, and Workflows. We continue to monitor.",
+   "changes": [
+    {
+     "name": "Firewall",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Sandbox",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "partial_outage",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-23T08:18:49Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "Firewall",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Sandbox",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Workflow",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Observability",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Speed Insights",
+     "new": "operational",
+     "old": "partial_outage"
+    },
+    {
+     "name": "Web Analytics",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

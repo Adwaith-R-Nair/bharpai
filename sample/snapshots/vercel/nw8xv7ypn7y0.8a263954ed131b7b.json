@@ -1,0 +1,50 @@
+{
+ "components": [
+  "SAML Single Sign-On"
+ ],
+ "created_at": "2026-07-16T08:39:35Z",
+ "id": "nw8xv7ypn7y0",
+ "impact": "major",
+ "name": "SAML Single Sign-On (SSO) errors",
+ "resolved_at": "2026-07-16T10:45:23Z",
+ "shortlink": "https://stspg.io/yzqkkrl8lw0m",
+ "updates": [
+  {
+   "at": "2026-07-16T08:39:35Z",
+   "body": "We are investigating SAML Single Sign-On (SSO) errors, leading to inability to login using SAML/SSO or access SSO-protected teams through the Vercel dashboard and CLI.",
+   "changes": [
+    {
+     "name": "SAML Single Sign-On",
+     "new": "partial_outage",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-16T10:23:48Z",
+   "body": "The root cause of the SAML Single Sign-On (SSO) errors has been identified and a fix has been implemented. We are seeing error rates decrease. Users should be able to login with SAML/SSO or access their SSO-protected teams through the Vercel dashboard and CLI again. We are continuing to monitor.",
+   "changes": [
+    {
+     "name": "SAML Single Sign-On",
+     "new": "operational",
+     "old": "partial_outage"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-16T10:45:23Z",
+   "body": "This incident has been resolved.",
+   "changes": [
+    {
+     "name": "SAML Single Sign-On",
+     "new": "operational",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

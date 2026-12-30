@@ -1,0 +1,62 @@
+{
+ "components": [
+  "Functions"
+ ],
+ "created_at": "2026-07-17T14:12:58Z",
+ "id": "mskkl0ryk3zn",
+ "impact": "minor",
+ "name": "Increased invocation failures for Hobby Team functions",
+ "resolved_at": "2026-07-17T15:19:53Z",
+ "shortlink": "https://stspg.io/qcpsy7kj6dlc",
+ "updates": [
+  {
+   "at": "2026-07-17T14:12:58Z",
+   "body": "There are elevated rates of invocation failures for Hobby Team functions in new deployments. Existing deployments are unaffected. We are investigating. Mitigation is possible by rolling back to a previous deployment.",
+   "changes": [
+    {
+     "name": "Functions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-07-17T14:19:52Z",
+   "body": "We have identified the source of errors and are implementing a fix.",
+   "changes": [
+    {
+     "name": "Functions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-07-17T14:27:39Z",
+   "body": "We have deployed a fix and are continuing to monitor. Function invocations for new Hobby Team deployments should no longer fail. If you are still experiencing function invocation errors, redeploy or rollback to a previous deployment.",
+   "changes": [
+    {
+     "name": "Functions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-17T15:19:53Z",
+   "body": "This incident has been resolved.\n\nA subset of deployments created under the Hobby plan teams during Jul 17, 2026 10:18 - Jul 17, 2026 14:10 UTC were impacted by this incident. New deployments after this window are unaffected.",
+   "changes": [
+    {
+     "name": "Functions",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

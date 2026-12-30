@@ -1,0 +1,2164 @@
+{
+ "cases": [
+  {
+   "before_filing": [
+    "Check the listed windows against your own records. The agent has not seen your contract.",
+    "The agent did not read the vendor's write-ups in this run. Read them for causes the SLA excludes and for who was affected.",
+    "The SLA excludes some causes: \"excluding any outages caused by the failure of any third-party vendor\".",
+    "The period is still open. If more downtime is flagged the numbers will change."
+   ],
+   "claim_draft": "SAMPLE: the customer log behind this draft is made-up test data.\nDRAFT. Nothing has been sent. A person must review and send this.\n\nTo: Vercel support\nSubject: Service credit request, Content serving, 2026-12\n\nWe are a customer on the Enterprise plan (Sample buyer). Under your SLA (https://vercel.com/legal/sla) you commit to 99.99% availability per month.\nFor 2026-12 our records show 25.0 minutes of unavailability for Content serving, inside windows your own status page reports. The allowance at 99.99% is 4.4 minutes.\nThat is an availability of 99.9439%.\nYour published table gives a credit of 10% for that level.\n\nWindows (UTC), each inside an incident on your status page:\n  2026-12-20T20:25:00Z to 2026-12-20T20:50:00Z\n\nStatus page incidents relied on:\n  Elevated CDN request and function errors (https://stspg.io/hpyv3rdptmv5)\n\nOur log files for these windows are attached.",
+   "covered": true,
+   "customer_windows": [
+    [
+     "2026-12-20T20:25:00Z",
+     "2026-12-20T20:50:00Z"
+    ]
+   ],
+   "deadline": "2027-01-19T20:23:39Z",
+   "eligible_at": "2026-12-20T20:23:39Z",
+   "evidence_request": [],
+   "first_receipt": 106,
+   "headline": "Defensible claim: 25.0 minutes of downtime against an allowance of 4.4. Published credit tier: 10%. Waiting for your approval.",
+   "history_complete": true,
+   "id": "vercel/content-serving/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-20T20:19:12Z",
+       "2026-12-20T23:29:23Z"
+      ]
+     ],
+     "broad_min": "190.1",
+     "components": [
+      "ARN1 - Stockholm, Sweden",
+      "BOM1 - Mumbai, India",
+      "CDG1 - Paris, France, Europe",
+      "CLE1 - Cleveland, East US",
+      "CPT1 - Cape Town, South Africa",
+      "DUB1 - Dublin, Ireland",
+      "FRA1 - Frankfurt, Germany, Europe",
+      "GRU1 - São Paulo, Brazil",
+      "HKG1 - Hong Kong",
+      "HND1 - Tokyo, Japan",
+      "IAD1 - Washington DC, USA",
+      "ICN1 - Seoul, South Korea",
+      "KIX1 - Osaka, Japan",
+      "LHR1 - London, UK",
+      "PDX1 - Portland, West US",
+      "SFO1 - San Francisco, CA, USA",
+      "SIN1 - Singapore",
+      "SYD1 - Sydney, Australia",
+      "YUL1 - Montréal, Canada"
+     ],
+     "end": "2026-12-20T23:29:23Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "bf2020977c5d2b8c85be92a8d29f535e2fbb284c73f39e14ac62a6620a27fea7",
+     "id": "lvsvjh9pl9wm",
+     "impact": "major",
+     "link": "https://stspg.io/hpyv3rdptmv5",
+     "name": "Elevated CDN request and function errors",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-12-20T20:19:12Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "190.1",
+    "commitment_pct": "99.99",
+    "credit_pct": 10,
+    "customer_min": "25.0",
+    "defensible_min": "25.0",
+    "strict_min": "0.0",
+    "unwatched_min": "0.0",
+    "upper_min": "190.1",
+    "uptime_at_defensible_pct": "99.9439",
+    "uptime_at_upper_pct": "99.5739"
+   },
+   "outcome": "CLAIM_READY",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    },
+    {
+     "key": "tier_10",
+     "on_live_page": true,
+     "text": "99.1% to 99.98% 10%"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "CUSTOMER_EVIDENCE_CONFIRMS",
+     "text": "Your logs show failures inside windows the vendor admits, beyond the allowance."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 106,
+   "sample": true,
+   "scope": "Content serving",
+   "seconds": {
+    "allowance": 267,
+    "broad": 11411,
+    "customer": 1500,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 11411
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2027-01-14T17:24:31Z",
+   "eligible_at": "2026-12-15T17:24:31Z",
+   "evidence_request": [],
+   "first_receipt": 107,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-15T17:20:04Z",
+       "2026-12-15T19:30:15Z"
+      ]
+     ],
+     "broad_min": "130.1",
+     "components": [
+      "Dashboard",
+      "API"
+     ],
+     "end": "2026-12-15T19:30:15Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "5dc11d6305b40962d1d0a1524aab5b58eec91c5a07e8c5ddb832f72ede72b733",
+     "id": "k7gbhq72cbbr",
+     "impact": "major",
+     "link": "https://stspg.io/zmk08z76blrl",
+     "name": "Errors sending notifications",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-12-15T17:20:04Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "130.1",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "130.1",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.7083"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 107,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 7811,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 7811
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2027-01-07T16:12:55Z",
+   "eligible_at": "2026-12-07T16:12:55Z",
+   "evidence_request": [],
+   "first_receipt": 117,
+   "headline": "Your logs watched every window the vendor flagged and show 0.0 minutes of failures, against an allowance of 0.0. No claim.",
+   "history_complete": false,
+   "id": "cloudflare/content-serving/2026-12",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-12-07T16:12:55Z",
+       "2026-12-07T18:06:01Z"
+      ]
+     ],
+     "broad_min": "113.1",
+     "components": [
+      "Paris, France - (CDG)"
+     ],
+     "end": "2026-12-07T18:06:01Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "a0bebe2611b0c7080395c0b56f99648c48b18daa692b6e774a85ba63f2eedf5e",
+     "id": "sx0zydi694sa",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/sx0zydi694sa",
+     "name": "Cloudflare Network Interconnect Performance Issues",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-07T16:12:55Z",
+     "reading": null,
+     "start": "2026-12-07T16:12:55Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-10T14:57:27Z",
+       "2026-12-11T01:06:19Z"
+      ]
+     ],
+     "broad_min": "608.8",
+     "components": [
+      "Beirut, Lebanon - (BEY)",
+      "Lagos, Nigeria - (LOS)",
+      "Luanda, Angola - (LAD)",
+      "Abidjan, Côte d’Ivoire - (ABJ)"
+     ],
+     "end": "2026-12-11T01:06:19Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "95087139a3128079135570f88ff1d09c30ecfe5bfe2cf1d4ff592cb10820e297",
+     "id": "fcxza02y1yhq",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq",
+     "name": "Increased HTTP Errors in a few locations in the Middle East and Africa",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-10T14:57:27Z",
+     "reading": null,
+     "start": "2026-12-10T14:57:27Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-14T08:15:41Z",
+       "2026-12-14T08:50:14Z"
+      ]
+     ],
+     "broad_min": "34.5",
+     "components": [
+      "Network",
+      "Asia - Luoyang, China - (LYA)"
+     ],
+     "end": "2026-12-14T08:50:14Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "e5907d4c755002a0a9eac99649a68b27e10525b48f621b89b42b6790c83ed8cd",
+     "id": "7ylz2503s1lg",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/7ylz2503s1lg",
+     "name": "Network Performance Issues in Luoyang Beijiao, China",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-14T08:15:41Z",
+     "reading": null,
+     "start": "2026-12-14T08:15:41Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-17T12:29:27Z",
+       "2026-12-18T05:26:09Z"
+      ]
+     ],
+     "broad_min": "1016.7",
+     "components": [
+      "Network"
+     ],
+     "end": "2026-12-18T05:26:09Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "1d7986efa5ab8de2d1569c1e510152f59a7dab02896feee71fcef61e97747333",
+     "id": "yjleq6nkou95",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/yjleq6nkou95",
+     "name": "Network Performance Issues in Asia Pacific",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-17T12:29:27Z",
+     "reading": null,
+     "start": "2026-12-17T12:29:27Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-17T17:15:05Z",
+       "2026-12-18T17:12:41Z"
+      ]
+     ],
+     "broad_min": "1437.6",
+     "components": [
+      "CDN/Cache"
+     ],
+     "end": "2026-12-18T17:12:41Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "94a750bcee247dd094cc82e4200a24e4b44bbd860aa121c62223233dbeed8e4b",
+     "id": "kd9clyqk8rp5",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/kd9clyqk8rp5",
+     "name": "Increased HTTP Response Times",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-17T17:15:05Z",
+     "reading": null,
+     "start": "2026-12-17T17:15:05Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-18T06:34:29Z",
+       "2026-12-18T06:54:39Z"
+      ]
+     ],
+     "broad_min": "20.1",
+     "components": [
+      "Mumbai, India - (BOM)",
+      "New Delhi, India - (DEL)"
+     ],
+     "end": "2026-12-18T06:54:39Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "afb0f923f93a1bf47e2761532499a61f3c9c3cbeb069cfdc0c21081417a0ed60",
+     "id": "2m7q8p369qhi",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/2m7q8p369qhi",
+     "name": "Increased latency and packet loss in Mumbai and New Delhi.",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-18T06:34:29Z",
+     "reading": null,
+     "start": "2026-12-18T06:34:29Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-19T19:35:20Z",
+       "2026-12-20T15:53:47Z"
+      ]
+     ],
+     "broad_min": "1218.4",
+     "components": [
+      "São Paulo, Brazil - (GRU)"
+     ],
+     "end": "2026-12-20T15:53:47Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "619bc88f7cf03089622001084efd534441f668fd947baec98806d7b6328b1188",
+     "id": "1se6byabmz0c",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/1se6byabmz0c",
+     "name": "Network Performance Issues in São Paulo, Brazil",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-19T19:35:20Z",
+     "reading": null,
+     "start": "2026-12-19T19:35:20Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-12-24T09:28:05Z",
+       "2026-12-24T10:04:55Z"
+      ]
+     ],
+     "broad_min": "36.8",
+     "components": [
+      "Network"
+     ],
+     "end": "2026-12-24T10:04:55Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "2ca890a20a3b69bafd03a67c81a510f3d776460f1f25502847537b01315621ad",
+     "id": "dhbos9v47xo3",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/dhbos9v47xo3",
+     "name": "Increased HTTP 522 Errors in Frankfurt, Germany",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-01-24T09:28:05Z",
+     "reading": null,
+     "start": "2026-12-24T09:28:05Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "0.0",
+    "broad_min": "3735.0",
+    "commitment_pct": "100",
+    "credit_pct": null,
+    "customer_min": "0.0",
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": "0.0",
+    "upper_min": "3735.0",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "91.6329"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-12",
+   "period_end": "2027-01-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2026-12-01T00:00:00Z",
+   "plan": {
+    "declared": "Business",
+    "required": "Business"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "The Service will serve Customer Content 100% of the time without qualification."
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
+    },
+    {
+     "key": "notice",
+     "on_live_page": true,
+     "text": "within five business days following the Incident"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
+    },
+    {
+     "key": "formula",
+     "on_live_page": true,
+     "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "CUSTOMER_EVIDENCE_BELOW_THRESHOLD",
+     "text": "Your logs show less downtime than the allowance."
+    }
+   ],
+   "receipt": 117,
+   "sample": true,
+   "scope": "Content serving",
+   "seconds": {
+    "allowance": 0,
+    "broad": 224102,
+    "customer": 0,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 224102
+   },
+   "sla_url": "https://www.cloudflare.com/business-sla/",
+   "unwatched_windows": [],
+   "vendor": "cloudflare",
+   "vendor_name": "Cloudflare"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-12-05T18:29:29Z",
+   "eligible_at": "2026-11-05T18:29:29Z",
+   "evidence_request": [],
+   "first_receipt": 108,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-11",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-11-05T18:25:10Z",
+       "2026-11-05T18:50:23Z"
+      ]
+     ],
+     "broad_min": "25.2",
+     "components": [
+      "Dashboard",
+      "Builds"
+     ],
+     "end": "2026-11-05T18:50:23Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "b7f5f41d5e0edcbd63b9ad8a97318334bcde5991b1c313e24aaea4c407300fb2",
+     "id": "w661l7k3kf4p",
+     "impact": "minor",
+     "link": "https://stspg.io/y6fmg7s9m5t2",
+     "name": "Build delays and degraded Vercel Dashboard performance",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-11-05T18:25:10Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-18T20:44:33Z",
+       "2026-11-18T23:53:54Z"
+      ]
+     ],
+     "broad_min": "189.3",
+     "components": [
+      "Observability"
+     ],
+     "end": "2026-11-18T23:53:54Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "7eebf307b2d5ab15cc60515b4d4c488b8890c0335c5fb1de4f6068888c7a10c4",
+     "id": "c83fx5n8008f",
+     "impact": "major",
+     "link": "https://stspg.io/mskmcg5p67tp",
+     "name": "Delays in observability data",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-11-18T20:44:33Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.3",
+    "broad_min": "214.5",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "214.5",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.5033"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 108,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 259,
+    "broad": 12874,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 12874
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2026-11-05T16:15:26Z",
+   "eligible_at": "2026-10-06T16:15:26Z",
+   "evidence_request": [],
+   "first_receipt": 109,
+   "headline": "The window to ask Vercel for this credit has closed.",
+   "history_complete": true,
+   "id": "vercel/content-serving/2026-10",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-10-06T16:10:59Z",
+       "2026-10-06T16:26:49Z"
+      ]
+     ],
+     "broad_min": "15.8",
+     "components": [
+      "Routing Middleware"
+     ],
+     "end": "2026-10-06T16:26:49Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "8732cccedb3ab3815f58cbc5c5002fbf7b7618833b4a68e5536d9cec42d50173",
+     "id": "1dp8c0nfchtg",
+     "impact": "major",
+     "link": "https://stspg.io/l76txmwrzdcp",
+     "name": "Vercel Auth login failures for pages with Deployment Protection enabled",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-06T16:10:59Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "15.8",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": "0.0",
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": "15.8",
+    "upper_min": "15.8",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9645"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-10",
+   "period_end": "2026-11-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-10-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 109,
+   "sample": true,
+   "scope": "Content serving",
+   "seconds": {
+    "allowance": 267,
+    "broad": 950,
+    "customer": 0,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 950
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [
+    [
+     "2026-10-06T16:10:59Z",
+     "2026-10-06T16:26:49Z"
+    ]
+   ],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-11-09T00:20:17Z",
+   "eligible_at": "2026-10-10T00:20:17Z",
+   "evidence_request": [],
+   "first_receipt": 110,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-10",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-10-10T00:15:50Z",
+       "2026-10-10T01:37:00Z"
+      ]
+     ],
+     "broad_min": "81.1",
+     "components": [
+      "Drains",
+      "Logs",
+      "Observability"
+     ],
+     "end": "2026-10-10T01:37:00Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "1893c6f5814ee369ff830b0cbaff2002d3a0e0de20f3aeb813a1b889cbcab1e1",
+     "id": "bpzq72pgngc7",
+     "impact": "major",
+     "link": "https://stspg.io/mz4bqspyxvy7",
+     "name": "Delays in Drains, Observability, and Workflow in Washington (iad1)",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-10T00:15:49Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-10-12T13:35:07Z",
+       "2026-10-12T20:11:12Z"
+      ]
+     ],
+     "broad_min": "396.0",
+     "components": [
+      "Builds",
+      "Git Integrations"
+     ],
+     "end": "2026-10-12T20:11:12Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "8bc0beabe96e8a86bfc806bb2c8cea346436896d800f60dd15ab7ab9ee340d35",
+     "id": "sps6n39gm4sg",
+     "impact": "major",
+     "link": "https://stspg.io/cfrfjg8fqxfr",
+     "name": "Increased build and deployment failures",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-12T13:35:07Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-10-23T16:31:02Z",
+       "2026-10-23T17:32:46Z"
+      ]
+     ],
+     "broad_min": "61.7",
+     "components": [
+      "Logs",
+      "Observability"
+     ],
+     "end": "2026-10-23T17:32:46Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "d8479e1c52fd3229fece963576429659e95c28c1967d6cc845d59c1403b136ac",
+     "id": "4lgcbsr7l8xn",
+     "impact": "minor",
+     "link": "https://stspg.io/ywxtzgsnw6dn",
+     "name": "Delays in Logs and Observability data",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-10-23T16:31:02Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "538.9",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "538.9",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "98.7926"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-10",
+   "period_end": "2026-11-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-10-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 110,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 32339,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 32339
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-10-01T20:03:56Z",
+   "eligible_at": "2026-09-01T20:03:56Z",
+   "evidence_request": [],
+   "first_receipt": 111,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-09",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-09-01T19:59:37Z",
+       "2026-09-01T20:49:34Z"
+      ]
+     ],
+     "broad_min": "49.9",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-09-01T20:58:43Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "1b922ced2bbb24efaa2747163b788075123c32ff6016860790fae64a8184fb09",
+     "id": "1z2qkcjgfx3y",
+     "impact": "major",
+     "link": "https://stspg.io/01mntryqfgdj",
+     "name": "Increased deployment failures",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-09-01T19:59:37Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-09-18T20:32:37Z",
+       "2026-09-18T21:22:27Z"
+      ]
+     ],
+     "broad_min": "49.8",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-09-18T21:22:27Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "2608562721552cd5bb9e5c21bbfca63cc4de8834888f41b7372d15f619f83023",
+     "id": "bwkmw4hmrgmk",
+     "impact": "major",
+     "link": "https://stspg.io/6c79t86c2xrr",
+     "name": "Elevated Errors Triggering Deployments",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-09-18T20:32:36Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-09-18T21:36:09Z",
+       "2026-09-18T22:31:22Z"
+      ]
+     ],
+     "broad_min": "55.2",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-09-18T22:31:22Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "f056d840bfc01345d8e21638bcc270fa5cfe922f1bd356071b83b2dcfef1c8f5",
+     "id": "5c1lswm68bkg",
+     "impact": "minor",
+     "link": "https://stspg.io/fx0fjwcpvdqr",
+     "name": "Deployment stuck in initializing state",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-09-18T21:36:09Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-09-28T13:44:30Z",
+       "2026-09-28T14:11:29Z"
+      ]
+     ],
+     "broad_min": "26.9",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-09-28T14:11:29Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "18f2aaebdad4ca8e8bc55129e0a26dbb7ee075520a4e7e9dab1fb20104a9e6bc",
+     "id": "yy1sm6x5l83q",
+     "impact": "minor",
+     "link": "https://stspg.io/p633qkgvpdsy",
+     "name": "Build failures and 500 errors for functions using Edge runtime",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-09-28T13:44:29Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.3",
+    "broad_min": "181.9",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "181.9",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.5787"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-09",
+   "period_end": "2026-10-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-09-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 111,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 259,
+    "broad": 10919,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 10919
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2026-09-19T17:51:00Z",
+   "eligible_at": "2026-08-20T17:51:00Z",
+   "evidence_request": [],
+   "first_receipt": 112,
+   "headline": "The window to ask Vercel for this credit has closed.",
+   "history_complete": true,
+   "id": "vercel/content-serving/2026-08",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-08-20T17:46:33Z",
+       "2026-08-20T18:34:00Z"
+      ]
+     ],
+     "broad_min": "47.4",
+     "components": [
+      "Functions"
+     ],
+     "end": "2026-08-20T18:34:00Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "117cf19f83edbab9c0a5b41bd514cdc15bdfed78c5257ffe6fa6413d2e2177f4",
+     "id": "w8r0qkm97p1c",
+     "impact": "major",
+     "link": "https://stspg.io/shj8f589lgh9",
+     "name": "New container functions are failing",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-08-20T17:46:33Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "47.4",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": "0.0",
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": "47.4",
+    "upper_min": "47.4",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.8937"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-08",
+   "period_end": "2026-09-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-08-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 112,
+   "sample": true,
+   "scope": "Content serving",
+   "seconds": {
+    "allowance": 267,
+    "broad": 2847,
+    "customer": 0,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 2847
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [
+    [
+     "2026-08-20T17:46:33Z",
+     "2026-08-20T18:34:00Z"
+    ]
+   ],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-09-05T16:41:37Z",
+   "eligible_at": "2026-08-06T16:41:37Z",
+   "evidence_request": [],
+   "first_receipt": 113,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-08",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-08-06T16:37:10Z",
+       "2026-08-06T18:29:45Z"
+      ]
+     ],
+     "broad_min": "112.5",
+     "components": [
+      "Drains"
+     ],
+     "end": "2026-08-06T18:29:45Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "2fd47437cd4397d74b7e94ae56d7d155ca1d4394b4a507e7fe20c8ebf6f67359",
+     "id": "vbxl834x9l7q",
+     "impact": "minor",
+     "link": "https://stspg.io/jygyd62lmmdx",
+     "name": "Delays delivering log drains",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-08-06T16:37:10Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-08-17T14:30:28Z",
+       "2026-08-17T21:25:26Z"
+      ]
+     ],
+     "broad_min": "414.9",
+     "components": [
+      "Dashboard",
+      "Observability",
+      "Speed Insights",
+      "Web Analytics"
+     ],
+     "end": "2026-08-17T21:25:26Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "7957bbb7b7874308c6633f98d4561a2285044049c716c0a91d3a838a8ca41b31",
+     "id": "nxvrk1jk0zyb",
+     "impact": "minor",
+     "link": "https://stspg.io/sqztsdm8bq4d",
+     "name": "Partial disruption of Observability, Analytics, Firewall, Usage, and Login in Dashboard",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-08-17T14:30:28Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-08-20T11:14:32Z",
+       "2026-08-20T11:25:37Z"
+      ]
+     ],
+     "broad_min": "11.0",
+     "components": [
+      "Logs"
+     ],
+     "end": "2026-08-20T11:25:37Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "21c281f930d1d2e7a760084e26b82d2e563384d39b83ab591f719c60a1b5d8d6",
+     "id": "g5svdyg45c5b",
+     "impact": "major",
+     "link": "https://stspg.io/fhw5075cj82r",
+     "name": "Logs unavailable to query in Dashboard",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-08-20T11:14:32Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-08-25T19:27:23Z",
+       "2026-08-25T20:05:18Z"
+      ]
+     ],
+     "broad_min": "37.9",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-08-25T20:05:18Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "2fa3fc9e8e8511747fc6bbebec6365ee787c238c9deb01ecc100424a63f041e1",
+     "id": "s6hljjh3n822",
+     "impact": "minor",
+     "link": "https://stspg.io/xd3cnhctqkw3",
+     "name": "Elevated build initialization times",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-08-25T19:27:23Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-08-26T03:15:37Z",
+       "2026-08-26T04:28:31Z"
+      ]
+     ],
+     "broad_min": "72.9",
+     "components": [
+      "Dashboard"
+     ],
+     "end": "2026-08-26T04:28:31Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "072dcb1a6f960b5d17942fc080e5112f38b46fbdc970f47a6da23e198269b3ee",
+     "id": "75b4vyf7cm69",
+     "impact": "major",
+     "link": "https://stspg.io/119clbk6991s",
+     "name": "Failures logging in with Vercel CLI",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-08-26T03:06:11Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "649.4",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "649.4",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "98.5451"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-08",
+   "period_end": "2026-09-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-08-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 113,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 38967,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 38967
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": true,
+   "customer_windows": [],
+   "deadline": "2026-08-01T16:36:22Z",
+   "eligible_at": "2026-07-02T16:36:22Z",
+   "evidence_request": [],
+   "first_receipt": 114,
+   "headline": "The window to ask Vercel for this credit has closed.",
+   "history_complete": true,
+   "id": "vercel/content-serving/2026-07",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-07-02T16:31:55Z",
+       "2026-07-02T16:46:33Z"
+      ]
+     ],
+     "broad_min": "14.6",
+     "components": [
+      "CLE1 - Cleveland, East US",
+      "IAD1 - Washington DC, USA",
+      "Functions"
+     ],
+     "end": "2026-07-02T16:46:33Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "fcfc9381e423a9cc0fbc268b5dd0b889e65e0b6154cd63c9e1d1147698d22d70",
+     "id": "bgmdgj7m7bgm",
+     "impact": "minor",
+     "link": "https://stspg.io/k50rhwbpqxwq",
+     "name": "Degraded performance on CDN, Dashboard, Functions in Washington, Cleveland (iad1, cle1)",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-02T16:31:55Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-17T14:12:58Z",
+       "2026-07-17T15:19:53Z"
+      ]
+     ],
+     "broad_min": "66.9",
+     "components": [
+      "Functions"
+     ],
+     "end": "2026-07-17T15:19:53Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "8cc170b0a7fd033e7805c8450c64bf82be6bebe855750c5e491cdbab25c1af2b",
+     "id": "mskkl0ryk3zn",
+     "impact": "minor",
+     "link": "https://stspg.io/qcpsy7kj6dlc",
+     "name": "Increased invocation failures for Hobby Team functions",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-17T14:12:58Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "81.5",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": "0.0",
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": "81.5",
+    "upper_min": "81.5",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.8173"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-07",
+   "period_end": "2026-08-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-07-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 114,
+   "sample": true,
+   "scope": "Content serving",
+   "seconds": {
+    "allowance": 267,
+    "broad": 4893,
+    "customer": 0,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 4893
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [
+    [
+     "2026-07-02T16:31:55Z",
+     "2026-07-02T16:46:33Z"
+    ],
+    [
+     "2026-07-17T14:12:58Z",
+     "2026-07-17T15:19:53Z"
+    ]
+   ],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-08-01T16:36:22Z",
+   "eligible_at": "2026-07-02T16:36:22Z",
+   "evidence_request": [],
+   "first_receipt": 115,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": true,
+   "id": "vercel/build-and-control-plane/2026-07",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-07-02T16:31:55Z",
+       "2026-07-02T16:46:33Z"
+      ]
+     ],
+     "broad_min": "14.6",
+     "components": [
+      "Dashboard"
+     ],
+     "end": "2026-07-02T16:46:33Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "fcfc9381e423a9cc0fbc268b5dd0b889e65e0b6154cd63c9e1d1147698d22d70",
+     "id": "bgmdgj7m7bgm",
+     "impact": "minor",
+     "link": "https://stspg.io/k50rhwbpqxwq",
+     "name": "Degraded performance on CDN, Dashboard, Functions in Washington, Cleveland (iad1, cle1)",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-02T16:31:55Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-08T18:05:09Z",
+       "2026-07-08T19:13:42Z"
+      ]
+     ],
+     "broad_min": "68.5",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-07-08T19:13:52Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "e2a1a8e907e6ed59ab4be5697b1f092e070c2370c5681eca7c4478c3175f4149",
+     "id": "lf0pm7scd74x",
+     "impact": "minor",
+     "link": "https://stspg.io/6p93bsts8r9y",
+     "name": "Delays Processing Builds",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-08T18:05:09Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-15T23:04:43Z",
+       "2026-07-15T23:34:54Z"
+      ]
+     ],
+     "broad_min": "30.1",
+     "components": [
+      "Dashboard",
+      "API"
+     ],
+     "end": "2026-07-15T23:34:54Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "62efae2d6806758d6f2cb261108bf21bece99e0ea5d45d5dab6026571b7fab29",
+     "id": "ydqg5447j7j0",
+     "impact": "minor",
+     "link": "https://stspg.io/dz3d8c79b47j",
+     "name": "Errors accessing teams that require 2FA",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-15T23:04:43Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-16T06:07:15Z",
+       "2026-07-16T09:27:19Z"
+      ]
+     ],
+     "broad_min": "200.0",
+     "components": [
+      "Builds"
+     ],
+     "end": "2026-07-16T09:27:19Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "407a514c2afdeaf058614ae920c286843384e9847f27e0fc5f7243fe51bb7b73",
+     "id": "xfkn71bbvc99",
+     "impact": "minor",
+     "link": "https://stspg.io/v9m67w60bdjk",
+     "name": "Missing Build CPU Minutes Usage Data",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-16T06:07:15Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-16T08:39:35Z",
+       "2026-07-16T10:23:48Z"
+      ]
+     ],
+     "broad_min": "104.2",
+     "components": [
+      "SAML Single Sign-On"
+     ],
+     "end": "2026-07-16T10:45:23Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "8a263954ed131b7bcf57667f24b1e03c4281fe24848e12abb77e6969cd85ba96",
+     "id": "nw8xv7ypn7y0",
+     "impact": "major",
+     "link": "https://stspg.io/yzqkkrl8lw0m",
+     "name": "SAML Single Sign-On (SSO) errors",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-16T08:39:35Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-16T23:09:29Z",
+       "2026-07-17T00:42:10Z"
+      ]
+     ],
+     "broad_min": "92.6",
+     "components": [
+      "Dashboard",
+      "Builds",
+      "Git Integrations"
+     ],
+     "end": "2026-07-17T00:42:10Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "abf0fd3f02ca70f906de91a9f19f5c710d9c2af6b7e85672d4aca7fc64fb2309",
+     "id": "vqndbxzgzhx9",
+     "impact": "minor",
+     "link": "https://stspg.io/yht3lc3nr2g8",
+     "name": "GitHub-linked deployments and authentication affected",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-16T23:09:29Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-23T06:47:01Z",
+       "2026-07-23T07:41:57Z"
+      ]
+     ],
+     "broad_min": "54.9",
+     "components": [
+      "Dashboard"
+     ],
+     "end": "2026-07-23T07:41:57Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "6936f93abdd7f344e7f65da0393e08f1cd764c4a44deb51cd128d2a7205cdc76",
+     "id": "zxb1gkbxnktp",
+     "impact": "critical",
+     "link": "https://stspg.io/k5mrp1pc2l00",
+     "name": "Dashboard authentication errors",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-23T06:47:01Z",
+     "strict": [
+      [
+       "2026-07-23T06:47:01Z",
+       "2026-07-23T07:41:57Z"
+      ]
+     ],
+     "strict_min": "54.9"
+    },
+    {
+     "broad": [
+      [
+       "2026-07-23T07:33:48Z",
+       "2026-07-23T08:18:49Z"
+      ]
+     ],
+     "broad_min": "45.0",
+     "components": [
+      "Observability",
+      "Speed Insights",
+      "Web Analytics"
+     ],
+     "end": "2026-07-23T08:18:49Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "1dd690e2632b265cd07ed9fe5fc4928a30a219584fb8d74a6dc665c8997c80c7",
+     "id": "bwyq88fxt57g",
+     "impact": "major",
+     "link": "https://stspg.io/pcy9pldzdfqw",
+     "name": "Timeouts loading charts and observability data in Dashboard",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-07-23T07:33:48Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.4",
+    "broad_min": "554.4",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "54.9",
+    "unwatched_min": null,
+    "upper_min": "554.4",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "98.7580"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-07",
+   "period_end": "2026-08-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-07-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 115,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 267,
+    "broad": 33264,
+    "customer": null,
+    "period": 2678400,
+    "strict": 3296,
+    "upper": 33264
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "covered": false,
+   "customer_windows": [],
+   "deadline": "2026-07-26T13:12:28Z",
+   "eligible_at": "2026-06-26T13:12:28Z",
+   "evidence_request": [],
+   "first_receipt": 116,
+   "headline": "Vercel's SLA does not cover Build and control plane. No claim.",
+   "history_complete": false,
+   "id": "vercel/build-and-control-plane/2026-06",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-06-26T13:08:09Z",
+       "2026-06-26T15:03:01Z"
+      ]
+     ],
+     "broad_min": "114.8",
+     "components": [
+      "Dashboard"
+     ],
+     "end": "2026-06-26T15:14:03Z",
+     "expired": false,
+     "has_timeline": true,
+     "hash": "e554bd0fc66b26fea4e0c1da8d89368c358dc53ff10a739adf8b41fa71ddd6b0",
+     "id": "9mwnzxknwysy",
+     "impact": "major",
+     "link": "https://stspg.io/mv7d6s5y2w5q",
+     "name": "Intermittent Login Failures on Vercel Dashboard",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": null,
+     "start": "2026-06-26T13:08:09Z",
+     "strict": [
+      [
+       "2026-06-26T13:23:02Z",
+       "2026-06-26T14:29:14Z"
+      ]
+     ],
+     "strict_min": "66.2"
+    }
+   ],
+   "numbers": {
+    "allowance_min": "4.3",
+    "broad_min": "114.8",
+    "commitment_pct": "99.99",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "66.2",
+    "unwatched_min": null,
+    "upper_min": "114.8",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.7341"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-06",
+   "period_end": "2026-07-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-06-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_live_page": true,
+     "text": "available 99.99% of the time"
+    },
+    {
+     "key": "period",
+     "on_live_page": true,
+     "text": "during an applicable calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_live_page": true,
+     "text": "you must notify Vercel in writing within thirty (30) days from the time you become eligible to receive a Credit"
+    },
+    {
+     "key": "evidence",
+     "on_live_page": true,
+     "text": "You must also provide us with log files showing Unscheduled Downtime and the date and time it occurred"
+    },
+    {
+     "key": "scope_exclusion",
+     "on_live_page": true,
+     "text": "this SLA does not apply to components of the Vercel platform that do not serve customer content to your websites and/or applications"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_live_page": true,
+     "text": "excluding any outages caused by the failure of any third-party vendor"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "NOT_COVERED_SERVICE",
+     "text": "The SLA text excludes this part of the product."
+    }
+   ],
+   "receipt": 116,
+   "sample": false,
+   "scope": "Build and control plane",
+   "seconds": {
+    "allowance": 259,
+    "broad": 6892,
+    "customer": null,
+    "period": 2592000,
+    "strict": 3972,
+    "upper": 6892
+   },
+   "sla_url": "https://vercel.com/legal/sla",
+   "unwatched_windows": [],
+   "vendor": "vercel",
+   "vendor_name": "Vercel"
+  }
+ ],
+ "generated_at": "2026-12-30T08:33:24Z",
+ "run": "20261230T083324Z"
+}

@@ -1,0 +1,32 @@
+{
+ "components": [
+  "Registrar"
+ ],
+ "created_at": "2026-12-10T19:39:36Z",
+ "id": "elh0a0nqx1s3",
+ "impact": "minor",
+ "name": "Delayed Domain Registration",
+ "resolved_at": "2026-12-10T21:06:30Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/elh0a0nqx1s3",
+ "updates": [
+  {
+   "at": "2026-12-10T19:39:36Z",
+   "body": "Cloudflare is aware of, and investigating, an issue which potentially causes delays during domain transactions.",
+   "changes": [
+    {
+     "name": "Registrar",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-10T21:06:30Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

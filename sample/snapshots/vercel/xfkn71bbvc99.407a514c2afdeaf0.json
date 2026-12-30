@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Builds"
+ ],
+ "created_at": "2026-07-16T06:07:15Z",
+ "id": "xfkn71bbvc99",
+ "impact": "minor",
+ "name": "Missing Build CPU Minutes Usage Data",
+ "resolved_at": "2026-07-16T09:27:19Z",
+ "shortlink": "https://stspg.io/v9m67w60bdjk",
+ "updates": [
+  {
+   "at": "2026-07-16T06:07:15Z",
+   "body": "We've identified an issue where some users may see missing Build CPU Minutes data on Usage pages in the Vercel Dashboard. The issue has been resolved, and we are backfilling the affected usage data.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-07-16T09:27:19Z",
+   "body": "The missing Build CPU Minutes data has been backfilled. Users with missing Build CPU Minutes data will be able to see it on Usage pages in the Vercel Dashboard.",
+   "changes": [
+    {
+     "name": "Builds",
+     "new": "operational",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

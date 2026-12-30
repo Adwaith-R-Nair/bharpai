@@ -5,70 +5,104 @@
   "EVIDENCE_REQUEST": 7,
   "REFUSED": 20
  },
- "generated_at": "2026-12-30T08:08:16Z",
+ "generated_at": "2026-12-30T08:33:23Z",
  "ledger": {
-  "head": "fd5c15134328b0c9ac00c2648a12f3b2617e1903119faeed8323d46f765e626d",
+  "head": "54c782f491236112e1a3855a2bfb5450e02fc2772c2f6cee0ee58b88bf036482",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 248
+  "receipts": 274
  },
  "model": {
   "enabled": false
  },
- "run": "20261230T080816Z",
+ "run": "20261230T083323Z",
  "runs": [
   {
    "cases": 24,
    "decisions": 24,
    "duration_ms": 1345,
+   "reading_failures": 0,
+   "readings": 0,
    "receipts": 182,
    "run": "20261230T073641Z",
    "seq": 182,
+   "snapshots": 150,
    "trigger": "push",
-   "ts": "2026-12-30T07:36:41Z"
+   "ts": "2026-12-30T07:36:41Z",
+   "vetoes": 0
   },
   {
    "cases": 24,
    "decisions": 0,
    "duration_ms": 1176,
+   "reading_failures": 0,
+   "readings": 0,
    "receipts": 8,
    "run": "20261230T074150Z",
    "seq": 190,
+   "snapshots": 0,
    "trigger": "push",
-   "ts": "2026-12-30T07:41:50Z"
+   "ts": "2026-12-30T07:41:50Z",
+   "vetoes": 0
   },
   {
    "cases": 27,
    "decisions": 3,
    "duration_ms": 1507,
+   "reading_failures": 0,
+   "readings": 0,
    "receipts": 38,
    "run": "20261230T075713Z",
    "seq": 228,
+   "snapshots": 25,
    "trigger": "push",
-   "ts": "2026-12-30T07:57:13Z"
+   "ts": "2026-12-30T07:57:13Z",
+   "vetoes": 0
   },
   {
    "cases": 27,
    "decisions": 0,
    "duration_ms": 2241,
+   "reading_failures": 0,
+   "readings": 0,
    "receipts": 10,
    "run": "20261230T080144Z",
    "seq": 238,
+   "snapshots": 0,
    "trigger": "push",
-   "ts": "2026-12-30T08:01:44Z"
+   "ts": "2026-12-30T08:01:44Z",
+   "vetoes": 0
   },
   {
    "cases": 27,
    "decisions": 0,
    "duration_ms": 1806,
+   "reading_failures": 0,
+   "readings": 0,
    "receipts": 10,
    "run": "20261230T080816Z",
    "seq": 248,
+   "snapshots": 0,
    "trigger": "push",
-   "ts": "2026-12-30T08:08:16Z"
+   "ts": "2026-12-30T08:08:16Z",
+   "vetoes": 0
+  },
+  {
+   "cases": 27,
+   "decisions": 16,
+   "duration_ms": 720,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 26,
+   "run": "20261230T083323Z",
+   "seq": 274,
+   "snapshots": 0,
+   "trigger": "push",
+   "ts": "2026-12-30T08:33:23Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 5,
+ "runs_total": 6,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",

@@ -1,52 +1,52 @@
 {
  "cases": {
   "cloudflare/content-serving/2026-12": {
-   "fingerprint": "a648b661ecfa539f7bb77b8ab61a51e7335b5727af14faa4bfa4347a124a9c50",
+   "fingerprint": "f3817a793a03358115131d3fff7b07cc1bddf442daa32baed2853ed799da8f0d",
    "first_seq": 177,
    "outcome": "EVIDENCE_REQUEST",
-   "seq": 177
+   "seq": 269
   },
   "cloudflare/r2/2026-12": {
-   "fingerprint": "5d17ff580da93f4b94f920f72d36ad544a21a3f95e7c4458e070f212154b8485",
+   "fingerprint": "4102a1a424b55b82a1b50706dc1bea3ac3f72a98079daa1276f4195e5f9517c2",
    "first_seq": 176,
    "outcome": "EVIDENCE_REQUEST",
-   "seq": 176
+   "seq": 268
   },
   "cloudflare/unattributed/2026-12": {
-   "fingerprint": "8bf94038824fea83f8f769eab349ec9d7c54404535d25c45f7beb73775e73701",
+   "fingerprint": "efdcf1d14778bf32d98ba5e190cd91d7bade6b4d39f42593353bc4daee012f18",
    "first_seq": 225,
    "outcome": "EVIDENCE_REQUEST",
-   "seq": 225
+   "seq": 267
   },
   "cloudflare/workers/2026-12": {
-   "fingerprint": "ef2a62562dcf440c44f7759b7ccb486f2b10a8d3cb4ad418bcc62de1d7995415",
+   "fingerprint": "8a3758ed67519ce0142b26fbe6668883424052ebfda26a4594174e50df9fb9f2",
    "first_seq": 175,
    "outcome": "EVIDENCE_REQUEST",
-   "seq": 175
+   "seq": 266
   },
   "github/actions/2026-Q4": {
-   "fingerprint": "b490cf09435a8bc5bc73ff5e488051aa39dee30056facb213c9a4372a1c6296c",
+   "fingerprint": "a541ed8f0a18b2b4f3834ab3417ec1f2b3e63889a7d60f8a4c5ce790c5fbc460",
    "first_seq": 181,
    "outcome": "REFUSED",
-   "seq": 181
+   "seq": 273
   },
   "github/git-operations/2026-Q4": {
-   "fingerprint": "159eee3b388b6aea27b002f478141a5c51df1acffa3200b3f480119cf1f52b9e",
+   "fingerprint": "533798d13cae970db1f0b3c324e3b7e080dc1f7f3d6dcac783c8b5b08c529a88",
    "first_seq": 180,
    "outcome": "REFUSED",
-   "seq": 180
+   "seq": 272
   },
   "github/issues/2026-Q4": {
-   "fingerprint": "b5400ff57fb81cd0ac7140c26c1c75a406096c868ffb92f4f69328d622edc3bd",
+   "fingerprint": "09ebdda55f5a620f2047115eb2731ff021839d5fb65288a75adea4deb2b6fcde",
    "first_seq": 179,
    "outcome": "REFUSED",
-   "seq": 179
+   "seq": 271
   },
   "github/pull-requests/2026-Q4": {
-   "fingerprint": "aaf3a10e7c06789822641b577e793992f03698efabd4981bac59074e5b9f78cf",
+   "fingerprint": "34808490228f00c8287c0c13d175b0bffd6329227ce7185e1d692652b164ba48",
    "first_seq": 178,
    "outcome": "REFUSED",
-   "seq": 178
+   "seq": 270
   },
   "supabase/unattributed/2026-11": {
    "fingerprint": "d5641cf048038483a9ef1d7d10011eaf412531822a5942f7e76d3ee238d1ff20",
@@ -61,28 +61,28 @@
    "seq": 226
   },
   "vercel/build-and-control-plane/2026-06": {
-   "fingerprint": "8b6cdede7c65618d85cdeacd0641d956815abc54cc5c9cc56fa66cfc8890bc40",
+   "fingerprint": "1e0ddac5c1060de27f36c8a10f06e5034073ea8d72571de1701b552c598e1a28",
    "first_seq": 174,
    "outcome": "REFUSED",
-   "seq": 174
+   "seq": 265
   },
   "vercel/build-and-control-plane/2026-07": {
-   "fingerprint": "ce32fca055e9082b5b31d837091a6e87a6ebb392d101eaf9521e4d856a8093b2",
+   "fingerprint": "face552e023651ada3231ae57db48e6b67062fb056d82bb6c4eafd8b336251f3",
    "first_seq": 172,
    "outcome": "REFUSED",
-   "seq": 172
+   "seq": 264
   },
   "vercel/build-and-control-plane/2026-08": {
-   "fingerprint": "de967bdd484057372be348ebbff62e9293639ba1053a95dc2b5d66a6541a1c6d",
+   "fingerprint": "225be85d6c03f92fe224f1dc9d4b155a364090b06db617f4856513e5ac9f24d0",
    "first_seq": 168,
    "outcome": "REFUSED",
-   "seq": 168
+   "seq": 261
   },
   "vercel/build-and-control-plane/2026-09": {
-   "fingerprint": "f38508c071aa5b3b3aa531c15c0f73f1a50fa702198025205ec17e7c81bd9133",
+   "fingerprint": "0cb33d6cbba36cdc6365a2249642d4df9e9235679b988422b6911108c6c6770c",
    "first_seq": 165,
    "outcome": "REFUSED",
-   "seq": 165
+   "seq": 260
   },
   "vercel/build-and-control-plane/2026-10": {
    "fingerprint": "c78af6baeed3c2a3519b4053d7074155fd7686b59196887b77495d6bdf48abb0",
@@ -91,10 +91,10 @@
    "seq": 164
   },
   "vercel/build-and-control-plane/2026-11": {
-   "fingerprint": "06523f665941ba41f5a800b14c8c3fff12e0c390f88d634742b741a4cbce3a3a",
+   "fingerprint": "25bbc4b0af6db516bdd2e6566d299d2633fd5cab290b5b282ddf50bf5083e176",
    "first_seq": 161,
    "outcome": "REFUSED",
-   "seq": 161
+   "seq": 259
   },
   "vercel/build-and-control-plane/2026-12": {
    "fingerprint": "0feed386a59ca192a895190f4da186fdc8d5ff8f715954d4f2d145a277745763",
@@ -103,10 +103,10 @@
    "seq": 159
   },
   "vercel/content-serving/2026-07": {
-   "fingerprint": "d3ffb2f592c8d4652d04d25d7fe0d3b107f7338c1c05fa2498e27e99b5f9c2cc",
+   "fingerprint": "1cc621c49044c1ecba282de72a033acc7d435b97c27c2b4af7cfb72e65c7ed26",
    "first_seq": 171,
    "outcome": "REFUSED",
-   "seq": 171
+   "seq": 263
   },
   "vercel/content-serving/2026-08": {
    "fingerprint": "255f640b0e70b0231701af77d354e076870ce2fe815ab78153e665e8979eaf61",
@@ -145,10 +145,10 @@
    "seq": 173
   },
   "vercel/workflow/2026-07": {
-   "fingerprint": "73b14ce96b6b056d03ec291608db4ed9c0ba1bcae5b13054a76341d114bfd567",
+   "fingerprint": "e2a0622e147024a54cd5de43a22f6bc90973e502167e6ab6c467a85489bfc417",
    "first_seq": 169,
    "outcome": "REFUSED",
-   "seq": 169
+   "seq": 262
   },
   "vercel/workflow/2026-10": {
    "fingerprint": "5a43e29186909d78ba1323e1ec4c6b3aaa8fe15a2b2a92cf14b379c68d9cae8a",
@@ -157,10 +157,10 @@
    "seq": 162
   },
   "vercel/workflow/2026-11": {
-   "fingerprint": "bccb5001add4ab1cf63d67b7142b525cb218e23c437f33f2ce37c8c10760ce4c",
+   "fingerprint": "a19f98cc5304c4939f8fd180b591af55d02c46b6dbfee66188763efb8fd6579c",
    "first_seq": 160,
    "outcome": "REFUSED",
-   "seq": 160
+   "seq": 258
   }
  },
  "coverage_start": {
@@ -354,5 +354,190 @@
    "zxb1gkbxnktp": "6936f93abdd7f344e7f65da0393e08f1cd764c4a44deb51cd128d2a7205cdc76"
   }
  },
- "runs": 5
+ "runs": 6,
+ "seen": {
+  "cloudflare": {
+   "0f4y1p51axmn": "2026-12-30T08:33:23Z",
+   "1nr1elmmgf2x": "2026-12-30T08:33:23Z",
+   "1se6byabmz0c": "2026-12-30T08:33:23Z",
+   "21nr44vfl9we": "2026-12-30T08:33:23Z",
+   "228mnyxy3xlo": "2026-12-30T08:33:23Z",
+   "2m7q8p369qhi": "2026-12-30T08:33:23Z",
+   "4m4ump8uy66q": "2026-12-30T08:33:23Z",
+   "4x5x2l0xduu8": "2026-12-30T08:33:23Z",
+   "51k7cxbjprwx": "2026-12-30T08:33:23Z",
+   "6owxhywx68cl": "2026-12-30T08:33:23Z",
+   "7ylz2503s1lg": "2026-12-30T08:33:23Z",
+   "afbqfnpw4xve": "2026-12-30T08:33:23Z",
+   "ajr2y78eq34b": "2026-12-30T08:33:23Z",
+   "b5j7tkb3urz5": "2026-12-30T08:33:23Z",
+   "bo4qdywxb4v1": "2026-12-30T08:33:23Z",
+   "dhbos9v47xo3": "2026-12-30T08:33:23Z",
+   "elh0a0nqx1s3": "2026-12-30T08:33:23Z",
+   "fcxza02y1yhq": "2026-12-30T08:33:23Z",
+   "g80h2zlfznd0": "2026-12-30T08:33:23Z",
+   "h3h17rt2ph5g": "2026-12-30T08:33:23Z",
+   "hbkppuwxmyjw": "2026-12-30T08:33:23Z",
+   "hv3mif375if3": "2026-12-30T08:33:23Z",
+   "hy3lj647bygg": "2026-12-30T08:33:23Z",
+   "iobqz9kw2ahz": "2026-12-30T08:33:23Z",
+   "j1mkfnyzehvm": "2026-12-30T08:33:23Z",
+   "k05f87xs977v": "2026-12-30T08:33:23Z",
+   "kd9clyqk8rp5": "2026-12-30T08:33:23Z",
+   "kxgowb1vekx6": "2026-12-30T08:33:23Z",
+   "l5wiasj8yc5m": "2026-12-30T08:33:23Z",
+   "nkg8k3b47m44": "2026-12-30T08:33:23Z",
+   "nmqedpx9x5rc": "2026-12-30T08:33:23Z",
+   "o8s8o1hjhjmi": "2026-12-30T08:33:23Z",
+   "opouehn312z5": "2026-12-30T08:33:23Z",
+   "p99730j8ttvg": "2026-12-30T08:33:23Z",
+   "pjzreomy4hq0": "2026-12-30T08:33:23Z",
+   "q0xt1rlnok88": "2026-12-30T08:33:23Z",
+   "qknwl1v68721": "2026-12-30T08:33:23Z",
+   "rrefzjyk20ah": "2026-12-30T08:33:23Z",
+   "s2g82n3biqra": "2026-12-30T08:33:23Z",
+   "snoxwzsrkfqo": "2026-12-30T08:33:23Z",
+   "sx0zydi694sa": "2026-12-30T08:33:23Z",
+   "t434k4xonhkg": "2026-12-30T08:33:23Z",
+   "t5adk43k0vij": "2026-12-30T08:33:23Z",
+   "u03uuo520xhp": "2026-12-30T08:33:23Z",
+   "uyxfli4eltgp": "2026-12-30T08:33:23Z",
+   "v17wnpxzsg3p": "2026-12-30T08:33:23Z",
+   "v7x1svm4k0n6": "2026-12-30T08:33:23Z",
+   "wwzyc199f9ae": "2026-12-30T08:33:23Z",
+   "xgmf2gi54roi": "2026-12-30T08:33:23Z",
+   "yjleq6nkou95": "2026-12-30T08:33:23Z"
+  },
+  "github": {
+   "07jlls0lbzmr": "2026-12-30T08:33:23Z",
+   "0fj57jwq889s": "2026-12-30T08:33:23Z",
+   "0vblkkm11jp4": "2026-12-30T08:33:23Z",
+   "121bhnw0ptrb": "2026-12-30T08:33:23Z",
+   "13b6lyl8d7bz": "2026-12-30T08:33:23Z",
+   "189rrqcfhc75": "2026-12-30T08:33:23Z",
+   "1h2wbly1y72t": "2026-12-30T08:33:23Z",
+   "1hp0szvgfvx1": "2026-12-30T08:33:23Z",
+   "1xzmt89vv61l": "2026-12-30T08:33:23Z",
+   "2zfqmghmg3s3": "2026-12-30T08:33:23Z",
+   "3frb6d8ttxj6": "2026-12-30T08:33:23Z",
+   "4vb3myg6142y": "2026-12-30T08:33:23Z",
+   "51drrqvsv66g": "2026-12-30T08:33:23Z",
+   "53t083fsgv4t": "2026-12-30T08:33:23Z",
+   "6j7gctcffjyj": "2026-12-30T08:33:23Z",
+   "6jm5k16vyhfg": "2026-12-30T08:33:23Z",
+   "891rm8181xdf": "2026-12-30T08:33:23Z",
+   "b88q5hs9vljn": "2026-12-30T08:33:23Z",
+   "c9px7cw2ghrs": "2026-12-30T08:33:23Z",
+   "clgx3d626whl": "2026-12-30T08:33:23Z",
+   "d3qyz0m9fr1n": "2026-12-30T08:33:23Z",
+   "d56dzxzzlw0b": "2026-12-30T08:33:23Z",
+   "db4x8hh362t8": "2026-12-30T08:33:23Z",
+   "dvy0t3mvh1lg": "2026-12-30T08:33:23Z",
+   "fz3np48rbd0h": "2026-12-30T08:33:23Z",
+   "gl7yhd7jx00v": "2026-12-30T08:33:23Z",
+   "gp7nhc88bwv9": "2026-12-30T08:33:23Z",
+   "h02n9572mx9y": "2026-12-30T08:33:23Z",
+   "hnf21m9jkl3c": "2026-12-30T08:33:23Z",
+   "lyyfm7j4pkgl": "2026-12-30T08:33:23Z",
+   "m0wvf9pt3l0l": "2026-12-30T08:33:23Z",
+   "m0wx9qml7yjh": "2026-12-30T08:33:23Z",
+   "m2td10j57zfm": "2026-12-30T08:33:23Z",
+   "m310qbkfm3ww": "2026-12-30T08:33:23Z",
+   "nwbjzl7nfrc2": "2026-12-30T08:33:23Z",
+   "pfbmpxxfq1cy": "2026-12-30T08:33:23Z",
+   "pwxsjgnvrk6b": "2026-12-30T08:33:23Z",
+   "pyynvrm1vskw": "2026-12-30T08:33:23Z",
+   "q0dkk20h8d4g": "2026-12-30T08:33:23Z",
+   "qn8mfv6q5hlx": "2026-12-30T08:33:23Z",
+   "r2ffm5ty5sfc": "2026-12-30T08:33:23Z",
+   "rxlj89wpk7px": "2026-12-30T08:33:23Z",
+   "smtdswd1h2w4": "2026-12-30T08:33:23Z",
+   "t1q0vzcsl87y": "2026-12-30T08:33:23Z",
+   "t89g2q1800fr": "2026-12-30T08:33:23Z",
+   "tc28c0wzrnpz": "2026-12-30T08:33:23Z",
+   "tp8cghg7tlc4": "2026-12-30T08:33:23Z",
+   "v78mpshn6902": "2026-12-30T08:33:23Z",
+   "xr3myzj7ms51": "2026-12-30T08:33:23Z",
+   "xxb3l2bm76dr": "2026-12-30T08:33:23Z"
+  },
+  "supabase": {
+   "01M6XCPARB0V5QQ23RKW273S1F": "2026-12-30T08:33:23Z",
+   "01M75QY01FTMG52WQ9WPN3EYYV": "2026-12-30T08:33:23Z",
+   "01M783P2MAAXZ8TR7ZRJSTNJEZ": "2026-12-30T08:33:23Z",
+   "01M78QJT3GQX4V7VV88MBTQ5X3": "2026-12-30T08:33:23Z",
+   "01M78X5M8A8EY7FHDQC0EMKR59": "2026-12-30T08:33:23Z",
+   "01M7KTJ9JF2ZX7934BENS430HX": "2026-12-30T08:33:23Z",
+   "01M7M28VB7RPQ89T93T9T1SBZ2": "2026-12-30T08:33:23Z",
+   "01M7NKK4DEZ9Q8WBV1XBGD92NN": "2026-12-30T08:33:23Z",
+   "01M7XA6SG5X8V4AH2PW2SKZ9VB": "2026-12-30T08:33:23Z",
+   "01M843CVR1J1RD508Y1PTFYFSJ": "2026-12-30T08:33:23Z",
+   "01M85A4AS1YN8A7ZZEFED974TR": "2026-12-30T08:33:23Z",
+   "01M8CAPAKR35CS7HFN1FZH01AY": "2026-12-30T08:33:23Z",
+   "01M8SDGTEFNA0KGTD36RK1MDB7": "2026-12-30T08:33:23Z",
+   "01M8TV6JPZPD1B5X3C7F9CG8YY": "2026-12-30T08:33:23Z",
+   "01M9TNB6NXYAF37YS7R6DZXHSQ": "2026-12-30T08:33:23Z",
+   "01MA1W338ZY39240D1MZ6A67RX": "2026-12-30T08:33:23Z",
+   "01MA2MY02WW2GZ7M24PQFCYJSC": "2026-12-30T08:33:23Z",
+   "01MA2ZK3KQ2T2N9DRQD9PF7P3T": "2026-12-30T08:33:23Z",
+   "01MA32A38W24ZT8BXZY26A9QX0": "2026-12-30T08:33:23Z",
+   "01MADDZVT7FS53SH76SJTJAW3G": "2026-12-30T08:33:23Z",
+   "01MAE65WTDXSWXZQQA46GAQ68N": "2026-12-30T08:33:23Z",
+   "01MAFX82HQ07TBWW25NMMNW6B4": "2026-12-30T08:33:23Z",
+   "01MAVFEPVR4XFCJBSM1VV12RW1": "2026-12-30T08:33:23Z",
+   "01MAW7MQ44VZY83863VYA4Y06N": "2026-12-30T08:33:23Z",
+   "01MB2EZDZW7588ZHAX5BG3XRW3": "2026-12-30T08:33:23Z"
+  },
+  "vercel": {
+   "1dp8c0nfchtg": "2026-12-30T08:33:23Z",
+   "1s8rqbswvwqc": "2026-12-30T08:33:23Z",
+   "1z2qkcjgfx3y": "2026-12-30T08:33:23Z",
+   "458cy54l4d6d": "2026-12-30T08:33:23Z",
+   "4lgcbsr7l8xn": "2026-12-30T08:33:23Z",
+   "5c1lswm68bkg": "2026-12-30T08:33:23Z",
+   "5m8qxy05bly7": "2026-12-30T08:33:23Z",
+   "75b4vyf7cm69": "2026-12-30T08:33:23Z",
+   "9mwnzxknwysy": "2026-12-30T08:33:23Z",
+   "b6s5qz7tj35w": "2026-12-30T08:33:23Z",
+   "bgmdgj7m7bgm": "2026-12-30T08:33:23Z",
+   "bpzq72pgngc7": "2026-12-30T08:33:23Z",
+   "bwkmw4hmrgmk": "2026-12-30T08:33:23Z",
+   "bwyq88fxt57g": "2026-12-30T08:33:23Z",
+   "c83fx5n8008f": "2026-12-30T08:33:23Z",
+   "g5svdyg45c5b": "2026-12-30T08:33:23Z",
+   "gk45lsnmx35m": "2026-12-30T08:33:23Z",
+   "h6hy3ccgzzr8": "2026-12-30T08:33:23Z",
+   "j0ll7yc1jscj": "2026-12-30T08:33:23Z",
+   "j6cdljvmf2wf": "2026-12-30T08:33:23Z",
+   "k6ykmr68s0b1": "2026-12-30T08:33:23Z",
+   "k7gbhq72cbbr": "2026-12-30T08:33:23Z",
+   "kndhly1hl696": "2026-12-30T08:33:23Z",
+   "l0msz49j1f81": "2026-12-30T08:33:23Z",
+   "lf0pm7scd74x": "2026-12-30T08:33:23Z",
+   "lvsvjh9pl9wm": "2026-12-30T08:33:23Z",
+   "mf04gp4lrfz0": "2026-12-30T08:33:23Z",
+   "mskkl0ryk3zn": "2026-12-30T08:33:23Z",
+   "nw8xv7ypn7y0": "2026-12-30T08:33:23Z",
+   "nxvrk1jk0zyb": "2026-12-30T08:33:23Z",
+   "qmwv4z7cdkq8": "2026-12-30T08:33:23Z",
+   "s6hljjh3n822": "2026-12-30T08:33:23Z",
+   "sps6n39gm4sg": "2026-12-30T08:33:23Z",
+   "ttqhd2v8dq3p": "2026-12-30T08:33:23Z",
+   "vbxl834x9l7q": "2026-12-30T08:33:23Z",
+   "vqndbxzgzhx9": "2026-12-30T08:33:23Z",
+   "w1jqw8bwk6xc": "2026-12-30T08:33:23Z",
+   "w661l7k3kf4p": "2026-12-30T08:33:23Z",
+   "w8r0qkm97p1c": "2026-12-30T08:33:23Z",
+   "wgsf23nz6xl1": "2026-12-30T08:33:23Z",
+   "x4ngbgzymq4h": "2026-12-30T08:33:23Z",
+   "xfkn71bbvc99": "2026-12-30T08:33:23Z",
+   "xr8lx0kncx0g": "2026-12-30T08:33:23Z",
+   "ybx6km0j1gwk": "2026-12-30T08:33:23Z",
+   "ydqg5447j7j0": "2026-12-30T08:33:23Z",
+   "yh45fsy7h0l8": "2026-12-30T08:33:23Z",
+   "ysczd6rxyl7z": "2026-12-30T08:33:23Z",
+   "yy1sm6x5l83q": "2026-12-30T08:33:23Z",
+   "zg1kbyd1497s": "2026-12-30T08:33:23Z",
+   "zxb1gkbxnktp": "2026-12-30T08:33:23Z"
+  }
+ }
 }

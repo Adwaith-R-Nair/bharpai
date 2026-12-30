@@ -1,0 +1,44 @@
+{
+ "components": [
+  "Mumbai, India - (BOM)",
+  "New Delhi, India - (DEL)"
+ ],
+ "created_at": "2026-12-18T06:34:29Z",
+ "id": "2m7q8p369qhi",
+ "impact": "minor",
+ "name": "Increased latency and packet loss in Mumbai and New Delhi.",
+ "resolved_at": "2026-12-18T06:54:39Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/2m7q8p369qhi",
+ "updates": [
+  {
+   "at": "2026-12-18T06:34:29Z",
+   "body": "Cloudflare is aware of increased latency and packet loss for customers in Mumbai and New Delhi and is investigating.",
+   "changes": [
+    {
+     "name": "Mumbai, India - (BOM)",
+     "new": "degraded_performance",
+     "old": "operational"
+    },
+    {
+     "name": "New Delhi, India - (DEL)",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-18T06:41:22Z",
+   "body": "A fix has been implemented and we are monitoring the results.",
+   "changes": [],
+   "status": "monitoring"
+  },
+  {
+   "at": "2026-12-18T06:54:39Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

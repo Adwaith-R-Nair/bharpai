@@ -1,0 +1,38 @@
+{
+ "components": [
+  "Stream",
+  "Subscriptions"
+ ],
+ "created_at": "2026-12-07T20:20:41Z",
+ "id": "bo4qdywxb4v1",
+ "impact": "minor",
+ "name": "Stream Subscription Update Issue",
+ "resolved_at": "2026-12-07T21:01:10Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/bo4qdywxb4v1",
+ "updates": [
+  {
+   "at": "2026-12-07T20:20:41Z",
+   "body": "Cloudflare has identified an issue with the checkout flow where a small subset of customers are unable to update or add Stream subscriptions. We are currently applying a fix.",
+   "changes": [
+    {
+     "name": "Stream",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Subscriptions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "identified"
+  },
+  {
+   "at": "2026-12-07T21:01:10Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

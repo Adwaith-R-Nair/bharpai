@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-09-18T12:00:00Z",
+ "id": "j6cdljvmf2wf",
+ "impact": "none",
+ "name": "Elevated Vercel KMS and Connect Errors",
+ "resolved_at": "2026-09-18T12:00:00Z",
+ "shortlink": "https://stspg.io/fzs89dpp3ghz",
+ "updates": [
+  {
+   "at": "2026-09-18T12:00:00Z",
+   "body": "Customers using Vercel KMS, Connect, Passport, or the Snowflake V0 Integration may have experienced elevated errors. We have resolved the incident and are continuing to monitor.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "vercel"
+}

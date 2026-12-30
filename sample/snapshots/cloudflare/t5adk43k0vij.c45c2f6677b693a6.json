@@ -1,0 +1,32 @@
+{
+ "components": [
+  "Notifications"
+ ],
+ "created_at": "2026-12-19T14:46:32Z",
+ "id": "t5adk43k0vij",
+ "impact": "minor",
+ "name": "PagerDuty Alert Delivery Delays",
+ "resolved_at": "2026-12-19T15:48:18Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/t5adk43k0vij",
+ "updates": [
+  {
+   "at": "2026-12-19T14:46:32Z",
+   "body": "Cloudflare is investigating delays in PagerDuty alert delivery. Some alerts may arrive up to 30 minutes later than expected. Other alert delivery methods are not affected. Cloudflare is working to restore normal delivery and will provide updates as they become available.",
+   "changes": [
+    {
+     "name": "Notifications",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-19T15:48:18Z",
+   "body": "This incident has been resolved.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}
