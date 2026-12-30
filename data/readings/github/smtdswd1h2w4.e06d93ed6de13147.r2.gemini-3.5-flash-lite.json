@@ -1,0 +1,76 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "primarily on actions that write data",
+  "cause": "vendor",
+  "cause_quote": "The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases.",
+  "windows": [
+   {
+    "end_quote": "between 09:35 UTC and 11:43 UTC",
+    "end_utc": "2026-11-04T11:31:00Z",
+    "service": "Pull Requests",
+    "severity": "unavailable",
+    "start_quote": "between 09:35 UTC and 11:43 UTC",
+    "start_utc": "2026-11-04T09:35:00Z"
+   },
+   {
+    "end_quote": "between 09:35 UTC and 11:43 UTC",
+    "end_utc": "2026-11-04T11:31:00Z",
+    "service": "Git Operations",
+    "severity": "unavailable",
+    "start_quote": "between 09:35 UTC and 11:43 UTC",
+    "start_utc": "2026-11-04T09:35:00Z"
+   },
+   {
+    "end_quote": "between 09:35 UTC and 11:43 UTC",
+    "end_utc": "2026-11-04T11:31:00Z",
+    "service": "Issues",
+    "severity": "unavailable",
+    "start_quote": "between 09:35 UTC and 11:43 UTC",
+    "start_utc": "2026-11-04T09:35:00Z"
+   },
+   {
+    "end_quote": "between 09:35 UTC and 11:43 UTC",
+    "end_utc": "2026-11-04T11:31:00Z",
+    "service": "API Requests",
+    "severity": "unavailable",
+    "start_quote": "between 09:35 UTC and 11:43 UTC",
+    "start_utc": "2026-11-04T09:35:00Z"
+   },
+   {
+    "end_quote": "between 09:35 UTC and 11:43 UTC",
+    "end_utc": "2026-11-04T11:31:00Z",
+    "service": "Packages",
+    "severity": "unavailable",
+    "start_quote": "between 09:35 UTC and 11:43 UTC",
+    "start_utc": "2026-11-04T09:35:00Z"
+   },
+   {
+    "end_quote": "between 09:35 UTC and 11:43 UTC",
+    "end_utc": "2026-11-04T11:43:00Z",
+    "service": "Actions",
+    "severity": "degraded",
+    "start_quote": "between 09:35 UTC and 11:43 UTC",
+    "start_utc": "2026-11-04T09:35:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "57a816f2c12025f2816ca94f0ab660bf3fe7c95ec7c00176147cf7a520716946",
+ "format": 2,
+ "incident": "smtdswd1h2w4",
+ "incident_hash": "e06d93ed6de131470ab3810740d7d384123364bdb0cd7041d259e801d95af2ba",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Pull Requests\",\n      \"start_utc\": \"2026-11-04T09:35:00Z\",\n      \"end_utc\": \"2026-11-04T11:31:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 09:35 UTC and 11:43 UTC\",\n      \"end_quote\": \"between 09:35 UTC and 11:43 UTC\"\n    },\n    {\n      \"service\": \"Git Operations\",\n      \"start_utc\": \"2026-11-04T09:35:00Z\",\n      \"end_utc\": \"2026-11-04T11:31:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 09:35 UTC and 11:43 UTC\",\n      \"end_quote\": \"between 09:35 UTC and 11:43 UTC\"\n    },\n    {\n      \"service\": \"Issues\",\n      \"start_utc\": \"2026-11-04T09:35:00Z\",\n      \"end_utc\": \"2026-11-04T11:31:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 09:35 UTC and 11:43 UTC\",\n      \"end_quote\": \"between 09:35 UTC and 11:43 UTC\"\n    },\n    {\n      \"service\": \"API Requests\",\n      \"start_utc\": \"2026-11-04T09:35:00Z\",\n      \"end_utc\": \"2026-11-04T11:31:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 09:35 UTC and 11:43 UTC\",\n      \"end_quote\": \"between 09:35 UTC and 11:43 UTC\"\n    },\n    {\n      \"service\": \"Packages\",\n      \"start_utc\": \"2026-11-04T09:35:00Z\",\n      \"end_utc\": \"2026-11-04T11:31:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"between 09:35 UTC and 11:43 UTC\",\n      \"end_quote\": \"between 09:35 UTC and 11:43 UTC\"\n    },\n    {\n      \"service\": \"Actions\",\n      \"start_utc\": \"2026-11-04T09:35:00Z\",\n      \"end_utc\": \"2026-11-04T11:43:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 09:35 UTC and 11:43 UTC\",\n      \"end_quote\": \"between 09:35 UTC and 11:43 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"primarily on actions that write data\"\n}",
+ "receipt": {
+  "hash": "e360beea6d527a2fe0f0c845874e1e125fab81c555e15cd834461ba2dbe37bf4",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"57a816f2c12025f2816ca94f0ab660bf3fe7c95ec7c00176147cf7a520716946\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"e06d93ed6de131470ab3810740d7d384123364bdb0cd7041d259e801d95af2ba\",\"incident\":\"smtdswd1h2w4\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":4318,\"prompt_sha256\":\"c2eef913d95eeaae489e5541a25613af40031ae1a5e5b63119eef10951883fcd\",\"prompt_version\":\"r2\",\"proposed\":6,\"tokens_in\":1236,\"tokens_out\":864,\"vendor\":\"github\",\"vetoed\":5},\"kind\":\"READING\",\"run\":\"20261230T204602Z\",\"ts\":\"2026-12-30T20:46:02Z\"}",
+  "prev": "42cac059ba411d6f7c345df1bdad9688c397e2f03c9e3904bc70e003731453b4",
+  "seq": 780,
+  "sig": "NVANttEWlHeZtHY/X4ISkXh/lx0De3Q5gxSaBJW2S9LhRaCbZcTpGM+xIS9j91IhCdsLgxpKwvBxdfBXk3QaCg=="
+ },
+ "vendor": "github",
+ "vetoed": 5
+}

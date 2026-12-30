@@ -3305,6 +3305,9 @@
     "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
     "Bring logs for these windows (UTC) too. GitHub wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-11-10T15:00:00Z to 2026-11-10T16:10:52Z",
+    "  2026-11-13T13:15:00Z to 2026-11-13T15:47:12Z",
+    "  2026-11-13T17:28:01Z to 2026-11-13T17:50:00Z",
+    "  2026-11-16T09:30:00Z to 2026-11-16T11:59:41Z",
     "  2026-11-25T15:43:00Z to 2026-11-25T15:56:50Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
     "The period is still open. Totals can grow until it ends.",
@@ -3337,7 +3340,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "primarily on actions that write data",
+      "cause": "vendor",
+      "cause_quote": "The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases.",
+      "vetoed": 5,
+      "windows": []
+     },
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3415,10 +3425,32 @@
      "impact": "major",
      "link": "https://stspg.io/qzj7qjdcr8jc",
      "name": "Incident with Pull Requests",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-13T13:15:00Z",
+       "2026-11-13T17:50:00Z"
+      ]
+     ],
+     "narrative_min": "275.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some pull request merges on GitHub timed out",
+      "cause": "vendor",
+      "cause_quote": "Both events had the same cause: some of the storage servers that hold Git repository data reached their disk read bandwidth limits.",
+      "vetoed": 1,
+      "windows": [
+       {
+        "end": "2026-11-13T17:50:00Z",
+        "end_quote": "This was a repeat of a shorter event on November 13, between 13:15 and 17:50 UTC, when 1.7% of merges timed out.",
+        "proposed_service": "Pull Requests",
+        "service": "Pull Requests",
+        "severity": "degraded",
+        "start": "2026-11-13T13:15:00Z",
+        "start_quote": "This was a repeat of a shorter event on November 13, between 13:15 and 17:50 UTC, when 1.7% of merges timed out."
+       }
+      ]
+     },
      "start": "2026-11-13T15:47:12Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3442,10 +3474,32 @@
      "impact": "minor",
      "link": "https://stspg.io/ljtn69jlt087",
      "name": "Incident with Pull Requests",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-16T09:30:00Z",
+       "2026-11-16T15:55:00Z"
+      ]
+     ],
+     "narrative_min": "385.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some pull request merges",
+      "cause": "vendor",
+      "cause_quote": "storage servers that hold Git repository data reached their disk read bandwidth limits",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-16T15:55:00Z",
+        "end_quote": "between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out.",
+        "proposed_service": "Pull Requests",
+        "service": "Pull Requests",
+        "severity": "degraded",
+        "start": "2026-11-16T09:30:00Z",
+        "start_quote": "between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out."
+       }
+      ]
+     },
      "start": "2026-11-16T11:59:40Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3582,9 +3636,9 @@
     "defensible_min": "76.5",
     "strict_min": "76.5",
     "unwatched_min": null,
-    "upper_min": "777.8",
+    "upper_min": "1101.7",
     "uptime_at_defensible_pct": "99.9422",
-    "uptime_at_upper_pct": "99.4128"
+    "uptime_at_upper_pct": "99.1683"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
@@ -3644,7 +3698,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 764,
+   "receipt": 789,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
@@ -3653,10 +3707,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 4590,
-    "upper": 46672
+    "upper": 66104
    },
    "sla_text": {
-    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
+    "sha256": "7ef6eaf2f0608971a41537b5dfc676e1364f9a3648d7c48ad93923cace1a1623",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3754,7 +3808,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "primarily on actions that write data",
+      "cause": "vendor",
+      "cause_quote": "The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases.",
+      "vetoed": 5,
+      "windows": []
+     },
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -3984,7 +4045,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 727,
+   "receipt": 790,
    "sample": false,
    "scope": "Issues",
    "seconds": {
@@ -3996,7 +4057,7 @@
     "upper": 18496
    },
    "sla_text": {
-    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
+    "sha256": "7ef6eaf2f0608971a41537b5dfc676e1364f9a3648d7c48ad93923cace1a1623",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4092,7 +4153,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "primarily on actions that write data",
+      "cause": "vendor",
+      "cause_quote": "The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases.",
+      "vetoed": 5,
+      "windows": []
+     },
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -4264,7 +4332,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 728,
+   "receipt": 791,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
@@ -4276,7 +4344,7 @@
     "upper": 25929
    },
    "sla_text": {
-    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
+    "sha256": "7ef6eaf2f0608971a41537b5dfc676e1364f9a3648d7c48ad93923cace1a1623",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4295,7 +4363,7 @@
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": null,
    "evidence_help": {
-    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z \\\n    2026-12-30T20:00:28Z..2026-12-30T20:14:14Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
+    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z \\\n    2026-12-30T20:00:28Z..2026-12-30T20:46:02Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
     "paste_format": "run,OWNER/REPO,1234567890,push,2026-12-10T10:00:00Z,2026-12-10T10:07:30Z,success,.github/workflows/ci.yml",
     "steps": [
      "Sign in to GitHub's command line tool with an account that can read your repositories: gh auth login.",
@@ -4379,10 +4447,32 @@
      "impact": "major",
      "link": "https://stspg.io/18blsgwnbyy6",
      "name": "Incident with Pull Requests, Git Operations and Issues",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-04T09:35:00Z",
+       "2026-11-04T11:43:00Z"
+      ]
+     ],
+     "narrative_min": "128.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "primarily on actions that write data",
+      "cause": "vendor",
+      "cause_quote": "The incident was triggered by a burst of concurrent updates to the same database record, which tied up all available connections to one of our primary databases.",
+      "vetoed": 5,
+      "windows": [
+       {
+        "end": "2026-11-04T11:43:00Z",
+        "end_quote": "between 09:35 UTC and 11:43 UTC",
+        "proposed_service": "Actions",
+        "service": "Actions",
+        "severity": "degraded",
+        "start": "2026-11-04T09:35:00Z",
+        "start_quote": "between 09:35 UTC and 11:43 UTC"
+       }
+      ]
+     },
      "start": "2026-11-04T09:49:55Z",
      "strict": [],
      "strict_min": "0.0"
@@ -4666,7 +4756,14 @@
      "narrative": [],
      "narrative_min": "0.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some pull request merges",
+      "cause": "vendor",
+      "cause_quote": "storage servers that hold Git repository data reached their disk read bandwidth limits",
+      "vetoed": 0,
+      "windows": []
+     },
      "start": "2026-11-16T11:59:40Z",
      "strict": [],
      "strict_min": "0.0"
@@ -4947,10 +5044,10 @@
      "broad": [
       [
        "2026-12-30T20:05:28Z",
-       "2026-12-30T20:14:14Z"
+       "2026-12-30T20:46:02Z"
       ]
      ],
-     "broad_min": "8.7",
+     "broad_min": "40.5",
      "components": [
       "Actions"
      ],
@@ -4975,14 +5072,14 @@
    "measured_in": "executions",
    "numbers": {
     "allowance_min": null,
-    "broad_min": "1016.0",
+    "broad_min": "1047.8",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "1207.7",
+    "upper_min": "1255.3",
     "uptime_at_defensible_pct": null,
     "uptime_at_upper_pct": null
    },
@@ -5038,19 +5135,19 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 765,
+   "receipt": 792,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": null,
-    "broad": 60965,
+    "broad": 62873,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 72464
+    "upper": 75319
    },
    "sla_text": {
-    "sha256": "d4834455c1fc464f20b5a77272d1f5dfe5eac100de185f61cceb71dca89c2b69",
+    "sha256": "7ef6eaf2f0608971a41537b5dfc676e1364f9a3648d7c48ad93923cace1a1623",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -8141,6 +8238,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T20:14:14Z",
- "run": "20261230T201414Z"
+ "generated_at": "2026-12-30T20:46:02Z",
+ "run": "20261230T204602Z"
 }

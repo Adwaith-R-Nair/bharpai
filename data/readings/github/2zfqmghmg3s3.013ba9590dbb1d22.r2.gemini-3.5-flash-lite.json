@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some pull request merges",
+  "cause": "vendor",
+  "cause_quote": "storage servers that hold Git repository data reached their disk read bandwidth limits",
+  "windows": [
+   {
+    "end_quote": "between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out.",
+    "end_utc": "2026-11-16T15:55:00Z",
+    "service": "Pull Requests",
+    "severity": "degraded",
+    "start_quote": "between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out.",
+    "start_utc": "2026-11-16T09:30:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "35f7aa1ab2ff23152107ff4dacba3f8c32fc595ebd8218f428cc11d3e432e129",
+ "format": 2,
+ "incident": "2zfqmghmg3s3",
+ "incident_hash": "013ba9590dbb1d226ed416b0997068a3d6df502255e911964e6a81e39e1d01d2",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Pull Requests\",\n      \"start_utc\": \"2026-11-16T09:30:00Z\",\n      \"end_utc\": \"2026-11-16T15:55:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out.\",\n      \"end_quote\": \"between 09:30 and 15:55 UTC, some pull request merges on GitHub timed out.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"storage servers that hold Git repository data reached their disk read bandwidth limits\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some pull request merges\"\n}",
+ "receipt": {
+  "hash": "3d3353d974bbf59501aa46f0e88bbc210ce04a6f5204384e24d50dd1fc92ff94",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"35f7aa1ab2ff23152107ff4dacba3f8c32fc595ebd8218f428cc11d3e432e129\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"013ba9590dbb1d226ed416b0997068a3d6df502255e911964e6a81e39e1d01d2\",\"incident\":\"2zfqmghmg3s3\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":2520,\"prompt_sha256\":\"9a6cb79a946c45e0c00e55e7d43e0e0732ec474dae1c406d4cd285297408d304\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":1604,\"tokens_out\":211,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261230T204602Z\",\"ts\":\"2026-12-30T20:46:02Z\"}",
+  "prev": "a4fe37e044f11dbcee44ec070d464cc62c27da5d7afc765335b517f45f9ced00",
+  "seq": 776,
+  "sig": "tB4I1geDUmINBhYRHjBOK43A3NIt8UfSKAt6XFKunE9xiL4BglDhYKW3Ta4kSVSEWGgFMyBtW71NVdjJW1PwCQ=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
