@@ -43,11 +43,22 @@ def model_name() -> str:
     return name
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+        return None
+
+
+# The key goes to one host. It never follows a redirect and never passes through a proxy.
+_OPENER = urllib.request.build_opener(_NoRedirect, urllib.request.ProxyHandler({}))
+
+
 def _post(url: str, body: bytes, key: str, timeout: float) -> tuple[int, bytes]:
+    if not url.startswith(f"https://{HOST}/"):
+        raise LlmError("refusing to send the key to another host")
     request = urllib.request.Request(url, data=body, method="POST", headers={
         "Content-Type": "application/json", "x-goog-api-key": key})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as reply:
+        with _OPENER.open(request, timeout=timeout) as reply:
             return reply.status, reply.read(2_000_000)
     except urllib.error.HTTPError as err:
         return err.code, err.read(4000)

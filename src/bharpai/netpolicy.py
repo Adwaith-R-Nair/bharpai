@@ -78,7 +78,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-_OPENER = urllib.request.build_opener(_NoRedirect)
+# No redirect is followed without a fresh policy check, and no proxy is taken from the
+# environment: an HTTPS_PROXY variable would otherwise put an unlisted host in the path.
+_OPENER = urllib.request.build_opener(_NoRedirect, urllib.request.ProxyHandler({}))
 
 
 def _once(url: str, timeout: float) -> tuple[int, str, bytes, str | None]:
