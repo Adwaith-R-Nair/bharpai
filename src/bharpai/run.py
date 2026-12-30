@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import os
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -25,6 +25,11 @@ from .store import State, Store, file_sha256, json_text, write_json, write_text
 from .writeups import Budget, Reader
 
 FEED_PAGE_SIZE = 50
+# Called between the readings and the final decision: (inputs, the cases so far, the budget it
+# shares with the reader, record) -> incident id -> an object shaped like reader.Reading. Of that,
+# only `windows`, `exclusion_risk`, `audience_risk` and `ref` are used, so whatever it finds can
+# widen an upper bound or cast doubt and nothing else. `ref` goes into the DECISION receipt.
+Investigate = Callable[[derive.Inputs, list[cases.Assessment], Budget, Callable[..., Any]], dict[str, Any]]
 
 
 # ---------------------------------------------------------------- gathering the inputs
@@ -168,9 +173,8 @@ def _gather(vendor: registry_mod.Vendor, subscription: tenant_mod.Subscription, 
         coverage = feeds.parse_time(state.coverage_start[vendor.id], "coverage_start")
     skipped = result.skipped if result else ()
     current = {incident.id: incident for incident in result.incidents} if result else {}
-    body.update(ok=result is not None, error=feed_error[:200], incidents=len(current), new=new,
-                changed=changed, skipped=[list(item) for item in skipped[:10]])
-    notes.record("FEED", body)
+
+    probes, log_sha256 = _read_log(subscription, notes)
 
     # Incidents that have dropped off the feed's latest page are read back from our snapshots.
     incidents = list(current.values())
@@ -180,11 +184,16 @@ def _gather(vendor: registry_mod.Vendor, subscription: tenant_mod.Subscription, 
             incident = store.read_snapshot(vendor.id, incident_id, content_hash)
             incidents.append(incident)
             known_until[incident_id] = _last_known(incident, state.seen.get(vendor.id, {}).get(incident_id), now)
-    probes, log_sha256 = _read_log(subscription, notes)
     inputs = derive.Inputs(
         now=now, vendor=vendor, subscription=subscription, clause=clause, incidents=tuple(incidents),
         known_until=known_until, coverage_start=coverage, trustworthy=result is not None and not skipped,
         probes=probes, log_sha256=log_sha256, sample_evidence=tenant.sample_evidence)
+    # With the incident hashes in the SNAPSHOT receipts, this is what `replay` needs to know about
+    # the feed: whether it was read whole, how far back it reaches, and what has dropped off it.
+    body.update(ok=result is not None, error=feed_error[:200], incidents=len(current), new=new,
+                changed=changed, skipped=[list(item) for item in skipped[:10]],
+                coverage_start=iso(coverage) if coverage else None, frozen=derive.frozen(inputs))
+    notes.record("FEED", body)
     return VendorOutcome(inputs, result is not None, feed_error, len(skipped), [])
 
 
@@ -203,6 +212,7 @@ def _settle(outcomes: list[VendorOutcome], state: State, notes: Notes) -> None:
             last = state.cases.get(case_id)
             if last is not None and last["fingerprint"] == fingerprint:
                 continue
+            body["inputs_sha256"] = derive.inputs_sha256(assessment, outcome.inputs)
             body["supersedes"] = last["seq"] if last else None
             body["was"] = last["outcome"] if last else None
             receipt = notes.record("DECISION", body)
@@ -220,7 +230,7 @@ def _settle(outcomes: list[VendorOutcome], state: State, notes: Notes) -> None:
 
 def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         fetch: Callable[..., netpolicy.Fetched] = netpolicy.fetch,
-        reader: Reader | None = None, reader_budget: int = 12,
+        reader: Reader | None = None, reader_budget: int = 12, investigate: Investigate | None = None,
         registry: tuple[registry_mod.Vendor, ...] | None = None,
         trusted_keys: dict[str, str] | None = None,
         log: Callable[[str], None] = print) -> dict[str, Any]:
@@ -248,18 +258,26 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         "trigger": trigger_name(),
         "commit": os.environ.get("GITHUB_SHA", ""),
         "model": bool(reader),
+        "subscriptions": [{"vendor": s.vendor, "plan": s.plan, "uses": list(s.uses),
+                           "evidence_for": list(s.evidence_for)} for s in tenant.subscriptions],
     })
 
     # 1. Gather, for every vendor: the clause check, the incident feed, the buyer's log.
     outcomes = [_gather(vendors[subscription.vendor], subscription, tenant, policy, fetch, state, store, now, notes)
                 for subscription in tenant.subscriptions]
     # 2. The model reads the write-ups, only where one could still matter.
+    budget = Budget(reader_budget)
     if reader is not None:
-        budget = Budget(reader_budget)
         read = writeups.read_all(reader, [outcome.inputs for outcome in outcomes], budget,
                                  writeups.Failures(state.reading_failures), notes.counts, notes.record, notes.veto)
         for outcome, inputs in zip(outcomes, read):
             outcome.inputs = inputs
+    # The seam for an investigator. It sees the cases as they stand and spends what the reader left.
+    if investigate is not None:
+        for outcome in outcomes:
+            if outcome.inputs.clause.ok:
+                findings = investigate(outcome.inputs, derive.assess(outcome.inputs), budget, notes.record)
+                outcome.inputs = replace(outcome.inputs, findings=findings)
     # 3. Decide, from the inputs alone, and sign what changed.
     for outcome in outcomes:
         outcome.assessments = derive.assess(outcome.inputs)

@@ -376,6 +376,12 @@ def load_stored(path: Path, incident: Incident, trusted: dict[str, str] | None =
                            "receipt": receipt.hash if receipt else None})
 
 
+def stored_name(incident: Incident, ref: dict[str, Any]) -> str:
+    """The file name of the stored answer a DECISION receipt names."""
+    model = "" if ref["format"] == 1 else f".{ref['model']}"
+    return f"{incident.id}.{incident.content_hash[:16]}.{ref['prompt']}{model}.json"
+
+
 def signed_answers(receipts: list[ledger.Receipt]) -> Signed:
     """What the READING receipts of a verified ledger say about each incident version."""
     out = {}
@@ -424,8 +430,8 @@ class GeminiReader:
         self.last_error = ""
 
     def _new_path(self, incident: Incident) -> Path:
-        name = f"{incident.id}.{incident.content_hash[:16]}.{PROMPT_VERSION}.{llm.model_name()}.json"
-        return self.cache_dir / incident.vendor / name
+        ref = {"format": STORED_FORMAT, "prompt": PROMPT_VERSION, "model": llm.model_name()}
+        return self.cache_dir / incident.vendor / stored_name(incident, ref)
 
     def _path(self, incident: Incident) -> Path:
         """The file that holds this incident's answer, or the one a new answer will go to."""
