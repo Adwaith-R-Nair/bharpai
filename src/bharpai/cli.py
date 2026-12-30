@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -60,7 +61,17 @@ def cmd_verify(args: argparse.Namespace) -> int:
     except ledger.LedgerError as exc:
         print(f"LEDGER BROKEN: {exc}", file=sys.stderr)
         return 1
-    print(f"ledger ok: {report.count} receipts, head {report.head[:16]}, keys {', '.join(report.keys) or 'none'}")
+    # The last run signed a hash of the case file the page shows. Check the file is that one.
+    cases = data / "site" / "cases.json"
+    last = ledger.read(data / "ledger.jsonl")[-1].body()["body"]
+    signed = last.get("cases_sha256")
+    tied = "the case file was not signed by this run"
+    if signed is not None:
+        if not cases.exists() or hashlib.sha256(cases.read_bytes()).hexdigest() != signed:
+            print("LEDGER BROKEN: the case file is not the one the last run signed", file=sys.stderr)
+            return 1
+        tied = "the case file matches its signed hash"
+    print(f"ledger ok: {report.count} receipts, head {report.head[:16]}, keys {', '.join(report.keys) or 'none'}, {tied}")
     return 0
 
 

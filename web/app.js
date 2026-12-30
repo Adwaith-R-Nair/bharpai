@@ -106,12 +106,23 @@ async function verifyLedger(receipts, trusted) {
   return { ok: true, count: receipts.length, signatures, head: prev };
 }
 
-function crossCheck(receipts, result) {
+async function crossCheck(receipts, result) {
   // The chain shows nothing was changed. These checks tie the rest of the page to it:
-  // the ledger ends where the run summary says, and every outcome shown is the one signed.
+  // the ledger ends where the run summary says, the case file is the one the last run
+  // signed a hash of, and every outcome shown is the one signed.
   const recorded = state.summary.ledger || {};
   if (recorded.receipts !== result.count || recorded.head !== result.head) {
     return `the ledger ends at receipt ${result.count}, but the run summary names receipt ${recorded.receipts}`;
+  }
+  const last = JSON.parse(receipts[receipts.length - 1].payload);
+  if (last.kind !== "RUN_FINISHED") return "the ledger stops in the middle of a run";
+  if (!last.body.cases_sha256) return "the last run did not sign the case file";
+  const digest = hex(await crypto.subtle.digest("SHA-256", state.casesBytes));
+  if (digest !== last.body.cases_sha256) return "the case file on this page is not the one the last run signed";
+  const shown = {};
+  for (const c of state.cases) shown[c.outcome] = (shown[c.outcome] || 0) + 1;
+  for (const [outcome, count] of Object.entries(state.summary.counts || {})) {
+    if ((shown[outcome] || 0) !== count) return `the summary counts ${count} ${outcome} cases, but the case file holds ${shown[outcome] || 0}`;
   }
   const signed = {};
   for (const receipt of receipts) {
@@ -135,11 +146,11 @@ async function runVerification(receipts, note) {
   status.textContent = "Checking the ledger in your browser.";
   const started = performance.now();
   const result = await verifyLedger(receipts, state.keys);
-  const mismatch = result.ok ? crossCheck(receipts, result) : "";
+  const mismatch = result.ok ? await crossCheck(receipts, result) : "";
   const ms = Math.round(performance.now() - started);
   if (result.ok && !mismatch) {
     status.dataset.state = "ok";
-    const tied = "Every outcome on this page matches its signed receipt.";
+    const tied = "The case file matches the hash the last run signed, and every outcome matches its receipt.";
     status.textContent = result.signatures
       ? `All ${result.count} receipts link up and carry a valid Ed25519 signature. ${tied} Checked in your browser in ${ms} ms.`
       : `All ${result.count} receipts link up. ${tied} Your browser cannot check Ed25519 signatures, so run the verify command for those.`;
@@ -471,10 +482,14 @@ async function pickBuyer() {
 async function start() {
   await pickBuyer();
   try {
-    const [summary, cases, keys] = await Promise.all([
-      getJson(`${state.base}/summary.json`), getJson(`${state.base}/cases.json`), getJson(`${state.base}/keys.json`)]);
+    const [summary, casesReply, keys] = await Promise.all([
+      getJson(`${state.base}/summary.json`), fetch(`${state.base}/cases.json`, { cache: "no-store" }),
+      getJson(`${state.base}/keys.json`)]);
+    if (!casesReply.ok) throw new Error(`cases.json returned ${casesReply.status}`);
+    // Kept byte for byte: the last run signed a hash of exactly this file.
+    state.casesBytes = await casesReply.arrayBuffer();
     state.summary = summary;
-    state.cases = cases.cases;
+    state.cases = JSON.parse(new TextDecoder().decode(state.casesBytes)).cases;
     for (const key of keys.keys) state.keys[key.id] = key.public;
   } catch (err) {
     $("sentence").textContent = "The run data could not be loaded. Serve this folder over HTTP and check that the data folder is beside it.";

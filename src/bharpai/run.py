@@ -83,11 +83,19 @@ class Store:
         return incident
 
 
-def write_json(path: Path, obj: Any) -> None:
+def json_text(obj: Any) -> str:
+    return json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)
+
+
+def write_json(path: Path, obj: Any) -> None:
+    write_text(path, json_text(obj))
 
 
 def file_sha256(path: Path) -> str:
@@ -147,6 +155,7 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
     counts = {"receipts": 0, "decisions": 0, "snapshots": 0, "vetoes": 0, "readings": 0,
               "reading_failures": 0}
     failed_in_a_row = 0
+    log_hashes: dict[str, str] = {}
 
     def record(kind: str, body: dict[str, Any]) -> ledger.Receipt:
         counts["receipts"] += 1
@@ -245,14 +254,21 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                 if incident_id in last_seen:
                     known_until[incident_id] = feeds.parse_time(last_seen[incident_id], "seen")
                 else:
-                    known_until[incident_id] = max([incident.created_at] + [u.at for u in incident.updates])
+                    # A record from before last-seen times were kept. It is known up to the last
+                    # thing the vendor wrote on it, and never past the present.
+                    marks = [incident.created_at] + [u.at for u in incident.updates]
+                    if incident.resolved_at:
+                        marks.append(incident.resolved_at)
+                    known_until[incident_id] = min(max(marks), now)
 
         # 3. The buyer's own logs, if any. A bad log is rejected whole.
         probes = None
         if subscription.evidence is not None:
             try:
-                probes = evidence.parse_log(subscription.evidence.read_text(encoding="utf-8"))
-            except (OSError, evidence.EvidenceError) as bad:
+                log_bytes = subscription.evidence.read_bytes()
+                probes = evidence.parse_log(log_bytes.decode("utf-8"))
+                log_hashes[vendor.id] = hashlib.sha256(log_bytes).hexdigest()
+            except (OSError, UnicodeDecodeError, evidence.EvidenceError) as bad:
                 veto("evidence", "LOG_REJECTED", str(bad), vendor=vendor.id)
 
         trustworthy = feed_ok and skipped == 0
@@ -268,18 +284,23 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         readings: dict[str, Any] = {}
         if reader is not None and clause.ok:
             wanted: dict[str, Incident] = {}
+            needed: set[str] = set()      # a case still in play rests on this incident
             for assessment in assessments:
                 if assessment.decision.reasons[0] in CHEAP_REFUSALS:
                     continue
-                for contribution in assessment.case.contributions:
+                for contribution in assessment.case.counted:
                     wanted[contribution.incident.id] = contribution.incident
+                    needed.add(contribution.incident.id)
             for incident in incidents:
                 # No component data at all: only the written account can place this incident.
                 if not incident.components and not incident.has_timeline:
                     wanted[incident.id] = incident
             horizon = now - timedelta(days=READ_HORIZON_DAYS)
             for incident in sorted(wanted.values(), key=lambda item: item.created_at, reverse=True):
-                if incident.created_at < horizon or incident.impact == "maintenance":
+                if incident.impact == "maintenance":
+                    continue
+                if incident.created_at < horizon and incident.id not in needed:
+                    # Old and in no live case. One a live case rests on is read however old it is.
                     continue
                 if not reader.cached(incident):
                     # A failed call spends budget too, and a model that keeps failing is left alone.
@@ -293,8 +314,13 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
                     failed_in_a_row += 1
                     unread.add(incident.id)
                     continue
-                failed_in_a_row = 0
+                if reading.unusable or reading.doubt_unchecked:
+                    # No checked answer on who was affected or why. The case waits for a person.
+                    unread.add(incident.id)
                 if reading.fresh:
+                    # Only a real call that worked clears the count. A stored answer proves nothing
+                    # about whether the model can be reached now.
+                    failed_in_a_row = 0
                     counts["readings"] += 1
                     record("READING", reading.receipt)
                     for item in reading.vetoes:
@@ -312,7 +338,8 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
 
             def touches(case: cases.Case, ids: set[str]) -> bool:
                 # Only incidents whose status flags the case rests on can cast doubt on it.
-                return any(c.incident.id in ids for c in case.contributions if c.broad)
+                # An incident whose own deadline has passed is out of the totals, so it casts none.
+                return any(c.incident.id in ids for c in case.counted if c.broad)
 
             assessments = [
                 cases.assess(case, vendor, clause, subscription, now, probes,
@@ -330,6 +357,9 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
         for assessment in outcome.assessments:
             body = assessment.receipt_body(outcome.clause)
             body["sample_evidence"] = tenant.sample_evidence and assessment.facts.customer_s is not None
+            if assessment.facts.customer_s is not None:
+                # Which log file the buyer's minutes came from. A changed log is a new decision.
+                body["log_sha256"] = log_hashes.get(outcome.vendor.id)
             fingerprint = ledger.sha256_hex(ledger.canonical(body))
             case_id = assessment.case.id
             live_ids.add(case_id)
@@ -352,11 +382,18 @@ def run(data_dir: Path, tenant_path: Path, *, now: datetime | None = None,
 
     state.runs += 1
     tally = {name: sum(1 for view in views if view["outcome"] == name) for name in gate.OUTCOMES}
+    order = {gate.CLAIM_READY: 0, gate.EVIDENCE_REQUEST: 1, gate.REFUSED: 2}
+    views.sort(key=lambda view: view["period_start"], reverse=True)
+    views.sort(key=lambda view: order[view["outcome"]])
+    # The file the page shows is hashed and the hash goes into the run's last signed receipt.
+    # A case taken off the page, or a draft or deadline changed on it, no longer matches.
+    cases_text = json_text({"generated_at": stamp, "run": run_id, "cases": views})
     record("RUN_FINISHED", {**counts, "receipts": counts["receipts"] + 1, "cases": len(views),
                             "outcomes": tally, "duration_ms": int((time.monotonic() - started) * 1000),
-                            "model": reader.stats() if reader else None})
+                            "model": reader.stats() if reader else None,
+                            "cases_sha256": hashlib.sha256(cases_text.encode("utf-8")).hexdigest()})
     store.save_state(state)
-    summary = write_site(store, tenant, outcomes, views, run_id, stamp, state, reader, book)
+    summary = write_site(store, tenant, outcomes, views, cases_text, run_id, stamp, state, reader, book)
     log(f"run {run_id}: {len(views)} cases {tally}, {counts['receipts']} receipts, "
         f"{counts['snapshots']} snapshots, {counts['readings']} model readings")
     return summary
@@ -448,7 +485,7 @@ def case_view(assessment: cases.Assessment, outcome: VendorOutcome, tenant: tena
 
 
 def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOutcome],
-               views: list[dict[str, Any]], run_id: str, stamp: str, state: State,
+               views: list[dict[str, Any]], cases_text: str, run_id: str, stamp: str, state: State,
                reader: Reader | None, book: ledger.Ledger) -> dict[str, Any]:
     receipts = ledger.read(store.ledger_path)
     runs = []
@@ -466,10 +503,6 @@ def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOut
                          "snapshots": inner.get("snapshots", 0), "vetoes": inner.get("vetoes", 0),
                          "readings": inner.get("readings", 0),
                          "reading_failures": inner.get("reading_failures", 0)})
-    order = {gate.CLAIM_READY: 0, gate.EVIDENCE_REQUEST: 1, gate.REFUSED: 2}
-    views = sorted(views, key=lambda view: (order[view["outcome"]], view["period_start"]), reverse=False)
-    views.sort(key=lambda view: view["period_start"], reverse=True)
-    views.sort(key=lambda view: order[view["outcome"]])
     summary = {
         "generated_at": stamp, "run": run_id, "version": __version__,
         "tenant": {"name": tenant.name, "note": tenant.note, "sample_evidence": tenant.sample_evidence},
@@ -488,5 +521,5 @@ def write_site(store: Store, tenant: tenant_mod.Tenant, outcomes: list[VendorOut
         "runs_total": len(runs), "runs": runs[-72:],
     }
     write_json(store.site_dir / "summary.json", summary)
-    write_json(store.site_dir / "cases.json", {"generated_at": stamp, "run": run_id, "cases": views})
+    write_text(store.site_dir / "cases.json", cases_text)
     return summary
