@@ -123,7 +123,11 @@ def _in_text(quote: str, parts: list[str]) -> bool:
     "15:10" is not, and neither is a quote that runs from one update into the next."""
     if not quote:
         return False
-    pattern = re.compile(rf"(?<![\w:.]){re.escape(quote)}(?![\w:])")
+    # The edge rule applies where the quote itself starts or ends in a letter or digit.
+    # A quote that opens on punctuation, like "-07:43 UTC" in "07:16-07:43 UTC", is whole as it is.
+    head = r"(?<![\w:.])" if re.match(r"\w", quote[0]) else ""
+    tail = r"(?![\w:])" if re.match(r"\w", quote[-1]) else ""
+    pattern = re.compile(head + re.escape(quote) + tail)
     return any(pattern.search(part) for part in parts)
 
 

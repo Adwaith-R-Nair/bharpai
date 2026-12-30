@@ -154,7 +154,7 @@ class ModelCannotCreateAClaimTest(unittest.TestCase):
                             else:
                                 # A case that exists only because of a reading rests on no flag at all.
                                 self.assertEqual((after.facts.broad_s, after.decision.defensible_s), (0, 0), case_id)
-        self.assertGreater(checked, 3000)
+        self.assertGreater(checked, 9000)      # 9,175 on the day it was written
         self.assertGreater(claims, 0)   # the fixtures do hold real claims, so the test has teeth
 
 
@@ -366,11 +366,10 @@ class NetworkTest(unittest.TestCase):
 class ReaderAnchorTest(unittest.TestCase):
     BODY = "Between 15:10 and 15:40 UTC on December 10, API requests failed. Recovery began at 4:05 AM UTC."
 
-    def reading(self, body=None, title="Elevated errors", **window):
+    def reading(self, body=None, title="Elevated errors", created="2026-12-10T16:00:00Z", **window):
         vendor = vendor_from(GOOD)
-        incident = parsed(name=title, components=("API",), created="2026-12-10T16:00:00Z",
-                          resolved="2026-12-10T16:00:00Z",
-                          updates=[("2026-12-10T16:00:00Z", "resolved", body or self.BODY, [])])
+        incident = parsed(name=title, components=("API",), created=created, resolved=created,
+                          updates=[(created, "resolved", body or self.BODY, [])])
         base = {"service": "API", "start_utc": "2026-12-10T15:10:00Z", "end_utc": "2026-12-10T15:40:00Z",
                 "severity": "unavailable", "start_quote": "Between 15:10 and 15:40 UTC",
                 "end_quote": "Between 15:10 and 15:40 UTC"}
@@ -383,6 +382,13 @@ class ReaderAnchorTest(unittest.TestCase):
     def test_a_time_cut_out_of_a_longer_time_is_not_a_quote(self):
         cut = self.reading(start_utc="2026-12-10T05:10:00Z", start_quote="5:10 and 15:40 UTC")
         self.assertEqual([v["code"] for v in cut.vetoes], ["QUOTE_NOT_IN_SOURCE"])
+
+    def test_a_quote_that_opens_on_punctuation_is_still_a_quote(self):
+        # Found on the held-out set: the first whole-word rule threw this correct window out.
+        ranged = self.reading(body="Between 07:16-07:43 UTC customers may have seen errors.",
+                              created="2026-12-10T08:00:00Z", start_utc="2026-12-10T07:16:00Z",
+                              end_utc="2026-12-10T07:43:00Z", start_quote="Between 07:16", end_quote="-07:43 UTC")
+        self.assertEqual((len(ranged.accepted), ranged.vetoes), (1, []))
 
     def test_a_twelve_hour_time_needs_am_or_pm_and_must_match_it(self):
         wrong_half = self.reading(start_utc="2026-12-10T04:05:00Z", end_utc="2026-12-10T16:05:00Z",
