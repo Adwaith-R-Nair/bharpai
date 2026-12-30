@@ -326,10 +326,13 @@ function decisionTrail(caseId) {
     if (!receipt.payload.includes('"kind":"DECISION"')) continue;
     const payload = JSON.parse(receipt.payload);
     if (payload.body.case !== caseId) continue;
-    const was = payload.body.was ? `${OUTCOME_WORDS[payload.body.was]} became ` : "";
+    const { was, outcome } = payload.body;
+    const words = !was ? OUTCOME_WORDS[outcome]
+      : was === outcome ? `still ${OUTCOME_WORDS[outcome].toLowerCase()}, the details changed`
+        : `${OUTCOME_WORDS[was]} became ${OUTCOME_WORDS[outcome]}`;
     items.push(h("li", null,
       h("details", null,
-        h("summary", { text: `Receipt ${receipt.seq}, ${utc(payload.ts)}: ${was}${OUTCOME_WORDS[payload.body.outcome]}` }),
+        h("summary", { text: `Receipt ${receipt.seq}, ${utc(payload.ts)}: ${words}` }),
         h("pre", { text: JSON.stringify({ seq: receipt.seq, prev: receipt.prev, hash: receipt.hash, key: receipt.key, sig: receipt.sig, payload }, null, 1) }))));
   }
   return items;
