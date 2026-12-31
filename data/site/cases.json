@@ -2781,10 +2781,10 @@
      "broad": [
       [
        "2026-12-31T16:38:43Z",
-       "2026-12-31T17:49:11Z"
+       "2026-12-31T18:19:48Z"
       ]
      ],
-     "broad_min": "70.4",
+     "broad_min": "101.0",
      "components": [
       "Unattributed"
      ],
@@ -2846,6 +2846,7 @@
      "  \"Some customers are unable to login using SAML.\"",
      "\"Customer Login Issues\": then read this on Supabase's SLA page:",
      "  \"Auth SLA Scope: Project Dependencies: Postgres Downtime Definition: Any period during which the Auth service is unavailable for performing authentication or authorization operations for permitted users of a production system.\"",
+     "\"Intermittent Network Issues\": the vendor's words name no product we know. Ask Supabase which product it was.",
      "\"Some users experiencing issues accessing the dashboard\": the vendor's words name Studio. Confirm that from:",
      "  \"We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.\"",
      "\"Some users experiencing issues accessing the dashboard\": the vendor's words also raise a doubt:",
@@ -2855,8 +2856,7 @@
      "\"Logs and Metrics Issues\": the vendor's words name Logging. Confirm that from:",
      "  \"Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.\"",
      "\"Logs and Metrics Issues\": then read this on Supabase's SLA page:",
-     "  \"Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.\"",
-     "\"Intermittent Network Issues\": the vendor's words name no product we know. Ask Supabase which product it was."
+     "  \"Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.\""
     ],
     "goals": [
      {
@@ -3377,6 +3377,26 @@
        "REFUSED (NOT_COVERED_SERVICE)"
       ],
       "incidents": [
+       "01MB6FFN88X9SABZ0ED7ZQ1CXX"
+      ],
+      "kind": "PLACE_INCIDENT",
+      "ms": 0,
+      "played_back": false,
+      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+      "replies": 0,
+      "settled": "The vendor's words for this incident name no product we know.",
+      "steps": [],
+      "stop": "SETTLED_BY_CODE",
+      "stop_text": "Plain code answered this. No model call was spent.",
+      "tokens": 0,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     },
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [
        "01MA32A38W24ZT8BXZY26A9QX0"
       ],
       "kind": "PLACE_INCIDENT",
@@ -3580,26 +3600,6 @@
       "stop_text": "The agent stopped by itself.",
       "tokens": 4404,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01MB6FFN88X9SABZ0ED7ZQ1CXX"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "settled": "The vendor's words for this incident name no product we know.",
-      "steps": [],
-      "stop": "SETTLED_BY_CODE",
-      "stop_text": "Plain code answered this. No model call was spent.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
     "notes": [
@@ -3698,16 +3698,16 @@
    "measured_in": "minutes",
    "numbers": {
     "allowance_min": "44.6",
-    "broad_min": "2274.2",
+    "broad_min": "2304.8",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "3025.4",
+    "upper_min": "3056.0",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "93.2226"
+    "uptime_at_upper_pct": "93.1540"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -3761,16 +3761,16 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 1346,
+   "receipt": 1357,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
     "allowance": 2678,
-    "broad": 136455,
+    "broad": 138292,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 181524
+    "upper": 183361
    },
    "sla_text": {
     "sha256": "2ce52461e589f8e27f82963f72d27db8701802f0ab9f0871ed0de09908ab57be",
@@ -4424,7 +4424,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
+    "sha256": "1c8e533e20c7bd22e901678869eeb9ea3235d6302f13069179f5ec04407b9e96",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4825,7 +4825,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
+    "sha256": "1c8e533e20c7bd22e901678869eeb9ea3235d6302f13069179f5ec04407b9e96",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5180,7 +5180,7 @@
     "upper": 47663
    },
    "sla_text": {
-    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
+    "sha256": "1c8e533e20c7bd22e901678869eeb9ea3235d6302f13069179f5ec04407b9e96",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -6027,7 +6027,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
+    "sha256": "1c8e533e20c7bd22e901678869eeb9ea3235d6302f13069179f5ec04407b9e96",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -9652,6 +9652,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T17:49:11Z",
- "run": "20261231T174911Z"
+ "generated_at": "2026-12-31T18:19:48Z",
+ "run": "20261231T181948Z"
 }
