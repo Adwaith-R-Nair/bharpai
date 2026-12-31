@@ -65,3 +65,4 @@ Dates and times in IST. Short lines. Surprises are marked.
 ## 31 Dec 2026
 
 - 02:57 The investigator made its first public calls: 12 in three runs, on a Cloudflare Workers case. All eight watch runs since the last change passed. The daily model quota (500) held back the rest; it resets about 13:30. README now shows how to replay the sample buyer.
+- 14:00 The investigator finished its first public questions after the quota came back: 5 on 3 Cloudflare cases, 53 steps, 3 refused by code, no outcome changed. All 22 watch runs since 03:00 passed, 1,119 and 483 receipts verify, every current decision replays. Every click of the video script was tried on the live page. Two lines of the script were wrong for the case it opens and were rewritten.

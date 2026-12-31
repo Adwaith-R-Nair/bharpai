@@ -4,8 +4,8 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 
 ## Required by the event
 
-- [ ] Working build deployed to a live or inspectable environment
-- [ ] Public repository with a working README
+- [x] Working build deployed to a live or inspectable environment
+- [x] Public repository with a working README
 - [ ] Technical walkthrough video, 2 to 4 minutes, Public or Unlisted on YouTube or Vimeo
 - [ ] Architecture and setup summary on the Devpost page
 - [ ] All team members listed before the deadline (solo entry: the owner only)
@@ -20,7 +20,7 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 
 ## For a script that only reads the repository and the form
 
-- [ ] LICENSE present
+- [x] LICENSE present
 - [ ] Dependency file shows the agent stack
 - [ ] CI green on the submitted commit
 - [ ] Live URL returns 200 in a private window, no login
@@ -34,13 +34,13 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 - [ ] Live link opened in a private window on another network
 - [ ] Every number in README, video and form matches the dashboard
 - [ ] First screen explains itself with no data
-- [ ] Ledger verification run by hand in the browser
+- [x] Ledger verification run by hand in the browser
 - [ ] Hosting and keys stay alive until judging ends on 8 Jan
 - [ ] Video checked for keys, emails and private tabs
 
 ## Needs the owner
 
-- [ ] Store the Gemini key as a repository secret (one command)
+- [x] Store the Gemini key as a repository secret (one command)
 - [ ] Confirm student status and age of majority (eligibility)
 - [ ] Record and upload the video
 - [ ] Create the Devpost project and press Submit
