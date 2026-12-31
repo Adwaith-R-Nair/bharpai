@@ -5,41 +5,26 @@
   "EVIDENCE_REQUEST": 11,
   "REFUSED": 20
  },
- "generated_at": "2026-12-31T16:35:44Z",
+ "generated_at": "2026-12-31T17:06:16Z",
  "ledger": {
-  "head": "839a50b1e82929dac34b3c032d8980c140cd6b42a87fc7162cc178858b72e254",
+  "head": "8f77d501e95bdc4929f2246317bc69bf18f33a6c8c3cc17133c55683ee4478b7",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 1311
+  "receipts": 1325
  },
  "model": {
-  "calls": 0,
+  "calls": 1,
   "enabled": true,
   "failures": 0,
   "last_error": "",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
-  "readings_total": 79,
-  "windows_accepted": 62,
-  "windows_vetoed": 18
+  "readings_total": 80,
+  "windows_accepted": 63,
+  "windows_vetoed": 19
  },
- "run": "20261231T163544Z",
+ "run": "20261231T170616Z",
  "runs": [
-  {
-   "cases": 27,
-   "decisions": 16,
-   "duration_ms": 720,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 26,
-   "run": "20261230T083323Z",
-   "seq": 274,
-   "snapshots": 0,
-   "trigger": "push",
-   "ts": "2026-12-30T08:33:23Z",
-   "vetoes": 0
-  },
   {
    "cases": 27,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T16:35:44Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 1,
+   "duration_ms": 3881,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 1,
+   "receipts": 14,
+   "run": "20261231T170616Z",
+   "seq": 1325,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2026-12-31T17:06:16Z",
+   "vetoes": 1
   }
  ],
- "runs_total": 77,
+ "runs_total": 78,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "6a20858394eb02d47d70e299de5b5b2c7ee8648d5eda40a146231f58d673cbe1",
+    "page_sha256": "af629676b6e6bb0fb618b12b3aee2680fde6fd00545dd6f919cdadf0fa7b75b0",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
@@ -1246,7 +1246,7 @@
    "feed_error": "",
    "feed_ok": true,
    "id": "supabase",
-   "incidents_held": 26,
+   "incidents_held": 27,
    "name": "Supabase",
    "period": "month",
    "plan": "Enterprise",
