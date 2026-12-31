@@ -29,7 +29,7 @@ No automated round is announced. Confidence that one exists: low. Cost of satisf
 | Agent technology visible in the dependency file and code | model call in `src/bharpai/llm.py`; agents in `reader.py`, `investigator.py` and `scout.py`. The dependency file lists only `cryptography` because the model is called over plain HTTPS; a script that looks for an agent framework by name would find none | partly |
 | Live URL answers 200 without login | https://adwaith-r-nair.github.io/bharpai/ | yes |
 | CI present and green | `ci` and `watch` workflows, green on every push so far | yes |
-| Tests present and passing | 446, standard library `unittest` | yes |
+| Tests present and passing | 447, standard library `unittest` | yes |
 | Video link public or unlisted, 2 to 4 minutes | none | no |
 | Every Devpost field filled | none; custom fields unknown until a draft exists | no |
 | Third-party components credited in repo and form | README credits section; form not written | partly |

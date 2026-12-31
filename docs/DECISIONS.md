@@ -139,3 +139,7 @@ A decision is only as good as what it was checked against. A run now also signs 
 ## D-32 Time nobody watched is not evidence either way
 
 If the buyer's log was not running during a window the vendor flagged or wrote about, and that window could carry the case over the allowance, the case asks for logs that cover it. It is not refused. The same holds for an incident on the feed that the agent could not read: until it comes back readable, the history is not complete.
+
+## D-33 The page opens on a film, and works without it
+
+The owner asked for an immersive page. The opening is a 3D scene in three.js, moved by scroll with GSAP. It is made from the data and not from decoration: each light is one minute of the month in the case, the dark ones are the minutes the vendor flagged, and the strand is the real ledger, one rung for each receipt. The libraries sit in `web/vendor`, so the page still asks no other site for anything. If the browser has no WebGL, asks for less motion, or a file does not load, the story is hidden and the tools work as before. The film decides nothing and writes nothing.

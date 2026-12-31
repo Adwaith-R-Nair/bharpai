@@ -244,10 +244,11 @@ Complaya, Fintropy, SLA Witness, SLA Credit Watch, Uptime Audit and StackShare S
 
 ## Credits and disclosure
 
-- All code, prompts and assets in this repository were written inside the event window. Nothing was copied from another repository.
-- One third-party library: [cryptography](https://cryptography.io) (Apache 2.0 or BSD), for Ed25519. The unattended run uses the official GitHub Actions `checkout`, `setup-python`, `upload-pages-artifact` and `deploy-pages`.
+- Apart from the third-party files named here, all code, prompts and assets in this repository were written inside the event window. Nothing was copied from another repository.
+- The agent uses one third-party library: [cryptography](https://cryptography.io) (Apache 2.0 or BSD), for Ed25519. The unattended run uses the official GitHub Actions `checkout`, `setup-python`, `upload-pages-artifact` and `deploy-pages`.
 - Model: Google Gemini (`gemini-3.5-flash-lite`) through its public API.
 - Built with AI coding assistants. Claude Code wrote code under the owner's direction, with several agents working on separate branches. Codex CLI and Gemini CLI were used as independent reviewers. Codex produced the labels for the reader's test. Claude produced the labels for the investigator's and the scout's. Every result in this repository comes from a command that was run.
+- The page's opening film uses [three.js](https://threejs.org) 0.180.0 (MIT) and [GSAP](https://gsap.com) 3.15.1 with ScrollTrigger (GreenSock's [standard no charge licence](https://gsap.com/standard-license)). Both are unchanged copies in `web/vendor`, and a test checks their hashes. The scenes are drawn from the agent's own case and ledger.
 - Typeface: Anek Latin by Ek Type, SIL Open Font License 1.1, file in `web/fonts`.
 - Data: public vendor status feeds and public SLA pages, fetched live and cited by address. The example buyer is made up and is labelled as such.
 
