@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some users intermittently experienced errors",
+  "cause": "vendor",
+  "cause_quote": "A failure in GitHub’s request-routing infrastructure prevented some requests from reaching Copilot Connectors.",
+  "windows": [
+   {
+    "end_quote": "and 16:50 UTC",
+    "end_utc": "2026-12-01T16:50:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "between approximately 14:00 UTC",
+    "start_utc": "2026-12-01T14:00:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "974c9801e516d177b05ee025356a5591688c04695f5e6f5e2ab702b884ea9ac8",
+ "format": 2,
+ "incident": "q0dkk20h8d4g",
+ "incident_hash": "1b5a29501e293dbbb53a1b8e73f88cf52f6675d0de729622ce57c91be6d89519",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-12-01T14:00:00Z\",\n      \"end_utc\": \"2026-12-01T16:50:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"between approximately 14:00 UTC\",\n      \"end_quote\": \"and 16:50 UTC\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"A failure in GitHub\\u2019s request-routing infrastructure prevented some requests from reaching Copilot Connectors.\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some users intermittently experienced errors\"\n}",
+ "receipt": {
+  "hash": "9fac4c21684fd1500b08cf8262dc1de21a7d03ebf69396bc0a354ca15f2f2268",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"974c9801e516d177b05ee025356a5591688c04695f5e6f5e2ab702b884ea9ac8\",\"audience\":\"subset\",\"cause\":\"vendor\",\"hash\":\"1b5a29501e293dbbb53a1b8e73f88cf52f6675d0de729622ce57c91be6d89519\",\"incident\":\"q0dkk20h8d4g\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":853,\"prompt_sha256\":\"794ceea72634d2e5fed16a8aa0abe9645d96b5c5550a7c219d0d882c2ba8e497\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":734,\"tokens_out\":191,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261231T101911Z\",\"ts\":\"2026-12-31T10:19:11Z\"}",
+  "prev": "169bfe705c013379345de6f89da212c2404ac5f80433d48a9a54ccd37381357f",
+  "seq": 1176,
+  "sig": "qGWlzGX/D8of1/bzsrAte+SSVnplu1p3nnsiOZGSDFR3kC1CbAEA4LsBA/JySbceBpZzcsTKPSXlL3Fo6LUyAA=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}
