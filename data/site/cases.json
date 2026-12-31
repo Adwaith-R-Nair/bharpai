@@ -754,7 +754,17 @@
     "asks": [
      "\"Elevated R2 error rates in Europe\": the vendor's words name R2. Confirm that from:",
      "  \"Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.\"",
-     "\"Magic Transit packet loss in São Paulo\": the vendor's words name no product we know. Ask Cloudflare which product it was."
+     "\"Elevated R2 error rates in Europe\": then read this on Cloudflare's SLA page:",
+     "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\"",
+     "\"Magic Transit packet loss in São Paulo\": the vendor's words name no product we know. Ask Cloudflare which product it was.",
+     "\"Dashboard unavailable for some users\": the vendor's words name Dashboard. Confirm that from:",
+     "  \"Some users are unable to load the Cloudflare Dashboard.\"",
+     "\"Dashboard unavailable for some users\": then read this on Cloudflare's SLA page:",
+     "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\"",
+     "\"AI Gateway TypeSafe Jev models returning 503 errors\": the vendor's words name AI Gateway. Confirm that from:",
+     "  \"Impacted services: AI Gateway Impacted regions: Global\"",
+     "\"AI Gateway TypeSafe Jev models returning 503 errors\": then read this on Cloudflare's SLA page:",
+     "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\""
     ],
     "goals": [
      {
@@ -766,10 +776,10 @@
        "l5wiasj8yc5m"
       ],
       "kind": "PLACE_INCIDENT",
-      "ms": 2605,
-      "played_back": true,
+      "ms": 6094,
+      "played_back": false,
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 2,
+      "replies": 6,
       "steps": [
        {
         "args": {
@@ -834,11 +844,72 @@
         "result": "1 sentences match",
         "tool": "search_sla",
         "why": "I will search the SLA page for the term object to find the relevant coverage clause."
+       },
+       {
+        "args": {
+         "words": "Service"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "29 sentences match, the best 5 are shown",
+        "tool": "search_sla",
+        "why": "Search for the term service to find the SLA definition covering products like R2"
+       },
+       {
+        "args": {
+         "words": "files"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search for object storage or similar terms in the SLA to find the covered service definition."
+       },
+       {
+        "args": {
+         "words": "data"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "3 sentences match",
+        "tool": "search_sla",
+        "why": "Search for 'data' in the SLA to locate service coverage clauses."
+       },
+       {
+        "args": {
+         "words": "APIs"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search SLA for features or developer terms like APIs to find where R2 or object storage is covered."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+         "service": "R2",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: 2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, thr...",
+        "tool": "note_sentence",
+        "why": "I will note the SLA sentence defining the Service to cover R2 read requests."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "I am finished investigating as both required sentences are now successfully kept."
        }
       ],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 2221,
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 9190,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
      {
@@ -870,10 +941,10 @@
        "v17wnpxzsg3p"
       ],
       "kind": "PLACE_INCIDENT",
-      "ms": 3872,
-      "played_back": true,
+      "ms": 4903,
+      "played_back": false,
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 1,
+      "replies": 2,
       "steps": [
        {
         "args": {
@@ -915,11 +986,44 @@
         "result": "2 sentences match",
         "tool": "search_sla",
         "why": "Search the SLA for terms related to exclusions in the agreement."
+       },
+       {
+        "args": {
+         "about": "product",
+         "quote": "Some users are unable to load the Cloudflare Dashboard.",
+         "service": "Dashboard",
+         "source": "v17wnpxzsg3p"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Some users are unable to load the Cloudflare Dashboard.",
+        "tool": "note_sentence",
+        "why": "Note the product affected by the incident from the update text."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "\"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: 2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, thr...",
+        "tool": "note_sentence",
+        "why": "Note the SLA definition of Service which covers the website and tools interface."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "Stop after successfully keeping both required sentences."
        }
       ],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 913,
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 2328,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
      {
@@ -931,14 +1035,129 @@
        "k05f87xs977v"
       ],
       "kind": "PLACE_INCIDENT",
-      "ms": 0,
+      "ms": 3685,
       "played_back": false,
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
+      "replies": 4,
+      "steps": [
+       {
+        "args": {
+         "incident": "k05f87xs977v",
+         "n": 0
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "405 characters read",
+        "tool": "read_update",
+        "why": "Read the incident update to see which product was affected."
+       },
+       {
+        "args": {
+         "words": "AI Gateway"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "Search the SLA for references to AI Gateway."
+       },
+       {
+        "args": {
+         "words": "Gateway"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "Search the SLA for references to Gateway."
+       },
+       {
+        "args": {
+         "words": "service"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "29 sentences match, the best 5 are shown",
+        "tool": "search_sla",
+        "why": "Search the SLA for references to service."
+       },
+       {
+        "args": {
+         "words": "covered"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "Search the SLA for references to covered."
+       },
+       {
+        "args": {
+         "about": "product",
+         "quote": "Impacted services: AI Gateway",
+         "service": "AI Gateway",
+         "source": "k05f87xs977v"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Impacted services: AI Gateway Impacted regions: Global",
+        "tool": "note_sentence",
+        "why": "Note the product affected by the incident from the update text"
+       },
+       {
+        "args": {
+         "words": "information"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "3 sentences match",
+        "tool": "search_sla",
+        "why": "Search SLA for terms defining the service to check coverage"
+       },
+       {
+        "args": {
+         "words": "tools"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search SLA for tools to find how the SLA defines the service scope."
+       },
+       {
+        "args": {
+         "words": "functionality"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search SLA for functionality to see what is covered."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: 2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, thr...",
+        "tool": "note_sentence",
+        "why": "Note the SLA sentence defining the service to cover AI Gateway as functionality."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "Stop since both the product and the corresponding SLA definition sentence have been noted."
+       }
+      ],
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 5906,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
@@ -951,6 +1170,42 @@
       "sentence": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
       "service": "R2",
       "source": "l5wiasj8yc5m"
+     },
+     {
+      "about": "defines_service",
+      "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "sentence": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "source": "sla"
+     },
+     {
+      "about": "product",
+      "covered": null,
+      "quote": "Some users are unable to load the Cloudflare Dashboard.",
+      "scope": null,
+      "sentence": "Some users are unable to load the Cloudflare Dashboard.",
+      "service": "Dashboard",
+      "source": "v17wnpxzsg3p"
+     },
+     {
+      "about": "defines_service",
+      "quote": "\"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "sentence": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "source": "sla"
+     },
+     {
+      "about": "product",
+      "covered": null,
+      "quote": "Impacted services: AI Gateway",
+      "scope": null,
+      "sentence": "Impacted services: AI Gateway Impacted regions: Global",
+      "service": "AI Gateway",
+      "source": "k05f87xs977v"
+     },
+     {
+      "about": "defines_service",
+      "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "sentence": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "source": "sla"
      }
     ],
     "outside_grant": 0,
@@ -1328,6 +1583,8 @@
    "investigation": {
     "asks": [
      "To settle whether R2 is covered, read this on Cloudflare's SLA page:",
+     "  \"Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.\"",
+     "  \"2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.\"",
      "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\""
     ],
     "goals": [
@@ -1338,10 +1595,10 @@
       ],
       "incidents": [],
       "kind": "CHECK_SCOPE",
-      "ms": 6236,
-      "played_back": true,
+      "ms": 8047,
+      "played_back": false,
       "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"R2\" is inside the SLA?",
-      "replies": 3,
+      "replies": 5,
       "steps": [
        {
         "args": {
@@ -1432,15 +1689,81 @@
         "result": "1 sentences match",
         "tool": "search_sla",
         "why": "Search for enterprise or plan to see if R2 is covered under specific tiers."
+       },
+       {
+        "args": {
+         "words": "Business"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "5 sentences match",
+        "tool": "search_sla",
+        "why": "I will check for mentions of Business plans to see if R2 falls under Business Level."
+       },
+       {
+        "args": {
+         "words": "Agreement"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "2 sentences match",
+        "tool": "search_sla",
+        "why": "I will search for the term agreement to find scope definition sentences."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+         "service": "Business",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+        "tool": "note_sentence",
+        "why": "I will note the definition of Business Services to help determine if R2 is covered."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+         "service": "Business",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: 2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Busi...",
+        "tool": "note_sentence",
+        "why": "I will note the definition of Customer to see how services are enabled."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "I am done collecting the relevant sentences from the SLA."
        }
       ],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 3065,
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 6389,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
     "notes": [
+     {
+      "about": "defines_service",
+      "quote": "Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+      "sentence": "Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+      "source": "sla"
+     },
+     {
+      "about": "defines_service",
+      "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+      "sentence": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+      "source": "sla"
+     },
      {
       "about": "defines_service",
       "found_by": "code",
@@ -2476,8 +2799,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2515,8 +2838,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2574,8 +2897,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2593,8 +2916,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2612,8 +2935,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
@@ -2631,8 +2954,8 @@
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 0,
       "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
+      "stop": "OUT_OF_BUDGET",
+      "stop_text": "This run's call budget ran out. The next run goes on from here.",
       "tokens": 0,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
@@ -3371,7 +3694,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "dcb8bf81e26d32e47d681e5a2ae1d9d701fdfbfd06bee9273f34bc699b160282",
+    "sha256": "6fb97f4f1d8dc146317d6358d190c7ee1634e3c3f274a5a58f9ec5021dbe54c0",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3772,7 +4095,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "dcb8bf81e26d32e47d681e5a2ae1d9d701fdfbfd06bee9273f34bc699b160282",
+    "sha256": "6fb97f4f1d8dc146317d6358d190c7ee1634e3c3f274a5a58f9ec5021dbe54c0",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4104,7 +4427,7 @@
     "upper": 26229
    },
    "sla_text": {
-    "sha256": "dcb8bf81e26d32e47d681e5a2ae1d9d701fdfbfd06bee9273f34bc699b160282",
+    "sha256": "6fb97f4f1d8dc146317d6358d190c7ee1634e3c3f274a5a58f9ec5021dbe54c0",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4951,7 +5274,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "dcb8bf81e26d32e47d681e5a2ae1d9d701fdfbfd06bee9273f34bc699b160282",
+    "sha256": "6fb97f4f1d8dc146317d6358d190c7ee1634e3c3f274a5a58f9ec5021dbe54c0",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -8576,6 +8899,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T07:42:12Z",
- "run": "20261231T074212Z"
+ "generated_at": "2026-12-31T08:13:29Z",
+ "run": "20261231T081329Z"
 }
