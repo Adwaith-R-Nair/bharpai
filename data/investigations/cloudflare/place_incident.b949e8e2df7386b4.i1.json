@@ -1,0 +1,44 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "v17wnpxzsg3p"
+ ],
+ "prompt_version": "i1",
+ "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "MODEL_FAILED",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "v17wnpxzsg3p",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read all updates for the dashboard incident to identify the affected product."
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for terms related to dashboard service coverage.",
+      "words": "dashboard"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for terms related to services covered by the agreement.",
+      "words": "service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for terms related to exclusions in the agreement.",
+      "words": "exclude"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 3872,
+   "prompt_sha256": "962e830c2e235c2aedab0672ce846c8eeca192d7e60b4cbd9deecdd342568535",
+   "tokens_in": 708,
+   "tokens_out": 205
+  }
+ ]
+}
