@@ -143,7 +143,7 @@ This table is the only place that says what works. A row says "run" only after t
 | Replay | run: after every `watch` run since 30 Dec 2026 17:23 UTC. In that first one, 31 of 31 and 12 of 12 decisions came out as signed. It ends with an error if one differs or could not be checked |
 | Vendors pinned to live SLA sentences | run: Vercel (9 sentences), Cloudflare (6), Supabase (10), GitHub (12) |
 | Reader | run and scored on incidents it had not seen, see below. On in the public run since 30 Dec 2026 15:19 UTC, at most 12 model calls per run and buyer |
-| Investigator | run and measured on 20 development incidents, see below. In the public run since 30 Dec 2026 19:09 UTC. By 31 Dec 08:13 UTC it had finished 5 questions on 3 real Cloudflare cases: 53 steps, 3 of them refused by code, no outcome changed. The free daily model quota held it back overnight. Its search for reasons against a ready claim is built but off, because it was not measured |
+| Investigator | run and measured on 20 development incidents, see below. In the public run since 30 Dec 2026 19:09 UTC. By 31 Dec 11:20 UTC it had worked on 11 questions in 4 real cases: 104 steps, 10 of them refused by code, 10 questions finished and 1 stuck, no outcome changed. Its search for reasons against a ready claim is built but off, because it was not measured |
 | Scout | run on ten vendors it had not seen, see below. Its three first-run drafts and one later one are not in use. Its GitHub workflow has not been run |
 | Your log, to ready to file | run: a second, made-up buyer (`tenants/sample.toml`) has logs written by `tenants/make_sample_logs.py`. Its one ready case is marked as sample data on the page, in the receipt and in the draft. No real buyer's log has been through it |
 | `actions-check` for GitHub Actions | run on this repository's own runs. It is a screen for a person and never feeds a decision |
@@ -235,6 +235,7 @@ For the real unattended run, the live page works out the median run time and the
 - Each feed returns only its latest page of incidents. A period that starts before the oldest incident held is marked incomplete, and the agent will not say that it fits the allowance.
 - GitHub counts Actions by runs that gave no output within five minutes, not by outage minutes. For Actions, the vendor's flags only show where to look in your own runs.
 - Replay takes two things from signed receipts and does not repeat them: the check of the SLA sentences, because vendors' pages are not stored, and the investigator's notes on SLA sentences, which change no decision.
+- A one-word product name counts only with a capital letter (D-30), and this misses real mentions. In the public run code refused "the auth service is not starting correctly" as naming Supabase Auth, and the investigator got stuck there. The case still asks a person.
 - The scout cannot check that something is absent, such as "no logs needed". Those terms are marked for a person.
 
 ## Other tools in this space
