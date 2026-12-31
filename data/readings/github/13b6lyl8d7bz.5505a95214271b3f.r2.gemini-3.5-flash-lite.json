@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "This was due to a buildup of excess connections on the hosts that serve Git HTTPS traffic",
+  "windows": [
+   {
+    "end_quote": "and 22:37 UTC, Git operations over HTTPS on GitHub.com were degraded.",
+    "end_utc": "2026-11-03T22:37:00Z",
+    "service": "Git Operations",
+    "severity": "degraded",
+    "start_quote": "On November 3, 2026, between 15:00 UTC",
+    "start_utc": "2026-11-03T15:00:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "0fe7a1de6339806faf0e00e5b906c04b2c6b21d3de4d3d3dd9728525415d6031",
+ "format": 2,
+ "incident": "13b6lyl8d7bz",
+ "incident_hash": "5505a95214271b3fbf0ac934398f356d751f1855698b82e24cae5d39ad7e7c22",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Git Operations\",\n      \"start_utc\": \"2026-11-03T15:00:00Z\",\n      \"end_utc\": \"2026-11-03T22:37:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"On November 3, 2026, between 15:00 UTC\",\n      \"end_quote\": \"and 22:37 UTC, Git operations over HTTPS on GitHub.com were degraded.\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"This was due to a buildup of excess connections on the hosts that serve Git HTTPS traffic\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "3c9d1eb4b4dd134796d633484f3291937ad78b0bc158b216904748c2808e3e6c",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"0fe7a1de6339806faf0e00e5b906c04b2c6b21d3de4d3d3dd9728525415d6031\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"5505a95214271b3fbf0ac934398f356d751f1855698b82e24cae5d39ad7e7c22\",\"incident\":\"13b6lyl8d7bz\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":2769,\"prompt_sha256\":\"243af04cd523cc00d8488d07136a665b60a5c61c57c09c5ddef04317d0d732a3\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":1003,\"tokens_out\":200,\"vendor\":\"github\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261231T104956Z\",\"ts\":\"2026-12-31T10:49:56Z\"}",
+  "prev": "94310dc120f24c6065f61c1e32326e28c09e5615f26401fa8cccb4e0a6f8d4d3",
+  "seq": 1189,
+  "sig": "7hZGVGpd1bNjmy3wcYfu7440OeCHLROxoSAWoi7xELgR8OlzCJOJd7O34zrMv6WM402xwl1MADGj2wKbirrIBw=="
+ },
+ "vendor": "github",
+ "vetoed": 0
+}

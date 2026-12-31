@@ -4354,7 +4354,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "2849459ee69f8106ae00a693593043cab6e6f79177528f23e0cabd7c9796c5a9",
+    "sha256": "78e1f156fa929e84691bda45c9c8b7ef05d8d27a9eca8d972f282d38f933e150",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4755,7 +4755,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "2849459ee69f8106ae00a693593043cab6e6f79177528f23e0cabd7c9796c5a9",
+    "sha256": "78e1f156fa929e84691bda45c9c8b7ef05d8d27a9eca8d972f282d38f933e150",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4790,6 +4790,7 @@
     "  2026-11-25T16:05:03Z to 2026-11-25T16:25:34Z",
     "You need more than 132.4 minutes of failures inside flagged windows for a claim to stand.",
     "Bring logs for these windows (UTC) too. GitHub wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
+    "  2026-11-03T15:00:00Z to 2026-11-03T20:57:14Z",
     "  2026-11-05T23:21:00Z to 2026-11-05T23:26:00Z",
     "  2026-11-25T15:43:00Z to 2026-11-25T16:05:03Z",
     "  2026-11-25T16:25:34Z to 2026-11-25T16:36:00Z",
@@ -4822,10 +4823,32 @@
      "impact": "minor",
      "link": "https://stspg.io/n478rfsspcmr",
      "name": "Incident with Git Operations",
-     "narrative": [],
-     "narrative_min": "0.0",
+     "narrative": [
+      [
+       "2026-11-03T15:00:00Z",
+       "2026-11-03T22:37:00Z"
+      ]
+     ],
+     "narrative_min": "457.0",
      "own_deadline": null,
-     "reading": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "vendor",
+      "cause_quote": "This was due to a buildup of excess connections on the hosts that serve Git HTTPS traffic",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-03T22:37:00Z",
+        "end_quote": "and 22:37 UTC, Git operations over HTTPS on GitHub.com were degraded.",
+        "proposed_service": "Git Operations",
+        "service": "Git Operations",
+        "severity": "degraded",
+        "start": "2026-11-03T15:00:00Z",
+        "start_quote": "On November 3, 2026, between 15:00 UTC"
+       }
+      ]
+     },
      "start": "2026-11-03T20:57:14Z",
      "strict": [],
      "strict_min": "0.0"
@@ -5013,9 +5036,9 @@
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "437.1",
+    "upper_min": "794.3",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "99.6700"
+    "uptime_at_upper_pct": "99.4003"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-Q4",
@@ -5075,7 +5098,7 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 845,
+   "receipt": 1190,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
@@ -5084,10 +5107,10 @@
     "customer": null,
     "period": 7948800,
     "strict": 0,
-    "upper": 26229
+    "upper": 47663
    },
    "sla_text": {
-    "sha256": "2849459ee69f8106ae00a693593043cab6e6f79177528f23e0cabd7c9796c5a9",
+    "sha256": "78e1f156fa929e84691bda45c9c8b7ef05d8d27a9eca8d972f282d38f933e150",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5934,7 +5957,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "2849459ee69f8106ae00a693593043cab6e6f79177528f23e0cabd7c9796c5a9",
+    "sha256": "78e1f156fa929e84691bda45c9c8b7ef05d8d27a9eca8d972f282d38f933e150",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -9559,6 +9582,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T10:19:11Z",
- "run": "20261231T101911Z"
+ "generated_at": "2026-12-31T10:49:56Z",
+ "run": "20261231T104956Z"
 }
