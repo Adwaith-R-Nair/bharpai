@@ -1,7 +1,7 @@
 // Vendors the scout has read (web/scout.json, optional): what a model drafted from each SLA page,
 // what code kept or refused, and what is left for a person. The numbers are its first run, misses included.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).scout = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).scout = "2.2";
 
 const TERM_WORDS = { commitment: "Uptime promised", period: "Counted over", plan: "Plan", credit_model: "How the credit is set", deadline: "Last day to ask",
   customer_logs_required: "Asks for your logs", exclusions: "What it leaves out", tiers: "Credit table" };

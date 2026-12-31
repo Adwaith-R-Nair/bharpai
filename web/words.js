@@ -2,7 +2,7 @@
 // its own from the numbers so that every view says the same thing in the same plain words.
 // tests/test_site_words.py fails if the gate or the reader gains a code with no words here.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).words = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).words = "2.2";
 
 const OUTCOME_WORDS = {
   CLAIM_READY: "Ready to file",

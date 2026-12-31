@@ -3,7 +3,7 @@
 // vendor, so it is only ever set as text. The shape is the return value of _view in
 // src/bharpai/investigator.py. What is missing is left out.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).investigation = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).investigation = "2.2";
 
 const shortText = (value, most = 220) => {
   const text = typeof value === "string" ? value : value === null || value === undefined ? "" : JSON.stringify(value);
@@ -135,8 +135,10 @@ function investigationPanel(found, c) {
   if (!worked.length && !settled.length && !waiting && !asks.length) return null;
   const main = worked[0] || goals.find((goal) => goal.kind !== "ASK_BUYER") || goals[0];
   const could = main ? couldBecome(main, c) : [];
-  // Open the question where code said no most often: that is the part worth seeing.
-  const shown = [...worked].sort((a, b) => refusedIn(b) - refusedIn(a))[0];
+  // Open a question the agent finished, with the most refusals: it shows the agent being corrected and going on.
+  // One it got stuck on stays in the list, closed.
+  const ended = (goal) => (goal.stop === "DONE" ? 1 : 0);
+  const shown = [...worked].sort((a, b) => ended(b) - ended(a) || refusedIn(b) - refusedIn(a))[0];
   const total = worked.reduce((sum, goal) => sum + stepsOf(goal).length, 0);
   const no = worked.reduce((sum, goal) => sum + refusedIn(goal), 0);
   const waits = waiting ? h("p", { text: `${plural(waiting, `${worked.length ? "more " : ""}question waits`, `${worked.length ? "more " : ""}questions wait`)} for the next runs. Each run may only call the model so many times.` }) : null;

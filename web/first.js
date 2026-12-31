@@ -1,6 +1,6 @@
 // The first screen: one real case, drawn live. Which one is a rule, not a choice of ours.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).first = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).first = "2.2";
 
 function firstCase(cases, now) {
   // A case that waits only for the buyer's own logs: open, past the allowance, counted in minutes.

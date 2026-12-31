@@ -1,7 +1,7 @@
 // Small helpers the other files share. Everything from a vendor feed is untrusted text, so
 // it only reaches the page through textContent. Nothing in this folder writes markup from a string.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).dom = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).dom = "2.2";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const REPO = "https://github.com/Adwaith-R-Nair/bharpai";

@@ -1,7 +1,7 @@
 // The case desk: one claim, tested by hand. The drawing on top, what to do on the left,
 // how the agent got there on the right, the sources below.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).desk = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).desk = "2.2";
 
 const isOpen = (c) => c.outcome !== "REFUSED" && c.deadline && ms(c.deadline) > Date.now();
 

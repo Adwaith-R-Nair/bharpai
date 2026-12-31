@@ -1,6 +1,6 @@
 // The lower page: what the model may do, the runs and the vendors' promises.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).below = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).below = "2.2";
 
 // ---------------------------------------------------------------- judge the five proposals code refused
 

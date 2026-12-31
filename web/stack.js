@@ -1,7 +1,7 @@
 // "My stack": which vendors the visitor pays for, and what they pay. It lives in the part of
 // the address after #, which browsers do not send to a server.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).stack = "2.1";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).stack = "2.2";
 
 function readAddress(hash) {
   // "#vercel/content-serving/2026-12?stack=vercel,github&bills=vercel:2000"
