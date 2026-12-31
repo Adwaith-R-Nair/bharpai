@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 11,
   "REFUSED": 20
  },
- "generated_at": "2026-12-31T09:16:41Z",
+ "generated_at": "2026-12-31T09:47:48Z",
  "ledger": {
-  "head": "3f4cf9f1c482035c85e9f4004a22199797c0130d269c5d01d83304cac15f39c8",
+  "head": "bd8b4cb48f76af3de3441775fba6d0968e6d1fc1b1b1fbdd51eae94804c3e9a9",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 1144
+  "receipts": 1155
  },
  "model": {
   "calls": 0,
@@ -23,7 +23,7 @@
   "windows_accepted": 60,
   "windows_vetoed": 18
  },
- "run": "20261231T091641Z",
+ "run": "20261231T094748Z",
  "runs": [
   {
    "cases": 24,
@@ -939,9 +939,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T09:16:41Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 0,
+   "duration_ms": 1842,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 11,
+   "run": "20261231T094748Z",
+   "seq": 1155,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-31T09:47:48Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 61,
+ "runs_total": 62,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -964,7 +979,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "a0290081e5b761ca5a8be44949e7e2d81b3d9d86667f0cbca3b2779d6f21919d",
+    "page_sha256": "142a10c3a1b65e366db172be60e444efba578e28740cdf900b986ec091ae1072",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -1034,7 +1049,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "7200ec38ce1d17ff7fc1e91fb7f4d1e4148a9d946b2682a165003a41e63859ef",
+    "page_sha256": "1fb5bd480c2988b66cab2597bb643fe2c66b3c086105c8bc1ca356102a45a665",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
