@@ -759,7 +759,7 @@
       ],
       "kind": "PLACE_INCIDENT",
       "ms": 2605,
-      "played_back": false,
+      "played_back": true,
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 2,
       "steps": [
@@ -3321,7 +3321,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
+    "sha256": "606b8764f2ed41ac0b801a425eef23e76f229d5d184b5fc030d437b57e06703f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3722,7 +3722,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
+    "sha256": "606b8764f2ed41ac0b801a425eef23e76f229d5d184b5fc030d437b57e06703f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4054,7 +4054,7 @@
     "upper": 26229
    },
    "sla_text": {
-    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
+    "sha256": "606b8764f2ed41ac0b801a425eef23e76f229d5d184b5fc030d437b57e06703f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4901,7 +4901,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
+    "sha256": "606b8764f2ed41ac0b801a425eef23e76f229d5d184b5fc030d437b57e06703f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -8526,6 +8526,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T02:26:46Z",
- "run": "20261231T022646Z"
+ "generated_at": "2026-12-31T02:58:20Z",
+ "run": "20261231T025820Z"
 }
