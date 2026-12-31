@@ -3703,7 +3703,7 @@
     "upper": 176096
    },
    "sla_text": {
-    "sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
+    "sha256": "2eb263a9439799e0c2493b54e1f0dff88ff91aa6bf9cfa4733a646c2aec660b9",
     "source": "live",
     "url": "https://supabase.com/sla"
    },
@@ -3857,7 +3857,7 @@
     "upper": 3600
    },
    "sla_text": {
-    "sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
+    "sha256": "2eb263a9439799e0c2493b54e1f0dff88ff91aa6bf9cfa4733a646c2aec660b9",
     "source": "live",
     "url": "https://supabase.com/sla"
    },
@@ -4354,7 +4354,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "f90ed4aa0860ba335932bf1350f969f3d319e7b4f6acdec341a37b10caf500fe",
+    "sha256": "caa520cacbe472f32d1fe2c6740cb5bf335c02465d632f525cf6941f6f520bd9",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4755,7 +4755,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "f90ed4aa0860ba335932bf1350f969f3d319e7b4f6acdec341a37b10caf500fe",
+    "sha256": "caa520cacbe472f32d1fe2c6740cb5bf335c02465d632f525cf6941f6f520bd9",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5110,7 +5110,7 @@
     "upper": 47663
    },
    "sla_text": {
-    "sha256": "f90ed4aa0860ba335932bf1350f969f3d319e7b4f6acdec341a37b10caf500fe",
+    "sha256": "caa520cacbe472f32d1fe2c6740cb5bf335c02465d632f525cf6941f6f520bd9",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5957,7 +5957,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "f90ed4aa0860ba335932bf1350f969f3d319e7b4f6acdec341a37b10caf500fe",
+    "sha256": "caa520cacbe472f32d1fe2c6740cb5bf335c02465d632f525cf6941f6f520bd9",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -6241,7 +6241,7 @@
     "upper": 900
    },
    "sla_text": {
-    "sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
+    "sha256": "2eb263a9439799e0c2493b54e1f0dff88ff91aa6bf9cfa4733a646c2aec660b9",
     "source": "live",
     "url": "https://supabase.com/sla"
    },
@@ -7065,7 +7065,7 @@
     "upper": 307119
    },
    "sla_text": {
-    "sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
+    "sha256": "2eb263a9439799e0c2493b54e1f0dff88ff91aa6bf9cfa4733a646c2aec660b9",
     "source": "live",
     "url": "https://supabase.com/sla"
    },
@@ -7223,7 +7223,7 @@
     "upper": 480
    },
    "sla_text": {
-    "sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
+    "sha256": "2eb263a9439799e0c2493b54e1f0dff88ff91aa6bf9cfa4733a646c2aec660b9",
     "source": "live",
     "url": "https://supabase.com/sla"
    },
@@ -7368,7 +7368,7 @@
     "upper": 600
    },
    "sla_text": {
-    "sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
+    "sha256": "2eb263a9439799e0c2493b54e1f0dff88ff91aa6bf9cfa4733a646c2aec660b9",
     "source": "live",
     "url": "https://supabase.com/sla"
    },
@@ -9582,6 +9582,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T15:03:27Z",
- "run": "20261231T150327Z"
+ "generated_at": "2026-12-31T15:34:26Z",
+ "run": "20261231T153426Z"
 }
