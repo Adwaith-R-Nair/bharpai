@@ -1,0 +1,36 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "A configuration change caused some API and Edge Function logs from this window to be lost.",
+  "windows": [
+   {
+    "end_quote": "and 00:13 UTC on 31 December",
+    "end_utc": "2026-12-31T00:13:00Z",
+    "service": "Logging",
+    "severity": "degraded",
+    "start_quote": "Some logs missing between 23:46 UTC on 30 December",
+    "start_utc": "2026-12-30T23:46:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "8cb6e951ddfc710b841323e15f1c9e928be918ec938a3658fbb8db84e00f37c5",
+ "format": 2,
+ "incident": "01MB50KK795DY6QXNAHZXAZDVP",
+ "incident_hash": "59a1a995eb83f46001e3ec951135106c7efe5bbc640d0e0605ba5dd3ff4c4035",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"Logging\",\n      \"start_utc\": \"2026-12-30T23:46:00Z\",\n      \"end_utc\": \"2026-12-31T00:13:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"Some logs missing between 23:46 UTC on 30 December\",\n      \"end_quote\": \"and 00:13 UTC on 31 December\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"A configuration change caused some API and Edge Function logs from this window to be lost.\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "438e7049ef630237d2662b108e924602e56757dcac7bf42f11236721a34edec5",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"8cb6e951ddfc710b841323e15f1c9e928be918ec938a3658fbb8db84e00f37c5\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"59a1a995eb83f46001e3ec951135106c7efe5bbc640d0e0605ba5dd3ff4c4035\",\"incident\":\"01MB50KK795DY6QXNAHZXAZDVP\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":4327,\"prompt_sha256\":\"8ef9ce15a1795ebfe9a74b6a282aa14c9c6d36e68ed6b26c52f3526792922d1f\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":602,\"tokens_out\":189,\"vendor\":\"supabase\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20261231T040109Z\",\"ts\":\"2026-12-31T04:01:09Z\"}",
+  "prev": "7e9e6950a2af2bd2a4aa688712e4d24094f5e90d3ade7bc7bb583660732d61eb",
+  "seq": 1010,
+  "sig": "2iijEUVwt1JzTBx4LwbWvQGnoqgqWrGbyGGwGXwjoktjNKZwiCKnA0/jXCpRZC+qKQikeABvXXpMfw+v+et0AQ=="
+ },
+ "vendor": "supabase",
+ "vetoed": 0
+}

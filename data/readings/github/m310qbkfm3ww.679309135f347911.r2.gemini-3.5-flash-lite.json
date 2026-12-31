@@ -1,0 +1,36 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "all",
+  "audience_quote": "",
+  "cause": "vendor",
+  "cause_quote": "An authentication change introduced an issue that caused web requests to bypass the session activity updates",
+  "windows": [
+   {
+    "end_quote": "November 19, 2026, at 18:05 UTC, GitHub users experienced unexpected expiration of their web browser sessions",
+    "end_utc": "2026-11-19T18:05:00Z",
+    "service": "UNKNOWN",
+    "severity": "degraded",
+    "start_quote": "Starting around 18:02 UTC on November 5, GitHub web sessions stopped being renewed based on recent activity",
+    "start_utc": "2026-11-05T18:02:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "b6bbff2c0c0b8815a710ca7f922c9e6ff1d5da9ef8bb372a37ec90b5cee645fb",
+ "format": 2,
+ "incident": "m310qbkfm3ww",
+ "incident_hash": "679309135f3479113598aced2946b785cdca655857a71782d15ad0f3104d75ab",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-11-05T18:02:00Z\",\n      \"end_utc\": \"2026-11-19T18:05:00Z\",\n      \"severity\": \"degraded\",\n      \"start_quote\": \"Starting around 18:02 UTC on November 5, GitHub web sessions stopped being renewed based on recent activity\",\n      \"end_quote\": \"November 19, 2026, at 18:05 UTC, GitHub users experienced unexpected expiration of their web browser sessions\"\n    }\n  ],\n  \"cause\": \"vendor\",\n  \"cause_quote\": \"An authentication change introduced an issue that caused web requests to bypass the session activity updates\",\n  \"audience\": \"all\",\n  \"audience_quote\": \"\"\n}",
+ "receipt": {
+  "hash": "bfc601a284582dc300915661e9a3fdde1e74c75261c9d2652098b4762ac218a6",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":0,\"answer_sha256\":\"b6bbff2c0c0b8815a710ca7f922c9e6ff1d5da9ef8bb372a37ec90b5cee645fb\",\"audience\":\"all\",\"cause\":\"vendor\",\"hash\":\"679309135f3479113598aced2946b785cdca655857a71782d15ad0f3104d75ab\",\"incident\":\"m310qbkfm3ww\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":4846,\"prompt_sha256\":\"7519baf9e8a55dfdb3a8a48861a18d5e267fc4cdfd33def661a0e9a840765faf\",\"prompt_version\":\"r2\",\"proposed\":1,\"tokens_in\":903,\"tokens_out\":214,\"vendor\":\"github\",\"vetoed\":1},\"kind\":\"READING\",\"run\":\"20261231T040109Z\",\"ts\":\"2026-12-31T04:01:09Z\"}",
+  "prev": "4c8d10334669de08f96846c37f5f44c608766b0373f1a6d115e1a1527ddbf7ae",
+  "seq": 1012,
+  "sig": "W7vYerhYNMypG3ZsQ2OtmvhYwwPnro5QFK7miFMytIAmgchDS9vbIH9z7ziMBCB+t26pGmt2kjvMsrDkNX1yDw=="
+ },
+ "vendor": "github",
+ "vetoed": 1
+}

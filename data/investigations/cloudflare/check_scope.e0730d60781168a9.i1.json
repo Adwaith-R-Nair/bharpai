@@ -3,7 +3,7 @@
  "incidents": [],
  "prompt_version": "i1",
  "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"Workers\" is inside the SLA?",
- "stop": "MODEL_FAILED",
+ "stop": "DONE",
  "turns": [
   {
    "answer": {
@@ -99,6 +99,21 @@
    "prompt_sha256": "4153abab99afc1b0669acc49b7f866b9158546f0fa1ca7a992df0356e5a6c4e6",
    "tokens_in": 1123,
    "tokens_out": 61
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "I am finished as no sentences mention Workers and the general SLA refers to Business Level and Terms of Use."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1170,
+   "prompt_sha256": "1f5fba0b2a7c51a1bbff39a2d34a48d7114f61d3aa24fa4b36455af1ef368b93",
+   "tokens_in": 1347,
+   "tokens_out": 53
   }
  ]
 }
