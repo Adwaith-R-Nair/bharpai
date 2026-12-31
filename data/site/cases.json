@@ -744,6 +744,8 @@
    ],
    "investigation": {
     "asks": [
+     "\"Elevated R2 error rates in Europe\": the vendor's words name R2. Confirm that from:",
+     "  \"Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.\"",
      "\"Magic Transit packet loss in São Paulo\": the vendor's words name no product we know. Ask Cloudflare which product it was."
     ],
     "goals": [
@@ -756,14 +758,79 @@
        "l5wiasj8yc5m"
       ],
       "kind": "PLACE_INCIDENT",
-      "ms": 0,
+      "ms": 2605,
       "played_back": false,
       "question": "Cloudflare's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
+      "replies": 2,
+      "steps": [
+       {
+        "args": {
+         "incident": "l5wiasj8yc5m"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 updates",
+        "tool": "list_updates",
+        "why": "I will list the updates for incident l5wiasj8yc5m to see what happened."
+       },
+       {
+        "args": {
+         "incident": "l5wiasj8yc5m",
+         "n": 0
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "263 characters read",
+        "tool": "read_update",
+        "why": "I will read the full update text for incident l5wiasj8yc5m to identify the affected product."
+       },
+       {
+        "args": {
+         "words": "R2"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "I will search the SLA for the word R2 to find relevant service definitions."
+       },
+       {
+        "args": {
+         "words": "storage"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "I will search the SLA for storage to find relevant coverage clauses."
+       },
+       {
+        "args": {
+         "about": "product",
+         "quote": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
+         "service": "R2",
+         "source": "l5wiasj8yc5m"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEU...",
+        "tool": "note_sentence",
+        "why": "I will note the product affected by the incident."
+       },
+       {
+        "args": {
+         "words": "object"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "I will search the SLA page for the term object to find the relevant coverage clause."
+       }
+      ],
       "stop": "MODEL_FAILED",
       "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
+      "tokens": 2221,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
      {
@@ -825,7 +892,17 @@
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
-    "notes": [],
+    "notes": [
+     {
+      "about": "product",
+      "covered": null,
+      "quote": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
+      "scope": null,
+      "sentence": "Cloudflare has resolved an issue that caused elevated rates of 503 errors for R2 read requests in Western Europe (WEUR) and Eastern Europe (EEUR) on 19 December from 12:34 to 19:01 UTC.",
+      "service": "R2",
+      "source": "l5wiasj8yc5m"
+     }
+    ],
     "outside_grant": 0,
     "refused": 0,
     "windows": []
@@ -3244,7 +3321,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "d793068ce68132ffef40a11e6a8b4097a5f4c61c51537e755235c6e93a8c4a01",
+    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3645,7 +3722,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "d793068ce68132ffef40a11e6a8b4097a5f4c61c51537e755235c6e93a8c4a01",
+    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -3977,7 +4054,7 @@
     "upper": 26229
    },
    "sla_text": {
-    "sha256": "d793068ce68132ffef40a11e6a8b4097a5f4c61c51537e755235c6e93a8c4a01",
+    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4824,7 +4901,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "d793068ce68132ffef40a11e6a8b4097a5f4c61c51537e755235c6e93a8c4a01",
+    "sha256": "93e24da053f5c9f58163f1b228c10d4f4a727bfb7a7a10506e995153dc4c5b9f",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -8449,6 +8526,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T02:24:06Z",
- "run": "20261231T022406Z"
+ "generated_at": "2026-12-31T02:26:46Z",
+ "run": "20261231T022646Z"
 }
