@@ -1,0 +1,18 @@
+{
+ "components": [],
+ "created_at": "2026-12-30T23:46:00Z",
+ "id": "01MB50KK795DY6QXNAHZXAZDVP",
+ "impact": "none",
+ "name": "Some logs missing between 23:46 UTC on 30 December and 00:13 UTC on 31 December",
+ "resolved_at": "2026-12-30T23:46:00Z",
+ "shortlink": "",
+ "updates": [
+  {
+   "at": "2026-12-30T23:46:00Z",
+   "body": "A configuration change caused some API and Edge Function logs from this window to be lost. You may see gaps in your project’s logs for this period, and we do not expect to be able to recover them. This affected logging only: the missing entries do not by themselves mean that requests failed. Logging is working normally again, and you do not need to do anything.",
+   "changes": [],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "supabase"
+}

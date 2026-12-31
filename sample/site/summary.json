@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 1,
   "REFUSED": 10
  },
- "generated_at": "2026-12-31T02:58:56Z",
+ "generated_at": "2026-12-31T03:30:26Z",
  "ledger": {
-  "head": "eb80cded5df3fdebcba6c2c030c17e9685b006c6c99568ab8c1aec9ee9693f1d",
+  "head": "f8c305fbb97414ba2ca24e021a7c7eee3ae9dd20f678f26f1b33b7351d5f2a99",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 423
+  "receipts": 429
  },
  "model": {
   "calls": 0,
@@ -23,7 +23,7 @@
   "windows_accepted": 59,
   "windows_vetoed": 17
  },
- "run": "20261231T025856Z",
+ "run": "20261231T033026Z",
  "runs": [
   {
    "cases": 12,
@@ -684,9 +684,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T02:58:56Z",
    "vetoes": 0
+  },
+  {
+   "cases": 12,
+   "decisions": 0,
+   "duration_ms": 900,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 6,
+   "run": "20261231T033026Z",
+   "seq": 429,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-31T03:30:26Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 44,
+ "runs_total": 45,
  "tenant": {
   "name": "Sample buyer",
   "note": "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live.",
@@ -709,7 +724,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "852c9c251e20682a8357ccd7bc6376ac40500c44141a7f1ddea39b5bdda9dea2",
+    "page_sha256": "5bcee85851a4a8ca109c716ac49d7a92854ec77f431af22bd063d0a5455f771f",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
