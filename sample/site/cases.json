@@ -209,7 +209,7 @@
     "upper": 18551
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -820,7 +820,7 @@
     "upper": 7811
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -982,7 +982,7 @@
     "upper": 12874
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1110,7 +1110,7 @@
     "upper": 950
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1307,7 +1307,7 @@
     "upper": 32339
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1522,7 +1522,7 @@
     "upper": 10919
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1650,7 +1650,7 @@
     "upper": 2847
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1900,7 +1900,7 @@
     "upper": 38967
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2057,7 +2057,7 @@
     "upper": 4893
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2399,7 +2399,7 @@
     "upper": 33264
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2538,7 +2538,7 @@
     "upper": 6892
    },
    "sla_text": {
-    "sha256": "680b8bdc6cdea7d5ea27fdd47fb9cf832d1e463a680959ab72092bbfcbbcdfed",
+    "sha256": "fc220c4e6a8a4b5b7f062d9748a701b3acc6d488b6737db0bb1184abf4c69e65",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2548,6 +2548,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T01:21:54Z",
- "run": "20261231T012154Z"
+ "generated_at": "2026-12-31T01:53:25Z",
+ "run": "20261231T015325Z"
 }
