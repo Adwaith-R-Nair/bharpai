@@ -1,7 +1,7 @@
 // Trying a log against a case. Dragging, typing and pasting all end up as the same log text,
 // and the rule in logcheck.js reads that text. A trial never changes the signed outcome.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).trial = "2.2";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).trial = "3.0";
 
 const TRIAL_TARGET = "https://your-app.example/health";
 const canTry = (c) => c.outcome !== "REFUSED" && !countsRuns(c) && c.incidents.some((i) => i.broad.length || i.narrative.length);

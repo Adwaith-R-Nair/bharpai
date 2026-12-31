@@ -2,8 +2,8 @@
 // This file loads the data, keeps the state and wires the parts together.
 "use strict";
 
-const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "letter", "stage", "first", "desk", "investigation", "trail", "check", "receipts", "board", "stack", "below", "scout"];
-const VERSION = "2.2";
+const PARTS = ["dom", "words", "geometry", "calendar", "drawing", "trial", "letter", "stage", "first", "desk", "investigation", "trail", "check", "receipts", "board", "stack", "below", "scout", "cinema"];
+const VERSION = "3.0";
 const state = { data: null, sets: {}, buyers: [], buyer: "", outcome: "", stack: null, bills: {}, billsOpen: false,
   chosen: false, twins: new Set(), tiers: null, heldout: null };
 
@@ -321,6 +321,7 @@ async function start() {
   setInterval(renderStatus, 30000);
   setInterval(lookForRun, 60000);
   await loadLedger(state.data);
+  startFilm();
   // The signed decision can hold doubts that a trial letter must respect.
   stages.forEach(redraw);
   renderTrail(desk.c);

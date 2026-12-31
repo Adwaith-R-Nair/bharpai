@@ -1,6 +1,6 @@
 // Checking the ledger in the visitor's own browser. Same rule as `python -m bharpai verify`.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).check = "2.2";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).check = "3.0";
 
 const hex = (buffer) => Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, "0")).join("");
 const fromHex = (text) => new Uint8Array((text.match(/../g) || []).map((pair) => parseInt(pair, 16)));

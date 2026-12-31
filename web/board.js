@@ -1,6 +1,6 @@
 // The board: every case on one real calendar, a row per vendor and product.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).board = "2.2";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).board = "3.0";
 
 const board = { rows: [], from: 0, to: 1, frame: 0, focus: "" };
 

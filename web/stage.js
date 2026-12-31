@@ -2,7 +2,7 @@
 // letter. The first screen has one and the desk has one. A trial belongs to the case, not to a
 // stage, so what a visitor marks in one place is there in the other.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).stage = "2.2";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).stage = "3.0";
 
 const makeStage = (name, options) => ({ name, options: options || {}, c: null, lay: null, account: null, expanded: false, fuse: false, timer: 0, el: {} });
 const desk = makeStage("desk");

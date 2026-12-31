@@ -1,0 +1,128 @@
+/* Night. The page is lit by its own data, so the ground is dark and only facts have colour.
+   This file comes last and changes tokens first, rules second. */
+:root {
+  color-scheme: dark;
+  --night: #060A1A;
+  --sheet: #0C1228;
+  --fog: #131B38;
+  --ink: #ECF0FF;
+  --ink-2: #A8B4D8;
+  --ink-3: #7583AE;
+  --hair: #2A3560;
+  --vendor: #7B96FF;
+  --yours: #FFC83D;
+  --both: #46E3A6;
+  --fault: #FF7363;
+  --on-blue-2: #B4C0E6;
+  --on-blue-3: #6C7BB4;
+  --both-on-blue: #46E3A6;
+  --both-tint: #123D33;
+}
+html { background: var(--night); }
+body { background: none; }
+
+.sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+
+/* ---- the hero ---- */
+.vendor-ground { background: none; }
+.hero { display: flex; flex-direction: column; }
+.hero > .wrap { width: 100%; }
+.film .hero { min-height: 100vh; min-height: 100svh; }
+.film .hero-words { margin-block: auto 0; width: 100%; padding-bottom: clamp(28px, 6vh, 64px); }
+.film .hero h1 { max-width: 13ch; font-size: clamp(3rem, 1rem + 7.4vw, 8.25rem); line-height: 0.86; font-weight: 750; font-stretch: 88%; letter-spacing: -0.03em; text-shadow: 0 0 60px var(--night), 0 2px 24px rgb(6 10 26 / 0.7); }
+.film .hero h1 span { display: block; }
+.film .lead { max-width: 46ch; padding-top: 20px; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); text-shadow: 0 0 18px var(--night), 0 0 6px var(--night); }
+.hero-go { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 26px; }
+.vendor-ground .go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--ink); border: 1.5px solid var(--ink); border-radius: 26px; color: var(--night); font-size: 1.125rem; font-weight: 600; text-decoration: none; transition: background 200ms, color 200ms; }
+.vendor-ground .go:hover { background: var(--both); border-color: var(--both); }
+.vendor-ground .go.quiet { background: rgb(6 10 26 / 0.55); color: var(--ink); }
+.vendor-ground .go.quiet:hover { background: var(--ink); border-color: var(--ink); color: var(--night); }
+.film-key { max-width: 40ch; padding-top: 22px; min-height: 4.4em; color: var(--on-blue-2); text-shadow: 0 0 10px var(--night), 0 0 4px var(--night); }
+
+/* ---- the story ---- */
+/* Shade on the side the words stand, so they read over any light. */
+.film .hero, .chapter { isolation: isolate; }
+.film .hero::before, .chapter-words::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(6 10 26 / 0.86) 0%, rgb(6 10 26 / 0.62) 32%, transparent 64%); pointer-events: none; }
+.film .hero { position: relative; }
+.chapter-words::before { left: calc(50% - 50vw); width: 100vw; }
+.chapter { position: relative; height: 190vh; overflow-x: clip; }
+.chapter-words { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100vh; height: 100svh; }
+.film-when { font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); font-weight: 500; color: var(--ink); text-shadow: 0 0 18px var(--night); }
+.film-say { max-width: 15em; font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.75rem); line-height: 1.12; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; text-shadow: 0 0 26px var(--night), 0 0 8px var(--night); }
+.film-number { display: block; font-size: clamp(6.5rem, 2rem + 19vw, 20rem); line-height: 0.84; font-weight: 780; font-stretch: 76%; letter-spacing: -0.045em; margin-left: -0.03em; font-variant-numeric: tabular-nums; color: var(--vendor); padding-bottom: 0.08em; }
+.film-number.spent { color: var(--yours); }
+.film-turn { max-width: 12ch; font-size: clamp(2.75rem, 1.2rem + 6vw, 7rem); line-height: 0.95; font-weight: 750; font-stretch: 88%; letter-spacing: -0.03em; text-shadow: 0 0 40px var(--night); }
+.film-after { max-width: 30ch; padding-top: 22px; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: 1.3; color: var(--ink); text-shadow: 0 0 18px var(--night), 0 0 6px var(--night); }
+.chapter:last-child { height: 160vh; }
+.strand { height: 240vh; }
+
+/* ---- the tool: one lit desk in the dark ---- */
+.live { position: relative; background: rgb(12 18 40 / 0.92); border: 1px solid var(--hair); border-radius: 20px; padding: 28px clamp(16px, 2.4vw, 36px) 32px; width: min(1400px, calc(100% - 32px)); scroll-margin-top: 24px; }
+.live-head h2 { font-size: 1.75rem; }
+.made-up { color: #1A1404; border-radius: 4px; }
+.film .board-section { padding-top: 18vh; }
+.film .board-section h2, .receipts > h2, .how h2, .fog h2, .desk-head h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4.25rem); line-height: 0.98; font-weight: 740; font-stretch: 90%; letter-spacing: -0.026em; }
+.live-head h2 { letter-spacing: -0.012em; }
+
+button { border-color: var(--ink-3); border-radius: 8px; transition: background 160ms, border-color 160ms, color 160ms; }
+button:hover { background: var(--fog); border-color: var(--ink); }
+button.primary, .vendor-ground button.primary { background: var(--ink); border-color: var(--ink); color: var(--night); }
+button.primary:hover, .vendor-ground button.primary:hover { background: var(--both); border-color: var(--both); color: var(--night); }
+button.link, .trail .seq, .receipt { border-radius: 0; }
+input, select, textarea { border-color: var(--ink-3); border-radius: 8px; }
+.vendor-ground button { border-color: var(--ink-3); }
+.vendor-ground .filter[aria-pressed="true"], .vendor-ground .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--night); }
+.filter[aria-pressed="true"] .m-vendor { fill: #2A4AD0; }
+.filter[aria-pressed="true"] .m-yours, .filter[aria-pressed="true"] .m-out, .filter[aria-pressed="true"] .m-strike { stroke: var(--night); }
+.filter[aria-pressed="true"] .m-both { fill: #0B7A4B; }
+.bills input { background: var(--sheet); border-color: var(--ink-3); color: var(--ink); }
+.vendor-ground .m-vendor { fill: var(--vendor); }
+
+/* ---- drawings on a dark ground ---- */
+.zoom { fill: #1B2549; }
+.strip-period { fill: #1B2549; }
+.lane { fill: rgb(255 200 61 / 0.06); stroke: var(--yours); }
+.lane.given { fill: none; }
+.drawing .on-flag, .drawing .sum.on, .drawing .clock.agree.on, .drawing .cursor text { fill: var(--night); }
+.tick.on { stroke: var(--night); }
+.hatch { stroke: var(--night); }
+.flag.struck, .strip-read, .read { fill: var(--sheet); }
+.down { stroke: var(--sheet); }
+.both { stroke: var(--sheet); }
+.b-top { fill: rgb(123 150 255 / 0.34); }
+.b-tick { fill: #DCE4FF; }
+.CLAIM_READY .b-tick { fill: var(--night); }
+.replaying .CLAIM_READY.settled .b-tick { fill: var(--night); }
+.gap-words { background: var(--night); }
+.trial-tag { background: var(--ink); color: var(--night); }
+.new-run { background: var(--ink); color: var(--night); }
+.new-run .link { color: #2A4AD0; }
+.alarm { color: var(--night); }
+.run-status.late { color: var(--night); }
+
+/* The letter stays paper. It is the one thing here meant for another person's desk. */
+.letter, .letter.blank { --ink: #111A2E; --ink-2: #4A556B; --ink-3: #5E687C; --vendor: #1F3FC4; --both: #0B7A4B; --fault: #B3231A; --hair: #D5CFBC; --sheet: #FFFDF6; --fog: #F1ECDD; color-scheme: light; color: var(--ink); background: #FFFDF6; border: 0; border-radius: 3px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); }
+.letter.blank { background: #D9DCE8; box-shadow: none; }
+.letter button { background: var(--sheet); border-color: var(--ink); color: var(--ink); }
+.letter button.primary { background: var(--ink); color: #fff; }
+.letter button.link { background: none; border: 0; color: var(--vendor); }
+
+.band { color: #1A1404; border-radius: 8px; }
+.how { background: none; padding-block: 16vh; }
+.how-steps { padding-top: 48px; }
+.how-steps h3 { font-size: 1.375rem; }
+.fog { background: linear-gradient(transparent, var(--sheet) 220px); }
+.quiz, .scout-person { background: var(--fog); border-radius: 16px; }
+.quiz { border: 1px solid var(--hair); }
+.run circle { fill: var(--sheet); }
+.receipts { padding-top: 64px; }
+pre { border-radius: 8px; }
+
+@media (max-width: 1159px) { .live .letter { padding: 16px; } }
+@media (max-width: 699px) {
+  .film .hero h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
+  .chapter { height: 170vh; }
+  .film .hero::before, .chapter-words::before { background: linear-gradient(transparent 12%, rgb(6 10 26 / 0.8) 46%, rgb(6 10 26 / 0.92)); }
+  .chapter-words { justify-content: flex-end; padding-bottom: 14vh; }
+  .live { width: calc(100% - 16px); padding-inline: 14px; border-radius: 14px; }
+}

@@ -3,7 +3,7 @@
 // vendor, so it is only ever set as text. The shape is the return value of _view in
 // src/bharpai/investigator.py. What is missing is left out.
 "use strict";
-(globalThis.BHARPAI = globalThis.BHARPAI || {}).investigation = "2.2";
+(globalThis.BHARPAI = globalThis.BHARPAI || {}).investigation = "3.0";
 
 const shortText = (value, most = 220) => {
   const text = typeof value === "string" ? value : value === null || value === undefined ? "" : JSON.stringify(value);
