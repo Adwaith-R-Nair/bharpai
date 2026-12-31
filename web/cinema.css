@@ -122,7 +122,7 @@ pre { border-radius: 8px; }
 @media (max-width: 699px) {
   .film .hero h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
   .chapter { height: 170vh; }
-  .film .hero::before, .chapter-words::before { background: linear-gradient(transparent 12%, rgb(6 10 26 / 0.8) 46%, rgb(6 10 26 / 0.92)); }
+  .film .hero::before, .chapter-words::before { background: linear-gradient(transparent 26%, rgb(6 10 26 / 0.78) 60%, rgb(6 10 26 / 0.92)); }
   .chapter-words { justify-content: flex-end; padding-bottom: 14vh; }
   .live { width: calc(100% - 16px); padding-inline: 14px; border-radius: 14px; }
 }
