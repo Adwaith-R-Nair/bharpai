@@ -5,25 +5,25 @@
   "EVIDENCE_REQUEST": 11,
   "REFUSED": 20
  },
- "generated_at": "2026-12-31T00:17:40Z",
+ "generated_at": "2026-12-31T00:50:01Z",
  "ledger": {
-  "head": "e6c5cc47d60acb2d3d7fd292aa97962633c39bf03d01c0acab934fa8eb309ac8",
+  "head": "c021bc7f2c16af3d41d8ae1e44c85411e436decbe399454e79cf5d3c95c81785",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 906
+  "receipts": 922
  },
  "model": {
-  "calls": 0,
+  "calls": 2,
   "enabled": true,
-  "failures": 0,
-  "last_error": "",
+  "failures": 2,
+  "last_error": "model call failed: HTTP 429",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
   "readings_total": 75,
   "windows_accepted": 59,
   "windows_vetoed": 17
  },
- "run": "20261231T001740Z",
+ "run": "20261231T005001Z",
  "runs": [
   {
    "cases": 24,
@@ -669,9 +669,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T00:17:40Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 1,
+   "duration_ms": 35691,
+   "investigator_calls": 1,
+   "reading_failures": 2,
+   "readings": 0,
+   "receipts": 16,
+   "run": "20261231T005001Z",
+   "seq": 922,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2026-12-31T00:50:01Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 43,
+ "runs_total": 44,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -694,7 +709,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
+    "page_sha256": "d121685e30c6e27cb14ea6665e1ee6e42e95eccc69f79bcc59e06b74726932f7",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -764,7 +779,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "52d877086209d5cda70ced3ff919b6b157c133105c07649bc4ef39fec8fde9ce",
+    "page_sha256": "8cba22cad0024c24d74070920bbfae5ab35ab171fc9564e72aaad3d21ce205f0",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
