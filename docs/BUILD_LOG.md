@@ -72,3 +72,4 @@ Dates and times in IST. Short lines. Surprises are marked.
 - 17:51 The laptop went off in the middle of the work. Nothing was lost, and the public agent kept running.
 - 19:12 Walkthrough video finished, 3 minutes 9 seconds. The picture is the live page and the public repository, filmed by a script in a separate browser. The voice is the owner's. Two lines had come out blank and two were unclear, so four were recorded again.
 - 19:31 Judge dry run from a fresh public clone: 1,251 receipts verify, every decision replays, a new run and its page build. The site, the repository and the video open without signing in.
+- 19:41 Submitted on Devpost by the owner. The page shows the entry as submitted, with the video, both links, five pictures and a zip of the architecture summary and the tagged source.

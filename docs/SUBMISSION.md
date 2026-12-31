@@ -10,7 +10,7 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 - [x] Architecture and setup summary on the Devpost page
 - [x] All team members listed before the deadline (solo entry: the owner only)
 - [x] Third-party components credited in the repository and on the Devpost page
-- [ ] Submitted before 31 Dec 2026, 8:45 PM IST
+- [x] Submitted before 31 Dec 2026, 8:45 PM IST
 
 ## Would disqualify
 
@@ -25,7 +25,7 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 - [x] CI green on the submitted commit
 - [ ] Live URL returns 200 in a private window, no login
 - [x] Same project name in repository, site, video and form
-- [ ] Every Devpost field filled, including custom questions
+- [x] Every Devpost field filled, including custom questions
 - [x] Submitted commit tagged `v1.0-submission`
 
 ## Judge dry run (from the playbook)
@@ -43,5 +43,5 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 - [x] Store the Gemini key as a repository secret (one command)
 - [x] Confirm student status and age of majority (eligibility)
 - [x] Record and upload the video
-- [ ] Create the Devpost project and press Submit
+- [x] Create the Devpost project and press Submit
 - [ ] Decide whether to keep the AI-assistance line in the README

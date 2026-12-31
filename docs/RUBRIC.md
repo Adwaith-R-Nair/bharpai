@@ -15,7 +15,7 @@ Updated at every phase gate. A row with no evidence says none. Scores are our ow
 
 Weighted now: 0.35 x 8.5 + 0.25 x 7.5 + 0.25 x 7 + 0.15 x 6.5 = **7.6 / 10** (first version: 7.0, after the first review: 6.5, Gate 2: 5.95, Gate 0: 1.35).
 
-Next action by rubric order: Execution and Demo Clarity still has the weakest evidence. Look at the page as a judge would, fix what that shows. The video is recorded; what is left is the Devpost form.
+Next action by rubric order: Execution and Demo Clarity still has the weakest evidence. Look at the page as a judge would, fix what that shows. Submitted on 31 Dec 2026; the agent and the page stay up until judging ends on 8 Jan.
 
 ## Machine rubric (inferred)
 
@@ -33,7 +33,7 @@ No automated round is announced. Confidence that one exists: low. Cost of satisf
 | Video link public or unlisted, 2 to 4 minutes | https://youtu.be/yKcZStfMAHA, unlisted, 3:09 | yes |
 | Every Devpost field filled | none; custom fields unknown until a draft exists | no |
 | Third-party components credited in repo and form | README credits section; form not written | partly |
-| Project name identical in repo, site, video and form | repo, site and video say Bharpai; form not made | partly |
+| Project name identical in repo, site, video and form | all four say Bharpai | yes |
 | Submitted commit tagged | none | no |
 
 ## The number we chase
