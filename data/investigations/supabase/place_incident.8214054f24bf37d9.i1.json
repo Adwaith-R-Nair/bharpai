@@ -1,0 +1,116 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01M8SDGTEFNA0KGTD36RK1MDB7"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "STUCK",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01M8SDGTEFNA0KGTD36RK1MDB7",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all updates for the incident to find out which product was affected."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA page for the term Auth to see how the service is defined or covered.",
+      "words": "Auth"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA page for the term Studio to check if it appears in the SLA.",
+      "words": "Studio"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA page for the term service to find service definitions.",
+      "words": "service"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 983,
+   "prompt_sha256": "ffb2cbfced10b68389c0db8ac189efd0b72b02bb7d476a208ea63e8b2d060c92",
+   "tokens_in": 729,
+   "tokens_out": 236
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "We have identified an issue where the auth service is not starting correctly after pause or other restore actions.",
+      "service": "Auth",
+      "source": "01M8SDGTEFNA0KGTD36RK1MDB7",
+      "tool": "note_sentence",
+      "why": "Note the affected product from the incident text"
+     },
+     {
+      "about": "defines_service",
+      "quote": "Auth SLA Scope: Project Dependencies: Postgres Downtime Definition: Any period during which the Auth service is unavailable for performing authentication or authorization operations for permitted users of a production system.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the Auth service availability"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1062,
+   "prompt_sha256": "cf2279b7ac47edf83d68db9d4cee3ddc0d243ae5967c99a89ae3bac52238912c",
+   "tokens_in": 1783,
+   "tokens_out": 203
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "auth service is not starting correctly after pause or other restore actions.",
+      "service": "Auth",
+      "source": "01M8SDGTEFNA0KGTD36RK1MDB7",
+      "tool": "note_sentence",
+      "why": "Note the affected product quoting the exact words from the incident update."
+     },
+     {
+      "tool": "stop",
+      "why": "Stop since both the product note and SLA sentence have been successfully handled."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 855,
+   "prompt_sha256": "eff1d4b8d76c0f33f6cb6b1394c3f450a0680dfaa5543bc2f1e63d1ae3632b30",
+   "tokens_in": 1943,
+   "tokens_out": 143
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "auth service is not starting correctly after pause or other restore actions.",
+      "service": "auth",
+      "source": "01M8SDGTEFNA0KGTD36RK1MDB7",
+      "tool": "note_sentence",
+      "why": "Note the product sentence with exact case matching Auth as requested by the tool schema"
+     },
+     {
+      "tool": "stop",
+      "why": "Stop the investigation since both sentences are successfully kept"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 904,
+   "prompt_sha256": "d59a577f23714b508df7dc2bae108da2989e2c00130202dce02bbb2755f1175a",
+   "tokens_in": 2058,
+   "tokens_out": 142
+  }
+ ]
+}

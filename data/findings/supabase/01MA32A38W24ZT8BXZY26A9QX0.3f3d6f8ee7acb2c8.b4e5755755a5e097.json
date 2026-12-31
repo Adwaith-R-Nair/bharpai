@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "receipt": {
+  "hash": "09e79d06f1659647ae1e260453ae90396d07296e355c01a267a9181dc9a8c3f2",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"calls\":12,\"case\":\"supabase/unattributed/2026-12\",\"findings\":[[\"01MA32A38W24ZT8BXZY26A9QX0\",\"b4e5755755a5e0973e6044cbb4343753197de6639732dc47e3873934fb407696\"]],\"goals\":[{\"grant\":{\"goal\":\"PLACE_INCIDENT\",\"incidents\":[\"01MA1W338ZY39240D1MZ6A67RX\"],\"max_steps\":14,\"tools\":[\"list_updates\",\"read_update\",\"search_sla\",\"note_sentence\",\"stop\"]},\"played_back\":0,\"refused\":0,\"replies\":0,\"steps\":0,\"stop\":\"OUT_OF_BUDGET\",\"transcript_sha256\":\"a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795\",\"turns_sha256\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\"},{\"grant\":{\"goal\":\"PLACE_INCIDENT\",\"incidents\":[\"01M8SDGTEFNA0KGTD36RK1MDB7\"],\"max_steps\":14,\"tools\":[\"list_updates\",\"read_update\",\"search_sla\",\"note_sentence\",\"stop\"]},\"played_back\":0,\"refused\":5,\"replies\":4,\"steps\":10,\"stop\":\"STUCK\",\"transcript_sha256\":\"fb06f18befb06901b0f3534220244ba73e29b6ac961e5a3d3ca0aab82886ade1\",\"turns_sha256\":\"10571c19bbb2e47e7fded0ccf8c37e2cfad2289f180c7848d72169abaa5eece9\"},{\"grant\":{\"goal\":\"PLACE_INCIDENT\",\"incidents\":[\"01MADDZVT7FS53SH76SJTJAW3G\"],\"max_steps\":14,\"tools\":[\"list_updates\",\"read_update\",\"search_sla\",\"note_sentence\",\"stop\"]},\"played_back\":0,\"refused\":0,\"replies\":2,\"steps\":7,\"stop\":\"DONE\",\"transcript_sha256\":\"b63919bc25531714a3fcff800e663d636039c745a5ae03fb68d25e332ca80908\",\"turns_sha256\":\"71b471b2cf77a92a2d9cd45bebfab3f6c8f157885f6e45db3f015e26bbd972f1\"},{\"grant\":{\"goal\":\"PLACE_INCIDENT\",\"incidents\":[\"01MAW7MQ44VZY83863VYA4Y06N\"],\"max_steps\":14,\"tools\":[\"list_updates\",\"read_update\",\"search_sla\",\"note_sentence\",\"stop\"]},\"played_back\":0,\"refused\":0,\"replies\":2,\"steps\":8,\"stop\":\"DONE\",\"transcript_sha256\":\"bb7ea82fbcc076e448b99becc71fc0d606e967aef57c773a28d1487c9bd37a5e\",\"turns_sha256\":\"b3ff2b90c0762add916509cb3f771b7c293b434637b743d06241c6525644b395\"},{\"grant\":{\"goal\":\"PLACE_INCIDENT\",\"incidents\":[\"01MA32A38W24ZT8BXZY26A9QX0\"],\"max_steps\":14,\"tools\":[\"list_updates\",\"read_update\",\"search_sla\",\"note_sentence\",\"stop\"]},\"played_back\":0,\"refused\":0,\"replies\":3,\"steps\":8,\"stop\":\"DONE\",\"transcript_sha256\":\"7480a6d050664f2a29e661268d0b12db59602c69747eeb8dc6105533e04e3a82\",\"turns_sha256\":\"5aa6124c7cf4664fca3fdca8c1672e34329c6936ecf443599ed605e9194dde0b\"},{\"grant\":{\"goal\":\"PLACE_INCIDENT\",\"incidents\":[\"01M9TNB6NXYAF37YS7R6DZXHSQ\"],\"max_steps\":14,\"tools\":[\"list_updates\",\"read_update\",\"search_sla\",\"note_sentence\",\"stop\"]},\"played_back\":0,\"refused\":0,\"replies\":1,\"steps\":5,\"stop\":\"OUT_OF_BUDGET\",\"transcript_sha256\":\"95ddb5a676769ead7c39d1e0a8e17c6fea84ac9699dd91e820dca5080746c374\",\"turns_sha256\":\"9eababf2885c69dea7f4f7170c15b17158911d49c6c388002c6ef62071cb90f7\"}],\"model\":\"gemini-3.5-flash-lite\",\"ms\":12295,\"notes\":8,\"notes_sha256\":\"e211d1550a6a91558640aa97238ba5c18ada4a426e4f1ff0cc3d22cf6c852986\",\"outside_grant\":0,\"prompt_version\":\"i1\",\"refused\":5,\"tokens_in\":15379,\"tokens_out\":2537,\"vendor\":\"supabase\",\"versions\":{\"01MA32A38W24ZT8BXZY26A9QX0\":\"3f3d6f8ee7acb2c899dbd10b8003ca11b46b6464a4bd67fe4530d8030c6c14a3\"},\"windows\":0},\"kind\":\"INVESTIGATION\",\"run\":\"20261231T084512Z\",\"ts\":\"2026-12-31T08:45:12Z\"}",
+  "prev": "f5e6743684d59e13d8933deef4b4c95ebaf20795619cbd96cf8daf538355bc79",
+  "seq": 1129,
+  "sig": "uI1EJbKQWLzrHI9UXfN51lhWH82PwhqcA9+8wHD4hzlPHFz0QJmFYZWl9uZKudL+CY/8QNN7SPXRbT3OYLDyDw=="
+ },
+ "record": {
+  "incident": "01MA32A38W24ZT8BXZY26A9QX0",
+  "incident_hash": "3f3d6f8ee7acb2c899dbd10b8003ca11b46b6464a4bd67fe4530d8030c6c14a3",
+  "kind": "outside_cause",
+  "prompt": "i1",
+  "says": {
+   "quote": "The issue originated with an external infrastructure provider and was not caused by a Supabase deployment."
+  },
+  "vendor": "supabase"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01M9TNB6NXYAF37YS7R6DZXHSQ"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "OUT_OF_BUDGET",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01M9TNB6NXYAF37YS7R6DZXHSQ",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all the updates for incident 01M9TNB6NXYAF37YS7R6DZXHSQ to see which product was affected."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term Logging to see how it is covered.",
+      "words": "Logging"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term Logs to see how it is referenced.",
+      "words": "Logs"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term Metrics to see how it is referenced.",
+      "words": "Metrics"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term Dashboard to see how it is covered.",
+      "words": "Dashboard"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1041,
+   "prompt_sha256": "a35c357cf8d92ca057cb74e639371fe409f43d787f85985fe734f473dea44dab",
+   "tokens_in": 721,
+   "tokens_out": 296
+  }
+ ]
+}

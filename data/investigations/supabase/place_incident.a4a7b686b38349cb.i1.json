@@ -1,0 +1,75 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01MADDZVT7FS53SH76SJTJAW3G"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MADDZVT7FS53SH76SJTJAW3G",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read all updates for the incident to find the affected product."
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for the term branching to see if it is covered.",
+      "words": "branching"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for the term preview to see if preview features are mentioned.",
+      "words": "preview"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for the term github to see if GitHub integration is mentioned.",
+      "words": "github"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1050,
+   "prompt_sha256": "7dfc9f911ab5908ff90c8346ebce55d4c023f115a64f6119d3546d4d1aa60754",
+   "tokens_in": 720,
+   "tokens_out": 222
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "We are investigating an issue affecting the creation of new GitHub preview branches.",
+      "service": "Branching",
+      "source": "01MADDZVT7FS53SH76SJTJAW3G",
+      "tool": "note_sentence",
+      "why": "Note the product affected by the incident from the incident update"
+     },
+     {
+      "about": "defines_service",
+      "quote": "Branching SLA Scope: Regional Dependencies: Postgres, Management API Downtime Definition: Any period during which the branching functionality (including creation, deletion, or promotion of branches) is unavailable for permitted users within a given region.",
+      "service": "",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the branching service coverage"
+     },
+     {
+      "tool": "stop",
+      "why": "Stop since all required sentences for product and SLA definition are noted"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1072,
+   "prompt_sha256": "fbc05f56cf26a0f9f7b631d2a0a53af53e599d2e1c8520f215d167f909d25381",
+   "tokens_in": 1278,
+   "tokens_out": 170
+  }
+ ]
+}

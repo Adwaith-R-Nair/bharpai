@@ -1,0 +1,79 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01MAW7MQ44VZY83863VYA4Y06N"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MAW7MQ44VZY83863VYA4Y06N",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all updates for incident 01MAW7MQ44VZY83863VYA4Y06N to see what product was affected."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for Auth to see how authentication services are mentioned.",
+      "words": "Auth"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for Login to see how login issues are covered.",
+      "words": "Login"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for Service to find general service definition sentences.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for Excluded to see what is outside coverage.",
+      "words": "Excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1235,
+   "prompt_sha256": "42ca6c0075cefbb5f91e8709c270b68121282c5c7fbb43b587fbd2a046fb9b57",
+   "tokens_in": 722,
+   "tokens_out": 294
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "Some customers are unable to login using SAML.",
+      "service": "Auth",
+      "source": "01MAW7MQ44VZY83863VYA4Y06N",
+      "tool": "note_sentence",
+      "why": "Note the product affected by the incident"
+     },
+     {
+      "about": "defines_service",
+      "quote": "Auth SLA Scope: Project Dependencies: Postgres Downtime Definition: Any period during which the Auth service is unavailable for performing authentication or authorization operations for permitted users of a production system.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the Auth service availability"
+     },
+     {
+      "tool": "stop",
+      "why": "Stop since both the product note and the matching SLA sentence have been recorded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1299,
+   "prompt_sha256": "1f2aca25ea868ff17799e7ad4126f20edc56a3d31710e53562ac7258e9bb0a33",
+   "tokens_in": 1632,
+   "tokens_out": 229
+  }
+ ]
+}

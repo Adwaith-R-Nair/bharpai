@@ -1,0 +1,92 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01MA32A38W24ZT8BXZY26A9QX0"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MA32A38W24ZT8BXZY26A9QX0",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "Read all updates for the dashboard incident to see which product is mentioned."
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for references to dashboard to find covered services.",
+      "words": "dashboard"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for studio to check if that is the product name used in the contract.",
+      "words": "studio"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search the SLA for platform to check broader product definitions.",
+      "words": "platform"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 945,
+   "prompt_sha256": "caa8a0482889bad73ea00a8d4863ba5ef82dca340c8b50985fc1b5d0b7b5d6f1",
+   "tokens_in": 726,
+   "tokens_out": 223
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "We are aware that some customers are seeing the error `Failed to fetch dynamically imported module` when trying to access the Supabase dashboard.",
+      "service": "Studio",
+      "source": "01MA32A38W24ZT8BXZY26A9QX0",
+      "tool": "note_sentence",
+      "why": "Note the product affected by the incident from the vendor text."
+     },
+     {
+      "about": "outside_cause",
+      "quote": "The issue originated with an external infrastructure provider and was not caused by a Supabase deployment.",
+      "source": "01MA32A38W24ZT8BXZY26A9QX0",
+      "tool": "note_sentence",
+      "why": "Note the outside cause mentioned in the incident updates."
+     },
+     {
+      "about": "defines_service",
+      "quote": "Studio SLA Scope: Global Dependencies: Postgres, Management API, Logging, Auth, Realtime, Functions, Storage Downtime Definition: Any period during which Supabase Studio is unavailable for permitted users to manage projects, view logs, or interact with platform resources globally.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the downtime scope for Studio."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1134,
+   "prompt_sha256": "c56224f878d8c77d0c3f2f8e319c50635dce7d279f1e787e5c69c2acd2734b82",
+   "tokens_in": 1421,
+   "tokens_out": 328
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "We have successfully kept all required product and SLA sentences, so we can now stop the investigation."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 715,
+   "prompt_sha256": "5272e0ef426f601e3af233835224a5170e12baf55a4b32458514bae50e78b39f",
+   "tokens_in": 1646,
+   "tokens_out": 51
+  }
+ ]
+}
