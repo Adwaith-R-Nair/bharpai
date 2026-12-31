@@ -5,7 +5,7 @@
  ],
  "prompt_version": "i1",
  "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
- "stop": "OUT_OF_BUDGET",
+ "stop": "DONE",
  "turns": [
   {
    "answer": {
@@ -44,6 +44,47 @@
    "prompt_sha256": "a35c357cf8d92ca057cb74e639371fe409f43d787f85985fe734f473dea44dab",
    "tokens_in": 721,
    "tokens_out": 296
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.",
+      "service": "Logging",
+      "source": "01M9TNB6NXYAF37YS7R6DZXHSQ",
+      "tool": "note_sentence",
+      "why": "Note the product affected by the incident from the vendor text."
+     },
+     {
+      "about": "defines_service",
+      "quote": "Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the Logging service."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 5318,
+   "prompt_sha256": "3e91d00181b55199e5cfc5284dd0028b46ba3e8fc331ff902bdec701b1772870",
+   "tokens_in": 1502,
+   "tokens_out": 205
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "Stop since all required notes have been successfully kept."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 3206,
+   "prompt_sha256": "6c21d35a5a31bf4c6993c33f2d5be2753f801b4638f2dfd91a311a4890fe118a",
+   "tokens_in": 1638,
+   "tokens_out": 42
   }
  ]
 }

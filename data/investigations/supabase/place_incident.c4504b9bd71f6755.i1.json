@@ -1,0 +1,114 @@
+{
+ "goal": "PLACE_INCIDENT",
+ "incidents": [
+  "01MA1W338ZY39240D1MZ6A67RX"
+ ],
+ "prompt_version": "i1",
+ "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
+ "stop": "DONE",
+ "turns": [
+  {
+   "answer": {
+    "actions": [
+     {
+      "incident": "01MA1W338ZY39240D1MZ6A67RX",
+      "n": 0,
+      "part": 1,
+      "tool": "read_update",
+      "why": "I will read all updates for the incident to see which product was affected."
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term Pooler to check product coverage.",
+      "words": "Pooler"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term Postgres to check product coverage.",
+      "words": "Postgres"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term database to find relevant service definitions.",
+      "words": "database"
+     },
+     {
+      "tool": "search_sla",
+      "why": "I will search the SLA for the term excluded to check service exclusions.",
+      "words": "excluded"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1108,
+   "prompt_sha256": "5881f9265475db778b2702cb1250d720c43abaa868883dffb225da4b95b36c65",
+   "tokens_in": 727,
+   "tokens_out": 273
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "Restoring paused projects is currently failing.",
+      "service": "Postgres",
+      "source": "01MA1W338ZY39240D1MZ6A67RX",
+      "tool": "note_sentence",
+      "why": "Note the affected product from the incident text."
+     },
+     {
+      "about": "defines_service",
+      "quote": "Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write operations.",
+      "service": "Postgres",
+      "source": "sla",
+      "tool": "note_sentence",
+      "why": "Note the SLA sentence defining the Postgres service."
+     },
+     {
+      "tool": "stop",
+      "why": "Stop since both necessary notes have been recorded."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 4482,
+   "prompt_sha256": "a27570284e4a919ece757b48fc83852dc90becad5476c53deea2d84aea94b83c",
+   "tokens_in": 1812,
+   "tokens_out": 238
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "about": "product",
+      "quote": "Postgres version upgrades",
+      "service": "Postgres",
+      "source": "01MA1W338ZY39240D1MZ6A67RX",
+      "tool": "note_sentence",
+      "why": "Note the product that failed using a quote that mentions it."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 932,
+   "prompt_sha256": "17da281d437feb9191a27546c4a5b56080d8cb77b08642992a51b0b6d5995e59",
+   "tokens_in": 2002,
+   "tokens_out": 103
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "stop",
+      "why": "We have kept both required sentences and can now stop."
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 2723,
+   "prompt_sha256": "703b9fb523028fa17312ac33b858b8c9586fc2ed0f4f13287ccfbdb2266b20a5",
+   "tokens_in": 2062,
+   "tokens_out": 43
+  }
+ ]
+}

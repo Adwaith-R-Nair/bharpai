@@ -2780,6 +2780,10 @@
    ],
    "investigation": {
     "asks": [
+     "\"Delayed project operations in EU regions\": the vendor's words name Postgres. Confirm that from:",
+     "  \"Other operations may also be delayed or fail, including restoring to a new project, Postgres version upgrades, backups, changes to database and connection pooler settings, and setting up branches and read replicas.\"",
+     "\"Delayed project operations in EU regions\": then read this on Supabase's SLA page:",
+     "  \"Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write operations.\"",
      "\"Intermittent 526 errors when connecting to projects\": the vendor's words name no product we know. Ask Supabase which product it was.",
      "\"Auth Service Not Starting Correctly after Restore Operations\": then read this on Supabase's SLA page:",
      "  \"Auth SLA Scope: Project Dependencies: Postgres Downtime Definition: Any period during which the Auth service is unavailable for performing authentication or authorization operations for permitted users of a production system.\"",
@@ -2798,7 +2802,11 @@
      "\"Some users experiencing issues accessing the dashboard\": the vendor's words also raise a doubt:",
      "  \"The issue originated with an external infrastructure provider and was not caused by a Supabase deployment.\"",
      "\"Some users experiencing issues accessing the dashboard\": then read this on Supabase's SLA page:",
-     "  \"Studio SLA Scope: Global Dependencies: Postgres, Management API, Logging, Auth, Realtime, Functions, Storage Downtime Definition: Any period during which Supabase Studio is unavailable for permitted users to manage projects, view logs, or interact with platform resources globally.\""
+     "  \"Studio SLA Scope: Global Dependencies: Postgres, Management API, Logging, Auth, Realtime, Functions, Storage Downtime Definition: Any period during which Supabase Studio is unavailable for permitted users to manage projects, view logs, or interact with platform resources globally.\"",
+     "\"Logs and Metrics Issues\": the vendor's words name Logging. Confirm that from:",
+     "  \"Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.\"",
+     "\"Logs and Metrics Issues\": then read this on Supabase's SLA page:",
+     "  \"Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.\""
     ],
     "goals": [
      {
@@ -2810,14 +2818,121 @@
        "01MA1W338ZY39240D1MZ6A67RX"
       ],
       "kind": "PLACE_INCIDENT",
-      "ms": 0,
+      "ms": 9245,
       "played_back": false,
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
-      "tokens": 0,
+      "replies": 4,
+      "steps": [
+       {
+        "args": {
+         "incident": "01MA1W338ZY39240D1MZ6A67RX",
+         "n": 0
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1509 characters read",
+        "tool": "read_update",
+        "why": "I will read all updates for the incident to see which product was affected."
+       },
+       {
+        "args": {
+         "words": "Pooler"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "3 sentences match",
+        "tool": "search_sla",
+        "why": "I will search the SLA for the term Pooler to check product coverage."
+       },
+       {
+        "args": {
+         "words": "Postgres"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "11 sentences match, the best 5 are shown",
+        "tool": "search_sla",
+        "why": "I will search the SLA for the term Postgres to check product coverage."
+       },
+       {
+        "args": {
+         "words": "database"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "10 sentences match, the best 5 are shown",
+        "tool": "search_sla",
+        "why": "I will search the SLA for the term database to find relevant service definitions."
+       },
+       {
+        "args": {
+         "words": "excluded"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "I will search the SLA for the term excluded to check service exclusions."
+       },
+       {
+        "args": {
+         "about": "product",
+         "quote": "Restoring paused projects is currently failing.",
+         "service": "Postgres",
+         "source": "01MA1W338ZY39240D1MZ6A67RX"
+        },
+        "code": "SERVICE_NOT_IN_QUOTE",
+        "ok": false,
+        "result": "the quote does not name Postgres. Quote words that do, or leave the product out",
+        "tool": "note_sentence",
+        "why": "Note the affected product from the incident text."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write opera...",
+         "service": "Postgres",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the mana...",
+        "tool": "note_sentence",
+        "why": "Note the SLA sentence defining the Postgres service."
+       },
+       {
+        "args": {},
+        "code": "RESULTS_NOT_READ",
+        "ok": false,
+        "result": "results not read yet",
+        "tool": "stop",
+        "why": "Stop since both necessary notes have been recorded."
+       },
+       {
+        "args": {
+         "about": "product",
+         "quote": "Postgres version upgrades",
+         "service": "Postgres",
+         "source": "01MA1W338ZY39240D1MZ6A67RX"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Other operations may also be delayed or fail, including restoring to a new project, Postgres version upgrades, backup...",
+        "tool": "note_sentence",
+        "why": "Note the product that failed using a quote that mentions it."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "We have kept both required sentences and can now stop."
+       }
+      ],
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 7260,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      },
      {
@@ -2850,7 +2965,7 @@
       ],
       "kind": "PLACE_INCIDENT",
       "ms": 3804,
-      "played_back": false,
+      "played_back": true,
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 4,
       "steps": [
@@ -3018,7 +3133,7 @@
       ],
       "kind": "PLACE_INCIDENT",
       "ms": 2122,
-      "played_back": false,
+      "played_back": true,
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 2,
       "steps": [
@@ -3112,7 +3227,7 @@
       ],
       "kind": "PLACE_INCIDENT",
       "ms": 2534,
-      "played_back": false,
+      "played_back": true,
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 2,
       "steps": [
@@ -3216,7 +3331,7 @@
       ],
       "kind": "PLACE_INCIDENT",
       "ms": 2794,
-      "played_back": false,
+      "played_back": true,
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
       "replies": 3,
       "steps": [
@@ -3321,10 +3436,10 @@
        "01M9TNB6NXYAF37YS7R6DZXHSQ"
       ],
       "kind": "PLACE_INCIDENT",
-      "ms": 1041,
+      "ms": 9565,
       "played_back": false,
       "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 1,
+      "replies": 3,
       "steps": [
        {
         "args": {
@@ -3376,15 +3491,63 @@
         "result": "1 sentences match",
         "tool": "search_sla",
         "why": "I will search the SLA for the term Dashboard to see how it is covered."
+       },
+       {
+        "args": {
+         "about": "product",
+         "quote": "Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.",
+         "service": "Logging",
+         "source": "01M9TNB6NXYAF37YS7R6DZXHSQ"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.",
+        "tool": "note_sentence",
+        "why": "Note the product affected by the incident from the vendor text."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unav...",
+        "tool": "note_sentence",
+        "why": "Note the SLA sentence defining the Logging service."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "Stop since all required notes have been successfully kept."
        }
       ],
-      "stop": "OUT_OF_BUDGET",
-      "stop_text": "This run's call budget ran out. The next run goes on from here.",
-      "tokens": 1017,
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 4404,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
     "notes": [
+     {
+      "about": "defines_service",
+      "quote": "Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write operations.",
+      "sentence": "Product-Specific Postgres SLA Scope: Project Dependencies: None Downtime Definition: Any period during which the managed Postgres database for a given project is not generally accessible for permitted users to perform read or write operations.",
+      "source": "sla"
+     },
+     {
+      "about": "product",
+      "covered": true,
+      "quote": "Postgres version upgrades",
+      "scope": "Postgres",
+      "sentence": "Other operations may also be delayed or fail, including restoring to a new project, Postgres version upgrades, backups, changes to database and connection pooler settings, and setting up branches and read replicas.",
+      "service": "Postgres",
+      "source": "01MA1W338ZY39240D1MZ6A67RX"
+     },
      {
       "about": "defines_service",
       "quote": "Auth SLA Scope: Project Dependencies: Postgres Downtime Definition: Any period during which the Auth service is unavailable for performing authentication or authorization operations for permitted users of a production system.",
@@ -3441,10 +3604,25 @@
       "quote": "Studio SLA Scope: Global Dependencies: Postgres, Management API, Logging, Auth, Realtime, Functions, Storage Downtime Definition: Any period during which Supabase Studio is unavailable for permitted users to manage projects, view logs, or interact with platform resources globally.",
       "sentence": "Studio SLA Scope: Global Dependencies: Postgres, Management API, Logging, Auth, Realtime, Functions, Storage Downtime Definition: Any period during which Supabase Studio is unavailable for permitted users to manage projects, view logs, or interact with platform resources globally.",
       "source": "sla"
+     },
+     {
+      "about": "product",
+      "covered": true,
+      "quote": "Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.",
+      "scope": "Logging",
+      "sentence": "Logs ingest is failing for projects in ap-southeast-1. Logs and metrics are impacted there.",
+      "service": "Logging",
+      "source": "01M9TNB6NXYAF37YS7R6DZXHSQ"
+     },
+     {
+      "about": "defines_service",
+      "quote": "Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.",
+      "sentence": "Logging SLA Scope: Global Dependencies: None Downtime Definition: Any period during which the Logging service is unavailable for permitted users to collect, query, or retrieve log data globally.",
+      "source": "sla"
      }
     ],
     "outside_grant": 0,
-    "refused": 5,
+    "refused": 7,
     "windows": []
    },
    "measured_in": "minutes",
@@ -4176,7 +4354,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "b87a20259729fb63ed72ce5c15c301bd3ddab0d975ed6632d66414a40e9abf6d",
+    "sha256": "7200ec38ce1d17ff7fc1e91fb7f4d1e4148a9d946b2682a165003a41e63859ef",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4577,7 +4755,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "b87a20259729fb63ed72ce5c15c301bd3ddab0d975ed6632d66414a40e9abf6d",
+    "sha256": "7200ec38ce1d17ff7fc1e91fb7f4d1e4148a9d946b2682a165003a41e63859ef",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4909,7 +5087,7 @@
     "upper": 26229
    },
    "sla_text": {
-    "sha256": "b87a20259729fb63ed72ce5c15c301bd3ddab0d975ed6632d66414a40e9abf6d",
+    "sha256": "7200ec38ce1d17ff7fc1e91fb7f4d1e4148a9d946b2682a165003a41e63859ef",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5756,7 +5934,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "b87a20259729fb63ed72ce5c15c301bd3ddab0d975ed6632d66414a40e9abf6d",
+    "sha256": "7200ec38ce1d17ff7fc1e91fb7f4d1e4148a9d946b2682a165003a41e63859ef",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -9381,6 +9559,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T08:45:12Z",
- "run": "20261231T084512Z"
+ "generated_at": "2026-12-31T09:16:41Z",
+ "run": "20261231T091641Z"
 }
