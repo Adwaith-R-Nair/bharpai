@@ -1,0 +1,44 @@
+{
+ "accepted": 1,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "some customers' access to their projects",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": [
+   {
+    "end_quote": "15:08 UTC",
+    "end_utc": "2026-12-31T15:08:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "15.00",
+    "start_utc": "2026-12-31T15:00:00Z"
+   },
+   {
+    "end_quote": "15:57 UTC",
+    "end_utc": "2026-12-31T15:57:00Z",
+    "service": "UNKNOWN",
+    "severity": "unavailable",
+    "start_quote": "15:37",
+    "start_utc": "2026-12-31T15:37:00Z"
+   }
+  ]
+ },
+ "answer_sha256": "be165796688e7e5b9fc8ae4e9238fe9fae5bae773ebfbc82fba8759ccb050b4e",
+ "format": 2,
+ "incident": "01MB6FFN88X9SABZ0ED7ZQ1CXX",
+ "incident_hash": "9841bbf08290069d53307ff2ad0e92b303df99dffd577303210ae7fca7b4af56",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-12-31T15:00:00Z\",\n      \"end_utc\": \"2026-12-31T15:08:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"15.00\",\n      \"end_quote\": \"15:08 UTC\"\n    },\n    {\n      \"service\": \"UNKNOWN\",\n      \"start_utc\": \"2026-12-31T15:37:00Z\",\n      \"end_utc\": \"2026-12-31T15:57:00Z\",\n      \"severity\": \"unavailable\",\n      \"start_quote\": \"15:37\",\n      \"end_quote\": \"15:57 UTC\"\n    }\n  ],\n  \"cause\": \"unstated\",\n  \"cause_quote\": \"\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"some customers' access to their projects\"\n}",
+ "receipt": {
+  "hash": "ce3a64602a8d44fbdecec706672bf90bdb27d93d8505e2f7320fe1449d0e6cb0",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":1,\"answer_sha256\":\"be165796688e7e5b9fc8ae4e9238fe9fae5bae773ebfbc82fba8759ccb050b4e\",\"audience\":\"subset\",\"cause\":\"unstated\",\"hash\":\"9841bbf08290069d53307ff2ad0e92b303df99dffd577303210ae7fca7b4af56\",\"incident\":\"01MB6FFN88X9SABZ0ED7ZQ1CXX\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":1230,\"prompt_sha256\":\"344dd341b46ecb4991acf3bc303f019c40556caa923332be796732980dbcc8e7\",\"prompt_version\":\"r2\",\"proposed\":2,\"tokens_in\":637,\"tokens_out\":271,\"vendor\":\"supabase\",\"vetoed\":1},\"kind\":\"READING\",\"run\":\"20261231T185023Z\",\"ts\":\"2026-12-31T18:50:23Z\"}",
+  "prev": "aa91c3c49d8a9e9a8cba813aba5efaef274a99ce9b1f2d1f157bfb72b688ae1d",
+  "seq": 1369,
+  "sig": "SOTEDepZrlQDrLIQRjH/M2KOSYn9I5rpCOSBJWyuqb+G8v7mPwTFS/tqy1loZt1sFhndbYHWofg86AqbxhRYAw=="
+ },
+ "vendor": "supabase",
+ "vetoed": 1
+}
