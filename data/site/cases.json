@@ -2781,10 +2781,10 @@
      "broad": [
       [
        "2026-12-31T16:38:43Z",
-       "2026-12-31T17:36:52Z"
+       "2026-12-31T17:49:11Z"
       ]
      ],
-     "broad_min": "58.1",
+     "broad_min": "70.4",
      "components": [
       "Unattributed"
      ],
@@ -3698,16 +3698,16 @@
    "measured_in": "minutes",
    "numbers": {
     "allowance_min": "44.6",
-    "broad_min": "2261.9",
+    "broad_min": "2274.2",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "0.0",
     "unwatched_min": null,
-    "upper_min": "3013.0",
+    "upper_min": "3025.4",
     "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "93.2502"
+    "uptime_at_upper_pct": "93.2226"
    },
    "outcome": "EVIDENCE_REQUEST",
    "period": "2026-12",
@@ -3761,16 +3761,16 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 1335,
+   "receipt": 1346,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
     "allowance": 2678,
-    "broad": 135716,
+    "broad": 136455,
     "customer": null,
     "period": 2678400,
     "strict": 0,
-    "upper": 180785
+    "upper": 181524
    },
    "sla_text": {
     "sha256": "2ce52461e589f8e27f82963f72d27db8701802f0ab9f0871ed0de09908ab57be",
@@ -4424,7 +4424,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "828645215fc4b7e8e390b65bb45441e3387f9c35914dcf5ea8bc013bccca5be8",
+    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4825,7 +4825,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "828645215fc4b7e8e390b65bb45441e3387f9c35914dcf5ea8bc013bccca5be8",
+    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5180,7 +5180,7 @@
     "upper": 47663
    },
    "sla_text": {
-    "sha256": "828645215fc4b7e8e390b65bb45441e3387f9c35914dcf5ea8bc013bccca5be8",
+    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -6027,7 +6027,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "828645215fc4b7e8e390b65bb45441e3387f9c35914dcf5ea8bc013bccca5be8",
+    "sha256": "d573d7b1d38f26f02f5a21f34befd903d5727b9c497b9b0f9189f003f6c1fa4e",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -9652,6 +9652,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T17:36:52Z",
- "run": "20261231T173652Z"
+ "generated_at": "2026-12-31T17:49:11Z",
+ "run": "20261231T174911Z"
 }
