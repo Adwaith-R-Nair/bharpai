@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 11,
   "REFUSED": 20
  },
- "generated_at": "2026-12-31T14:01:46Z",
+ "generated_at": "2026-12-31T14:32:42Z",
  "ledger": {
-  "head": "27ccab19a703a37c7e70a82d42cf30c3bc69b65810fd148650447bd1b021f1bd",
+  "head": "6b77c17b753285bcca6d933d3942a400f6f51529b93daf0c23bc93db0a105311",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 1261
+  "receipts": 1271
  },
  "model": {
   "calls": 0,
@@ -23,23 +23,8 @@
   "windows_accepted": 62,
   "windows_vetoed": 18
  },
- "run": "20261231T140146Z",
+ "run": "20261231T143242Z",
  "runs": [
-  {
-   "cases": 24,
-   "decisions": 24,
-   "duration_ms": 1345,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 182,
-   "run": "20261230T073641Z",
-   "seq": 182,
-   "snapshots": 150,
-   "trigger": "push",
-   "ts": "2026-12-30T07:36:41Z",
-   "vetoes": 0
-  },
   {
    "cases": 24,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T14:01:46Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 0,
+   "duration_ms": 2140,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 10,
+   "run": "20261231T143242Z",
+   "seq": 1271,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2026-12-31T14:32:42Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 72,
+ "runs_total": 73,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "b566ae4556d35f21c97e3675fb2b66a8312cf69b63b8bb5adefaad63e6b7ae1a",
+    "page_sha256": "198c4ec3feefb43d1593e8ad03b3510d03da5dbc33ae0dbe5044ac2b3f2dc895",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
@@ -1235,7 +1235,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "57f905a730ba9c7512a1da5697b1cfef311ce84d46aa2dd3ae81cb20b897642f",
+    "page_sha256": "b60b50cb0dbdf4f649c1430393beee8bc661291bcb5d37bde5f63ca127041fc4",
     "reason": "OK",
     "source": "live",
     "text_url": "https://supabase.com/sla",
