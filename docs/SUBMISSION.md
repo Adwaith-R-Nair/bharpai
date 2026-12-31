@@ -6,7 +6,7 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 
 - [x] Working build deployed to a live or inspectable environment
 - [x] Public repository with a working README
-- [ ] Technical walkthrough video, 2 to 4 minutes, Public or Unlisted on YouTube or Vimeo
+- [x] Technical walkthrough video, 2 to 4 minutes, Public or Unlisted on YouTube or Vimeo
 - [ ] Architecture and setup summary on the Devpost page
 - [ ] All team members listed before the deadline (solo entry: the owner only)
 - [ ] Third-party components credited in the repository and on the Devpost page
@@ -36,12 +36,12 @@ Written before any code. Sources: the event's Overview, Rules and Resources tabs
 - [ ] First screen explains itself with no data
 - [x] Ledger verification run by hand in the browser
 - [ ] Hosting and keys stay alive until judging ends on 8 Jan
-- [ ] Video checked for keys, emails and private tabs
+- [x] Video checked for keys, emails and private tabs
 
 ## Needs the owner
 
 - [x] Store the Gemini key as a repository secret (one command)
 - [ ] Confirm student status and age of majority (eligibility)
-- [ ] Record and upload the video
+- [x] Record and upload the video
 - [ ] Create the Devpost project and press Submit
 - [ ] Decide whether to keep the AI-assistance line in the README

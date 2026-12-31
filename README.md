@@ -4,6 +4,8 @@
 
 Live: https://adwaith-r-nair.github.io/bharpai/
 
+Video, 3 minutes 9 seconds: https://youtu.be/yKcZStfMAHA
+
 When a cloud vendor misses its uptime promise, you are owed a service credit. You only get it if you ask, with evidence, before a deadline. "The vendor was down, so you are owed money" skips the hard part: the contract measures your own service, asks for your own logs and leaves causes out.
 
 Bharpai (Hindi: making good a loss) does the careful version of that job. Every half hour, with nobody pressing anything, it reads four vendors' public outage reports, checks them against the vendors' own SLA pages, looks into what is still open, and ends every case one of three ways:
