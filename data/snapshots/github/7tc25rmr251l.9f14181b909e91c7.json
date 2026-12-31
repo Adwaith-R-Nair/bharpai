@@ -1,0 +1,110 @@
+{
+ "components": [
+  "Actions"
+ ],
+ "created_at": "2026-12-30T20:05:27Z",
+ "id": "7tc25rmr251l",
+ "impact": "minor",
+ "name": "Run start delays for Actions runners",
+ "resolved_at": null,
+ "shortlink": "https://stspg.io/8nth7qgx66br",
+ "updates": [
+  {
+   "at": "2026-12-30T20:05:28Z",
+   "body": "We are investigating reports of degraded performance for Actions",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T20:10:16Z",
+   "body": "We are investigating reports of run start delays for self-hosted and larger runners for Actions. We have applied a mitigation and are investigating opportunities to accelerate recovery.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T20:53:41Z",
+   "body": "We are investigating similar impact to standard runners along with self-hosted and larger runners.<br /><br />Delayed runner assignments are caused by a backlog of runner update events awaiting processing. Part of the mitigation of the Actions incident earlier today increased volume of runner update events. The consumers of those events were unable to keep up with the increased event production rate until the source of the increased event production was disabled at 19:36 UTC. Consumers are slowly catching up while we continue to evaluate options to accelerate event processing for faster full mitigation.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T21:27:37Z",
+   "body": "We have identified a cause for the delayed GitHub Actions runner assignments and we are rolling out a mitigation.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T22:21:11Z",
+   "body": "Some GitHub Actions jobs may still experience delays before runners are assigned. We’ve successfully tested a mitigation at small scale and are rolling it out more broadly. We’re monitoring its impact as the rollout progresses.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T22:56:51Z",
+   "body": "Some GitHub Actions jobs may still experience delays before runners are assigned. We are continuing to roll out a mitigation broadly and are seeing faster run starts on pods where it has been applied.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-30T23:38:05Z",
+   "body": "We’re continuing to see recovery in GitHub Actions job startup times as the queue of waiting jobs continues to drain. Until the queue is cleared, some jobs may still take longer than usual to start.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2026-12-31T00:11:24Z",
+   "body": "Most users should now be fully recovered. The backlog has cleared on all but one partition. Some GitHub Actions jobs may still experience delayed start times while the remaining backlog clears.",
+   "changes": [
+    {
+     "name": "Actions",
+     "new": "degraded_performance",
+     "old": "degraded_performance"
+    }
+   ],
+   "status": "investigating"
+  }
+ ],
+ "vendor": "github"
+}

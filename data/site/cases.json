@@ -210,7 +210,7 @@
     "upper": 18551
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -356,10 +356,10 @@
       ],
       "incidents": [],
       "kind": "CHECK_SCOPE",
-      "ms": 19113,
-      "played_back": true,
+      "ms": 20119,
+      "played_back": false,
       "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"Workers\" is inside the SLA?",
-      "replies": 4,
+      "replies": 5,
       "steps": [
        {
         "args": {
@@ -430,11 +430,21 @@
         "result": "you already did this. The answer is above",
         "tool": "search_sla",
         "why": "Search for the word Exclusions to find excluded services or conditions in the SLA."
+       },
+       {
+        "args": {
+         "words": "SLA"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "11 sentences match, the best 5 are shown",
+        "tool": "search_sla",
+        "why": "I will search for the word 'SLA' to see more definition or coverage sentences."
        }
       ],
       "stop": "MODEL_FAILED",
       "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 3951,
+      "tokens": 5135,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
@@ -1201,10 +1211,10 @@
       ],
       "incidents": [],
       "kind": "CHECK_SCOPE",
-      "ms": 2060,
-      "played_back": true,
+      "ms": 6236,
+      "played_back": false,
       "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"R2\" is inside the SLA?",
-      "replies": 2,
+      "replies": 3,
       "steps": [
        {
         "args": {
@@ -1275,11 +1285,31 @@
         "result": "1 sentences match",
         "tool": "search_sla",
         "why": "Search for product to see if specific products are listed."
+       },
+       {
+        "args": {
+         "words": "Service"
+        },
+        "code": "REPEATED_ACTION",
+        "ok": false,
+        "result": "you already did this. The answer is above",
+        "tool": "search_sla",
+        "why": "Search for service to find product definitions or scope in the SLA."
+       },
+       {
+        "args": {
+         "words": "Enterprise"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search for enterprise or plan to see if R2 is covered under specific tiers."
        }
       ],
       "stop": "MODEL_FAILED",
       "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 1761,
+      "tokens": 3065,
       "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
      }
     ],
@@ -1293,7 +1323,7 @@
      }
     ],
     "outside_grant": 0,
-    "refused": 0,
+    "refused": 1,
     "windows": []
    },
    "measured_in": "minutes",
@@ -2729,810 +2759,6 @@
   {
    "before_filing": [],
    "claim_draft": "",
-   "coverage_note": "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-   "coverage_start": "2026-11-08T10:53:59Z",
-   "covered": null,
-   "customer_windows": [],
-   "deadline": "2026-12-31T00:00:00Z",
-   "eligible_at": "2026-11-08T11:37:11Z",
-   "evidence_help": null,
-   "evidence_request": [
-    "Ask Supabase which product these incidents hit, and whether it is inside the SLA. The status page names none.",
-    "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "Earliest reading of the deadline to notify Supabase: 2026-12-31T00:00:00Z."
-   ],
-   "first_receipt": 227,
-   "headline": "We cannot tell from the SLA text whether Unattributed is covered. A person must confirm.",
-   "history_complete": false,
-   "id": "supabase/unattributed/2026-11",
-   "incidents": [
-    {
-     "broad": [
-      [
-       "2026-11-08T10:53:59Z",
-       "2026-11-08T12:35:48Z"
-      ]
-     ],
-     "broad_min": "101.8",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-08T12:35:48Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
-     "id": "01M6XCPARB0V5QQ23RKW273S1F",
-     "impact": "none",
-     "link": "",
-     "name": "Interruption in connections to Supavisor in eu-west-2",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "for some users",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-08T10:53:59Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-11T16:44:20Z",
-       "2026-11-11T21:32:28Z"
-      ]
-     ],
-     "broad_min": "288.1",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-11T21:32:28Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "8d6e44d833e1c640e59053467eb37be697617e07692c7455f1aa74db1c041ae3",
-     "id": "01M75QY01FTMG52WQ9WPN3EYYV",
-     "impact": "minor",
-     "link": "",
-     "name": "Project Lifecycle Issues in ap-northeast-1",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "all",
-      "audience_quote": "",
-      "cause": "third_party",
-      "cause_quote": "along with our upstream provider.",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-11T16:44:20Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-12T14:48:12Z",
-       "2026-11-12T14:56:11Z"
-      ]
-     ],
-     "broad_min": "7.9",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-12T14:56:11Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
-     "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
-     "impact": "minor",
-     "link": "",
-     "name": "Storage request degradation in eu-west-1",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "all",
-      "audience_quote": "",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-12T14:48:12Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-12T20:35:57Z",
-       "2026-11-12T23:40:00Z"
-      ]
-     ],
-     "broad_min": "184.0",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-12T23:40:00Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "3b0c19018d7ca8a126b7f2956df3871237eeeabe5cf334a4262f184b6b6d20f6",
-     "id": "01M78QJT3GQX4V7VV88MBTQ5X3",
-     "impact": "minor",
-     "link": "",
-     "name": "Database Connection Errors",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "Only a subset of projects are affected.",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-12T20:35:57Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-12T22:13:36Z",
-       "2026-11-12T23:31:07Z"
-      ]
-     ],
-     "broad_min": "77.5",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-12T23:31:07Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "ef2ca4f96ac382f04057099001e2cd9677e2bac15abb23c5d680f8ceb7246159",
-     "id": "01M78X5M8A8EY7FHDQC0EMKR59",
-     "impact": "minor",
-     "link": "",
-     "name": "Elevated Error rates for All Supabase project APIs",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "all",
-      "audience_quote": "",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-12T22:13:36Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-17T03:59:44Z",
-       "2026-11-17T12:43:31Z"
-      ]
-     ],
-     "broad_min": "523.7",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-17T12:43:31Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "63e6e05774807f5164f68ba40b201bc92b253e29a9fd22a7c4d626979cb76f99",
-     "id": "01M7KTJ9JF2ZX7934BENS430HX",
-     "impact": "none",
-     "link": "",
-     "name": "Projects in sa-east-1 experiencing delayed event ingestion",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "a subset of projects",
-      "cause": "vendor",
-      "cause_quote": "EC2 scheduled events are timing out",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-17T03:59:44Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-17T06:14:23Z",
-       "2026-11-17T09:26:02Z"
-      ]
-     ],
-     "broad_min": "191.6",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-17T09:26:02Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "133de1e7b7c5529f1d6b2a10c16526c3c8f8fff1c1b009be56f12e7e8614383f",
-     "id": "01M7M28VB7RPQ89T93T9T1SBZ2",
-     "impact": "minor",
-     "link": "",
-     "name": "‘Project not specified’ errors reported for users in ap-northeast-2",
-     "narrative": [
-      [
-       "2026-11-17T04:56:00Z",
-       "2026-11-17T06:20:00Z"
-      ]
-     ],
-     "narrative_min": "84.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "users in ap-northeast-2",
-      "cause": "third_party",
-      "cause_quote": "our upstream network partner",
-      "vetoed": 0,
-      "windows": [
-       {
-        "end": "2026-11-17T06:20:00Z",
-        "end_quote": "06:20 UTC projects in ap-northeast-2 encountered 4xx/5xx http errors",
-        "proposed_service": "UNKNOWN",
-        "service": "Unattributed",
-        "severity": "unavailable",
-        "start": "2026-11-17T04:56:00Z",
-        "start_quote": "Between 04:56 UTC"
-       }
-      ]
-     },
-     "start": "2026-11-17T06:14:23Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-17T20:36:21Z",
-       "2026-11-17T23:43:21Z"
-      ]
-     ],
-     "broad_min": "187.0",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-17T23:43:21Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "3381e24d2f0a5ec2c7b39da270dcea9ffdb4e68f17e254ad4ebb21a326604585",
-     "id": "01M7NKK4DEZ9Q8WBV1XBGD92NN",
-     "impact": "minor",
-     "link": "",
-     "name": "Edge Function Issues in ap-northeast-1",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "all",
-      "audience_quote": "",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-17T20:36:21Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [],
-     "broad_min": "0.0",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-20T18:00:00Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "33ff8c36e15ebc2a1b06bc07df4b3c9379d562a71f14068a812c4edb01d84d5c",
-     "id": "01M7XA6SG5X8V4AH2PW2SKZ9VB",
-     "impact": "minor",
-     "link": "",
-     "name": "Gateway availability disruption ",
-     "narrative": [
-      [
-       "2026-11-20T18:00:00Z",
-       "2026-11-20T18:20:00Z"
-      ]
-     ],
-     "narrative_min": "20.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "for some customers",
-      "cause": "third_party",
-      "cause_quote": "an upstream provider experienced an issue",
-      "vetoed": 0,
-      "windows": [
-       {
-        "end": "2026-11-20T18:20:00Z",
-        "end_quote": "and 18:20 UTC",
-        "proposed_service": "UNKNOWN",
-        "service": "Unattributed",
-        "severity": "unavailable",
-        "start": "2026-11-20T18:00:00Z",
-        "start_quote": "Between 18:00"
-       }
-      ]
-     },
-     "start": "2026-11-20T18:00:00Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-23T11:41:54Z",
-       "2026-11-23T13:55:36Z"
-      ]
-     ],
-     "broad_min": "133.7",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-23T13:55:36Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "88feffc7eff190417ce563c9012f4250062d1f18430bc9abe1749daadefbeaaf",
-     "id": "01M843CVR1J1RD508Y1PTFYFSJ",
-     "impact": "none",
-     "link": "",
-     "name": "Some invoices are not marked as paid after successful payment",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "Some invoices with multiple failed payment attempts",
-      "cause": "unstated",
-      "cause_quote": "",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-23T11:41:54Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-23T22:58:49Z",
-       "2026-11-26T09:45:12Z"
-      ]
-     ],
-     "broad_min": "3526.3",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-26T09:45:12Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "b4ef567c981c85415b27988a65eeddde5bb489fac6b9402cf0e0ac65086aad99",
-     "id": "01M85A4AS1YN8A7ZZEFED974TR",
-     "impact": "minor",
-     "link": "",
-     "name": "API endpoint degradation observed Nov 13-16",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "some customers",
-      "cause": "vendor",
-      "cause_quote": "platform maintenance",
-      "vetoed": 2,
-      "windows": []
-     },
-     "start": "2026-11-23T22:58:49Z",
-     "strict": [],
-     "strict_min": "0.0"
-    },
-    {
-     "broad": [
-      [
-       "2026-11-26T16:23:20Z",
-       "2026-11-26T18:49:08Z"
-      ]
-     ],
-     "broad_min": "145.8",
-     "components": [
-      "Unattributed"
-     ],
-     "end": "2026-11-26T18:49:08Z",
-     "expired": false,
-     "has_timeline": false,
-     "hash": "423b78793076a8552a83b0586ca78fdbe8d7da3dba56f4ceb5355c798dbb662b",
-     "id": "01M8CAPAKR35CS7HFN1FZH01AY",
-     "impact": "none",
-     "link": "",
-     "name": "Delays and Errors in Project Creation, Upgrades and Management API",
-     "narrative": [],
-     "narrative_min": "0.0",
-     "own_deadline": null,
-     "reading": {
-      "audience": "subset",
-      "audience_quote": "when creating new projects",
-      "cause": "vendor",
-      "cause_quote": "delays in DNS record creation",
-      "vetoed": 0,
-      "windows": []
-     },
-     "start": "2026-11-26T16:23:20Z",
-     "strict": [],
-     "strict_min": "0.0"
-    }
-   ],
-   "investigation": {
-    "asks": [
-     "\"Project Lifecycle Issues in ap-northeast-1\": the vendor's words name no product we know. Ask Supabase which product it was.",
-     "\"‘Project not specified’ errors reported for users in ap-northeast-2\": the vendor's words name no product we know. Ask Supabase which product it was.",
-     "\"Some invoices are not marked as paid after successful payment\": the vendor's words name no product we know. Ask Supabase which product it was."
-    ],
-    "goals": [
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M85A4AS1YN8A7ZZEFED974TR"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M7KTJ9JF2ZX7934BENS430HX"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 4038,
-      "played_back": true,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 1,
-      "steps": [
-       {
-        "args": {
-         "incident": "01M7KTJ9JF2ZX7934BENS430HX",
-         "n": 0
-        },
-        "code": "OK",
-        "ok": true,
-        "result": "670 characters read",
-        "tool": "read_update",
-        "why": "I will read all updates for incident 01M7KTJ9JF2ZX7934BENS430HX to identify the affected product."
-       },
-       {
-        "args": {
-         "words": "Studio"
-        },
-        "code": "OK",
-        "ok": true,
-        "result": "1 sentences match",
-        "tool": "search_sla",
-        "why": "I will search the SLA for mentions of Studio to see if the product is covered."
-       },
-       {
-        "args": {
-         "words": "project"
-        },
-        "code": "OK",
-        "ok": true,
-        "result": "9 sentences match, the best 5 are shown",
-        "tool": "search_sla",
-        "why": "I will search the SLA for the term project to see how the service is defined."
-       },
-       {
-        "args": {
-         "words": "database"
-        },
-        "code": "OK",
-        "ok": true,
-        "result": "10 sentences match, the best 5 are shown",
-        "tool": "search_sla",
-        "why": "I will search the SLA for the term database to see if database services are covered."
-       }
-      ],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 980,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M75QY01FTMG52WQ9WPN3EYYV"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "settled": "The vendor's words for this incident name no product we know.",
-      "steps": [],
-      "stop": "SETTLED_BY_CODE",
-      "stop_text": "Plain code answered this. No model call was spent.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M7M28VB7RPQ89T93T9T1SBZ2"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "settled": "The vendor's words for this incident name no product we know.",
-      "steps": [],
-      "stop": "SETTLED_BY_CODE",
-      "stop_text": "Plain code answered this. No model call was spent.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M7NKK4DEZ9Q8WBV1XBGD92NN"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M78QJT3GQX4V7VV88MBTQ5X3"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M8CAPAKR35CS7HFN1FZH01AY"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M843CVR1J1RD508Y1PTFYFSJ"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "settled": "The vendor's words for this incident name no product we know.",
-      "steps": [],
-      "stop": "SETTLED_BY_CODE",
-      "stop_text": "Plain code answered this. No model call was spent.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M6XCPARB0V5QQ23RKW273S1F"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M78X5M8A8EY7FHDQC0EMKR59"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     },
-     {
-      "could_become": [
-       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
-       "REFUSED (NOT_COVERED_SERVICE)"
-      ],
-      "incidents": [
-       "01M783P2MAAXZ8TR7ZRJSTNJEZ"
-      ],
-      "kind": "PLACE_INCIDENT",
-      "ms": 0,
-      "played_back": false,
-      "question": "Supabase's feed lists no product for this incident. Which product do its own words say was affected, and which SLA sentence should a person read to decide whether that product is covered?",
-      "replies": 0,
-      "steps": [],
-      "stop": "MODEL_FAILED",
-      "stop_text": "The model could not be reached. The next run goes on from here.",
-      "tokens": 0,
-      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
-     }
-    ],
-    "notes": [],
-    "outside_grant": 0,
-    "refused": 0,
-    "windows": []
-   },
-   "measured_in": "minutes",
-   "numbers": {
-    "allowance_min": "43.2",
-    "broad_min": "5098.6",
-    "commitment_pct": "99.9",
-    "credit_pct": null,
-    "customer_min": null,
-    "defensible_min": "0.0",
-    "strict_min": "0.0",
-    "unwatched_min": null,
-    "upper_min": "5118.6",
-    "uptime_at_defensible_pct": "100.0000",
-    "uptime_at_upper_pct": "88.1512"
-   },
-   "outcome": "EVIDENCE_REQUEST",
-   "period": "2026-11",
-   "period_end": "2026-12-01T00:00:00Z",
-   "period_kind": "month",
-   "period_open": false,
-   "period_start": "2026-11-01T00:00:00Z",
-   "plan": {
-    "declared": "Enterprise",
-    "required": "Enterprise"
-   },
-   "quotes": [
-    {
-     "key": "commitment",
-     "on_archived_copy": false,
-     "on_live_page": true,
-     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
-    },
-    {
-     "key": "period",
-     "on_archived_copy": false,
-     "on_live_page": true,
-     "text": "If the Uptime Commitment is not met during any particular calendar month"
-    },
-    {
-     "key": "deadline",
-     "on_archived_copy": false,
-     "on_live_page": true,
-     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
-    },
-    {
-     "key": "evidence",
-     "on_archived_copy": false,
-     "on_live_page": true,
-     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
-    },
-    {
-     "key": "cause_exclusion",
-     "on_archived_copy": false,
-     "on_live_page": true,
-     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
-    }
-   ],
-   "reasons": [
-    {
-     "code": "COVERAGE_UNKNOWN",
-     "text": "We could not map this component to the SLA's scope; a person must confirm."
-    }
-   ],
-   "receipt": 647,
-   "sample": false,
-   "scope": "Unattributed",
-   "seconds": {
-    "allowance": 2592,
-    "broad": 305919,
-    "customer": null,
-    "period": 2592000,
-    "strict": 0,
-    "upper": 307119
-   },
-   "sla_text": {
-    "sha256": "4c5f1418809e97e5383043363a52b3ac6c6ef362dece8f5c4633fedc6eaf5806",
-    "source": "live",
-    "url": "https://supabase.com/sla"
-   },
-   "sla_url": "https://supabase.com/sla",
-   "unwatched_windows": [],
-   "vendor": "supabase",
-   "vendor_name": "Supabase"
-  },
-  {
-   "before_filing": [],
-   "claim_draft": "",
    "coverage_note": "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
    "coverage_start": "2026-10-30T17:50:54Z",
    "covered": true,
@@ -4018,7 +3244,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "524a0b2e12c99c0151e846f49ec71e8a0887174e81e508c6a9b83c86fbe41539",
+    "sha256": "52d877086209d5cda70ced3ff919b6b157c133105c07649bc4ef39fec8fde9ce",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4419,7 +3645,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "524a0b2e12c99c0151e846f49ec71e8a0887174e81e508c6a9b83c86fbe41539",
+    "sha256": "52d877086209d5cda70ced3ff919b6b157c133105c07649bc4ef39fec8fde9ce",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4751,7 +3977,7 @@
     "upper": 26229
    },
    "sla_text": {
-    "sha256": "524a0b2e12c99c0151e846f49ec71e8a0887174e81e508c6a9b83c86fbe41539",
+    "sha256": "52d877086209d5cda70ced3ff919b6b157c133105c07649bc4ef39fec8fde9ce",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4770,7 +3996,7 @@
    "deadline": "2027-01-31T00:00:00Z",
    "eligible_at": null,
    "evidence_help": {
-    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z \\\n    2026-12-30T20:00:28Z..2026-12-30T23:46:23Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
+    "command": "# Put every repository of yours that runs Actions in the first line.\nfor repo in OWNER/REPO; do\n  count() { gh api -X GET \"repos/$repo/actions/runs\" -f created=\"$1\" -f per_page=1 --jq .total_count; }\n  echo \"total,$repo,2026-10-01T00:00:00Z..2026-12-31T23:59:59Z,$(count 2026-10-01T00:00:00Z..2026-12-31T23:59:59Z)\"\n  for window in \\\n    2026-10-30T17:45:54Z..2026-10-30T18:32:39Z \\\n    2026-11-04T09:45:47Z..2026-11-04T11:43:52Z \\\n    2026-11-04T16:00:31Z..2026-11-04T16:48:03Z \\\n    2026-11-04T17:35:33Z..2026-11-04T18:07:51Z \\\n    2026-11-05T16:45:11Z..2026-11-05T17:04:46Z \\\n    2026-11-05T23:31:06Z..2026-11-06T00:06:11Z \\\n    2026-11-09T09:55:35Z..2026-11-09T11:06:35Z \\\n    2026-11-09T18:07:37Z..2026-11-09T18:43:24Z \\\n    2026-11-10T16:21:37Z..2026-11-10T17:28:17Z \\\n    2026-11-11T20:43:25Z..2026-11-11T21:07:24Z \\\n    2026-11-16T15:28:14Z..2026-11-16T16:07:32Z \\\n    2026-11-25T15:50:19Z..2026-11-25T16:36:44Z \\\n    2026-11-29T03:17:08Z..2026-11-29T03:42:13Z \\\n    2026-12-02T16:21:01Z..2026-12-02T19:12:37Z \\\n    2026-12-04T00:55:28Z..2026-12-04T01:31:01Z \\\n    2026-12-07T19:24:21Z..2026-12-07T19:56:00Z \\\n    2026-12-10T17:18:41Z..2026-12-10T17:28:16Z \\\n    2026-12-30T12:08:09Z..2026-12-30T16:09:31Z \\\n    2026-12-30T20:00:28Z..2026-12-31T00:17:40Z\n  do\n    echo \"window,$repo,$window,$(count \"$window\")\"\n    gh api --paginate -X GET \"repos/$repo/actions/runs\" -f created=\"$window\" -f per_page=100 \\\n      --jq '.workflow_runs[] | [.id, .event, .created_at, (.conclusion // \"none\"), .path] | @tsv' |\n    while IFS=\"$(printf '\\t')\" read -r id event created conclusion file; do\n      times=$(gh api --paginate \"repos/$repo/actions/runs/$id/jobs?filter=all&per_page=100\" \\\n        --jq '.jobs[].steps[]?.started_at // empty' < /dev/null) || times=unread\n      first=$(printf '%s\\n' \"$times\" | sort | head -n 1)\n      echo \"run,$repo,$id,$event,$created,$first,$conclusion,$file\"\n    done\n  done\ndone > actions-runs.csv",
     "paste_format": "run,OWNER/REPO,1234567890,push,2026-12-10T10:00:00Z,2026-12-10T10:07:30Z,success,.github/workflows/ci.yml",
     "steps": [
      "Sign in to GitHub's command line tool with an account that can read your repositories: gh auth login.",
@@ -5495,17 +4721,17 @@
      "broad": [
       [
        "2026-12-30T20:05:28Z",
-       "2026-12-30T23:46:23Z"
+       "2026-12-31T00:17:40Z"
       ]
      ],
-     "broad_min": "220.9",
+     "broad_min": "252.2",
      "components": [
       "Actions"
      ],
      "end": null,
      "expired": false,
      "has_timeline": true,
-     "hash": "84baa5e4405dc943123dc79d1a43cf55424ae693c6f98cd9a99a751176a3c5ff",
+     "hash": "9f14181b909e91c7c93d6aa6c4678db1784c47462541c0ea729080d7947688ba",
      "id": "7tc25rmr251l",
      "impact": "minor",
      "link": "https://stspg.io/8nth7qgx66br",
@@ -5523,14 +4749,14 @@
    "measured_in": "executions",
    "numbers": {
     "allowance_min": null,
-    "broad_min": "1228.2",
+    "broad_min": "1259.5",
     "commitment_pct": "99.9",
     "credit_pct": null,
     "customer_min": null,
     "defensible_min": "0.0",
     "strict_min": "216.4",
     "unwatched_min": null,
-    "upper_min": "1496.0",
+    "upper_min": "1527.3",
     "uptime_at_defensible_pct": null,
     "uptime_at_upper_pct": null
    },
@@ -5586,19 +4812,19 @@
      "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 889,
+   "receipt": 904,
    "sample": false,
    "scope": "Actions",
    "seconds": {
     "allowance": null,
-    "broad": 73694,
+    "broad": 75571,
     "customer": null,
     "period": 7948800,
     "strict": 12984,
-    "upper": 89764
+    "upper": 91641
    },
    "sla_text": {
-    "sha256": "524a0b2e12c99c0151e846f49ec71e8a0887174e81e508c6a9b83c86fbe41539",
+    "sha256": "52d877086209d5cda70ced3ff919b6b157c133105c07649bc4ef39fec8fde9ce",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5733,7 +4959,7 @@
     "upper": 7811
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6010,7 +5236,7 @@
     "upper": 11361
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6172,7 +5398,7 @@
     "upper": 12874
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6180,6 +5406,540 @@
    "unwatched_windows": [],
    "vendor": "vercel",
    "vendor_name": "Vercel"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "Our copy of Supabase's status feed starts at 2026-11-08T10:53:59Z. This period began at 2026-11-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
+   "coverage_start": "2026-11-08T10:53:59Z",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2026-12-31T00:00:00Z",
+   "eligible_at": "2026-11-08T11:37:11Z",
+   "evidence_help": null,
+   "evidence_request": [],
+   "first_receipt": 227,
+   "headline": "The window to ask Supabase for this credit has closed.",
+   "history_complete": false,
+   "id": "supabase/unattributed/2026-11",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2026-11-08T10:53:59Z",
+       "2026-11-08T12:35:48Z"
+      ]
+     ],
+     "broad_min": "101.8",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-08T12:35:48Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "01ce40731dd95d4a446235bd9ef89949a7c3a6587f7df3f2e223346b88da011c",
+     "id": "01M6XCPARB0V5QQ23RKW273S1F",
+     "impact": "none",
+     "link": "",
+     "name": "Interruption in connections to Supavisor in eu-west-2",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for some users",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-08T10:53:59Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-11T16:44:20Z",
+       "2026-11-11T21:32:28Z"
+      ]
+     ],
+     "broad_min": "288.1",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-11T21:32:28Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "8d6e44d833e1c640e59053467eb37be697617e07692c7455f1aa74db1c041ae3",
+     "id": "01M75QY01FTMG52WQ9WPN3EYYV",
+     "impact": "minor",
+     "link": "",
+     "name": "Project Lifecycle Issues in ap-northeast-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "third_party",
+      "cause_quote": "along with our upstream provider.",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-11T16:44:20Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-12T14:48:12Z",
+       "2026-11-12T14:56:11Z"
+      ]
+     ],
+     "broad_min": "7.9",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-12T14:56:11Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "9c59d41ea56efdfb52886be8bdf11e28d3ca1ae8b27e9a1216ed6f7f8deda78d",
+     "id": "01M783P2MAAXZ8TR7ZRJSTNJEZ",
+     "impact": "minor",
+     "link": "",
+     "name": "Storage request degradation in eu-west-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-12T14:48:12Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-12T20:35:57Z",
+       "2026-11-12T23:40:00Z"
+      ]
+     ],
+     "broad_min": "184.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-12T23:40:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "3b0c19018d7ca8a126b7f2956df3871237eeeabe5cf334a4262f184b6b6d20f6",
+     "id": "01M78QJT3GQX4V7VV88MBTQ5X3",
+     "impact": "minor",
+     "link": "",
+     "name": "Database Connection Errors",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Only a subset of projects are affected.",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-12T20:35:57Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-12T22:13:36Z",
+       "2026-11-12T23:31:07Z"
+      ]
+     ],
+     "broad_min": "77.5",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-12T23:31:07Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "ef2ca4f96ac382f04057099001e2cd9677e2bac15abb23c5d680f8ceb7246159",
+     "id": "01M78X5M8A8EY7FHDQC0EMKR59",
+     "impact": "minor",
+     "link": "",
+     "name": "Elevated Error rates for All Supabase project APIs",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-12T22:13:36Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-17T03:59:44Z",
+       "2026-11-17T12:43:31Z"
+      ]
+     ],
+     "broad_min": "523.7",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-17T12:43:31Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "63e6e05774807f5164f68ba40b201bc92b253e29a9fd22a7c4d626979cb76f99",
+     "id": "01M7KTJ9JF2ZX7934BENS430HX",
+     "impact": "none",
+     "link": "",
+     "name": "Projects in sa-east-1 experiencing delayed event ingestion",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "a subset of projects",
+      "cause": "vendor",
+      "cause_quote": "EC2 scheduled events are timing out",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-17T03:59:44Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-17T06:14:23Z",
+       "2026-11-17T09:26:02Z"
+      ]
+     ],
+     "broad_min": "191.6",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-17T09:26:02Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "133de1e7b7c5529f1d6b2a10c16526c3c8f8fff1c1b009be56f12e7e8614383f",
+     "id": "01M7M28VB7RPQ89T93T9T1SBZ2",
+     "impact": "minor",
+     "link": "",
+     "name": "‘Project not specified’ errors reported for users in ap-northeast-2",
+     "narrative": [
+      [
+       "2026-11-17T04:56:00Z",
+       "2026-11-17T06:20:00Z"
+      ]
+     ],
+     "narrative_min": "84.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "users in ap-northeast-2",
+      "cause": "third_party",
+      "cause_quote": "our upstream network partner",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-17T06:20:00Z",
+        "end_quote": "06:20 UTC projects in ap-northeast-2 encountered 4xx/5xx http errors",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "unavailable",
+        "start": "2026-11-17T04:56:00Z",
+        "start_quote": "Between 04:56 UTC"
+       }
+      ]
+     },
+     "start": "2026-11-17T06:14:23Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-17T20:36:21Z",
+       "2026-11-17T23:43:21Z"
+      ]
+     ],
+     "broad_min": "187.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-17T23:43:21Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "3381e24d2f0a5ec2c7b39da270dcea9ffdb4e68f17e254ad4ebb21a326604585",
+     "id": "01M7NKK4DEZ9Q8WBV1XBGD92NN",
+     "impact": "minor",
+     "link": "",
+     "name": "Edge Function Issues in ap-northeast-1",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "all",
+      "audience_quote": "",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-17T20:36:21Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [],
+     "broad_min": "0.0",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-20T18:00:00Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "33ff8c36e15ebc2a1b06bc07df4b3c9379d562a71f14068a812c4edb01d84d5c",
+     "id": "01M7XA6SG5X8V4AH2PW2SKZ9VB",
+     "impact": "minor",
+     "link": "",
+     "name": "Gateway availability disruption ",
+     "narrative": [
+      [
+       "2026-11-20T18:00:00Z",
+       "2026-11-20T18:20:00Z"
+      ]
+     ],
+     "narrative_min": "20.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "for some customers",
+      "cause": "third_party",
+      "cause_quote": "an upstream provider experienced an issue",
+      "vetoed": 0,
+      "windows": [
+       {
+        "end": "2026-11-20T18:20:00Z",
+        "end_quote": "and 18:20 UTC",
+        "proposed_service": "UNKNOWN",
+        "service": "Unattributed",
+        "severity": "unavailable",
+        "start": "2026-11-20T18:00:00Z",
+        "start_quote": "Between 18:00"
+       }
+      ]
+     },
+     "start": "2026-11-20T18:00:00Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-23T11:41:54Z",
+       "2026-11-23T13:55:36Z"
+      ]
+     ],
+     "broad_min": "133.7",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-23T13:55:36Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "88feffc7eff190417ce563c9012f4250062d1f18430bc9abe1749daadefbeaaf",
+     "id": "01M843CVR1J1RD508Y1PTFYFSJ",
+     "impact": "none",
+     "link": "",
+     "name": "Some invoices are not marked as paid after successful payment",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Some invoices with multiple failed payment attempts",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-23T11:41:54Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-23T22:58:49Z",
+       "2026-11-26T09:45:12Z"
+      ]
+     ],
+     "broad_min": "3526.3",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-26T09:45:12Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "b4ef567c981c85415b27988a65eeddde5bb489fac6b9402cf0e0ac65086aad99",
+     "id": "01M85A4AS1YN8A7ZZEFED974TR",
+     "impact": "minor",
+     "link": "",
+     "name": "API endpoint degradation observed Nov 13-16",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "some customers",
+      "cause": "vendor",
+      "cause_quote": "platform maintenance",
+      "vetoed": 2,
+      "windows": []
+     },
+     "start": "2026-11-23T22:58:49Z",
+     "strict": [],
+     "strict_min": "0.0"
+    },
+    {
+     "broad": [
+      [
+       "2026-11-26T16:23:20Z",
+       "2026-11-26T18:49:08Z"
+      ]
+     ],
+     "broad_min": "145.8",
+     "components": [
+      "Unattributed"
+     ],
+     "end": "2026-11-26T18:49:08Z",
+     "expired": false,
+     "has_timeline": false,
+     "hash": "423b78793076a8552a83b0586ca78fdbe8d7da3dba56f4ceb5355c798dbb662b",
+     "id": "01M8CAPAKR35CS7HFN1FZH01AY",
+     "impact": "none",
+     "link": "",
+     "name": "Delays and Errors in Project Creation, Upgrades and Management API",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": null,
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "when creating new projects",
+      "cause": "vendor",
+      "cause_quote": "delays in DNS record creation",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2026-11-26T16:23:20Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": null,
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "43.2",
+    "broad_min": "5098.6",
+    "commitment_pct": "99.9",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "5118.6",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "88.1512"
+   },
+   "outcome": "REFUSED",
+   "period": "2026-11",
+   "period_end": "2026-12-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": false,
+   "period_start": "2026-11-01T00:00:00Z",
+   "plan": {
+    "declared": "Enterprise",
+    "required": "Enterprise"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "at least ninety-nine and nine tenths percent (99.9%) of the total time in each calendar month"
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "If the Uptime Commitment is not met during any particular calendar month"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "within thirty (30) days of the end of the month in which the Uptime Commitment was not met"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "supporting logs or monitoring data showing failed requests or clear unavailability"
+    },
+    {
+     "key": "cause_exclusion",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Issues attributable to external vendors or cloud providers, including AWS, Cloudflare, GCP, Azure, GitHub, or other similar providers"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "DEADLINE_PASSED",
+     "text": "The window to request this credit has closed."
+    }
+   ],
+   "receipt": 905,
+   "sample": false,
+   "scope": "Unattributed",
+   "seconds": {
+    "allowance": 2592,
+    "broad": 305919,
+    "customer": null,
+    "period": 2592000,
+    "strict": 0,
+    "upper": 307119
+   },
+   "sla_text": {
+    "sha256": "4c5f1418809e97e5383043363a52b3ac6c6ef362dece8f5c4633fedc6eaf5806",
+    "source": "live",
+    "url": "https://supabase.com/sla"
+   },
+   "sla_url": "https://supabase.com/sla",
+   "unwatched_windows": [],
+   "vendor": "supabase",
+   "vendor_name": "Supabase"
   },
   {
    "before_filing": [],
@@ -6603,7 +6363,7 @@
     "upper": 4870
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6731,7 +6491,7 @@
     "upper": 950
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6923,7 +6683,7 @@
     "upper": 32339
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7138,7 +6898,7 @@
     "upper": 10919
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7266,7 +7026,7 @@
     "upper": 24898
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7394,7 +7154,7 @@
     "upper": 2847
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7639,7 +7399,7 @@
     "upper": 38967
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7794,7 +7554,7 @@
     "upper": 8307
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7922,7 +7682,7 @@
     "upper": 2701
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8079,7 +7839,7 @@
     "upper": 4893
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8412,7 +8172,7 @@
     "upper": 33264
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8540,7 +8300,7 @@
     "upper": 21502
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8679,7 +8439,7 @@
     "upper": 6892
    },
    "sla_text": {
-    "sha256": "323bcec103aabbb4e6daaa992acda3c88c18b099cd614467881fd2fe71eeedb8",
+    "sha256": "11681e18cbb380360006f5a492fa4bcdc299ef9aab27980e27a474bdd2b6409a",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8689,6 +8449,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-30T23:46:23Z",
- "run": "20261230T234623Z"
+ "generated_at": "2026-12-31T00:17:40Z",
+ "run": "20261231T001740Z"
 }

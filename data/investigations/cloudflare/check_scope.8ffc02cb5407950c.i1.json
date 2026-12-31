@@ -61,6 +61,27 @@
    "prompt_sha256": "042d7627dd446b06fddc22f302e44c7bdcbd34ec9292ba13af0454c0a2ca47fc",
    "tokens_in": 951,
    "tokens_out": 139
+  },
+  {
+   "answer": {
+    "actions": [
+     {
+      "tool": "search_sla",
+      "why": "Search for service to find product definitions or scope in the SLA.",
+      "words": "Service"
+     },
+     {
+      "tool": "search_sla",
+      "why": "Search for enterprise or plan to see if R2 is covered under specific tiers.",
+      "words": "Enterprise"
+     }
+    ]
+   },
+   "model": "gemini-3.5-flash-lite",
+   "ms": 4176,
+   "prompt_sha256": "db5db39a5f01dd7aa51f9af54941b72bb3e029a9f7279f58c2406c2d5415a030",
+   "tokens_in": 1202,
+   "tokens_out": 102
   }
  ]
 }
