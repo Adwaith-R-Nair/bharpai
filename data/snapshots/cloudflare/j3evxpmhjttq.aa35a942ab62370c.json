@@ -1,0 +1,32 @@
+{
+ "components": [
+  "R2"
+ ],
+ "created_at": "2027-01-01T17:12:57Z",
+ "id": "j3evxpmhjttq",
+ "impact": "minor",
+ "name": "Elevated R2 Latency",
+ "resolved_at": null,
+ "shortlink": "https://www.cloudflarestatus.com/incidents/j3evxpmhjttq",
+ "updates": [
+  {
+   "at": "2027-01-01T17:12:57Z",
+   "body": "Cloudflare is investigating elevated latency and degraded performance affecting R2 requests routed from Western Europe to North American buckets. Customers accessing North American R2 buckets from Europe may experience increased request latency or intermittent timeouts. We are working to mitigate this issue and will provide more updates shortly.",
+   "changes": [
+    {
+     "name": "R2",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "investigating"
+  },
+  {
+   "at": "2027-01-01T20:01:24Z",
+   "body": "Cloudflare has observed improved R2 request latency on several routes from Western Europe to North America and Asia-Pacific. Some R2 requests between Western Europe and North America or Singapore continue to experience elevated latency. We are working to mitigate the remaining impact and will provide another update as more information becomes available.",
+   "changes": [],
+   "status": "investigating"
+  }
+ ],
+ "vendor": "cloudflare"
+}

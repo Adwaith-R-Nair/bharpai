@@ -5,41 +5,26 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 20
  },
- "generated_at": "2027-01-01T19:44:14Z",
+ "generated_at": "2027-01-01T20:14:51Z",
  "ledger": {
-  "head": "3be4ef543b3efc85e9381f135511d9fff09e1c4591783b2175587e7e43bdee38",
+  "head": "745803c40114c0079b5181f84c6bdd2bdf0d190a3a88ef3b99e3500526fd1d0a",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 1883
+  "receipts": 1896
  },
  "model": {
-  "calls": 0,
+  "calls": 1,
   "enabled": true,
   "failures": 0,
   "last_error": "",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
-  "readings_total": 82,
+  "readings_total": 83,
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20270101T194414Z",
+ "run": "20270101T201451Z",
  "runs": [
-  {
-   "cases": 31,
-   "decisions": 1,
-   "duration_ms": 49130,
-   "investigator_calls": 12,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 13,
-   "run": "20261231T084512Z",
-   "seq": 1132,
-   "snapshots": 0,
-   "trigger": "timer",
-   "ts": "2026-12-31T08:45:12Z",
-   "vetoes": 0
-  },
   {
    "cases": 31,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2027-01-01T19:44:14Z",
    "vetoes": 0
+  },
+  {
+   "cases": 32,
+   "decisions": 1,
+   "duration_ms": 4224,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 1,
+   "receipts": 13,
+   "run": "20270101T201451Z",
+   "seq": 1896,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2027-01-01T20:14:51Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 131,
+ "runs_total": 132,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1129,7 +1129,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "022bbb712f0286be793f52187ea6c2c15725ed08623a7059d52df4e71670b0b1",
+    "page_sha256": "4e36d555038aac57595053587d3997f8ac94ec7db3327022386aa834f531cdac",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "1f153ee46c6ee1c82d89f092e749ec6d1180be969ced80aa09e76dbd6398d625",
+    "page_sha256": "ec6f1d8f0d2c21817615a2912d45d2cd89180d9e2c438247a0799a78ac93e50c",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",

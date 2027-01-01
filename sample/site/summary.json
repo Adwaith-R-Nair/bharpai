@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 1,
   "REFUSED": 10
  },
- "generated_at": "2027-01-01T19:44:17Z",
+ "generated_at": "2027-01-01T20:14:56Z",
  "ledger": {
-  "head": "812c2548dd4b6180d23ed994b7ce94356bedff42f0030732e48cbb721effb843",
+  "head": "4ffbace4e490896b439f588d3d9d9fa18898b402e1ea854d546be815d9f695b8",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 920
+  "receipts": 927
  },
  "model": {
   "calls": 0,
@@ -19,27 +19,12 @@
   "last_error": "",
   "name": "gemini-3.5-flash-lite",
   "readings_first_format": 52,
-  "readings_total": 82,
+  "readings_total": 83,
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20270101T194417Z",
+ "run": "20270101T201456Z",
  "runs": [
-  {
-   "cases": 12,
-   "decisions": 0,
-   "duration_ms": 765,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 6,
-   "run": "20261231T084602Z",
-   "seq": 489,
-   "snapshots": 0,
-   "trigger": "timer",
-   "ts": "2026-12-31T08:46:02Z",
-   "vetoes": 0
-  },
   {
    "cases": 12,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2027-01-01T19:44:17Z",
    "vetoes": 0
+  },
+  {
+   "cases": 12,
+   "decisions": 0,
+   "duration_ms": 1065,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 7,
+   "run": "20270101T201456Z",
+   "seq": 927,
+   "snapshots": 1,
+   "trigger": "timer",
+   "ts": "2027-01-01T20:14:56Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 126,
+ "runs_total": 127,
  "tenant": {
   "name": "Sample buyer",
   "note": "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live.",
@@ -1129,7 +1129,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "022bbb712f0286be793f52187ea6c2c15725ed08623a7059d52df4e71670b0b1",
+    "page_sha256": "4e36d555038aac57595053587d3997f8ac94ec7db3327022386aa834f531cdac",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
