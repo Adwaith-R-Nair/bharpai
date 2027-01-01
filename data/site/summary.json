@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 11,
   "REFUSED": 20
  },
- "generated_at": "2026-12-31T23:56:03Z",
+ "generated_at": "2027-01-01T00:26:44Z",
  "ledger": {
-  "head": "79e078b5f66c5245e065a1dd7e112264969e77d6f2e45dd53918298ecbd5f52b",
+  "head": "1de3b2be2e9c02a26059d93516a6a74b9b1b2fb95ffcd0930450d2e1f3e55aba",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 1472
+  "receipts": 1495
  },
  "model": {
   "calls": 0,
@@ -23,23 +23,8 @@
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20261231T235603Z",
+ "run": "20270101T002644Z",
  "runs": [
-  {
-   "cases": 27,
-   "decisions": 2,
-   "duration_ms": 1687,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 13,
-   "run": "20261230T143355Z",
-   "seq": 451,
-   "snapshots": 1,
-   "trigger": "timer",
-   "ts": "2026-12-30T14:33:55Z",
-   "vetoes": 0
-  },
   {
    "cases": 27,
    "decisions": 1,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T23:56:03Z",
    "vetoes": 0
+  },
+  {
+   "cases": 31,
+   "decisions": 13,
+   "duration_ms": 2762,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 23,
+   "run": "20270101T002644Z",
+   "seq": 1495,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2027-01-01T00:26:44Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 92,
+ "runs_total": 93,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1129,7 +1129,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "page_sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -1161,7 +1161,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "page_sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "reason": "OK",
     "source": "live",
     "text_url": "https://www.cloudflare.com/business-sla/",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "152faf240760bcd9d16ac850e8e3369aa07ad3cc5a9c798c7a45978be37f2393",
+    "page_sha256": "26459188aeb74b09952eddf06e30a7714acf0864c4d422437ecdb170d1839496",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",

@@ -5,8 +5,7 @@
     "Check the listed windows against your own records. The agent has not seen your contract.",
     "The agent read the vendor's write-ups for these incidents and found no stated outside cause and no free-plan-only audience. Read them yourself as well.",
     "The SLA excludes some causes: \"excluding any outages caused by the failure of any third-party vendor\".",
-    "Some of these minutes fall after Vercel posted that a fix was in place and it was monitoring. Its status flags still showed a problem then, but expect those minutes to be questioned.",
-    "The period is still open. If more downtime is flagged the numbers will change."
+    "Some of these minutes fall after Vercel posted that a fix was in place and it was monitoring. Its status flags still showed a problem then, but expect those minutes to be questioned."
    ],
    "claim_draft": "SAMPLE: the customer log behind this draft is made-up test data.\nDRAFT. Nothing has been sent. A person must review and send this.\n\nTo: Vercel support\nSubject: Service credit request, Content serving, 2026-12\n\nWe are a customer on the Enterprise plan (Sample buyer). Under your SLA (https://vercel.com/legal/sla) you commit to 99.99% availability per month.\nFor 2026-12 our records show 25.0 minutes of unavailability for Content serving, inside windows your own status page reports. The allowance at 99.99% is 4.4 minutes.\nThat is an availability of 99.9439%.\nYour published table gives a credit of 10% for that level.\n\nWindows (UTC), each inside an incident on your status page:\n  2026-12-20T20:25:00Z to 2026-12-20T20:50:00Z\n\nStatus page incidents relied on:\n  Elevated CDN request and function errors (https://stspg.io/hpyv3rdptmv5)\n\nOur log files for these windows are attached.",
    "coverage_note": "",
@@ -143,7 +142,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -191,13 +190,9 @@
     {
      "code": "CUSTOMER_EVIDENCE_CONFIRMS",
      "text": "Your logs show failures inside windows the vendor admits, beyond the allowance."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 290,
+   "receipt": 687,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -209,7 +204,7 @@
     "upper": 18551
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -242,7 +237,6 @@
     "  2026-12-30T08:49:56Z to 2026-12-30T14:07:14Z",
     "You need more than 0.0 minutes of failures inside flagged windows for a claim to stand. So far your logs show 0.0.",
     "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 117,
@@ -614,7 +608,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Business",
@@ -662,13 +656,9 @@
     {
      "code": "LOG_GAP",
      "text": "Your logs do not cover every window the vendor flagged or wrote about. The time they missed could still pass the allowance."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 301,
+   "receipt": 689,
    "sample": true,
    "scope": "Content serving",
    "seconds": {
@@ -680,7 +670,7 @@
     "upper": 245807
    },
    "sla_text": {
-    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "source": "live",
     "url": "https://www.cloudflare.com/business-sla/"
    },
@@ -758,7 +748,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -808,7 +798,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 291,
+   "receipt": 688,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -820,7 +810,7 @@
     "upper": 7811
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -982,7 +972,7 @@
     "upper": 12874
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1110,7 +1100,7 @@
     "upper": 950
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1307,7 +1297,7 @@
     "upper": 32339
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1522,7 +1512,7 @@
     "upper": 10919
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1650,7 +1640,7 @@
     "upper": 2847
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -1900,7 +1890,7 @@
     "upper": 38967
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2057,7 +2047,7 @@
     "upper": 4893
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2399,7 +2389,7 @@
     "upper": 33264
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2538,7 +2528,7 @@
     "upper": 6892
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -2548,6 +2538,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T23:56:06Z",
- "run": "20261231T235606Z"
+ "generated_at": "2027-01-01T00:26:47Z",
+ "run": "20270101T002647Z"
 }

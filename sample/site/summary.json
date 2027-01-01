@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 1,
   "REFUSED": 10
  },
- "generated_at": "2026-12-31T23:56:06Z",
+ "generated_at": "2027-01-01T00:26:47Z",
  "ledger": {
-  "head": "8ca463b5bfb5f336ad532363e80133a7c70ee3768161e9e6711532d8493a2117",
+  "head": "100fdc15be367c2189f5b54babd0da8f99636f3f897882223c30d3a18469a653",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 681
+  "receipts": 690
  },
  "model": {
   "calls": 0,
@@ -23,23 +23,8 @@
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20261231T235606Z",
+ "run": "20270101T002647Z",
  "runs": [
-  {
-   "cases": 12,
-   "decisions": 1,
-   "duration_ms": 469,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 8,
-   "run": "20261230T143357Z",
-   "seq": 230,
-   "snapshots": 1,
-   "trigger": "timer",
-   "ts": "2026-12-30T14:33:57Z",
-   "vetoes": 0
-  },
   {
    "cases": 12,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2026-12-31T23:56:06Z",
    "vetoes": 0
+  },
+  {
+   "cases": 12,
+   "decisions": 3,
+   "duration_ms": 1022,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 9,
+   "run": "20270101T002647Z",
+   "seq": 690,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2027-01-01T00:26:47Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 87,
+ "runs_total": 88,
  "tenant": {
   "name": "Sample buyer",
   "note": "A made-up buyer. Its probe logs were written by a script to show the evidence path and are not measurements. Vendor data is real and read live.",
@@ -1129,7 +1129,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "page_sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -1161,7 +1161,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "page_sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "reason": "OK",
     "source": "live",
     "text_url": "https://www.cloudflare.com/business-sla/",

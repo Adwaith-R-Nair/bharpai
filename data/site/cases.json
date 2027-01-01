@@ -26,7 +26,6 @@
     "You need more than 4.4 minutes of failures inside flagged windows for a claim to stand.",
     "Bring logs for these windows (UTC) too. Vercel wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-12-29T12:27:00Z to 2026-12-29T14:26:00Z",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Vercel: 2027-01-19T20:23:39Z."
    ],
    "first_receipt": 158,
@@ -150,7 +149,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -192,13 +191,9 @@
     {
      "code": "CUSTOMER_LOGS_REQUIRED",
      "text": "The SLA says you must supply your own log files."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 619,
+   "receipt": 1482,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -210,7 +205,7 @@
     "upper": 18551
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -232,7 +227,6 @@
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether Workers is inside the SLA.",
     "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-09T21:13:19Z."
    ],
    "first_receipt": 175,
@@ -487,7 +481,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Business",
@@ -535,13 +529,9 @@
     {
      "code": "COVERAGE_UNKNOWN",
      "text": "We could not map this component to the SLA's scope; a person must confirm."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 636,
+   "receipt": 1484,
    "sample": false,
    "scope": "Workers",
    "seconds": {
@@ -553,7 +543,7 @@
     "upper": 3013
    },
    "sla_text": {
-    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "source": "live",
     "url": "https://www.cloudflare.com/business-sla/"
    },
@@ -575,7 +565,6 @@
    "evidence_request": [
     "Ask Cloudflare which product these incidents hit, and whether it is inside the SLA. The status page names none.",
     "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-16T16:20:39Z."
    ],
    "first_receipt": 225,
@@ -1230,7 +1219,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Business",
@@ -1278,13 +1267,9 @@
     {
      "code": "COVERAGE_UNKNOWN",
      "text": "We could not map this component to the SLA's scope; a person must confirm."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 637,
+   "receipt": 1485,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -1296,7 +1281,7 @@
     "upper": 79301
    },
    "sla_text": {
-    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "source": "live",
     "url": "https://www.cloudflare.com/business-sla/"
    },
@@ -1318,7 +1303,6 @@
    "evidence_request": [
     "Confirm with Cloudflare, or from your order form, whether R2 is inside the SLA.",
     "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-05T15:58:01Z."
    ],
    "first_receipt": 176,
@@ -1794,7 +1778,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Business",
@@ -1842,13 +1826,9 @@
     {
      "code": "COVERAGE_UNKNOWN",
      "text": "We could not map this component to the SLA's scope; a person must confirm."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 638,
+   "receipt": 1486,
    "sample": false,
    "scope": "R2",
    "seconds": {
@@ -1860,7 +1840,7 @@
     "upper": 66554
    },
    "sla_text": {
-    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "source": "live",
     "url": "https://www.cloudflare.com/business-sla/"
    },
@@ -1901,7 +1881,6 @@
     "Bring logs for these windows (UTC) too. Cloudflare wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-12-10T14:13:00Z to 2026-12-10T14:57:27Z",
     "Our copy of Cloudflare's status feed starts at 2026-12-05T14:08:13Z. This period began at 2026-12-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Cloudflare: 2027-01-07T16:12:55Z."
    ],
    "first_receipt": 177,
@@ -2273,7 +2252,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Business",
@@ -2321,13 +2300,9 @@
     {
      "code": "CUSTOMER_LOGS_REQUIRED",
      "text": "The SLA says you must supply your own log files."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 639,
+   "receipt": 1487,
    "sample": false,
    "scope": "Content serving",
    "seconds": {
@@ -2339,7 +2314,7 @@
     "upper": 245807
    },
    "sla_text": {
-    "sha256": "3b9849cfe6903e4b163a2f5a73b85088ac83c087a0160d66911da0c58cf2599d",
+    "sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
     "source": "live",
     "url": "https://www.cloudflare.com/business-sla/"
    },
@@ -2360,7 +2335,6 @@
    "evidence_help": null,
    "evidence_request": [
     "Ask Supabase which product these incidents hit, and whether it is inside the SLA. The status page names none.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Supabase: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 226,
@@ -3713,7 +3687,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -3755,13 +3729,9 @@
     {
      "code": "COVERAGE_UNKNOWN",
      "text": "We could not map this component to the SLA's scope; a person must confirm."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 1371,
+   "receipt": 1492,
    "sample": false,
    "scope": "Unattributed",
    "seconds": {
@@ -3795,7 +3765,6 @@
    "evidence_request": [
     "Bring logs for these windows (UTC) if you have them. Supabase wrote about them and did not flag them, so failures there count only if a person decides to rely on its words:",
     "  2026-12-22T04:35:00Z to 2026-12-22T05:35:00Z",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify Supabase: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 537,
@@ -3867,7 +3836,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -3909,13 +3878,9 @@
     {
      "code": "CUSTOMER_LOGS_REQUIRED",
      "text": "The SLA says you must supply your own log files."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 645,
+   "receipt": 1493,
    "sample": false,
    "scope": "Postgres",
    "seconds": {
@@ -3973,7 +3938,6 @@
     "  2026-11-16T09:30:00Z to 2026-11-16T11:59:41Z",
     "  2026-11-25T15:43:00Z to 2026-11-25T15:56:50Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 178,
@@ -4358,7 +4322,7 @@
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-10-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise Cloud",
@@ -4406,13 +4370,9 @@
     {
      "code": "BREACH_ONLY_AT_UPPER_BOUND",
      "text": "The allowance is passed only if degraded minutes count; your logs decide."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 827,
+   "receipt": 1488,
    "sample": false,
    "scope": "Pull Requests",
    "seconds": {
@@ -4424,7 +4384,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "152faf240760bcd9d16ac850e8e3369aa07ad3cc5a9c798c7a45978be37f2393",
+    "sha256": "26459188aeb74b09952eddf06e30a7714acf0864c4d422437ecdb170d1839496",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4468,7 +4428,6 @@
     "  2026-11-25T15:43:00Z to 2026-11-25T15:58:08Z",
     "  2026-11-25T16:32:46Z to 2026-11-25T16:36:00Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 179,
@@ -4759,7 +4718,7 @@
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-10-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise Cloud",
@@ -4807,13 +4766,9 @@
     {
      "code": "BREACH_ONLY_AT_UPPER_BOUND",
      "text": "The allowance is passed only if degraded minutes count; your logs decide."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 1178,
+   "receipt": 1489,
    "sample": false,
    "scope": "Issues",
    "seconds": {
@@ -4825,7 +4780,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "152faf240760bcd9d16ac850e8e3369aa07ad3cc5a9c798c7a45978be37f2393",
+    "sha256": "26459188aeb74b09952eddf06e30a7714acf0864c4d422437ecdb170d1839496",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4866,7 +4821,6 @@
     "  2026-11-25T16:25:34Z to 2026-11-25T16:36:00Z",
     "  2026-11-25T21:30:00Z to 2026-11-26T00:28:00Z",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 180,
@@ -5114,7 +5068,7 @@
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-10-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise Cloud",
@@ -5162,13 +5116,9 @@
     {
      "code": "BREACH_ONLY_AT_UPPER_BOUND",
      "text": "The allowance is passed only if degraded minutes count; your logs decide."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 1190,
+   "receipt": 1490,
    "sample": false,
    "scope": "Git Operations",
    "seconds": {
@@ -5180,7 +5130,7 @@
     "upper": 47663
    },
    "sla_text": {
-    "sha256": "152faf240760bcd9d16ac850e8e3369aa07ad3cc5a9c798c7a45978be37f2393",
+    "sha256": "26459188aeb74b09952eddf06e30a7714acf0864c4d422437ecdb170d1839496",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5229,7 +5179,6 @@
     "  2026-11-25T15:55:19Z to 2026-11-25T16:36:44Z",
     "  and 7 more windows listed in the case data",
     "Our copy of GitHub's status feed starts at 2026-10-30T17:50:54Z. This period began at 2026-10-01T00:00:00Z. Incidents from before our copy starts are not in this case.",
-    "The period is still open. Totals can grow until it ends.",
     "Earliest reading of the deadline to notify GitHub: 2027-01-31T00:00:00Z."
    ],
    "first_receipt": 181,
@@ -5967,7 +5916,7 @@
    "period": "2026-Q4",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "quarter",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-10-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise Cloud",
@@ -6009,13 +5958,9 @@
     {
      "code": "CUSTOMER_LOGS_REQUIRED",
      "text": "The SLA counts your own executions that failed to run, not minutes, so only your own records can show them."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 921,
+   "receipt": 1491,
    "sample": false,
    "scope": "Actions",
    "seconds": {
@@ -6027,7 +5972,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "152faf240760bcd9d16ac850e8e3369aa07ad3cc5a9c798c7a45978be37f2393",
+    "sha256": "26459188aeb74b09952eddf06e30a7714acf0864c4d422437ecdb170d1839496",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -6100,7 +6045,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -6150,7 +6095,7 @@
      "text": "The SLA text excludes this part of the product."
     }
    ],
-   "receipt": 620,
+   "receipt": 1483,
    "sample": false,
    "scope": "Build and control plane",
    "seconds": {
@@ -6162,7 +6107,7 @@
     "upper": 7811
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6251,7 +6196,7 @@
    "period": "2026-12",
    "period_end": "2027-01-01T00:00:00Z",
    "period_kind": "month",
-   "period_open": true,
+   "period_open": false,
    "period_start": "2026-12-01T00:00:00Z",
    "plan": {
     "declared": "Enterprise",
@@ -6293,13 +6238,9 @@
     {
      "code": "BELOW_THRESHOLD",
      "text": "Even counting every minute the vendor admits, uptime stays within the commitment."
-    },
-    {
-     "code": "PERIOD_OPEN",
-     "text": "The measurement period has not ended; the totals can still grow."
     }
    ],
-   "receipt": 646,
+   "receipt": 1494,
    "sample": false,
    "scope": "Pooler",
    "seconds": {
@@ -6439,7 +6380,7 @@
     "upper": 11361
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -6601,7 +6542,7 @@
     "upper": 12874
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7566,7 +7507,7 @@
     "upper": 4870
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7694,7 +7635,7 @@
     "upper": 950
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -7886,7 +7827,7 @@
     "upper": 32339
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8101,7 +8042,7 @@
     "upper": 10919
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8229,7 +8170,7 @@
     "upper": 24898
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8357,7 +8298,7 @@
     "upper": 2847
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8602,7 +8543,7 @@
     "upper": 38967
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8757,7 +8698,7 @@
     "upper": 8307
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -8885,7 +8826,7 @@
     "upper": 2701
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -9042,7 +8983,7 @@
     "upper": 4893
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -9375,7 +9316,7 @@
     "upper": 33264
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -9503,7 +9444,7 @@
     "upper": 21502
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -9642,7 +9583,7 @@
     "upper": 6892
    },
    "sla_text": {
-    "sha256": "069391c846a3eb5f6583de7877ba256a8d9f5e3523d08477e6538d58cff9a351",
+    "sha256": "b4918a50ce3af80f0f6bd8fcc3a212590fad21da592df48753c978a901052934",
     "source": "live",
     "url": "https://vercel.com/legal/sla"
    },
@@ -9652,6 +9593,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2026-12-31T23:56:03Z",
- "run": "20261231T235603Z"
+ "generated_at": "2027-01-01T00:26:44Z",
+ "run": "20270101T002644Z"
 }
