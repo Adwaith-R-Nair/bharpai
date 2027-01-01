@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 20
  },
- "generated_at": "2027-01-01T18:12:20Z",
+ "generated_at": "2027-01-01T18:42:54Z",
  "ledger": {
-  "head": "2240752fd730d613c1bfb29a14cc1fc4b9278dc2459cb8be0ef99d6dc0dc6619",
+  "head": "b3eb3f3a1eefa25814bdba93182c9d3bdce3c558d01483002807db2e6371920b",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 1850
+  "receipts": 1861
  },
  "model": {
   "calls": 0,
@@ -23,23 +23,8 @@
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20270101T181220Z",
+ "run": "20270101T184254Z",
  "runs": [
-  {
-   "cases": 31,
-   "decisions": 0,
-   "duration_ms": 73090,
-   "investigator_calls": 5,
-   "reading_failures": 1,
-   "readings": 0,
-   "receipts": 13,
-   "run": "20261231T071018Z",
-   "seq": 1093,
-   "snapshots": 0,
-   "trigger": "timer",
-   "ts": "2026-12-31T07:10:18Z",
-   "vetoes": 0
-  },
   {
    "cases": 31,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2027-01-01T18:12:20Z",
    "vetoes": 0
+  },
+  {
+   "cases": 32,
+   "decisions": 1,
+   "duration_ms": 1659,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 11,
+   "run": "20270101T184254Z",
+   "seq": 1861,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2027-01-01T18:42:54Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 128,
+ "runs_total": 129,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "5b733e45d4861589f591e38da9451c9bd8baf1a8e307f37813f7c2e61c32e40b",
+    "page_sha256": "665e8a3c369b7815989ca85d39e144f86cce057e1dff533e84dac985c4a4928a",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
