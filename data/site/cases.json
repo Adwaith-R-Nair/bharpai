@@ -4,6 +4,350 @@
    "before_filing": [],
    "claim_draft": "",
    "coverage_note": "",
+   "coverage_start": "2026-12-05T14:08:13Z",
+   "covered": null,
+   "customer_windows": [],
+   "deadline": "2027-02-01T17:12:57Z",
+   "eligible_at": "2027-01-01T17:12:57Z",
+   "evidence_help": null,
+   "evidence_request": [
+    "Confirm with Cloudflare, or from your order form, whether R2 is inside the SLA.",
+    "The period is still open. Totals can grow until it ends.",
+    "Earliest reading of the deadline to notify Cloudflare: 2027-02-01T17:12:57Z."
+   ],
+   "first_receipt": 1838,
+   "headline": "We cannot tell from the SLA text whether R2 is covered. A person must confirm.",
+   "history_complete": true,
+   "id": "cloudflare/r2/2027-01",
+   "incidents": [
+    {
+     "broad": [
+      [
+       "2027-01-01T17:12:57Z",
+       "2027-01-01T17:41:40Z"
+      ]
+     ],
+     "broad_min": "28.7",
+     "components": [
+      "R2"
+     ],
+     "end": null,
+     "expired": false,
+     "has_timeline": true,
+     "hash": "88580558287629cd65fa19dadce72775845e788f9cdec6d1d57540efd0306293",
+     "id": "j3evxpmhjttq",
+     "impact": "minor",
+     "link": "https://www.cloudflarestatus.com/incidents/j3evxpmhjttq",
+     "name": "Elevated R2 Latency",
+     "narrative": [],
+     "narrative_min": "0.0",
+     "own_deadline": "2027-02-01T17:12:57Z",
+     "reading": {
+      "audience": "subset",
+      "audience_quote": "Customers accessing North American R2 buckets from Europe",
+      "cause": "unstated",
+      "cause_quote": "",
+      "vetoed": 0,
+      "windows": []
+     },
+     "start": "2027-01-01T17:12:57Z",
+     "strict": [],
+     "strict_min": "0.0"
+    }
+   ],
+   "investigation": {
+    "asks": [
+     "To settle whether R2 is covered, read this on Cloudflare's SLA page:",
+     "  \"Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.\"",
+     "  \"2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.\"",
+     "  \"2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.\""
+    ],
+    "goals": [
+     {
+      "could_become": [
+       "EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED)",
+       "REFUSED (NOT_COVERED_SERVICE)"
+      ],
+      "incidents": [],
+      "kind": "CHECK_SCOPE",
+      "ms": 8047,
+      "played_back": true,
+      "question": "Which sentences of Cloudflare's SLA should a person read to decide whether \"R2\" is inside the SLA?",
+      "replies": 5,
+      "steps": [
+       {
+        "args": {
+         "words": "R2"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "Search for the term R2 in the SLA to see if it is mentioned directly."
+       },
+       {
+        "args": {
+         "words": "Covered"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "Search for the word Covered in the SLA to locate service definitions."
+       },
+       {
+        "args": {
+         "words": "Services"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "29 sentences match, the best 5 are shown",
+        "tool": "search_sla",
+        "why": "Search for the word Services in the SLA to find service definitions."
+       },
+       {
+        "args": {
+         "words": "Excluded"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search for the word Excluded in the SLA to check for exclusions."
+       },
+       {
+        "args": {
+         "words": "storage"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "no sentence",
+        "tool": "search_sla",
+        "why": "Search for storage to see if R2 or object storage is mentioned in the SLA."
+       },
+       {
+        "args": {
+         "words": "object"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search for object to find object storage references."
+       },
+       {
+        "args": {
+         "words": "product"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search for product to see if specific products are listed."
+       },
+       {
+        "args": {
+         "words": "Service"
+        },
+        "code": "REPEATED_ACTION",
+        "ok": false,
+        "result": "you already did this. The answer is above",
+        "tool": "search_sla",
+        "why": "Search for service to find product definitions or scope in the SLA."
+       },
+       {
+        "args": {
+         "words": "Enterprise"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "1 sentences match",
+        "tool": "search_sla",
+        "why": "Search for enterprise or plan to see if R2 is covered under specific tiers."
+       },
+       {
+        "args": {
+         "words": "Business"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "5 sentences match",
+        "tool": "search_sla",
+        "why": "I will check for mentions of Business plans to see if R2 falls under Business Level."
+       },
+       {
+        "args": {
+         "words": "Agreement"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "2 sentences match",
+        "tool": "search_sla",
+        "why": "I will search for the term agreement to find scope definition sentences."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+         "service": "Business",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+        "tool": "note_sentence",
+        "why": "I will note the definition of Business Services to help determine if R2 is covered."
+       },
+       {
+        "args": {
+         "about": "defines_service",
+         "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+         "service": "Business",
+         "source": "sla"
+        },
+        "code": "OK",
+        "ok": true,
+        "result": "kept: 2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Busi...",
+        "tool": "note_sentence",
+        "why": "I will note the definition of Customer to see how services are enabled."
+       },
+       {
+        "args": {},
+        "code": "OK",
+        "ok": true,
+        "result": "stopped",
+        "tool": "stop",
+        "why": "I am done collecting the relevant sentences from the SLA."
+       }
+      ],
+      "stop": "DONE",
+      "stop_text": "The agent stopped by itself.",
+      "tokens": 6389,
+      "why": "Today the case is EVIDENCE_REQUEST (COVERAGE_UNKNOWN). The answer could make it EVIDENCE_REQUEST (CUSTOMER_LOGS_REQUIRED) or REFUSED (NOT_COVERED_SERVICE)."
+     }
+    ],
+    "notes": [
+     {
+      "about": "defines_service",
+      "quote": "Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+      "sentence": "Cloudflare (\"Company\") commits to provide a level of service for Business Customers demonstrating: 1.1 100% Uptime.",
+      "source": "sla"
+     },
+     {
+      "about": "defines_service",
+      "quote": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+      "sentence": "2.5 \"Customer\" refers to the organization that has purchased and explicitly enabled Services from Company at the Business Level.",
+      "source": "sla"
+     },
+     {
+      "about": "defines_service",
+      "found_by": "code",
+      "quote": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "sentence": "2.13 \"Service\" means, collectively, the information, tools, features and functionality located on Cloudflare.com, through any Cloudflare APIs, or through any software or other websites that interface with Cloudflare.com or its APIs.",
+      "source": "sla"
+     }
+    ],
+    "outside_grant": 0,
+    "refused": 1,
+    "windows": []
+   },
+   "measured_in": "minutes",
+   "numbers": {
+    "allowance_min": "0.0",
+    "broad_min": "28.7",
+    "commitment_pct": "100",
+    "credit_pct": null,
+    "customer_min": null,
+    "defensible_min": "0.0",
+    "strict_min": "0.0",
+    "unwatched_min": null,
+    "upper_min": "28.7",
+    "uptime_at_defensible_pct": "100.0000",
+    "uptime_at_upper_pct": "99.9356"
+   },
+   "outcome": "EVIDENCE_REQUEST",
+   "period": "2027-01",
+   "period_end": "2027-02-01T00:00:00Z",
+   "period_kind": "month",
+   "period_open": true,
+   "period_start": "2027-01-01T00:00:00Z",
+   "plan": {
+    "declared": "Business",
+    "required": "Business"
+   },
+   "quotes": [
+    {
+     "key": "commitment",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "The Service will serve Customer Content 100% of the time without qualification."
+    },
+    {
+     "key": "period",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "the percentage of the monthly service fees for the Service that is credited to Customer for a validated Claim"
+    },
+    {
+     "key": "notice",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "within five business days following the Incident"
+    },
+    {
+     "key": "deadline",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "by the end of the billing month following the billing month in which the Incident which is the subject of the Claim occurs"
+    },
+    {
+     "key": "evidence",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Customer must provide to Customer Support all reasonable details regarding the Claim"
+    },
+    {
+     "key": "formula",
+     "on_archived_copy": false,
+     "on_live_page": true,
+     "text": "Service Credit = (Outage Period minutes * Affected Customer Ratio) ÷ Scheduled Availability minutes"
+    }
+   ],
+   "reasons": [
+    {
+     "code": "COVERAGE_UNKNOWN",
+     "text": "We could not map this component to the SLA's scope; a person must confirm."
+    },
+    {
+     "code": "PERIOD_OPEN",
+     "text": "The measurement period has not ended; the totals can still grow."
+    }
+   ],
+   "receipt": 1838,
+   "sample": false,
+   "scope": "R2",
+   "seconds": {
+    "allowance": 0,
+    "broad": 1723,
+    "customer": null,
+    "period": 2678400,
+    "strict": 0,
+    "upper": 1723
+   },
+   "sla_text": {
+    "sha256": "a5439adffb2e3609286c46d7c2037c2275f5eabf7a876bcdc3a96247b4c7de11",
+    "source": "live",
+    "url": "https://www.cloudflare.com/business-sla/"
+   },
+   "sla_url": "https://www.cloudflare.com/business-sla/",
+   "unwatched_windows": [],
+   "vendor": "cloudflare",
+   "vendor_name": "Cloudflare"
+  },
+  {
+   "before_filing": [],
+   "claim_draft": "",
+   "coverage_note": "",
    "coverage_start": "2026-06-25T07:45:00Z",
    "covered": true,
    "customer_windows": [],
@@ -4384,7 +4728,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "18a20c9de7a257c48384c301fc4982733e25cdb6078b333a0b04110433c9bd5c",
+    "sha256": "e8aaf3d55b90704c541140c08da4eb1d9810429e90919fbdb107bcc9621dc457",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -4780,7 +5124,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "18a20c9de7a257c48384c301fc4982733e25cdb6078b333a0b04110433c9bd5c",
+    "sha256": "e8aaf3d55b90704c541140c08da4eb1d9810429e90919fbdb107bcc9621dc457",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5130,7 +5474,7 @@
     "upper": 47663
    },
    "sla_text": {
-    "sha256": "18a20c9de7a257c48384c301fc4982733e25cdb6078b333a0b04110433c9bd5c",
+    "sha256": "e8aaf3d55b90704c541140c08da4eb1d9810429e90919fbdb107bcc9621dc457",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5972,7 +6316,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "18a20c9de7a257c48384c301fc4982733e25cdb6078b333a0b04110433c9bd5c",
+    "sha256": "e8aaf3d55b90704c541140c08da4eb1d9810429e90919fbdb107bcc9621dc457",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -9593,6 +9937,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2027-01-01T17:11:03Z",
- "run": "20270101T171103Z"
+ "generated_at": "2027-01-01T17:41:40Z",
+ "run": "20270101T174140Z"
 }

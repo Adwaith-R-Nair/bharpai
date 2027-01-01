@@ -1,0 +1,27 @@
+{
+ "accepted": 0,
+ "answer": {
+  "audience": "subset",
+  "audience_quote": "Customers accessing North American R2 buckets from Europe",
+  "cause": "unstated",
+  "cause_quote": "",
+  "windows": []
+ },
+ "answer_sha256": "db042daecd8d7894c44b5c6d543992e405593d02796c507a2117bed8ede8b429",
+ "format": 2,
+ "incident": "j3evxpmhjttq",
+ "incident_hash": "88580558287629cd65fa19dadce72775845e788f9cdec6d1d57540efd0306293",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "r2",
+ "raw": "{\n  \"windows\": [],\n  \"cause\": \"unstated\",\n  \"cause_quote\": \"\",\n  \"audience\": \"subset\",\n  \"audience_quote\": \"Customers accessing North American R2 buckets from Europe\"\n}",
+ "receipt": {
+  "hash": "3eec029d34447456bbfd86ce229a6da4f67373fd28c62be6946472436bccb2f7",
+  "key": "4834632c4caa0ef3",
+  "payload": "{\"body\":{\"accepted\":0,\"answer_sha256\":\"db042daecd8d7894c44b5c6d543992e405593d02796c507a2117bed8ede8b429\",\"audience\":\"subset\",\"cause\":\"unstated\",\"hash\":\"88580558287629cd65fa19dadce72775845e788f9cdec6d1d57540efd0306293\",\"incident\":\"j3evxpmhjttq\",\"model\":\"gemini-3.5-flash-lite\",\"ms\":2916,\"prompt_sha256\":\"292c23918054c3b9cff849aa85513a3d4363f719f11f412aa633509c65a86e21\",\"prompt_version\":\"r2\",\"proposed\":0,\"tokens_in\":533,\"tokens_out\":52,\"vendor\":\"cloudflare\",\"vetoed\":0},\"kind\":\"READING\",\"run\":\"20270101T174140Z\",\"ts\":\"2027-01-01T17:41:40Z\"}",
+  "prev": "93ce032eebb2a808ccd5e135f28371757454009692d80b6e9332293f51e8e3f6",
+  "seq": 1837,
+  "sig": "JrcWBjg//YfzFXbatu8XFrQVGIH4mh8sB0UdqLoSMbABKC6cA+NpakW5uYn7VhY9bId3xYvnOkqOQvx+B7RuAQ=="
+ },
+ "vendor": "cloudflare",
+ "vetoed": 0
+}
