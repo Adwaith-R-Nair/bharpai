@@ -4728,7 +4728,7 @@
     "upper": 70724
    },
    "sla_text": {
-    "sha256": "3e711ff1484cc498a8062861f7d3ec1e5549992663cfdfafaeb3273081cf76af",
+    "sha256": "ddf2bd7991999566d91e917d384b4c724da9ade6fe8e3b1fbcfad55fd0f948e5",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5124,7 +5124,7 @@
     "upper": 23323
    },
    "sla_text": {
-    "sha256": "3e711ff1484cc498a8062861f7d3ec1e5549992663cfdfafaeb3273081cf76af",
+    "sha256": "ddf2bd7991999566d91e917d384b4c724da9ade6fe8e3b1fbcfad55fd0f948e5",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -5474,7 +5474,7 @@
     "upper": 47663
    },
    "sla_text": {
-    "sha256": "3e711ff1484cc498a8062861f7d3ec1e5549992663cfdfafaeb3273081cf76af",
+    "sha256": "ddf2bd7991999566d91e917d384b4c724da9ade6fe8e3b1fbcfad55fd0f948e5",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -6316,7 +6316,7 @@
     "upper": 91727
    },
    "sla_text": {
-    "sha256": "3e711ff1484cc498a8062861f7d3ec1e5549992663cfdfafaeb3273081cf76af",
+    "sha256": "ddf2bd7991999566d91e917d384b4c724da9ade6fe8e3b1fbcfad55fd0f948e5",
     "source": "live",
     "url": "https://github.com/customer-terms/github-online-services-sla"
    },
@@ -9937,6 +9937,6 @@
    "vendor_name": "Vercel"
   }
  ],
- "generated_at": "2027-01-02T17:46:32Z",
- "run": "20270102T174632Z"
+ "generated_at": "2027-01-02T18:15:40Z",
+ "run": "20270102T181540Z"
 }
