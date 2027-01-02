@@ -1,0 +1,32 @@
+{
+ "components": [
+  "Network",
+  "Barcelona, Spain - (BCN)"
+ ],
+ "created_at": "2027-01-02T18:18:00Z",
+ "id": "uajmxuh1am3g",
+ "impact": "minor",
+ "name": "Network Performance issues in Barcelona",
+ "resolved_at": "2027-01-02T18:21:00Z",
+ "shortlink": "https://www.cloudflarestatus.com/incidents/uajmxuh1am3g",
+ "updates": [
+  {
+   "at": "2027-01-02T18:21:00Z",
+   "body": "Cloudflare resolved issues with network performance in Barcelona, Spain between 18:18 to 18:21 UTC on January 2nd, 2027.",
+   "changes": [
+    {
+     "name": "Barcelona, Spain - (BCN)",
+     "new": "operational",
+     "old": "operational"
+    },
+    {
+     "name": "Network",
+     "new": "degraded_performance",
+     "old": "operational"
+    }
+   ],
+   "status": "resolved"
+  }
+ ],
+ "vendor": "cloudflare"
+}

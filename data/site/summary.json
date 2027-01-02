@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 20
  },
- "generated_at": "2027-01-02T18:15:40Z",
+ "generated_at": "2027-01-02T18:46:24Z",
  "ledger": {
-  "head": "e73797e3c847054b057ac1670fa47cf56056d72a111918c5ca365a37febb3bdb",
+  "head": "3f8ff726349fcb2a02c7b2abc3fbc73fa1264ee6d74686cd11c87d47cd4a8c46",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 2359
+  "receipts": 2371
  },
  "model": {
   "calls": 0,
@@ -23,23 +23,8 @@
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20270102T181540Z",
+ "run": "20270102T184624Z",
  "runs": [
-  {
-   "cases": 31,
-   "decisions": 0,
-   "duration_ms": 2066,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 10,
-   "run": "20270101T070243Z",
-   "seq": 1625,
-   "snapshots": 0,
-   "trigger": "timer",
-   "ts": "2027-01-01T07:02:43Z",
-   "vetoes": 0
-  },
   {
    "cases": 31,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2027-01-02T18:15:40Z",
    "vetoes": 0
+  },
+  {
+   "cases": 32,
+   "decisions": 0,
+   "duration_ms": 2345,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 12,
+   "run": "20270102T184624Z",
+   "seq": 2371,
+   "snapshots": 2,
+   "trigger": "timer",
+   "ts": "2027-01-02T18:46:24Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 177,
+ "runs_total": 178,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1129,7 +1129,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "20469fdce85d930d09394701e3860cdd591a50aa85ceb6d9e876cff694d18d27",
+    "page_sha256": "9e9e25ae6b88b52eb3e74d30d1f0a1bfd1feb9fd252de9c074b732fbf7048df2",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -1172,7 +1172,7 @@
    "feed_error": "",
    "feed_ok": true,
    "id": "cloudflare",
-   "incidents_held": 52,
+   "incidents_held": 53,
    "name": "Cloudflare",
    "period": "month",
    "plan": "Business",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "ddf2bd7991999566d91e917d384b4c724da9ade6fe8e3b1fbcfad55fd0f948e5",
+    "page_sha256": "d54b3f6eddf125c3bcc9d2b4d1e1377bd3e85f955f36d71289cc9c0ea61649a2",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
