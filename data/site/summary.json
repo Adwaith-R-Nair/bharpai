@@ -5,12 +5,12 @@
   "EVIDENCE_REQUEST": 12,
   "REFUSED": 20
  },
- "generated_at": "2027-01-02T13:31:08Z",
+ "generated_at": "2027-01-02T14:02:06Z",
  "ledger": {
-  "head": "00e900fb146d8f3e044b46c6f54ca2942ed88b6104cce16e23724ca009756559",
+  "head": "366b775b86ea3b71496ac1383c79da509d921188f1822799af5377520babd9c7",
   "key_id": "4834632c4caa0ef3",
   "public_key": "xClvpLd4fGaSn/qSTgQjBdj8zsXDmsWTtat691o9Mak=",
-  "receipts": 2259
+  "receipts": 2269
  },
  "model": {
   "calls": 0,
@@ -23,23 +23,8 @@
   "windows_accepted": 64,
   "windows_vetoed": 20
  },
- "run": "20270102T133108Z",
+ "run": "20270102T140206Z",
  "runs": [
-  {
-   "cases": 31,
-   "decisions": 0,
-   "duration_ms": 2114,
-   "investigator_calls": 0,
-   "reading_failures": 0,
-   "readings": 0,
-   "receipts": 10,
-   "run": "20270101T015850Z",
-   "seq": 1525,
-   "snapshots": 0,
-   "trigger": "timer",
-   "ts": "2027-01-01T01:58:50Z",
-   "vetoes": 0
-  },
   {
    "cases": 31,
    "decisions": 0,
@@ -1104,9 +1089,24 @@
    "trigger": "timer",
    "ts": "2027-01-02T13:31:08Z",
    "vetoes": 0
+  },
+  {
+   "cases": 32,
+   "decisions": 0,
+   "duration_ms": 1736,
+   "investigator_calls": 0,
+   "reading_failures": 0,
+   "readings": 0,
+   "receipts": 10,
+   "run": "20270102T140206Z",
+   "seq": 2269,
+   "snapshots": 0,
+   "trigger": "timer",
+   "ts": "2027-01-02T14:02:06Z",
+   "vetoes": 0
   }
  ],
- "runs_total": 167,
+ "runs_total": 168,
  "tenant": {
   "name": "Example buyer",
   "note": "A made-up buyer profile with no logs. Vendor data is real and read live.",
@@ -1129,7 +1129,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "a7bd105736fa391b2da85f51351008b03ce99f0f787c8c6c1cfb9c251674d94c",
+    "page_sha256": "805a5f5dc529443fd32a953430a339210cf291cc981b2de9ec55419acd86668d",
     "reason": "OK",
     "source": "live",
     "text_url": "https://vercel.com/legal/sla",
@@ -1199,7 +1199,7 @@
     ],
     "missing": [],
     "ok": true,
-    "page_sha256": "173654e275fecdf7eda19fb21e20dbd01e3f51cc4b368a9353ed016b3b8ba8e6",
+    "page_sha256": "d38e983325986ef859a2594058e0d7d47f1d6b3f288138f9f5b1ab8660df80ee",
     "reason": "OK",
     "source": "live",
     "text_url": "https://github.com/customer-terms/github-online-services-sla",
